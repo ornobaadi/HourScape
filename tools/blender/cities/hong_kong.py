@@ -33,7 +33,7 @@ def build(kit):
     kit.box("promenade", (-4, -17.5, 0), (44, 17, 0.8), M.plaza, base=True)
     clock_tower(kit, -8.0, -16.0, brick, granite)
     # Hong Kong Island across the harbour: the Peak and a wall of towers
-    kit.lathe("peak", [(26, 0), (20, 6), (13, 12), (6, 15), (0, 16)], hills, 12, (0, 34, 0), sx=1.2, sy=0.5)
+    kit.lathe("peak", [(24, 0), (19, 5), (12, 11), (5, 15), (0, 16)], hills, 14, (2, 22.0, 0), sx=1.0, sy=0.17)
     rnd_heights = [14, 22, 30, 18, 26, 34, 20, 24, 16, 28, 19]
     x = -25.0
     for h in rnd_heights:

@@ -33,16 +33,16 @@ def build(kit):
     kit.box("ground", (0, 9.0, 0), (52, 31, 0.06), M.plaza, base=True)
 
     # Diamond Head: a ring-shaped cone with a high sharp rim on the seaward side
-    cx, cy = 10.0, 13.0
-    outer = [(18, 0), (15, 4), (12, 8.5), (10.5, 10.5), (9.5, 11), (8.5, 9.5), (7.0, 7.0), (0, 6.5)]
+    cx, cy = 9.5, 12.5
+    outer = [(15, 0), (12.5, 4), (10, 8.5), (8.8, 10.5), (7.9, 11), (7.1, 9.5), (5.8, 7.0), (0, 6.5)]
     kit.lathe("diamond_head", outer, tuff_green, 24, (cx, cy, 0), sx=1.1, sy=0.8)
     # Lēʻahi peak: a sharp ridge on the south-west side of the rim
     kit.prism("leahi", [(cx - 14, cy - 8), (cx - 6, cy - 9), (cx - 4, cy - 3), (cx - 12, cy - 1)], 15.5, tuff,
               top_scale=0.12)
     for k in range(10):  # erosion gullies on the flanks
         a = math.radians(200 + k * 14)
-        kit.beam("gully", (cx + math.cos(a) * 18 * 1.1, cy + math.sin(a) * 18 * 0.8, 0.2),
-                 (cx + math.cos(a) * 10 * 1.1, cy + math.sin(a) * 10 * 0.8, 10.0), 0.6, tuff)
+        kit.beam("gully", (cx + math.cos(a) * 15 * 1.1, cy + math.sin(a) * 15 * 0.8, 0.2),
+                 (cx + math.cos(a) * 8.5 * 1.1, cy + math.sin(a) * 8.5 * 0.8, 10.0), 0.6, tuff)
 
     # Waikiki hotel strip on the left, low-rise behind the beach
     for x, yy, w, h in [(-21.5, -1, 5.5, 22), (-15, -1, 5.0, 26), (-21.5, 8, 5.5, 18), (-15, 8.5, 5, 15),

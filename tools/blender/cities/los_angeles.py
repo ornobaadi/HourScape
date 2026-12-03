@@ -31,8 +31,8 @@ def build(kit):
 
     kit.diorama(52)
     # Mount Hollywood slope behind; the observatory terrace cut into it
-    kit.lathe("mount", [(30, 0), (24, 6), (16, 12), (9, 16), (0, 18)], hill, 14, (-4, 26, 0), sx=1.1, sy=0.7)
-    kit.lathe("ridge", [(16, 0), (11, 5), (5, 8.5), (0, 9.5)], hill2, 12, (20, 18, 0), sx=1.0, sy=0.8)
+    kit.lathe("mount", [(24, 0), (19, 5), (12, 10), (6, 13), (0, 14)], hill, 16, (-2, 20.5, 0), sx=1.0, sy=0.23)
+    kit.lathe("ridge", [(8, 0), (5.5, 4), (2.5, 7), (0, 8)], hill2, 12, (17.5, 17.0, 0), sx=1.0, sy=0.9)
     kit.box("terrace", (0, 1.0, 0), (40, 24, 1.6), M.plaza, base=True)
     kit.box("lawn", (0, -6.0, 1.6), (14, 7, 0.1), M.grass, base=True)
     observatory(kit, 0, 4.0, white, copper)

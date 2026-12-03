@@ -18,6 +18,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "bangkok",
+      "title": "Wat Arun",
+      "path": "bangkok",
+      "cities": [
+        "bangkok-th"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "beijing",
       "title": "Temple of Heaven",
       "path": "beijing",
@@ -38,6 +53,22 @@
       "path": "berlin",
       "cities": [
         "berlin-de"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "cairo",
+      "title": "Pyramids of Giza",
+      "path": "cairo",
+      "cities": [
+        "cairo-eg",
+        "giza-eg"
       ],
       "files": {
         "night": "night.webp",
@@ -138,6 +169,51 @@
       "heightFraction": 0.72
     },
     {
+      "id": "melbourne",
+      "title": "Flinders Street Station",
+      "path": "melbourne",
+      "cities": [
+        "melbourne-au"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "mexico_city",
+      "title": "Angel of Independence",
+      "path": "mexico_city",
+      "cities": [
+        "mexico-city-mx"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "moscow",
+      "title": "St Basil's Cathedral",
+      "path": "moscow",
+      "cities": [
+        "moscow-ru"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "mumbai",
       "title": "Gateway of India",
       "path": "mumbai",
@@ -191,6 +267,21 @@
       "path": "paris",
       "cities": [
         "paris-fr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "reykjavik",
+      "title": "Hallgrímskirkja",
+      "path": "reykjavik",
+      "cities": [
+        "reykjavik-is"
       ],
       "files": {
         "night": "night.webp",

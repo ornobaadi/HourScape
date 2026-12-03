@@ -92,7 +92,7 @@ def build(kit):
         bx, by = cx + math.cos(a) * rr, cy + math.sin(a) * rr
         if abs(bx) > 23 or abs(by) > 23:
             continue
-        h = rnd.uniform(6, 11)
+        h = rnd.uniform(3.5, 6.0)   # kept low so the stupa reads
         kit.roofed(bx, by, 5.0, 4.6, h, "hip", roof_h=1.2, roof_mat=kit.M.terracotta, rot_z=a)
     for p in [(-12, -14), (14, -12), (-14, 14), (15, 14)]:
         kit.lamp(*p, height=4.0)

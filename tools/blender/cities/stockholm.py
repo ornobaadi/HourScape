@@ -56,7 +56,7 @@ def build(kit):
 def hall(kit, x, y, brick, copper):
     e = kit.empty("Stadshuset", (x, y, 0))
     # the palace: perimeter ranges round two courtyards, with a waterfront arcade
-    for (cx, cy, w, d, h) in [(0, -6.5, 30, 5, 9.5), (0, 6.5, 30, 5, 9.5), (-12.5, 0, 5, 18, 9.5), (12.5, 0, 5, 18, 9.5),
+    for (cx, cy, w, d, h) in [(0, -6.5, 30, 5, 9.5), (0, 6.5, 30, 5, 9.5), (-12.5, 0, 5, 17.4, 9.4), (12.5, 0, 5, 17.4, 9.4),
                               (-1, 0, 4, 8, 11.0)]:
         kit.box("range", (cx, cy, 0), (w, d, h), brick, e, base=True)
         kit.gable("range_roof", (cx, cy, h), w if w > d else d, d if w > d else w, 2.2, copper, e,
@@ -66,7 +66,7 @@ def hall(kit, x, y, brick, copper):
     for k in range(14):
         kit.box("window", (-13.5 + k * 2.08, -9.06, 5.5), (0.7, 0.1, 1.8), kit.M.window_glow, e, base=True)
     # the tower on the south-east corner
-    tx, ty = 10.5, -6.0
+    tx, ty = 10.5, -6.15   # tower face sits proud of the range (no coplanar faces)
     th = 80 * S
     kit.box("tower", (tx, ty, 0), (6.0, 6.0, th), brick, e, base=True)
     for f in range(4):
