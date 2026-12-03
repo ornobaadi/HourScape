@@ -1,0 +1,366 @@
+/// Draws a SceneFrame onto a dart:ui Canvas. No widgets here, so the same
+/// code paints the live in-app scene (via CustomPainter) and the off-screen
+/// image used by home-screen widgets (via PictureRecorder).
+library;
+
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'scene_frame.dart';
+import 'scene_look.dart';
+
+/// Decoded landmark layers for one scene.
+class SceneImages {
+  final Map<LightKey, ui.Image> layers;
+  final double heightFraction;
+  const SceneImages(this.layers, {this.heightFraction = 0.72});
+}
+
+/// Where the landmark goes. [portrait]: the app (fitted to width, bottom
+/// aligned). [widget]: 4×2 home-screen widget (fitted to height, right
+/// aligned, text on the left). [square]: 2×2 widget (landmark centred low,
+/// text at the top).
+enum SceneLayout { portrait, widget, square }
+
+ui.Color _c(Rgb c, [double a = 1]) => ui.Color(c.toArgb(a.clamp(0.0, 1.0)));
+
+final _white = Rgb.hex('#FFFFFF');
+final _moonCol = Rgb.hex('#F4F1E4');
+final _lit = Rgb.hex('#FFC878');
+
+class SceneRenderer {
+  SceneRenderer._();
+
+  /// [t] is animation time in seconds (0 for static renders).
+  /// [seedKey] makes procedural content stable per city (e.g. the city id).
+  /// [reserveBottom] (portrait only) keeps the bottom of the canvas free for
+  /// UI, e.g. the clock placard: the landmark and the fallback skyline sit
+  /// above it while the sky still fills the whole canvas.
+  static void paint(
+    ui.Canvas canvas,
+    ui.Size size,
+    SceneFrame f, {
+    SceneImages? images,
+    String seedKey = '',
+    double t = 0,
+    SceneLayout layout = SceneLayout.portrait,
+    double reserveBottom = 0,
+  }) {
+    // Clouds and particles start off-canvas; never let them spill out (e.g.
+    // over the places pane next to the scene on tablets).
+    canvas.save();
+    canvas.clipRect(ui.Offset.zero & size);
+    paintBack(canvas, size, f, layout: layout);
+    paintClouds(canvas, size, f, t);
+    paintFront(canvas, size, f, images: images, seedKey: seedKey, layout: layout, reserveBottom: reserveBottom);
+    paintWeather(canvas, size, f, t);
+    canvas.restore();
+  }
+
+  // The four layers below, in order, make up [paint]. The live view paints
+  // them as separate layers so that animated frames only redraw the moving
+  // ones (clouds, weather); sky and landmark repaint once a minute.
+
+  /// Static: sky, stars, moon.
+  static void paintBack(ui.Canvas canvas, ui.Size size, SceneFrame f, {SceneLayout layout = SceneLayout.portrait}) {
+    _sky(canvas, size, f);
+    _stars(canvas, size, f, 0);
+    _moon(canvas, size, f, layout);
+  }
+
+  /// Animated (drifts with [t]): clouds, behind the landmark.
+  static void paintClouds(ui.Canvas canvas, ui.Size size, SceneFrame f, double t) => _clouds(canvas, size, f, t);
+
+  /// Static: landmark (or the procedural skyline) and fog.
+  static void paintFront(
+    ui.Canvas canvas,
+    ui.Size size,
+    SceneFrame f, {
+    SceneImages? images,
+    String seedKey = '',
+    SceneLayout layout = SceneLayout.portrait,
+    double reserveBottom = 0,
+  }) {
+    if (images != null && images.layers.isNotEmpty) {
+      _landmark(canvas, size, f, images, layout, reserveBottom);
+    } else {
+      _skyline(canvas, size, f, seedKey, layout, reserveBottom);
+    }
+    _fog(canvas, size, f);
+  }
+
+  /// Animated: rain, snow and lightning, in front of everything.
+  static void paintWeather(ui.Canvas canvas, ui.Size size, SceneFrame f, double t) {
+    _precipitation(canvas, size, f, t);
+    final flash = f.flashAt(t);
+    if (flash > 0) {
+      // Soft brightening, not a white-out (design.md §8).
+      canvas.drawRect(ui.Offset.zero & size, ui.Paint()..color = _c(_white, 0.18 * flash));
+    }
+  }
+
+  /// Whether [f] has anything for [paintClouds] / [paintWeather] to draw.
+  static bool hasClouds(SceneFrame f) => (f.fx.cloud * 7).round() > 0;
+  static bool hasWeather(SceneFrame f) => f.fx.rain > 0.01 || f.fx.snow > 0.01 || f.fx.thunder;
+
+  // ---------------------------------------------------------------- sky
+  static void _sky(ui.Canvas canvas, ui.Size s, SceneFrame f) {
+    final paint = ui.Paint()
+      ..shader = ui.Gradient.linear(
+        ui.Offset.zero,
+        ui.Offset(0, s.height),
+        [_c(f.look.skyTop), _c(f.look.skyBottom), _c(f.look.skyBottom)],
+        const [0.0, 0.72, 1.0],
+      );
+    canvas.drawRect(ui.Offset.zero & s, paint);
+  }
+
+  static void _stars(ui.Canvas canvas, ui.Size s, SceneFrame f, double t) {
+    final vis = ((f.look.night - 0.5) * 2).clamp(0.0, 1.0) * (1 - f.fx.cloud * 0.9);
+    if (vis <= 0.01) return;
+    final rnd = math.Random(42);
+    final paint = ui.Paint();
+    for (var i = 0; i < 140; i++) {
+      final x = rnd.nextDouble() * s.width;
+      final y = rnd.nextDouble() * s.height * 0.6;
+      final r = 0.5 + rnd.nextDouble() * 1.1;
+      final tw = 0.6 + 0.4 * math.sin(t * (0.8 + rnd.nextDouble() * 2) + i);
+      paint.color = _c(_white, vis * tw * (1 - y / (s.height * 0.75)));
+      canvas.drawCircle(ui.Offset(x, y), r, paint);
+    }
+  }
+
+  static void _moon(ui.Canvas canvas, ui.Size s, SceneFrame f, SceneLayout layout) {
+    final vis = ((f.look.night - 0.3) / 0.7).clamp(0.0, 1.0) * (1 - f.fx.cloud * 0.8);
+    if (vis <= 0.02 || f.moon.illumination < 0.03) return;
+    final r = math.min(s.width, s.height) * (layout == SceneLayout.portrait ? 0.045 : 0.07);
+    final c = layout == SceneLayout.square
+        ? ui.Offset(s.width * 0.8, s.height * 0.2)
+        : layout == SceneLayout.widget
+        ? ui.Offset(s.width * 0.42, s.height * 0.22)
+        : ui.Offset(s.width * 0.82, s.height * 0.28); // clear of the time line
+    final disc = ui.Rect.fromCircle(center: c, radius: r);
+    // glow
+    canvas.drawCircle(c, r * 2.2,
+        ui.Paint()..shader = ui.Gradient.radial(c, r * 2.2, [_c(_moonCol, 0.18 * vis), _c(_moonCol, 0)]));
+    canvas.drawCircle(c, r, ui.Paint()..color = _c(_moonCol, vis));
+    // phase shadow: a sky-coloured disc shifted across the moon
+    final shift = 2 * r * f.moon.illumination * (f.moon.isWaxing ? -1 : 1);
+    canvas.save();
+    canvas.clipPath(ui.Path()..addOval(disc));
+    canvas.drawCircle(c.translate(shift, 0), r * 1.02, ui.Paint()..color = _c(f.look.skyTop, vis * 0.92));
+    canvas.restore();
+  }
+
+  static void _clouds(ui.Canvas canvas, ui.Size s, SceneFrame f, double t) {
+    final n = (f.fx.cloud * 7).round();
+    if (n == 0) return;
+    final rnd = math.Random(7);
+    final base = _white.lerp(f.look.skyBottom, 0.35).scale(1 - 0.35 * f.fx.rain).scale(1 - 0.65 * f.look.night);
+    final paint = ui.Paint()..color = _c(base, (0.35 + 0.5 * f.fx.cloud).clamp(0.0, 0.9));
+    for (var i = 0; i < n; i++) {
+      final speed = 0.004 + rnd.nextDouble() * 0.008;
+      final x = (((rnd.nextDouble() + t * speed) % 1.4) - 0.2) * s.width;
+      final y = (0.05 + rnd.nextDouble() * 0.32) * s.height;
+      final w = s.width * (0.22 + rnd.nextDouble() * 0.2);
+      final h = w * 0.28;
+      canvas.drawOval(ui.Rect.fromCenter(center: ui.Offset(x, y), width: w, height: h), paint);
+      canvas.drawOval(
+          ui.Rect.fromCenter(center: ui.Offset(x - w * 0.18, y - h * 0.3), width: w * 0.5, height: h * 0.9), paint);
+      canvas.drawOval(
+          ui.Rect.fromCenter(center: ui.Offset(x + w * 0.15, y - h * 0.35), width: w * 0.45, height: h), paint);
+    }
+  }
+
+  // ----------------------------------------------------------- landmark
+  static ui.Rect landmarkRect(
+    ui.Size s,
+    ui.Size img,
+    double heightFraction,
+    SceneLayout layout, {
+    double reserveBottom = 0,
+  }) {
+    if (layout == SceneLayout.square) {
+      final scale = s.height * 1.05 / img.height;
+      final w = img.width * scale, h = img.height * scale;
+      return ui.Rect.fromLTWH((s.width - w) / 2 + s.width * 0.04, s.height - h * 0.92, w, h);
+    }
+    if (layout == SceneLayout.widget) {
+      final scale = s.height * 1.1 / img.height;
+      final w = img.width * scale, h = img.height * scale;
+      return ui.Rect.fromLTWH(s.width - w * 0.95, s.height - h * 0.97, w, h);
+    }
+    // Slightly wider than the screen: the renders have transparent margins.
+    var scale = s.width * 1.1 / img.width;
+    if (img.height * scale > s.height * heightFraction) scale = s.height * heightFraction / img.height;
+    final w = img.width * scale, h = img.height * scale;
+    // The bottom ~10% of each render is empty, so let it dip into the reserve.
+    final bottom = s.height - reserveBottom + (reserveBottom > 0 ? h * 0.1 : 0);
+    return ui.Rect.fromLTWH((s.width - w) / 2, bottom - h, w, h);
+  }
+
+  static void _landmark(
+    ui.Canvas canvas,
+    ui.Size s,
+    SceneFrame f,
+    SceneImages imgs,
+    SceneLayout layout,
+    double reserveBottom,
+  ) {
+    final entries = f.weights.entries.where((e) => e.value > 0.001 && imgs.layers.containsKey(e.key)).toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    if (entries.isEmpty) return;
+    final first = imgs.layers[entries.first.key]!;
+    final dst = landmarkRect(
+      s,
+      ui.Size(first.width.toDouble(), first.height.toDouble()),
+      imgs.heightFraction,
+      layout,
+      reserveBottom: reserveBottom,
+    );
+    final tint = _white.lerp(Rgb.hex('#A3ABB6'), f.fx.overcast * 0.45);
+    for (var i = 0; i < entries.length; i++) {
+      final img = imgs.layers[entries[i].key]!;
+      final src = ui.Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+      final p = ui.Paint()
+        ..filterQuality = ui.FilterQuality.medium
+        ..color = ui.Color.fromARGB(i == 0 ? 255 : (entries[i].value * 255).round(), 255, 255, 255)
+        ..colorFilter = ui.ColorFilter.mode(_c(tint), ui.BlendMode.modulate);
+      canvas.drawImageRect(img, src, dst, p);
+    }
+  }
+
+  // -------------------------------------------- procedural fallback skyline
+  static final _walls = ['#EFE9DE', '#E8D7B8', '#EBC0B5', '#A9D3CC', '#F1DFA0', '#C9D3E0', '#D9B79A']
+      .map(Rgb.hex)
+      .toList();
+
+  static void _skyline(
+    ui.Canvas canvas,
+    ui.Size s,
+    SceneFrame f,
+    String seedKey,
+    SceneLayout layout,
+    double reserveBottom,
+  ) {
+    final rnd = math.Random(seedKey.codeUnits.fold<int>(17, (a, b) => (a * 31 + b) & 0x7fffffff));
+    final night = f.look.night;
+    final light = (1 - night * 0.78) * (1 - f.fx.overcast * 0.25);
+    final groundY = layout != SceneLayout.portrait
+        ? s.height * 0.9
+        : (reserveBottom > 0 ? s.height - reserveBottom : s.height * 0.86);
+    final unit = layout == SceneLayout.portrait ? s.width : s.height;
+
+    final ground = Rgb.hex('#6FA857').lerp(f.look.skyBottom, 0.2).scale(light);
+    canvas.drawRect(ui.Rect.fromLTRB(0, groundY, s.width, s.height), ui.Paint()..color = _c(ground));
+
+    for (final row in [0, 1]) {
+      final depth = row == 0 ? 0.6 : 1.0; // back row paler/taller
+      var x = -unit * 0.05 + (row == 0 ? unit * 0.04 : 0);
+      final base = groundY - (row == 0 ? unit * 0.03 : 0);
+      while (x < s.width) {
+        final w = unit * (0.07 + rnd.nextDouble() * 0.08);
+        final h = unit * (row == 0 ? 0.25 + rnd.nextDouble() * 0.3 : 0.12 + rnd.nextDouble() * 0.22);
+        final d = w * 0.35;
+        final wall = _walls[rnd.nextInt(_walls.length)].lerp(f.look.skyBottom, 0.15 + (1 - depth) * 0.25);
+        final front = wall.scale(light);
+        final side = wall.scale(light * 0.72);
+        final top = wall.scale(math.min(1.0, light * 1.08));
+        final r = ui.Rect.fromLTWH(x, base - h, w, h);
+        canvas.drawPath(
+            ui.Path()
+              ..moveTo(r.right, r.bottom)
+              ..lineTo(r.right, r.top)
+              ..lineTo(r.right + d, r.top - d * 0.5)
+              ..lineTo(r.right + d, r.bottom - d * 0.5)
+              ..close(),
+            ui.Paint()..color = _c(side));
+        canvas.drawPath(
+            ui.Path()
+              ..moveTo(r.left, r.top)
+              ..lineTo(r.right, r.top)
+              ..lineTo(r.right + d, r.top - d * 0.5)
+              ..lineTo(r.left + d, r.top - d * 0.5)
+              ..close(),
+            ui.Paint()..color = _c(top));
+        canvas.drawRect(r, ui.Paint()..color = _c(front));
+        _windows(canvas, r, rnd, night);
+        x += w + unit * 0.006;
+      }
+    }
+  }
+
+  static void _windows(ui.Canvas canvas, ui.Rect r, math.Random rnd, double night) {
+    final cw = r.width / 4, ch = cw * 1.4;
+    final glass = ui.Paint()..color = _c(Rgb.hex('#3B4A5E'), 0.35 * (1 - night));
+    final lit = ui.Paint()..color = _c(_lit, 0.95 * night);
+    for (var y = r.top + ch * 0.6; y < r.bottom - ch * 1.2; y += ch * 1.5) {
+      for (var i = 0; i < 3; i++) {
+        final wr = ui.Rect.fromLTWH(r.left + cw * (0.45 + i * 1.15), y, cw * 0.6, ch * 0.75);
+        final on = rnd.nextDouble() < 0.4;
+        canvas.drawRect(wr, on && night > 0.05 ? lit : glass);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------- weather FX
+  static void _fog(ui.Canvas canvas, ui.Size s, SceneFrame f) {
+    if (f.fx.fog <= 0.01) return;
+    final col = f.look.skyBottom.lerp(_white, 0.4);
+    final rect = ui.Rect.fromLTRB(0, s.height * 0.35, s.width, s.height);
+    canvas.drawRect(
+        rect,
+        ui.Paint()
+          ..shader = ui.Gradient.linear(
+              rect.topLeft, rect.bottomLeft, [_c(col, 0), _c(col, 0.75 * f.fx.fog)]));
+  }
+
+  static void _precipitation(ui.Canvas canvas, ui.Size s, SceneFrame f, double t) {
+    final rnd = math.Random(99);
+    if (f.fx.rain > 0.01) {
+      final n = (200 * f.fx.rain).round();
+      final len = s.height * 0.03;
+      final p = ui.Paint()
+        ..color = _c(_white, 0.35 + 0.15 * f.fx.rain)
+        ..strokeWidth = 1.2
+        ..strokeCap = ui.StrokeCap.round;
+      for (var i = 0; i < n; i++) {
+        final x0 = rnd.nextDouble(), y0 = rnd.nextDouble(), sp = 0.9 + rnd.nextDouble() * 0.6;
+        final y = ((y0 + t * sp) % 1.1 - 0.05) * s.height;
+        final x = ((x0 + y / s.height * 0.12) % 1.0) * s.width;
+        canvas.drawLine(ui.Offset(x, y), ui.Offset(x - len * 0.18, y - len), p);
+      }
+    }
+    if (f.fx.snow > 0.01) {
+      final n = (160 * f.fx.snow).round();
+      final p = ui.Paint()..color = _c(_white, 0.9);
+      for (var i = 0; i < n; i++) {
+        final x0 = rnd.nextDouble(), y0 = rnd.nextDouble(), sp = 0.05 + rnd.nextDouble() * 0.06;
+        final ph = rnd.nextDouble() * 6.28;
+        final y = ((y0 + t * sp) % 1.05) * s.height;
+        final x = ((x0 + 0.015 * math.sin(t * 0.9 + ph)) % 1.0) * s.width;
+        canvas.drawCircle(ui.Offset(x, y), 1.2 + rnd.nextDouble() * 1.8, p);
+      }
+    }
+  }
+}
+
+/// Off-screen render to PNG bytes (used for home-screen widgets).
+Future<Uint8List> renderScenePng(
+  SceneFrame frame, {
+  SceneImages? images,
+  String seedKey = '',
+  int width = 840,
+  int height = 420,
+  SceneLayout layout = SceneLayout.widget,
+}) async {
+  final rec = ui.PictureRecorder();
+  final canvas = ui.Canvas(rec);
+  final size = ui.Size(width.toDouble(), height.toDouble());
+  SceneRenderer.paint(canvas, size, frame, images: images, seedKey: seedKey, layout: layout);
+  final img = await rec.endRecording().toImage(width, height);
+  final data = await img.toByteData(format: ui.ImageByteFormat.png);
+  img.dispose();
+  return data!.buffer.asUint8List();
+}

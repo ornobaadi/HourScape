@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "root": "assets/scenes",
+  "landmarks": [
+    {
+      "id": "dhaka",
+      "title": "Central Shaheed Minar",
+      "path": "dhaka",
+      "cities": [
+        "dhaka-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.7
+    }
+  ],
+  "archetypes": [],
+  "_archetype_example": {
+    "id": "tropical_megacity",
+    "title": "Tropical megacity",
+    "path": "_archetypes/tropical_megacity",
+    "match": {
+      "climate": [
+        "tropical",
+        "subtropical"
+      ],
+      "minPopulation": 3000000
+    },
+    "files": {
+      "night": "night.webp",
+      "dawn": "dawn.webp",
+      "day": "day.webp",
+      "dusk": "dusk.webp"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+# HourScape — world clock with living places
+
+Android world clock (Flutter) where every place is a small isometric diorama lit by its **real** sun, moon and weather. "HourScape" may still change before release. Package: `com.ornobaadi.hourscape`.
+
+![mockup](docs/images/app_mockup.png)
+
+## Docs
+
+| File | What |
+|---|---|
+| [docs/PRD.md](docs/PRD.md) | Product: users, features, priorities, metrics, monetisation |
+| [docs/design.md](docs/design.md) | Art style guide, sky and weather spec, typography, screens, widgets |
+| [docs/architecture.md](docs/architecture.md) | Stack, scene engine, asset pipeline, widget, data, testing |
+| [docs/phases.md](docs/phases.md) | Roadmap with checklists and exit criteria |
+| [tools/blender/README.md](tools/blender/README.md) | How to build and render a city |
+
+## Quick start
+
+**Prerequisites:** Flutter (stable), Android Studio + SDK, Python 3. For art: Blender 4.2+.
+
+The platform folders (`android/`, `ios/`) are already generated in this repo, so:
+
+```bash
+flutter pub get
+flutter run
+```
+
+`scripts/bootstrap.sh` is only for regenerating the platform folders from scratch. The home-screen widgets' Android files live in `platform/android/`; after editing them run `python scripts/install_widget.py`, which copies them into `android/app/src/main/` and patches the manifest.
+
+**No local build needed:** every push to GitHub runs CI (`.github/workflows/ci.yml`), which also builds a debug APK. Download it from the run's *Artifacts* and install it on your phone.
+
+Launch background colours (`android/app/src/main/res/values*/styles.xml`, `drawable*/launch_background.xml`, `values/colors.xml`) and the `gradle.properties` memory limits are also hand-edited.
+
+Then:
+- First run walks you through picking home, other places and the widget.
+- Swipe between places. The grid icon (top left) opens Places; the gear there opens Settings. The first place feeds the widgets.
+- The clock icon (top right) opens **time travel**: drag ±24 h and every scene follows.
+- Tap the place name for sunrise, sunset, moon and the next hours of weather. Long-press it for the **Scene Lab** (force any weather, scrub time).
+- Long-press the home screen → Widgets → "City clock" (4×2) or "City clock (small)" (2×2).
+
+### Full place catalogue
+
+The repo ships a 50-place sample. For the full ~25k places (GeoNames, population ≥ 15k):
+
+```
+python tools/data/fetch_geonames.py
+python tools/data/build_cities.py --min-pop 15000 --out assets/catalog/cities.json
+```
+
+### Fonts
+
+The app uses **Space Grotesk** (numbers, headings) and **Inter** (text), bundled so they work offline. Until they are added it falls back to the system font.
+
+1. Download both families from Google Fonts (OFL licence): Space Grotesk and Inter.
+2. Copy these static files into `assets/fonts/`: `SpaceGrotesk-Regular.ttf`, `SpaceGrotesk-Medium.ttf`, `Inter-Regular.ttf`, `Inter-Medium.ttf`, `Inter-SemiBold.ttf`.
+3. Register them in `pubspec.yaml` under `flutter: fonts:` as families `SpaceGrotesk` and `Inter` (the names in `lib/theme/app_theme.dart`).
+
+## What's tested and what isn't
+
+- ✅ `flutter analyze` clean; `flutter test` runs 57 tests: the pure engine, clock text and TalkBack sentence, a contrast sweep over every sky, lightning limits, settings, time travel, daylight bands (incl. polar night and midnight sun), search ranking, hourly weather, and widget tests for the clock, places, search, two-pane, time travel, details, settings and onboarding. Two of them are golden images of the renderer (`test/golden/`, tag `golden`).
+- ✅ The Blender pipeline was run: it produced `assets/scenes/dhaka/*.webp`.
+- ⚠️ Not yet run on a real device. The Android build (Kotlin widget, plugins) and the WorkManager background render are unverified until the first `flutter run`.
+
+## Project map
+
+```
+lib/core        sun/moon maths, time formatting, theme
+lib/data        city + weather models and repositories
+lib/engine      scene frame, renderer, assets, animated view   ← the heart
+lib/features    clock, cities, scene lab
+lib/widgets_sync  background widget refresh
+assets/         city list, scene catalog, scene layers
+platform/       Android widget files installed by bootstrap
+tools/blender   art pipeline (one Python file per city)
+tools/data      GeoNames → cities.json
+```
+
+## Make a new city
+
+```bash
+cp tools/blender/cities/dhaka.py tools/blender/cities/london.py   # edit build()
+blender -b -P tools/blender/render_city.py -- --city london --times a=08:00,b=13:00,c=16:30,d=21:00
+blender -b -P tools/blender/render_city.py -- --city london --asset-keys --out assets/scenes/london --res 720x900
+```
+Then add it to `assets/catalog/scenes.json` and to `flutter: assets:` in `pubspec.yaml`, or put it on the CDN.
+
+## Credits and licences
+
+- City data: GeoNames (CC BY 4.0). Credit it in the app's About screen.
+- Weather: Open-Meteo. The free tier is non-commercial, so switch to a commercial plan before charging money.

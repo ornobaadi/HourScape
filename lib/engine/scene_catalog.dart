@@ -1,0 +1,111 @@
+/// Which artwork to show for which city. Parsed from assets/catalog/scenes.json
+/// (bundled) and later from a remote copy on the CDN. Pure Dart.
+library;
+
+import '../data/models/city.dart';
+import 'scene_frame.dart';
+
+class SceneAsset {
+  final String id;
+  final String title; // e.g. "Central Shaheed Minar"
+  final String basePath; // "assets/scenes/dhaka" or "https://cdn…/scenes/dhaka"
+  final Map<LightKey, String> files; // LightKey -> file name
+  final List<String> cityIds; // bespoke scenes list their cities
+  final Map<String, dynamic> match; // archetypes: matching rules
+  final double heightFraction; // how much of the screen height the art covers
+
+  const SceneAsset({
+    required this.id,
+    required this.title,
+    required this.basePath,
+    required this.files,
+    this.cityIds = const [],
+    this.match = const {},
+    this.heightFraction = 0.72,
+  });
+
+  bool get isRemote => basePath.startsWith('http');
+
+  String pathFor(LightKey key) => '$basePath/${files[key]}';
+
+  factory SceneAsset.fromJson(Map<String, dynamic> j, {required String root}) {
+    final files = <LightKey, String>{};
+    final raw = (j['files'] as Map).cast<String, dynamic>();
+    for (final k in LightKey.values) {
+      final f = raw[k.name];
+      if (f is String) files[k] = f;
+    }
+    return SceneAsset(
+      id: j['id'] as String,
+      title: j['title'] as String? ?? '',
+      basePath: '$root/${j['path'] as String}',
+      files: files,
+      cityIds: ((j['cities'] as List?) ?? const []).cast<String>(),
+      match: ((j['match'] as Map?) ?? const {}).cast<String, dynamic>(),
+      heightFraction: (j['heightFraction'] as num?)?.toDouble() ?? 0.72,
+    );
+  }
+}
+
+class SceneCatalog {
+  final int version;
+  final List<SceneAsset> landmarks;
+  final List<SceneAsset> archetypes;
+
+  const SceneCatalog({required this.version, required this.landmarks, required this.archetypes});
+
+  factory SceneCatalog.fromJson(Map<String, dynamic> j) {
+    final root = j['root'] as String? ?? 'assets/scenes';
+    List<SceneAsset> parse(String key) => ((j[key] as List?) ?? const [])
+        .map((e) => SceneAsset.fromJson((e as Map).cast<String, dynamic>(), root: root))
+        .where((s) => s.files.length == LightKey.values.length)
+        .toList();
+    return SceneCatalog(
+      version: (j['version'] as num?)?.toInt() ?? 1,
+      landmarks: parse('landmarks'),
+      archetypes: parse('archetypes'),
+    );
+  }
+
+  /// Bespoke landmark → matching archetype → null (draw procedural skyline).
+  SceneAsset? resolve(City city) {
+    for (final s in landmarks) {
+      if (s.cityIds.contains(city.id)) return s;
+    }
+    SceneAsset? best;
+    var bestScore = 0;
+    for (final a in archetypes) {
+      final score = _score(a.match, city);
+      if (score > bestScore) {
+        best = a;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  static int _score(Map<String, dynamic> m, City c) {
+    var score = 1;
+    final climates = (m['climate'] as List?)?.cast<String>();
+    if (climates != null) {
+      if (!climates.contains(c.climateBand)) return 0;
+      score += 2;
+    }
+    final countries = (m['countries'] as List?)?.cast<String>();
+    if (countries != null) {
+      if (!countries.contains(c.countryCode)) return 0;
+      score += 4;
+    }
+    final minPop = (m['minPopulation'] as num?)?.toInt();
+    if (minPop != null) {
+      if (c.population < minPop) return 0;
+      score += 1;
+    }
+    final maxPop = (m['maxPopulation'] as num?)?.toInt();
+    if (maxPop != null) {
+      if (c.population > maxPop) return 0;
+      score += 1;
+    }
+    return score;
+  }
+}

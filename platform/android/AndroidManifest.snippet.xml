@@ -1,0 +1,17 @@
+<!-- scripts/patch_manifest.py adds these automatically. Manual version: -->
+
+<!-- 1) Inside <manifest>, before <application>: -->
+<uses-permission android:name="android.permission.INTERNET" />
+
+<!-- 2) Inside <application>, next to MainActivity: -->
+<receiver
+    android:name=".CityWidgetProvider"
+    android:exported="true"
+    android:label="City clock">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/city_widget_info" />
+</receiver>

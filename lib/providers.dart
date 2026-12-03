@@ -1,0 +1,224 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/solar/daylight.dart';
+import 'core/solar/solar.dart';
+import 'core/time/city_time.dart';
+import 'data/cities/city_repository.dart';
+import 'data/models/city.dart';
+import 'data/models/settings.dart';
+import 'data/models/weather.dart';
+import 'data/settings/settings_repository.dart';
+import 'data/weather/weather_repository.dart';
+import 'engine/scene_assets.dart';
+import 'engine/scene_frame.dart';
+import 'engine/scene_renderer.dart';
+
+// ------------------------------------------------------------------ clocks
+/// Ticks every second (clock digits).
+final secondProvider = StreamProvider<DateTime>((ref) async* {
+  yield DateTime.now();
+  yield* Stream.periodic(const Duration(seconds: 1), (_) => DateTime.now());
+});
+
+/// Ticks once per minute (scene lighting) — keeps repaints cheap.
+final minuteProvider = StreamProvider<DateTime>((ref) async* {
+  DateTime trunc(DateTime t) => DateTime(t.year, t.month, t.day, t.hour, t.minute);
+  yield trunc(DateTime.now());
+  yield* Stream.periodic(const Duration(seconds: 5), (_) => trunc(DateTime.now())).distinct();
+});
+
+/// Ticks every 10 minutes (weather refresh; the repository is cache-first).
+final weatherTickProvider = StreamProvider<int>((ref) async* {
+  yield 0;
+  yield* Stream.periodic(const Duration(minutes: 10), (i) => i + 1);
+});
+
+// ---------------------------------------------------------------- settings
+/// Settings as loaded before the first frame. `main()` overrides this with the
+/// stored value so nothing flickers from defaults to the real settings.
+final initialSettingsProvider = Provider<AppSettings>((ref) => const AppSettings());
+
+final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => SettingsRepository());
+
+class SettingsNotifier extends Notifier<AppSettings> {
+  @override
+  AppSettings build() => ref.watch(initialSettingsProvider);
+
+  Future<void> update(AppSettings Function(AppSettings) change) async {
+    state = change(state);
+    await ref.read(settingsRepositoryProvider).save(state);
+  }
+}
+
+final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
+
+// ------------------------------------------------------------- time travel
+/// The time ruler (design.md §6): scrub ±24 h; every scene and clock follows.
+class TimeTravel {
+  final bool open;
+  final Duration offset;
+  const TimeTravel({this.open = false, this.offset = Duration.zero});
+}
+
+class TimeTravelNotifier extends Notifier<TimeTravel> {
+  static const step = Duration(minutes: 15);
+  static const limit = Duration(hours: 24);
+
+  @override
+  TimeTravel build() => const TimeTravel();
+
+  void open() => state = TimeTravel(open: true, offset: state.offset);
+
+  /// Closes the ruler and returns to now.
+  void close() => state = const TimeTravel();
+
+  /// Sets the offset, snapped to 15 minutes and clamped to ±24 h.
+  /// Returns true when the snapped value changed (for haptics).
+  bool setOffset(Duration d) {
+    final snapped = snapOffset(d);
+    if (snapped == state.offset) return false;
+    state = TimeTravel(open: state.open, offset: snapped);
+    return true;
+  }
+
+  static Duration snapOffset(Duration d) {
+    final steps = (d.inSeconds / step.inSeconds).round();
+    final clamped = steps.clamp(-limit.inMinutes ~/ 15, limit.inMinutes ~/ 15);
+    return step * clamped;
+  }
+}
+
+final timeTravelProvider = NotifierProvider<TimeTravelNotifier, TimeTravel>(TimeTravelNotifier.new);
+
+/// Total shift from the real time: time ruler plus Scene Lab.
+final timeOffsetProvider = Provider<Duration>(
+  (ref) => ref.watch(timeTravelProvider).offset + ref.watch(sceneLabProvider).offset,
+);
+
+// --------------------------------------------------------------- scene lab
+/// Debug overrides so you can scrub time and force weather (Phase 0 tool).
+class SceneLab {
+  final Duration offset;
+  final WeatherCondition? weather;
+  const SceneLab({this.offset = Duration.zero, this.weather});
+}
+
+class SceneLabNotifier extends Notifier<SceneLab> {
+  @override
+  SceneLab build() => const SceneLab();
+
+  void setOffset(Duration d) => state = SceneLab(offset: d, weather: state.weather);
+  void setWeather(WeatherCondition? w) => state = SceneLab(offset: state.offset, weather: w);
+  void reset() => state = const SceneLab();
+}
+
+final sceneLabProvider = NotifierProvider<SceneLabNotifier, SceneLab>(SceneLabNotifier.new);
+
+// ------------------------------------------------------------------ cities
+final cityRepositoryProvider = Provider<CityRepository>((ref) => CityRepository());
+
+class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
+  CityRepository get _repo => ref.read(cityRepositoryProvider);
+
+  @override
+  Future<List<City>> build() => _repo.loadSaved();
+
+  Future<void> add(City c) => _set([...?state.value?.where((x) => x != c), c]);
+
+  Future<void> remove(City c) => _set([...?state.value?.where((x) => x != c)]);
+
+  /// Replaces the whole list (onboarding).
+  Future<void> replaceAll(List<City> list) => _set([...{...list}]);
+
+  /// Puts [c] back at [index] (Undo after removing a place).
+  Future<void> insertAt(int index, City c) async {
+    final list = [...?state.value?.where((x) => x != c)];
+    list.insert(index.clamp(0, list.length), c);
+    await _set(list);
+  }
+
+  /// [to] is the final index after removal (ReorderableListView.onReorderItem).
+  Future<void> reorder(int from, int to) async {
+    final list = [...?state.value];
+    list.insert(to, list.removeAt(from));
+    await _set(list);
+  }
+
+  Future<void> _set(List<City> list) async {
+    state = AsyncData(list);
+    await _repo.saveOrder(list);
+  }
+}
+
+final savedCitiesProvider =
+    AsyncNotifierProvider<SavedCitiesNotifier, List<City>>(SavedCitiesNotifier.new);
+
+// ----------------------------------------------------------------- weather
+final weatherRepositoryProvider = Provider<WeatherRepository>((ref) => WeatherRepository());
+
+final weatherProvider = FutureProvider.family<WeatherNow?, City>((ref, city) {
+  ref.watch(weatherTickProvider);
+  return ref.read(weatherRepositoryProvider).get(city);
+});
+
+// ------------------------------------------------------------------- scene
+/// Decoded landmark layers for [city]: only the keys the current frame blends
+/// (design.md §10: decode no more than is drawn). Re-runs when the set of
+/// keys changes, e.g. night → night+dawn at first light; while it reloads,
+/// `.value` keeps the previous layers so the scene never blanks.
+final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city) async {
+  final keys = ref.watch(sceneFrameProvider(city).select(
+    (f) => (f.weights.keys.map((k) => k.name).toList()..sort()).join(','),
+  ));
+  final catalog = await SceneCatalogLoader.load();
+  final asset = catalog.resolve(city);
+  if (asset == null) return null;
+  final wanted = LightKey.values.where((k) => keys.split(',').contains(k.name));
+  return SceneAssets.instance.load(asset, keys: wanted);
+});
+
+/// One frame per city per minute (or per Scene Lab change).
+final sceneFrameProvider = Provider.family<SceneFrame, City>((ref, city) {
+  final minute = ref.watch(minuteProvider).value ?? DateTime.now();
+  final offset = ref.watch(timeOffsetProvider);
+  final lab = ref.watch(sceneLabProvider);
+  final wx = ref.watch(weatherProvider(city)).value;
+  final fx = lab.weather != null
+      ? WeatherFx.fromCondition(lab.weather!)
+      : (wx?.fx ?? WeatherFx.none);
+  return computeFrame(
+    utc: minute.toUtc().add(offset),
+    lat: city.lat,
+    lon: city.lon,
+    fx: fx,
+  );
+});
+
+/// Sunrise, solar noon and sunset for the local day starting at
+/// [midnightUtc] in [city]. Keyed by day, so the 2-minute scan runs once per
+/// place per day instead of on every clock tick.
+final sunEventsProvider = Provider.family<SunEvents, ({City city, DateTime midnightUtc})>(
+  (ref, k) => sunEvents(k.midnightUtc, k.city.lat, k.city.lon),
+);
+
+/// The time ruler's 48-hour window, centred on the real current minute.
+final rulerWindowProvider = Provider<({DateTime start, DateTime end})>((ref) {
+  final now = (ref.watch(minuteProvider).value ?? DateTime.now()).toUtc();
+  return (start: now.subtract(TimeTravelNotifier.limit), end: now.add(TimeTravelNotifier.limit));
+});
+
+/// Daylight bands for [city] across the ruler window, as 0..1 fractions.
+final daylightBandsProvider = Provider.family<List<DaySegment>, City>((ref, city) {
+  final w = ref.watch(rulerWindowProvider);
+  final days = <({DateTime midnightUtc, SunEvents events})>[];
+  var midnight = cityMidnightUtc(city, w.start);
+  while (midnight.isBefore(w.end)) {
+    days.add((
+      midnightUtc: midnight,
+      events: ref.watch(sunEventsProvider((city: city, midnightUtc: midnight))),
+    ));
+    // +25 h always lands on the next local day, even across DST changes.
+    midnight = cityMidnightUtc(city, midnight.add(const Duration(hours: 25)));
+  }
+  return daylightSegments(days: days, windowStart: w.start, windowEnd: w.end, lat: city.lat, lon: city.lon);
+});

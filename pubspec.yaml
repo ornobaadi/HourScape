@@ -1,0 +1,32 @@
+name: hourscape
+description: World clock with living isometric city scenes.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+
+# Dependencies are added at their latest versions by scripts/bootstrap.sh:
+#   flutter_riverpod http timezone shared_preferences path_provider
+#   home_widget workmanager  (+ dev: flutter_lints)
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  home_widget: ^0.10.0
+  http: ^1.6.0
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.6
+  timezone: ^0.11.2
+  workmanager: ^0.10.10
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/catalog/
+    - assets/scenes/dhaka/
