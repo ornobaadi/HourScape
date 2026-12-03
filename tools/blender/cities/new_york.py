@@ -46,7 +46,7 @@ def build(kit):
     y = -15.0
     while y < 11:
         d = min(rnd.uniform(5.5, 7.5), 11.5 - y)
-        h = rnd.uniform(8, 18)
+        h = rnd.uniform(6, 11) if y < 0 else rnd.uniform(9, 17)
         kit.building(-22.6, y + d / 2, 5.6, d - 0.5, h, rooftop_tank=0, stair_room=0.3)
         if rnd.random() < 0.7:
             water_tower(kit, -22.6, y + d / 2, h)

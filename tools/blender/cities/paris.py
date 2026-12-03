@@ -24,7 +24,7 @@ PROFILE = [(0, 62.5), (16, 52), (32, 43), (57, 34), (80, 27), (115, 20), (150, 1
 
 def build(kit):
     M, rnd = kit.M, kit.rnd
-    bronze = kit.mat("eiffel_bronze", BRONZE, 0.55, "#FFB860", 1.6, night=True)
+    bronze = kit.mat("eiffel_bronze", BRONZE, 0.55, "#FFB860", 0.8, night=True)
     gravel = kit.mat("gravel", "#D9CBA8")
     kit.set_walls(["#EEE6D4", "#E9DEC8", "#F1EADB", "#E4D8C0", "#EDE2CC"])
 
@@ -61,7 +61,7 @@ def build(kit):
         kit.lamp(*p)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            kit.floodlight((sx * 6, sy * 6, 0.5), (sx * 2, sy * 2, 30), energy=9000, cone_deg=40)
+            kit.floodlight((sx * 6, sy * 6, 0.5), (sx * 2, sy * 2, 30), energy=6000, cone_deg=40)
 
     for x, yaw, col in [(-14, 0, "#3A4A6A"), (-2, 0, "#E8E4DA"), (9, math.pi, "#8A2B2B"), (19, math.pi, "#2F3A33")]:
         kit.vehicle(x, -21.2 if yaw == 0 else -23.8, yaw, col)

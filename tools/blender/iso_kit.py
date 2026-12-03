@@ -282,7 +282,7 @@ class Kit:
         return self._obj(name, bm, material, parent, loc, rot)
 
     def lathe(self, name, profile, material, segs=16, loc=(0, 0, 0), parent=None, rot=(0, 0, 0),
-              sx=1.0, sy=1.0):
+              sx=1.0, sy=1.0, caps=True):
         """Surface of revolution around Z. profile = [(radius, z), ...] bottom to top.
         A radius of 0 closes the end to a point; otherwise ends are capped.
         sx/sy squash the plan (ellipses)."""
@@ -307,11 +307,91 @@ class Kit:
                 faces += [[a[i], a[(i + 1) % segs], b[0]] for i in range(segs)]
             else:
                 faces += [[a[i], a[(i + 1) % segs], b[(i + 1) % segs], b[i]] for i in range(segs)]
-        if len(rings[0]) > 1:
+        if caps and len(rings[0]) > 1:
             faces.append(list(reversed(rings[0])))
-        if len(rings[-1]) > 1:
+        if caps and len(rings[-1]) > 1:
             faces.append(list(rings[-1]))
         return self.mesh(name, verts, faces, material, parent, loc, rot)
+
+    def opening(self, name, center, width, height, depth, material, parent=None, rot=(0, 0, 0),
+                pointed=True, segs=8):
+        """A doorway/window shape (rectangle with a pointed or round head) as a
+        solid, standing on center and extruded `depth` towards -Y. Use a dark
+        or glowing material and push it slightly into a wall to fake a recess."""
+        r = width / 2
+        head = width * math.sin(math.pi / 3) if pointed else r
+        spring = max(0.0, height - head)
+        pts = [(-r, 0.0), (r, 0.0), (r, spring)]  # counter-clockwise, head runs right -> left
+        if pointed:  # each half is an arc of radius = width centred on the opposite springing
+            half = max(2, segs // 2)
+            for i in range(1, half + 1):
+                th = math.radians(60) * i / half
+                pts.append((-r + width * math.cos(th), spring + width * math.sin(th)))
+            for i in range(half - 1, 0, -1):
+                th = math.radians(60) * i / half
+                pts.append((r - width * math.cos(th), spring + width * math.sin(th)))
+        else:
+            for i in range(1, segs):
+                a = math.pi * i / segs
+                pts.append((r * math.cos(a), spring + r * math.sin(a)))
+        pts.append((-r, spring))
+        holder = self.empty(name, center, rot, parent)
+        return self.prism(name, pts, depth, material, parent=holder, rot=(math.pi / 2, 0, 0))
+
+    def sphere_patch(self, name, a, b, c, radius, material, n=8, thickness=0.25, bulge=1.0, parent=None):
+        """Spherical triangle through points a, b, c on a sphere of `radius`
+        (how the Sydney Opera House shells were geometrically defined).
+        The sphere centre is put on the side opposite the normal (b-a)x(c-a)
+        times `bulge` (+1/-1), so the patch bulges along that normal."""
+        A, B, C = Vector(a), Vector(b), Vector(c)
+        ab, ac = B - A, C - A
+        nrm = Vector((ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]))
+        # circumcentre of the triangle
+        a2, b2 = sum(x * x for x in ab), sum(x * x for x in ac)
+        abxac = nrm
+        n2 = sum(x * x for x in abxac)
+        t1 = Vector((abxac[1] * ab[2] - abxac[2] * ab[1], abxac[2] * ab[0] - abxac[0] * ab[2], abxac[0] * ab[1] - abxac[1] * ab[0]))
+        t2 = Vector((ac[1] * abxac[2] - ac[2] * abxac[1], ac[2] * abxac[0] - ac[0] * abxac[2], ac[0] * abxac[1] - ac[1] * abxac[0]))
+        cc = A + (t2 * a2 + t1 * b2) / (2 * n2)
+        rc = (A - cc).length
+        h = math.sqrt(max(radius * radius - rc * rc, 0.0))
+        O = cc - nrm.normalized() * h * bulge
+        da, db, dc = A - O, B - O, C - O
+        verts, idx = [], {}
+        for i in range(n + 1):
+            for j in range(n + 1 - i):
+                k = n - i - j
+                d = (da * i + db * j + dc * k) / n
+                idx[(i, j)] = len(verts)
+                verts.append(tuple(O + d.normalized() * radius))
+        faces = []
+        for i in range(n):
+            for j in range(n - i):
+                faces.append([idx[(i, j)], idx[(i + 1, j)], idx[(i, j + 1)]])
+                if j < n - i - 1:
+                    faces.append([idx[(i + 1, j)], idx[(i + 1, j + 1)], idx[(i, j + 1)]])
+        ob = self.mesh(name, verts, faces, material, parent)
+        if thickness:
+            mod = ob.modifiers.new("solid", "SOLIDIFY")
+            mod.thickness = thickness
+        return ob
+
+    def stone_pine(self, x, y, s=1.0):
+        """Mediterranean umbrella pine: tall bare trunk, flat wide canopy."""
+        h = 5.5 * s
+        self.beam("pine_trunk", (x, y, 0), (x + 0.4 * s, y, h), 0.3 * s, self.M.trunk)
+        self.ico("pine_top", (x + 0.4 * s, y, h + 0.5 * s), 2.6 * s, self.M.leaves[2], squash=0.38)
+
+    def boat(self, x, y, yaw, length=6.0, colour="#F4F1E6", cabin=True):
+        e = self.empty("boat", (x, y, -0.1), (0, 0, yaw))
+        hull = self.mat(f"hull_{colour}", colour, 0.5)
+        L, W = length, length * 0.32
+        self.prism("hull", [(-L / 2, -W / 2), (L * 0.3, -W / 2), (L / 2, 0), (L * 0.3, W / 2), (-L / 2, W / 2)],
+                   0.7, hull, parent=e)
+        if cabin:
+            self.box("cabin", (-L * 0.1, 0, 0.7), (L * 0.35, W * 0.7, 0.8), self.M.window_glow, e, base=True)
+            self.box("cabin_roof", (-L * 0.1, 0, 1.5), (L * 0.4, W * 0.8, 0.12), hull, e, base=True)
+        return e
 
     def dome(self, name, loc, r, material, h=None, segs=20, parent=None, steps=6):
         """Hemisphere (or a squashed/stretched one when h is given) sitting on loc."""
@@ -429,7 +509,7 @@ class Kit:
         self.cyl("trunk", (x, y, 0.6 * s), 0.18 * s, 1.2 * s, self.M.trunk, segs=6)
         self.cyl("cone", (x, y, 1.2 * s + 2.2 * s), 1.4 * s, 4.4 * s, self.M.leaves[2], segs=8, r2=0.0)
 
-    def vehicle(self, x, y, yaw, colour, kind="car", top=None):
+    def vehicle(self, x, y, yaw, colour, kind="car", top=None, roof=None):
         """car | taxi | bus | doubledecker | tram | van. Faces +X before yaw."""
         L, W, H = {"car": (4.2, 1.8, 1.0), "taxi": (4.4, 1.8, 1.0), "van": (4.8, 2.0, 1.8),
                    "bus": (11.0, 2.5, 2.6), "doubledecker": (10.0, 2.5, 3.9),
@@ -440,7 +520,8 @@ class Kit:
         self.box("body", (0, 0, 0.35), (L, W, H), body, e, base=True)
         if kind in ("car", "taxi"):
             self.box("cabin", (-0.2, 0, 0.35 + H), (L * 0.55, W * 0.92, 0.7), glass, e, base=True)
-            self.box("roof", (-0.2, 0, 0.35 + H + 0.62), (L * 0.5, W * 0.9, 0.12), body, e, base=True)
+            roof_mat = self.mat(f"veh_{roof}", roof, 0.45) if roof else body
+            self.box("roof", (-0.2, 0, 0.35 + H + 0.62), (L * 0.5, W * 0.9, 0.12), roof_mat, e, base=True)
             if top:
                 self.box("sign", (-0.2, 0, 0.35 + H + 0.74), (0.6, 0.35, 0.25),
                          self.mat(f"veh_{top}", top, 0.5), e, base=True)
@@ -453,8 +534,8 @@ class Kit:
                 self.cyl("wheel", (wx, wy, 0.38), 0.38, 0.25, self.M.tire, 10, e, (math.pi / 2, 0, 0))
         return e
 
-    def water(self, x, y, w, d, z=-0.15):
-        return self.box("water", (x, y, z), (w, d, 0.1), self.M.water, base=True)
+    def water(self, x, y, w, d, z=0.0):
+        return self.box("water", (x, y, z), (w, d, 0.06), self.M.water, base=True)
 
     def set_walls(self, hexes):
         """Replace the building wall palette for this city (keeps windows/night glow)."""
