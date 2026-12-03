@@ -3,6 +3,51 @@
   "root": "assets/scenes",
   "landmarks": [
     {
+      "id": "amsterdam",
+      "title": "Canal houses",
+      "path": "amsterdam",
+      "cities": [
+        "amsterdam-nl"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "beijing",
+      "title": "Temple of Heaven",
+      "path": "beijing",
+      "cities": [
+        "beijing-cn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "berlin",
+      "title": "Brandenburg Gate",
+      "path": "berlin",
+      "cities": [
+        "berlin-de"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "dhaka",
       "title": "Central Shaheed Minar",
       "path": "dhaka",
@@ -16,6 +61,264 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.7
+    },
+    {
+      "id": "dubai",
+      "title": "Burj Khalifa",
+      "path": "dubai",
+      "cities": [
+        "dubai-ae"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "istanbul",
+      "title": "Hagia Sophia",
+      "path": "istanbul",
+      "cities": [
+        "istanbul-tr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "kolkata",
+      "title": "Victoria Memorial",
+      "path": "kolkata",
+      "cities": [
+        "kolkata-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "kuala_lumpur",
+      "title": "Petronas Twin Towers",
+      "path": "kuala_lumpur",
+      "cities": [
+        "kuala-lumpur-my"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "london",
+      "title": "Elizabeth Tower",
+      "path": "london",
+      "cities": [
+        "london-gb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "mumbai",
+      "title": "Gateway of India",
+      "path": "mumbai",
+      "cities": [
+        "mumbai-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "new_delhi",
+      "title": "India Gate",
+      "path": "new_delhi",
+      "cities": [
+        "new-delhi-in",
+        "delhi-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "new_york",
+      "title": "Empire State Building",
+      "path": "new_york",
+      "cities": [
+        "new-york-us",
+        "new-york-city-us",
+        "manhattan-us"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "paris",
+      "title": "Eiffel Tower",
+      "path": "paris",
+      "cities": [
+        "paris-fr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "rome",
+      "title": "Colosseum",
+      "path": "rome",
+      "cities": [
+        "rome-it"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "san_francisco",
+      "title": "Golden Gate Bridge",
+      "path": "san_francisco",
+      "cities": [
+        "san-francisco-us"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "seoul",
+      "title": "N Seoul Tower",
+      "path": "seoul",
+      "cities": [
+        "seoul-kr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "shanghai",
+      "title": "Oriental Pearl Tower",
+      "path": "shanghai",
+      "cities": [
+        "shanghai-cn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "singapore",
+      "title": "Marina Bay Sands",
+      "path": "singapore",
+      "cities": [
+        "singapore-sg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "sydney",
+      "title": "Sydney Opera House",
+      "path": "sydney",
+      "cities": [
+        "sydney-au"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "tokyo",
+      "title": "Tokyo Tower",
+      "path": "tokyo",
+      "cities": [
+        "tokyo-jp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "toronto",
+      "title": "CN Tower",
+      "path": "toronto",
+      "cities": [
+        "toronto-ca"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
     }
   ],
   "archetypes": [],

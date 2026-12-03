@@ -32,9 +32,7 @@ def build(kit):
 
     kit.diorama(52)
     kit.box("sand", (0, 0, 0), (52, 52, 0.05), sand, base=True)
-    # soft dunes and low mastaba tombs give the plateau texture
-    for (dx, dy, r, h) in [(-20, 16, 9, 2.2), (2, 22, 7, 1.4), (22, -2, 6, 1.2), (-3, -15, 5, 0.7)]:
-        kit.lathe("dune", [(r, 0), (r * 0.6, h * 0.7), (0, h)], sand, 10, (dx, dy, 0), sy=0.6)
+    # low mastaba tombs east of Khufu give the plateau texture
     for i in range(4):
         for j in range(2):
             kit.box("mastaba", (22.0 + j * 2.6 - 4, 12 + i * 2.8, 0), (2.0, 2.2, 0.9), lime, base=True)

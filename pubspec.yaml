@@ -30,3 +30,23 @@ flutter:
   assets:
     - assets/catalog/
     - assets/scenes/dhaka/
+    - assets/scenes/london/
+    - assets/scenes/paris/
+    - assets/scenes/new_york/
+    - assets/scenes/berlin/
+    - assets/scenes/mumbai/
+    - assets/scenes/tokyo/
+    - assets/scenes/dubai/
+    - assets/scenes/rome/
+    - assets/scenes/sydney/
+    - assets/scenes/istanbul/
+    - assets/scenes/san_francisco/
+    - assets/scenes/toronto/
+    - assets/scenes/new_delhi/
+    - assets/scenes/beijing/
+    - assets/scenes/seoul/
+    - assets/scenes/shanghai/
+    - assets/scenes/kuala_lumpur/
+    - assets/scenes/singapore/
+    - assets/scenes/amsterdam/
+    - assets/scenes/kolkata/

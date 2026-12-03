@@ -10,7 +10,24 @@ tools/blender/
     dhaka.py        one file per city: CITY config + build(kit)
 ```
 
-Requires Blender 4.2+ (tested on 5.3). Or `pip install bpy` in Python 3.13 and run with `python` instead of `blender -b -P`.
+Requires Blender 4.2+ (tested on 5.3). Or `pip install bpy` (wheels exist for Python 3.11 with bpy 4.x) and run with `python` instead of `blender -b -P`.
+
+## Render in the cloud (no Blender needed locally)
+
+GitHub Actions renders the scenes (`.github/workflows/render.yml`), one parallel job per city, in about 2 minutes:
+
+```bash
+gh workflow run render.yml --ref <branch> -f cities=paris,london
+gh run download <run-id> -D out/          # scene-<id>/ with 4 .webp + _sheet.png
+python tools/blender/check_assets.py out/scene-paris --sheet out/paris_sheet.png
+python tools/blender/register_scene.py --all --src-root out/
+```
+
+`_sheet.png` is the review contact sheet. It shows the four lighting keys over the app's skies, the black silhouette and a 120 px widget-size thumbnail. Look at it before registering.
+
+`register_scene.py` copies the layers into `assets/scenes/<id>/`, upserts `assets/catalog/scenes.json` from `CITY["title"]` and `CITY["places"]`, and adds the folder to `pubspec.yaml`. `test/scene_assets_test.dart` fails if any of those three steps is missing.
+
+Rights notes for every landmark are in `PROVENANCE.md`.
 
 ## Render the app layers for a city
 
@@ -32,11 +49,12 @@ Add `--save-blend` to get a `.blend` you can open and adjust by hand.
 
 ## Add a new city
 
-1. Copy `cities/dhaka.py` to `cities/<id>.py`. Set `CITY` (lat, lon, UTC offset, camera target).
+1. Copy `cities/dhaka.py` to `cities/<id>.py`. Set `CITY`: title, places (ids from `assets/catalog/cities.json`, plus the GeoNames slug if it differs), lat, lon, UTC offset, camera target. Tall landmarks need a larger `ortho_scale` (up to ~104) and a higher target. Keep the tile corners inside the frame.
 2. In `build(kit)`:
    - `kit.diorama(52)` makes the base tile.
    - Model the landmark from boxes, cylinders and empties. Use reference photos and get the proportions right.
    - Add surroundings with `kit.building_row(...)`, `kit.tree(...)`, `kit.lamp(...)` and `kit.floodlight(...)`.
+   - Landmark helpers: `lathe` (domes, towers, bowls), `dome`, `onion`, `beam` (lattice, cables), `prism` (tapered extrusions, star plans), `gable`, `arch` (round or pointed), `opening` (doorways and windows), `shell` and `sphere_patch` (vaults and sails), `roofed`/`roofed_row` (pitched, mansard and hip roofs), `vehicle` (car, taxi, bus, double-decker, tram, van), `boat`, `palm`, `conifer`, `stone_pine`, `water` and `set_walls`.
    - Add 1–3 local details (Dhaka has rickshaws and rooftop water tanks; London could have red buses and chimney pots).
 3. Preview with `--times`, then render `--asset-keys` into `assets/scenes/<id>/`.
 4. Add an entry to `assets/catalog/scenes.json` with `"cities": ["<city-id>"]`.

@@ -43,7 +43,7 @@ def build(kit):
         mx = -25.5 + k * 1.55
         kit.prism("merlon", [(mx - 0.45, 18.6), (mx + 0.45, 18.6), (mx + 0.45, 20.4), (mx - 0.45, 20.4)], 1.4, brick,
                   z=8.0)
-    spasskaya(kit, -16.0, 19.5, brick, white, green_roof)
+    spasskaya(kit, -17.0, 19.5, brick, white, green_roof)
     for x in (12.0, 24.0):
         kit.box("wall_tower", (x, 19.5, 0), (3.4, 3.4, 11), brick, base=True)
         kit.prism("wall_tower_tent", [(x - 1.9, 17.6), (x + 1.9, 17.6), (x + 1.9, 21.4), (x - 1.9, 21.4)], 5.0,
@@ -105,7 +105,7 @@ def st_basil(kit, x, y, brick, white):
 
 
 def spasskaya(kit, x, y, brick, white, green):
-    e = kit.empty("Spasskaya", (x, y, 0))
+    e = kit.empty("Spasskaya", (x, y, 0), scale=0.72)  # kept below St Basil's, the hero
     kit.box("base", (0, 0, 0), (6.5, 6.5, 14.0), brick, e, base=True)
     kit.box("clock_tier", (0, 0, 14.0), (5.0, 5.0, 5.0), brick, e, base=True)
     clock = kit.mat("kremlin_clock", "#1E2A44", 0.4, "#FFD58A", 1.5, night=True)
