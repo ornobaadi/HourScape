@@ -5,11 +5,13 @@ Proportions (Wikipedia / Supreme Council of Antiquities): Khufu base 230 m,
 originally 146.6 m tall (138.5 m today); Khafre 215 m base, 136.4 m, on
 higher bedrock and still capped with casing stones; Menkaure 102 m base,
 65 m. Sphinx 73 m long, 20 m high, facing east.
-Scale: 1 unit = 11 m (Sphinx enlarged 1.8x so it reads)."""
+Scale: 1 unit = 11 m (Sphinx enlarged 2x so it reads)."""
 import math
 
 CITY = {
     "id": "cairo",
+    "title": "Pyramids of Giza",
+    "places": ["cairo-eg", "giza-eg"],
     "lat": 29.9792,
     "lon": 31.1342,
     "tz_hours": 2,
@@ -30,17 +32,23 @@ def build(kit):
 
     kit.diorama(52)
     kit.box("sand", (0, 0, 0), (52, 52, 0.05), sand, base=True)
-    kit.box("plateau", (-8.0, -4.0, 0), (21.5, 21.5, 0.9), sand, base=True)  # Khafre's higher bedrock
+    # soft dunes and low mastaba tombs give the plateau texture
+    for (dx, dy, r, h) in [(-20, 16, 9, 2.2), (2, 22, 7, 1.4), (22, -2, 6, 1.2), (-3, -15, 5, 0.7)]:
+        kit.lathe("dune", [(r, 0), (r * 0.6, h * 0.7), (0, h)], sand, 10, (dx, dy, 0), sy=0.6)
+    for i in range(4):
+        for j in range(2):
+            kit.box("mastaba", (22.0 + j * 2.6 - 4, 12 + i * 2.8, 0), (2.0, 2.2, 0.9), lime, base=True)
     kit.road(-22.5, 6.0, 52)
 
     # Khufu (NE), Khafre (centre, on higher ground), Menkaure (SW)
     pyramid(kit, "khufu", 12.5, 11.5, 230 * S, 146.6 * S, lime, None)
-    pyramid(kit, "khafre", -8.0, -4.0, 215 * S, 136.4 * S, lime, casing, z=0.9)
+    kit.box("bedrock", (-8.0, -4.0, 0), (215 * S + 1.2, 215 * S + 1.2, 0.6), lime, base=True)
+    pyramid(kit, "khafre", -8.0, -4.0, 215 * S, 136.4 * S, lime, casing, z=0.6)
     pyramid(kit, "menkaure", -21.0, -18.0, 102 * S, 65 * S, lime, None)
     for i in range(3):  # queens' pyramids
         pyramid(kit, "queen", -13.5 + i * 2.6, -16.8, 2.0, 1.4, lime, None)
 
-    sphinx(kit, 13.5, -10.5)
+    sphinx(kit, 12.0, -12.0)
 
     for x, yy in [(20, -15), (23, -11), (22, -3), (19, 4)]:
         kit.palm(x, yy, rnd.uniform(0.85, 1.0))
@@ -73,7 +81,7 @@ def pyramid(kit, name, x, y, base, h, mat, cap, z=0.0):
 def sphinx(kit, x, y):
     stone = kit.mat("sphinx", "#CFA46C", 0.9)
     e = kit.empty("Sphinx", (x, y, 0), (0, 0, math.radians(-20)))  # faces east (+X), turned to camera a bit
-    s = 1.8 * S
+    s = 2.0 * S
     kit.box("plinth", (0, 0, 0), (80 * s, 22 * s, 1.0), kit.M.stone, e, base=True)
     kit.box("body", (-8 * s, 0, 1.0), (48 * s, 14 * s, 10 * s), stone, e, base=True)
     kit.box("haunch", (-28 * s, 0, 1.0), (12 * s, 15 * s, 8 * s), stone, e, base=True)

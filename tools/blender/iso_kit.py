@@ -509,12 +509,12 @@ class Kit:
         self.cyl("trunk", (x, y, 0.6 * s), 0.18 * s, 1.2 * s, self.M.trunk, segs=6)
         self.cyl("cone", (x, y, 1.2 * s + 2.2 * s), 1.4 * s, 4.4 * s, self.M.leaves[2], segs=8, r2=0.0)
 
-    def vehicle(self, x, y, yaw, colour, kind="car", top=None, roof=None):
+    def vehicle(self, x, y, yaw, colour, kind="car", top=None, roof=None, z=0.0):
         """car | taxi | bus | doubledecker | tram | van. Faces +X before yaw."""
         L, W, H = {"car": (4.2, 1.8, 1.0), "taxi": (4.4, 1.8, 1.0), "van": (4.8, 2.0, 1.8),
                    "bus": (11.0, 2.5, 2.6), "doubledecker": (10.0, 2.5, 3.9),
                    "tram": (14.0, 2.4, 2.8)}[kind]
-        e = self.empty(kind, (x, y, 0.06), (0, 0, yaw))
+        e = self.empty(kind, (x, y, 0.06 + z), (0, 0, yaw))
         body = self.mat(f"veh_{colour}", colour, 0.45)
         glass = self.mat("glass", "#2C3A4E", 0.2)
         self.box("body", (0, 0, 0.35), (L, W, H), body, e, base=True)

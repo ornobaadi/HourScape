@@ -9,6 +9,8 @@ import math
 
 CITY = {
     "id": "mumbai",
+    "title": "Gateway of India",
+    "places": ["mumbai-in"],
     "lat": 18.9220,
     "lon": 72.8347,
     "tz_hours": 5.5,

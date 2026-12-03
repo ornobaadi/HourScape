@@ -10,6 +10,8 @@ import math
 
 CITY = {
     "id": "sydney",
+    "title": "Sydney Opera House",
+    "places": ["sydney-au"],
     "lat": -33.8568,
     "lon": 151.2153,
     "tz_hours": 10,

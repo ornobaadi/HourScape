@@ -10,6 +10,8 @@ import math
 
 CITY = {
     "id": "rome",
+    "title": "Colosseum",
+    "places": ["rome-it"],
     "lat": 41.8902,
     "lon": 12.4922,
     "tz_hours": 1,

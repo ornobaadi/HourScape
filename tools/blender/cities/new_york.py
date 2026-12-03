@@ -9,6 +9,8 @@ import math
 
 CITY = {
     "id": "new_york",
+    "title": "Empire State Building",
+    "places": ["new-york-us", "new-york-city-us", "manhattan-us"],
     "lat": 40.7484,
     "lon": -73.9857,
     "tz_hours": -5,

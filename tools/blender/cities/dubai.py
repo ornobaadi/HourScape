@@ -7,6 +7,8 @@ import math
 
 CITY = {
     "id": "dubai",
+    "title": "Burj Khalifa",
+    "places": ["dubai-ae"],
     "lat": 25.1972,
     "lon": 55.2744,
     "tz_hours": 4,

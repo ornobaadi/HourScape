@@ -9,6 +9,8 @@ import math
 
 CITY = {
     "id": "tokyo",
+    "title": "Tokyo Tower",
+    "places": ["tokyo-jp"],
     "lat": 35.6586,
     "lon": 139.7454,
     "tz_hours": 9,

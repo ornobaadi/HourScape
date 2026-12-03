@@ -6,6 +6,8 @@ import math
 
 CITY = {
     "id": "dhaka",
+    "title": "Central Shaheed Minar",
+    "places": ["dhaka-bd"],
     "lat": 23.7271,
     "lon": 90.3966,
     "tz_hours": 6,
