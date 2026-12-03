@@ -1,0 +1,11 @@
+# Keep LF everywhere (shell scripts break with CRLF; avoids noisy diffs on Windows)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.webp binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.jar binary
