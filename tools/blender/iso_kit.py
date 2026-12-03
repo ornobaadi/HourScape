@@ -126,6 +126,17 @@ class Kit:
         M.dark = self.mat("dark", "#2A2A30")
         M.pole = self.mat("pole", "#3A3D44", 0.5)
         M.bulb = self.mat("bulb", "#FFF2D0", 0.3, "#FFD08A", 12.0, night=True)
+        # shared extras for the bespoke cities (no effect on Dhaka)
+        M.roof = self.mat("roof", "#5E6572")        # slate / zinc
+        M.terracotta = self.mat("terracotta", "#B8613E")
+        M.sandstone = self.mat("sandstone", "#D9B98A")
+        M.brick = self.mat("brick", "#A4553F")
+        M.glass = self.mat("glass_tower", "#8FB3D1", 0.25)
+        M.steel = self.mat("steel", "#B9C0C8", 0.4)
+        M.gold = self.mat("gold", "#D7A93B", 0.35)
+        M.verdigris = self.mat("verdigris", "#6FB5A0", 0.6)
+        M.window_glow = self.mat("window_glow", "#3B4A5E", 0.5, "#FFC878", 4.0, night=True)
+        M.landmark_glow = self.mat("landmark_glow", "#F6E7C4", 0.5, "#FFD58A", 3.0, night=True)
         M.buildings = [self.building_mat(f"bldg{i}", c) for i, c in enumerate(
             ["#EFE9DE", "#E8D7B8", "#EBC0B5", "#A9D3CC", "#F1DFA0", "#C9D3E0", "#E5E1D6", "#D9B79A"])]
 
@@ -255,6 +266,200 @@ class Kit:
         bmesh.ops.scale(bm, vec=Vector((1, 1, squash)), verts=bm.verts)
         return self._obj(name, bm, material, parent, loc, (0, 0, self.rnd.uniform(0, 6.28)))
 
+    # ------------------------------------------------ landmark primitives
+    # Added for the bespoke cities. None of these touch the random stream,
+    # so existing city files (Dhaka) render exactly as before.
+    def mesh(self, name, verts, faces, material, parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):
+        """Raw mesh from vertex tuples and face index lists."""
+        bm = bmesh.new()
+        vs = [bm.verts.new(v) for v in verts]
+        for f in faces:
+            try:
+                bm.faces.new([vs[i] for i in f])
+            except ValueError:  # duplicate face
+                pass
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return self._obj(name, bm, material, parent, loc, rot)
+
+    def lathe(self, name, profile, material, segs=16, loc=(0, 0, 0), parent=None, rot=(0, 0, 0),
+              sx=1.0, sy=1.0):
+        """Surface of revolution around Z. profile = [(radius, z), ...] bottom to top.
+        A radius of 0 closes the end to a point; otherwise ends are capped.
+        sx/sy squash the plan (ellipses)."""
+        verts, faces, rings = [], [], []
+        for r, z in profile:
+            if r <= 1e-6:
+                rings.append([len(verts)])
+                verts.append((0, 0, z))
+            else:
+                ring = []
+                for i in range(segs):
+                    a = 2 * math.pi * i / segs
+                    ring.append(len(verts))
+                    verts.append((math.cos(a) * r * sx, math.sin(a) * r * sy, z))
+                rings.append(ring)
+        for a, b in zip(rings, rings[1:]):
+            if len(a) == 1 and len(b) == 1:
+                continue
+            if len(a) == 1:
+                faces += [[a[0], b[i], b[(i + 1) % segs]] for i in range(segs)]
+            elif len(b) == 1:
+                faces += [[a[i], a[(i + 1) % segs], b[0]] for i in range(segs)]
+            else:
+                faces += [[a[i], a[(i + 1) % segs], b[(i + 1) % segs], b[i]] for i in range(segs)]
+        if len(rings[0]) > 1:
+            faces.append(list(reversed(rings[0])))
+        if len(rings[-1]) > 1:
+            faces.append(list(rings[-1]))
+        return self.mesh(name, verts, faces, material, parent, loc, rot)
+
+    def dome(self, name, loc, r, material, h=None, segs=20, parent=None, steps=6):
+        """Hemisphere (or a squashed/stretched one when h is given) sitting on loc."""
+        h = r if h is None else h
+        prof = [(r * math.cos(math.pi / 2 * i / steps), h * math.sin(math.pi / 2 * i / steps))
+                for i in range(steps + 1)]
+        prof[-1] = (0, h)
+        return self.lathe(name, prof, material, segs, loc, parent)
+
+    def onion(self, name, loc, r, h, material, segs=16, parent=None):
+        """Onion dome: bulges past its base, then narrows to a point."""
+        prof = [(r * 0.78, 0), (r * 1.0, h * 0.18), (r * 1.06, h * 0.32), (r * 0.95, h * 0.48),
+                (r * 0.7, h * 0.62), (r * 0.4, h * 0.76), (r * 0.16, h * 0.88), (0, h)]
+        return self.lathe(name, prof, material, segs, loc, parent)
+
+    def beam(self, name, p0, p1, w, material, parent=None, d=None):
+        """Square-section bar between two points (lattice members, cables, struts)."""
+        p0, p1 = Vector(p0), Vector(p1)
+        v = p1 - p0
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=Vector((w, d if d else w, v.length)), verts=bm.verts)
+        rot = v.normalized().to_track_quat("Z", "Y").to_euler()
+        return self._obj(name, bm, material, parent, (p0 + p1) / 2, rot)
+
+    def prism(self, name, pts, h, material, z=0.0, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), top_scale=1.0):
+        """Extrude a 2D polygon [(x, y), ...] (counter-clockwise) up by h.
+        top_scale < 1 tapers the top towards the polygon's centroid."""
+        n = len(pts)
+        cx, cy = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+        verts = [(x, y, z) for x, y in pts]
+        verts += [(cx + (x - cx) * top_scale, cy + (y - cy) * top_scale, z + h) for x, y in pts]
+        faces = [list(reversed(range(n))), list(range(n, 2 * n))]
+        faces += [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+        return self.mesh(name, verts, faces, material, parent, loc, rot)
+
+    def gable(self, name, center, w, d, h, material, parent=None, rot=(0, 0, 0)):
+        """Pitched roof: ridge along X, sitting on center (bottom)."""
+        x, y = w / 2, d / 2
+        verts = [(-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0), (-x, 0, h), (x, 0, h)]
+        faces = [[0, 1, 5, 4], [2, 3, 4, 5], [0, 4, 3], [1, 2, 5], [3, 2, 1, 0]]
+        return self.mesh(name, verts, faces, material, parent, center, rot)
+
+    def arch(self, name, center, span, thick, depth, material, parent=None, rot=(0, 0, 0), segs=10,
+             pointed=False):
+        """Arch band (semicircular, or pointed/Gothic) springing at center z.
+        Opening width = span; band thickness = thick; wall depth along Y = depth."""
+        r_in, r_out = span / 2, span / 2 + thick
+        verts, faces = [], []
+        def pointed_pt(R, u):
+            # equilateral Gothic arch: left half is an arc centred at +span/2
+            v = u / 0.5 if u <= 0.5 else (1 - u) / 0.5
+            apex = math.acos(-(span / 2) / R)
+            th = math.pi + (apex - math.pi) * v
+            x, z = span / 2 + R * math.cos(th), R * math.sin(th)
+            return (x if u <= 0.5 else -x), z
+
+        for i in range(segs + 1):
+            a = math.pi * i / segs
+            if pointed:
+                (xi, zi), (xo, zo) = pointed_pt(span, i / segs), pointed_pt(span + thick, i / segs)
+            else:
+                xi, zi = -math.cos(a) * r_in, math.sin(a) * r_in
+                xo, zo = -math.cos(a) * r_out, math.sin(a) * r_out
+            for yy in (-depth / 2, depth / 2):
+                verts += [(xi, yy, zi), (xo, yy, zo)]
+        for i in range(segs):
+            a, b = i * 4, (i + 1) * 4
+            # a+0 inner front, a+1 outer front, a+2 inner back, a+3 outer back
+            faces += [[a, b, b + 1, a + 1], [a + 2, a + 3, b + 3, b + 2],
+                      [a, a + 2, b + 2, b], [a + 1, b + 1, b + 3, a + 3]]
+        faces += [[0, 1, 3, 2], [segs * 4, segs * 4 + 2, segs * 4 + 3, segs * 4 + 1]]
+        return self.mesh(name, verts, faces, material, parent, center, rot)
+
+    def shell(self, name, loc, r, material, cut=0.0, segs=18, rings=8, parent=None, rot=(0, 0, 0),
+              sx=1.0, sy=1.0, sz=1.0, part=0.5):
+        """Spherical cap/segment: the slice of a sphere above z = cut*r, kept only
+        for the front `part` of the sphere around -Y (0.5 = half). Used for
+        sail-like shells (Sydney) and stadium bowls."""
+        verts, faces = [], []
+        lon0, lon1 = -math.pi * part, math.pi * part
+        z0 = math.asin(max(-1.0, min(1.0, cut)))
+        grid = []
+        for j in range(rings + 1):
+            lat = z0 + (math.pi / 2 - z0) * j / rings
+            row = []
+            for i in range(segs + 1):
+                lo = lon0 + (lon1 - lon0) * i / segs - math.pi / 2
+                row.append(len(verts))
+                verts.append((math.cos(lat) * math.cos(lo) * r * sx, math.cos(lat) * math.sin(lo) * r * sy,
+                              (math.sin(lat) - math.sin(z0)) * r * sz))
+            grid.append(row)
+        for j in range(rings):
+            for i in range(segs):
+                faces.append([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
+        ob = self.mesh(name, verts, faces, material, parent, loc, rot)
+        mod = ob.modifiers.new("solid", "SOLIDIFY")
+        mod.thickness = r * 0.04
+        return ob
+
+    def palm(self, x, y, s=1.0, lean=0.12):
+        """Palm tree: tall thin trunk, drooping frond blades."""
+        h = 6.5 * s
+        top = Vector((x + lean * h, y, h))
+        self.beam("palm_trunk", (x, y, 0), top, 0.32 * s, self.M.trunk)
+        frond = self.M.leaves[2]
+        for i in range(7):
+            a = 2 * math.pi * i / 7 + 0.3
+            tip = top + Vector((math.cos(a) * 2.6 * s, math.sin(a) * 2.6 * s, -1.1 * s))
+            mid = top + Vector((math.cos(a) * 1.3 * s, math.sin(a) * 1.3 * s, 0.35 * s))
+            self.beam("frond", top, mid, 0.55 * s, frond, d=0.12 * s)
+            self.beam("frond", mid, tip, 0.45 * s, frond, d=0.1 * s)
+
+    def conifer(self, x, y, s=1.0):
+        self.cyl("trunk", (x, y, 0.6 * s), 0.18 * s, 1.2 * s, self.M.trunk, segs=6)
+        self.cyl("cone", (x, y, 1.2 * s + 2.2 * s), 1.4 * s, 4.4 * s, self.M.leaves[2], segs=8, r2=0.0)
+
+    def vehicle(self, x, y, yaw, colour, kind="car", top=None):
+        """car | taxi | bus | doubledecker | tram | van. Faces +X before yaw."""
+        L, W, H = {"car": (4.2, 1.8, 1.0), "taxi": (4.4, 1.8, 1.0), "van": (4.8, 2.0, 1.8),
+                   "bus": (11.0, 2.5, 2.6), "doubledecker": (10.0, 2.5, 3.9),
+                   "tram": (14.0, 2.4, 2.8)}[kind]
+        e = self.empty(kind, (x, y, 0.06), (0, 0, yaw))
+        body = self.mat(f"veh_{colour}", colour, 0.45)
+        glass = self.mat("glass", "#2C3A4E", 0.2)
+        self.box("body", (0, 0, 0.35), (L, W, H), body, e, base=True)
+        if kind in ("car", "taxi"):
+            self.box("cabin", (-0.2, 0, 0.35 + H), (L * 0.55, W * 0.92, 0.7), glass, e, base=True)
+            self.box("roof", (-0.2, 0, 0.35 + H + 0.62), (L * 0.5, W * 0.9, 0.12), body, e, base=True)
+            if top:
+                self.box("sign", (-0.2, 0, 0.35 + H + 0.74), (0.6, 0.35, 0.25),
+                         self.mat(f"veh_{top}", top, 0.5), e, base=True)
+        else:
+            rows = [0.35 + H * 0.55] if kind != "doubledecker" else [0.35 + H * 0.3, 0.35 + H * 0.75]
+            for z in rows:
+                self.box("windows", (0, 0, z), (L * 0.94, W + 0.04, 0.6), glass, e, base=True)
+        for wx in ((-L * 0.32, L * 0.32) if L < 6 else (-L * 0.38, L * 0.3)):
+            for wy in (-W / 2, W / 2):
+                self.cyl("wheel", (wx, wy, 0.38), 0.38, 0.25, self.M.tire, 10, e, (math.pi / 2, 0, 0))
+        return e
+
+    def water(self, x, y, w, d, z=-0.15):
+        return self.box("water", (x, y, z), (w, d, 0.1), self.M.water, base=True)
+
+    def set_walls(self, hexes):
+        """Replace the building wall palette for this city (keeps windows/night glow)."""
+        self.M.buildings = [self.building_mat(f"wall_{h}", h) for h in hexes]
+
     # --------------------------------------------------------- set dressing
     def diorama(self, size=52.0, thickness=3.0):
         M = self.M
@@ -279,11 +484,36 @@ class Kit:
         self.box("parapet", (x, y, h), (w + 0.15, d + 0.15, 0.35), m, base=True)
         return b
 
-    def building_row(self, x0, x1, y, depth, h_range, gap=0.6, w_range=(5, 7.5)):
+    def building_row(self, x0, x1, y, depth, h_range, gap=0.6, w_range=(5, 7.5), **kw):
         x = x0
         while x < x1 - 0.5:
             w = min(self.rnd.uniform(*w_range), x1 - x)
-            self.building(x + w / 2, y, w - gap, depth, self.rnd.uniform(*h_range))
+            self.building(x + w / 2, y, w - gap, depth, self.rnd.uniform(*h_range), **kw)
+            x += w
+
+    def roofed(self, x, y, w, d, h, roof="gable", roof_h=None, roof_mat=None, rot_z=0.0):
+        """Building with a pitched (gable), mansard or hipped roof instead of a flat top.
+        Uses its own random draws, so call it only from new city files."""
+        m = self.rnd.choice(self.M.buildings)
+        self.box("bldg", (x, y, 0), (w, d, h), m, base=True, rot=(0, 0, rot_z))
+        rm = roof_mat or self.M.roof
+        rh = roof_h if roof_h is not None else min(w, d) * 0.45
+        if roof == "gable":
+            self.gable("roof", (x, y, h), w + 0.3, d + 0.3, rh, rm, rot=(0, 0, rot_z))
+        elif roof == "mansard":
+            self.prism("roof", [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)],
+                       rh, rm, loc=(x, y, h), rot=(0, 0, rot_z), top_scale=0.72)
+        elif roof == "hip":
+            self.prism("roof", [(-w / 2 - 0.2, -d / 2 - 0.2), (w / 2 + 0.2, -d / 2 - 0.2),
+                                (w / 2 + 0.2, d / 2 + 0.2), (-w / 2 - 0.2, d / 2 + 0.2)],
+                       rh, rm, loc=(x, y, h), rot=(0, 0, rot_z), top_scale=0.25)
+        return m
+
+    def roofed_row(self, x0, x1, y, depth, h_range, roof="gable", w_range=(4, 6), gap=0.3, **kw):
+        x = x0
+        while x < x1 - 0.5:
+            w = min(self.rnd.uniform(*w_range), x1 - x)
+            self.roofed(x + w / 2, y, w - gap, depth, self.rnd.uniform(*h_range), roof, **kw)
             x += w
 
     def tree(self, x, y, s=1.0):

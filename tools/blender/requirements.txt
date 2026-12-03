@@ -1,0 +1,4 @@
+# Rendering runs on GitHub Actions (.github/workflows/render.yml) with Python 3.11.
+# bpy 4.x wheels exist only for Python 3.11.
+bpy>=4.2,<5
+pillow>=10
