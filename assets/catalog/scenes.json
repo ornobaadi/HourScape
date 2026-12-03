@@ -109,11 +109,56 @@
       "heightFraction": 0.72
     },
     {
+      "id": "hong_kong",
+      "title": "Clock Tower and Victoria Harbour",
+      "path": "hong_kong",
+      "cities": [
+        "hong-kong-hk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "honolulu",
+      "title": "Diamond Head and Waikiki",
+      "path": "honolulu",
+      "cities": [
+        "honolulu-us"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "istanbul",
       "title": "Hagia Sophia",
       "path": "istanbul",
       "cities": [
         "istanbul-tr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "kathmandu",
+      "title": "Boudhanath Stupa",
+      "path": "kathmandu",
+      "cities": [
+        "kathmandu-np"
       ],
       "files": {
         "night": "night.webp",
@@ -159,6 +204,21 @@
       "path": "london",
       "cities": [
         "london-gb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "los_angeles",
+      "title": "Griffith Observatory",
+      "path": "los_angeles",
+      "cities": [
+        "los-angeles-us"
       ],
       "files": {
         "night": "night.webp",
