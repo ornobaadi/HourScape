@@ -17,6 +17,7 @@ Requires Blender 4.2+ (tested on 5.3). Or `pip install bpy` (wheels exist for Py
 GitHub Actions renders the scenes (`.github/workflows/render.yml`), one parallel job per city, in about 2 minutes:
 
 ```bash
+python tools/blender/dryrun.py paris london   # seconds, no Blender: catches script errors first
 gh workflow run render.yml --ref <branch> -f cities=paris,london
 gh run download <run-id> -D out/          # scene-<id>/ with 4 .webp + _sheet.png
 python tools/blender/check_assets.py out/scene-paris --sheet out/paris_sheet.png
