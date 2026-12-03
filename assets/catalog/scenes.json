@@ -169,6 +169,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "madrid",
+      "title": "Puerta de Alcalá",
+      "path": "madrid",
+      "cities": [
+        "madrid-es"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "melbourne",
       "title": "Flinders Street Station",
       "path": "melbourne",

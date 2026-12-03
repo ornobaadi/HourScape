@@ -210,7 +210,7 @@ CityWidgetProvider.kt ─► RemoteViews: ImageView(bitmap) + TextClock(setTimeZ
 | Device | widget refresh on Pixel, Samsung, Xiaomi; Doze; low memory | manual checklist each release |
 | Art | every scene scrubbed 24 h × all weathers in the Scene Lab | manual, per city |
 
-**CI** (`.github/workflows/ci.yml`, GitHub Actions): `flutter analyze` → `flutter test --exclude-tags golden` → `flutter build apk --debug` (uploaded as a downloadable artifact). Golden images are generated on Windows; run `flutter test --tags golden` locally. **Render** (`.github/workflows/render.yml`, manual): `gh workflow run render.yml -f cities=paris,london` renders each city's four layers with `bpy` 4.x (Cycles CPU, one parallel job per city) and uploads them with a review contact sheet; `tools/blender/register_scene.py` installs them (see `tools/blender/README.md`). Bundled art is ~150 KB per city (~5 MB for 31 cities); Phase 2's CDN delivery can move most of it out of the APK. Later: release `appbundle` with signing.
+**CI** (`.github/workflows/ci.yml`, GitHub Actions): `flutter analyze` → `flutter test --exclude-tags golden` → `flutter build apk --debug` (uploaded as a downloadable artifact). Golden images are generated on Windows; run `flutter test --tags golden` locally. **Render** (`.github/workflows/render.yml`, manual): `gh workflow run render.yml -f cities=paris,london` renders each city's four layers with `bpy` 4.x (Cycles CPU, one parallel job per city) and uploads them with a review contact sheet; `tools/blender/register_scene.py` installs them (see `tools/blender/README.md`). Bundled art is ~150 KB per city (~5 MB for 33 cities); Phase 2's CDN delivery can move most of it out of the APK. Later: release `appbundle` with signing.
 
 ## 11. Privacy and security
 

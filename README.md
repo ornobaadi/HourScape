@@ -77,12 +77,16 @@ tools/data      GeoNames → cities.json
 
 ## Make a new city
 
+Scenes are modelled in code (`tools/blender/cities/<id>.py`) and rendered on GitHub Actions, so Blender isn't needed locally:
+
 ```bash
-cp tools/blender/cities/dhaka.py tools/blender/cities/london.py   # edit build()
-blender -b -P tools/blender/render_city.py -- --city london --times a=08:00,b=13:00,c=16:30,d=21:00
-blender -b -P tools/blender/render_city.py -- --city london --asset-keys --out assets/scenes/london --res 720x900
+python tools/blender/dryrun.py london                    # checks the script in seconds
+gh workflow run render.yml --ref <branch> -f cities=london
+gh run download <run-id> -D out/                         # layers + _sheet.png to review
+python tools/blender/register_scene.py --all --src-root out/
 ```
-Then add it to `assets/catalog/scenes.json` and to `flutter: assets:` in `pubspec.yaml`, or put it on the CDN.
+
+The bundled scenes cover 33 cities (about 150 KB each). See `tools/blender/README.md` for the details and `tools/blender/PROVENANCE.md` for rights notes. Check that file before release: several modern landmarks have trademarked images.
 
 ## Credits and licences
 
