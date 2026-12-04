@@ -115,7 +115,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 
 ## Phase 3 — Growth
 
-- [ ] **P3-01 City drops**: 2–4 cities a month via the CDN, an in-app "new city" note, users vote for the next.
+- [ ] **P3-01 City drops**: 2–4 cities a month via the CDN, an in-app "new city" note, users vote for the next. Left (4 Dec 2026): the in-app "new scenes" note on Places (plan: `seen_scenes` in prefs, a banner listing new landmarks with Add buttons); voting needs a server, so it moves to manual work.
 - [x] **P3-02 Live wallpaper**: Kotlin `WallpaperService` with the pre-rendered layers and a code-drawn sky. Done 4 Dec 2026: `SceneWallpaperService.kt` draws a portrait PNG that WidgetSync renders with the same SceneRenderer (lock-clock and dock room reserved) every ~30 min while it is the wallpaper; Settings → Live wallpaper picks the place and opens Android's preview. Not yet run on a device.
 - [x] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year). Done 4 Dec 2026: `core/calendar/festivals.dart` (dates tabled to 2032) + `test/festivals_test.dart`; `engine/festival_painter.dart` draws a string of lights, flags or lanterns across the app scene and fireworks after dark (also on widgets); greeting on the placard; Scene Lab preview chips. New Year added.
 - [x] **P3-04 Calendar view** with two time zones (read-only device calendar). Done 4 Dec 2026 as the day planner (place details → Plan a day): your hours next to the place's, both-awake hours in mint, calendar events read through `hourscape/calendar` in `MainActivity.kt` (READ_CALENDAR asked on a tap). `core/time/day_plan.dart` + `test/day_plan_test.dart`. Not yet run on a device.
