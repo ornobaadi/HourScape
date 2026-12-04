@@ -117,7 +117,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
       expect(find.text('Popular places'), findsNothing);
-      expect(find.widgetWithText(ListTile, 'London'), findsOneWidget);
+      // London, England (saved) and London, Ontario.
+      expect(find.widgetWithText(ListTile, 'London'), findsNWidgets(2));
+      expect(find.widgetWithText(ListTile, 'Ontario, Canada'), findsOneWidget);
       expect(find.text('Added'), findsOneWidget);
     });
   });

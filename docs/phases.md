@@ -93,7 +93,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P1-10 👤 Play Console closed testing.** Developer account, app entry, data-safety form ("No data collected"), content rating, internal → closed test (check the current tester-count and days rule for new personal accounts), upload the AAB from P1-03.
   **Done when** testers can install from Play.
 
-- [ ] **P1-11 🤖 Performance check.** A `profile` APK on demand (workflow_dispatch input to `ci.yml`) so the user can capture a DevTools trace if anything stutters. Budget: < 4 ms raster per frame on the clock page while raining; 60 fps while dragging through time.
+- [ ] **P1-11 🤖 Performance check.** 🤖 part done 4 Dec 2026: `gh workflow run ci.yml -f profile=true` uploads `hourscape-profile-apk`; waiting on the user's smoothness report. A `profile` APK on demand (workflow_dispatch input to `ci.yml`) so the user can capture a DevTools trace if anything stutters. Budget: < 4 ms raster per frame on the clock page while raining; 60 fps while dragging through time.
   **Done when** the user confirms smooth dragging and swiping, or a trace leads to a fix.
 
 ---

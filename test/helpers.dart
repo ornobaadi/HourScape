@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hourscape/app.dart';
+import 'package:hourscape/data/cities/city_repository.dart';
 import 'package:hourscape/data/models/city.dart';
 import 'package:hourscape/data/models/settings.dart';
 import 'package:hourscape/data/models/weather.dart';
@@ -59,6 +60,9 @@ Future<void> pumpHourScape(
   Size size = const Size(390, 844),
 }) async {
   initTimeZones();
+  // The full catalogue parses on an isolate, which the fake test clock
+  // never lets finish: load it for real first (cached for the app).
+  await tester.runAsync(() => CityRepository().all());
   SharedPreferences.setMockInitialValues({'saved_city_ids': ?savedIds});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -84,6 +88,9 @@ Future<void> pumpApp(
   List<String> savedIds = const ['dhaka-bd', 'london-gb', 'new-york-us'],
 }) async {
   initTimeZones();
+  // The full catalogue parses on an isolate, which the fake test clock
+  // never lets finish: load it for real first (cached for the app).
+  await tester.runAsync(() => CityRepository().all());
   SharedPreferences.setMockInitialValues({'saved_city_ids': savedIds});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;

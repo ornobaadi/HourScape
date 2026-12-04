@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hourscape/app.dart';
 import 'package:hourscape/core/time/city_time.dart';
 import 'package:hourscape/data/cities/catalog_format.dart';
+import 'package:hourscape/data/cities/city_repository.dart';
 import 'package:hourscape/data/models/city.dart';
 import 'package:hourscape/data/models/settings.dart';
 import 'package:hourscape/engine/scene_assets.dart';
@@ -78,6 +79,7 @@ void main() {
     initTimeZones();
     await tester.runAsync(loadFonts);
     await decodeScenes(tester, saved);
+    await tester.runAsync(() => CityRepository().all());
     SharedPreferences.setMockInitialValues({'saved_city_ids': saved});
     tester.view.physicalSize = phone;
     tester.view.devicePixelRatio = dpr;

@@ -8,6 +8,11 @@ on:
     paths-ignore: ['tools/blender/**', 'docs/**', '.github/workflows/render.yml', '.github/workflows/screens.yml']
   pull_request:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Also build a profile APK (for DevTools performance traces, P1-11)'
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -81,6 +86,16 @@ jobs:
           flutter build appbundle --release
           --build-name=$NAME --build-number=$BUILD
           --dart-define=APP_VERSION="$NAME (build $BUILD)"
+      # P1-11: run from the Actions tab with "profile" ticked; install it,
+      # then connect DevTools to capture a trace of anything that stutters.
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.profile }}
+        run: flutter build apk --profile --target-platform android-arm64 --dart-define=APP_VERSION="$NAME (profile $BUILD)"
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.profile }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hourscape-profile-apk
+          path: build/app/outputs/flutter-apk/app-profile.apk
+          retention-days: 14
       # Same SHA-256 on every run = in-place updates work.
       - name: Signer
         run: |

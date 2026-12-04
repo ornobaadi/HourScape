@@ -125,7 +125,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'lond');
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ListTile, 'London'));
+      await tester.tap(find.widgetWithText(ListTile, 'London').first); // England ranks first
       await tester.pumpAndSettle();
 
       expect(find.text('Who else do you keep time with?'), findsOneWidget);
