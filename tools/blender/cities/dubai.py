@@ -1,6 +1,6 @@
 """Dubai: Burj Khalifa over the Dubai Fountain lake, Downtown towers, palms.
 
-Proportions (CTBUH / Emaar): 828 m. Y-shaped plan of three wings around a
+Proportions (from memory of published figures, not verified this session): 828 m. Y-shaped plan of three wings around a
 hexagonal core; the wings step back in a spiral (27 setbacks) until the
 core continues alone as the spire. Scale: 1 unit = 12.9 m (64 units)."""
 import math

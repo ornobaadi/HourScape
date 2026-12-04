@@ -1,7 +1,7 @@
 """Rome: the Colosseum with its broken south side, the Arch of Constantine,
 umbrella pines.
 
-Proportions (Parco archeologico del Colosseo / Wikipedia): ellipse
+Proportions (from memory of published figures, not verified this session): ellipse
 189 x 156 m, 48 m tall; three arcaded storeys (Tuscan, Ionic, Corinthian
 half-columns, 80 arches each) and an attic with small windows. On the
 south side the outer ring is lost and the inner ring shows.

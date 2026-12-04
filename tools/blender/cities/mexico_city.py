@@ -1,7 +1,7 @@
 """Mexico City: the Angel of Independence on its roundabout on Paseo de la
 Reforma, jacarandas, Reforma towers behind.
 
-Proportions (Wikipedia / CDMX): 1910 victory column, ~45 m including the
+Proportions (from memory of published figures, not verified this session): 1910 victory column, ~45 m including the
 6.7 m gilded winged Victory; a stepped quarry-stone base with bronze
 statues at the corners, a fluted shaft with rings, a Corinthian capital
 and drum under the figure. Scale: 1 unit = 1.5 m (column ~30 units)."""

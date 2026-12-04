@@ -1,6 +1,7 @@
 """Amsterdam: a row of gabled canal houses on the Herengracht, a humpback
 bridge, houseboats and bicycles.
 
+Proportions from memory of published figures, not verified this session.
 No single monument: the canal-house row is the city's signature. Houses
 are 3-5 bays wide (4-8 m), 4-5 storeys, dark brick or plaster, with step,
 bell, neck and spout gables and a hoist beam at the top.

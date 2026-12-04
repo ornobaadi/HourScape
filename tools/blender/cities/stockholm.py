@@ -1,7 +1,7 @@
 """Stockholm: City Hall (Stadshuset) on Riddarfjärden, its tower with the
 Three Crowns, Gamla stan rooftops across the water.
 
-Proportions (Wikipedia / Stockholm City): National Romantic red-brick
+Proportions (from memory of published figures, not verified this session): National Romantic red-brick
 palace around two courtyards, 1923; the 106 m tower on the south-east
 corner carries a lantern with a copper-green spire and three gilded
 crowns. Scale: 1 unit = 2.6 m (tower ~41 units)."""

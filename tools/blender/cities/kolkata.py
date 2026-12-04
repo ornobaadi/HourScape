@@ -1,7 +1,7 @@
 """Kolkata: the Victoria Memorial in white Makrana marble behind its
 reflecting pools, yellow Ambassador taxis, a blue-and-white tram.
 
-Proportions (Victoria Memorial Hall / Wikipedia): 103 x 69 m, 56 m to the
+Proportions (from memory of published figures, not verified this session): 103 x 69 m, 56 m to the
 top of the dome, crowned by the 4.9 m bronze Angel of Victory; a central
 dome on a tall drum, four corner pavilions with small domes, arched
 porches on the long sides. Scale: 1 unit = 3.6 m."""

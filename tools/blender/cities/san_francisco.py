@@ -1,7 +1,7 @@
 """San Francisco: the Golden Gate Bridge's south tower over the strait,
 Fort Point beneath it, Marin headlands behind.
 
-Proportions (Golden Gate Bridge District): towers 227 m above the water,
+Proportions (from memory of published figures, not verified this session): towers 227 m above the water,
 roadway ~67 m above the water, deck 27 m wide, main span 1,280 m; towers
 have four portal struts above the deck with stepped (art deco) legs.
 Painted International Orange. Scale: 1 unit = 5.7 m (tower 40 units).

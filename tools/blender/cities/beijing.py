@@ -1,7 +1,7 @@
 """Beijing: the Hall of Prayer for Good Harvests at the Temple of Heaven,
 on its three-tier white marble terrace, cypress groves around.
 
-Proportions (UNESCO / Wikipedia): round hall 38 m tall, 32 m across, three
+Proportions (from memory of published figures, not verified this session): round hall 38 m tall, 32 m across, three
 conical eaves of deep-blue glazed tile, red lacquered columns and walls,
 gilded finial; the Qiniandian terrace has three white marble tiers with
 balustrades. Scale: 1 unit = 1.75 m (hall ~22 units)."""

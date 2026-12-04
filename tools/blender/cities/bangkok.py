@@ -1,6 +1,6 @@
 """Bangkok: Wat Arun on the Chao Phraya, long-tail boats, a tuk-tuk.
 
-Proportions (Wikipedia / Tourism Authority of Thailand): central Khmer-
+Proportions (from memory of published figures, not verified this session): central Khmer-
 style prang ~70-82 m on stepped terraces with steep stairs, four satellite
 prangs at the terrace corners; surfaces encrusted with white and pastel
 porcelain. Scale: 1 unit = 2.4 m (central prang ~32 units)."""

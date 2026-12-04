@@ -1,7 +1,7 @@
 """Honolulu: Diamond Head crater rising behind Waikiki beach, hotel towers,
 palms, outrigger canoes and surfboards.
 
-Proportions (USGS / Hawaii State Parks): tuff cone ~232 m high, ~1 km
+Proportions (from memory of published figures, not verified this session): tuff cone ~232 m high, ~1 km
 across, its sharp south-west rim (Lēʻahi) facing the sea; Waikiki's sand
 beach and the hotel strip along Kalākaua Ave in front of it.
 Stylised to fit the tile."""

@@ -1,7 +1,7 @@
 """Madrid: the Puerta de Alcalá on Plaza de la Independencia, Retiro park
 behind, a red city bus.
 
-Proportions (Wikipedia / Comunidad de Madrid): Sabatini's neoclassical
+Proportions (from memory of published figures, not verified this session): Sabatini's neoclassical
 gate (1778) in granite and white limestone, ~19.5 m to the top of the
 central crest; five openings (three round-arched in the middle, two
 rectangular outside), Ionic columns on the east face, a raised central

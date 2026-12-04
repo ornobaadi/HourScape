@@ -1,7 +1,7 @@
 """Seoul: Namsan with N Seoul Tower on its summit, Sungnyemun (Namdaemun)
 gate in the foreground, city blocks around the mountain.
 
-Proportions (Wikipedia / Cultural Heritage Administration): the tower is
+Proportions (from memory of published figures, not verified this session): the tower is
 236.7 m on a 243 m mountain; concrete shaft, a multi-level observation
 drum, and a long antenna mast. Sungnyemun: two-storey wooden gate on a
 stone base pierced by a round-headed tunnel, hipped roofs of dark tile.

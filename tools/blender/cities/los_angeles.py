@@ -1,7 +1,7 @@
 """Los Angeles: Griffith Observatory on the slope of Mount Hollywood, palms
 and the city grid below.
 
-Proportions (Griffith Observatory / Wikipedia): 1935 Art Deco building in
+Proportions (from memory of published figures, not verified this session): 1935 Art Deco building in
 white concrete; a large central copper-clad planetarium dome (~23 m
 across) with two smaller telescope domes on the wings joined by
 colonnaded arcades; the Astronomers Monument on the front lawn.

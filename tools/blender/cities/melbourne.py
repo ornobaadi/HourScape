@@ -1,7 +1,7 @@
 """Melbourne: Flinders Street Station with its green copper dome and clock
 tower, a green-and-gold W-class tram on the corner.
 
-Proportions (Wikipedia / Heritage Victoria): Edwardian Baroque station
+Proportions (from memory of published figures, not verified this session): Edwardian Baroque station
 (1910), yellow-ochre render with cream and red-brick banding, a long
 facade along Flinders Street, the corner dome over the main entrance and
 the clock tower at the Elizabeth St end. Scale: 1 unit = 2.4 m."""

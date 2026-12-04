@@ -1,7 +1,7 @@
 """Kathmandu: Boudhanath Stupa, its ring of monasteries and houses, prayer
 flags radiating from the spire.
 
-Proportions (UNESCO / Wikipedia): one of the largest stupas in the world,
+Proportions (from memory of published figures, not verified this session): one of the largest stupas in the world,
 ~36 m tall, the white dome (anda) on three stepped mandala terraces; a
 gilded cube (harmika) painted with the Buddha's eyes on each side, then a
 thirteen-step gilded spire and canopy. Scale: 1 unit = 2 m, plan reduced

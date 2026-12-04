@@ -1,6 +1,6 @@
 """Reykjavik: Hallgrímskirkja above colourful corrugated-iron houses.
 
-Proportions (Wikipedia): 74.5 m concrete Lutheran church; the tower is
+Proportions (from memory of published figures, not verified this session): 74.5 m concrete Lutheran church; the tower is
 flanked by stepped wings that echo basalt columns, rising symmetrically
 to the central spire; the long nave and choir run behind. Leifur Eiríksson
 statue on the square in front. Scale: 1 unit = 1.9 m (~39 units)."""

@@ -1,7 +1,7 @@
 """Hong Kong: the Tsim Sha Tsui Clock Tower and a Star Ferry on Victoria
 Harbour, the island's dense towers and the Peak behind.
 
-Proportions (Wikipedia / AMO): 1915 clock tower, 44 m, red brick with
+Proportions (from memory of published figures, not verified this session): 1915 clock tower, 44 m, red brick with
 granite bands, clock faces on three sides, a lantern and lightning rod;
 Star Ferries are green-and-white double-ended boats. The backdrop towers
 are generic. Scale: 1 unit = 1.5 m (tower ~29 units)."""

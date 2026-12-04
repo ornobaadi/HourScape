@@ -1,6 +1,6 @@
 """Kuala Lumpur: the Petronas Twin Towers over KLCC Park and its lake.
 
-Proportions (Wikipedia / CTBUH): 451.9 m, 88 floors; floor plan an
+Proportions (from memory of published figures, not verified this session): 451.9 m, 88 floors; floor plan an
 eight-pointed star (two overlapping squares) with rounded lobes in the
 notches; the shafts step back in tiers, then a tapering crown and a
 pinnacle; the double-decker skybridge links them at floors 41-42

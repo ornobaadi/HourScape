@@ -1,7 +1,7 @@
 """Singapore: Marina Bay Sands across the bay, palms on the promenade,
 bumboats.
 
-Proportions (Wikipedia / Safdie Architects): three 55-storey hotel towers
+Proportions (from memory of published figures, not verified this session): three 55-storey hotel towers
 (~194 m), each two legs (one straight, one curving) leaning together like
 playing cards; the boat-shaped SkyPark (~340 m long) spans all three and
 cantilevers ~67 m past the north tower. Scale: 1 unit = 6.5 m.

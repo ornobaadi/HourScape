@@ -1,7 +1,7 @@
 """Moscow: St Basil's Cathedral on Red Square, the Spasskaya Tower and the
 Kremlin wall behind.
 
-Proportions (Wikipedia / State Historical Museum): central tented church
+Proportions (from memory of published figures, not verified this session): central tented church
 47.5 m, ringed by four large octagonal churches on the cardinal axes and
 four smaller ones on the diagonals, each crowned by a differently painted
 onion dome; red brick with white stone trim. Spasskaya Tower 71 m with a

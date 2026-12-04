@@ -1,7 +1,7 @@
 """Istanbul: Hagia Sophia (Ayasofya) in Sultanahmet, red tram, Ottoman
 wooden houses.
 
-Proportions (UNESCO / Wikipedia): ~82 x 73 m; main dome 31 m across with
+Proportions (from memory of published figures, not verified this session): ~82 x 73 m; main dome 31 m across with
 its crown 55.6 m above the floor, ringed by 40 windows, carried by
 massive buttresses N and S and by semi-domes E and W; four minarets
 (~60 m), the two on the east side thicker. Walls in ochre-pink plaster,

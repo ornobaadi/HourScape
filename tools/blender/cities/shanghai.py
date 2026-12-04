@@ -1,7 +1,7 @@
 """Shanghai: the Oriental Pearl Tower on the Lujiazui bank of the Huangpu,
 Pudong towers behind.
 
-Proportions (Wikipedia): 468 m. Three columns on three slanted legs; a
+Proportions (from memory of published figures, not verified this session): 468 m. Three columns on three slanted legs; a
 50 m sphere low down (~90 m), a 45 m sphere at ~263 m, small spheres on
 the columns between, the "space module" sphere at ~350 m, then the mast.
 Scale: 1 unit = 7.4 m (~63 units); spheres enlarged 1.25x so they read.

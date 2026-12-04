@@ -1,7 +1,7 @@
 """New Delhi: India Gate at the end of Kartavya Path, the empty canopy
 behind it, lawns and canals, green-and-yellow auto-rickshaws.
 
-Proportions (Wikipedia / CPWD): 42 m tall; the arch stands on a red
+Proportions (from memory of published figures, not verified this session): 42 m tall; the arch stands on a red
 Bharatpur stone base and rises in buff sandstone through a cornice and
 stepped attic to a shallow domed bowl. The canopy (chhatri) stands
 ~150 m east. Scale: 1 unit = 1.6 m."""

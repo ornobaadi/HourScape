@@ -1,7 +1,7 @@
 """Cairo: the Giza pyramids and the Great Sphinx, desert sand, camels,
 palms at the edge of the Nile valley.
 
-Proportions (Wikipedia / Supreme Council of Antiquities): Khufu base 230 m,
+Proportions (from memory of published figures, not verified this session): Khufu base 230 m,
 originally 146.6 m tall (138.5 m today); Khafre 215 m base, 136.4 m, on
 higher bedrock and still capped with casing stones; Menkaure 102 m base,
 65 m. Sphinx 73 m long, 20 m high, facing east.

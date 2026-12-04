@@ -1,7 +1,7 @@
 """Toronto: CN Tower beside the domed stadium, Lake Ontario in front, red
 streetcar.
 
-Proportions (CN Tower / Wikipedia): 553.3 m. Hexagonal concrete core with
+Proportions (from memory of published figures, not verified this session): 553.3 m. Hexagonal concrete core with
 three tapering buttress wings (Y plan) up to the main pod at ~342-351 m
 (the 7-storey doughnut), the small SkyPod at 447 m, then the antenna mast.
 Scale: 1 unit = 8.6 m (64 units); main pod enlarged 1.3x so it reads."""
