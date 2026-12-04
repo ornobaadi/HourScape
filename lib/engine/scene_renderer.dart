@@ -39,7 +39,9 @@ class SceneRenderer {
   /// [seedKey] makes procedural content stable per city (e.g. the city id).
   /// [reserveBottom] (portrait only) keeps the bottom of the canvas free for
   /// UI, e.g. the clock placard: the landmark and the fallback skyline sit
-  /// above it while the sky still fills the whole canvas.
+  /// above it while the sky still fills the whole canvas. [reserveTop]
+  /// (portrait only) is where the clock text ends: on short screens the
+  /// landmark shrinks rather than grow into it.
   static void paint(
     ui.Canvas canvas,
     ui.Size size,
@@ -49,6 +51,7 @@ class SceneRenderer {
     double t = 0,
     SceneLayout layout = SceneLayout.portrait,
     double reserveBottom = 0,
+    double reserveTop = 0,
   }) {
     // Clouds and particles start off-canvas; never let them spill out (e.g.
     // over the places pane next to the scene on tablets).
@@ -56,7 +59,8 @@ class SceneRenderer {
     canvas.clipRect(ui.Offset.zero & size);
     paintBack(canvas, size, f, layout: layout);
     paintClouds(canvas, size, f, t);
-    paintFront(canvas, size, f, images: images, seedKey: seedKey, layout: layout, reserveBottom: reserveBottom);
+    paintFront(canvas, size, f,
+        images: images, seedKey: seedKey, layout: layout, reserveBottom: reserveBottom, reserveTop: reserveTop);
     paintWeather(canvas, size, f, t);
     canvas.restore();
   }
@@ -84,9 +88,10 @@ class SceneRenderer {
     String seedKey = '',
     SceneLayout layout = SceneLayout.portrait,
     double reserveBottom = 0,
+    double reserveTop = 0,
   }) {
     if (images != null && images.layers.isNotEmpty) {
-      _landmark(canvas, size, f, images, layout, reserveBottom);
+      _landmark(canvas, size, f, images, layout, reserveBottom, reserveTop);
     } else {
       _skyline(canvas, size, f, seedKey, layout, reserveBottom);
     }
@@ -183,6 +188,7 @@ class SceneRenderer {
     double heightFraction,
     SceneLayout layout, {
     double reserveBottom = 0,
+    double reserveTop = 0,
     List<double> bounds = const [0, 0, 1, 1],
   }) {
     if (layout != SceneLayout.portrait) {
@@ -202,9 +208,17 @@ class SceneRenderer {
     // Slightly wider than the screen: the renders have transparent margins.
     var scale = s.width * 1.1 / img.width;
     if (img.height * scale > s.height * heightFraction) scale = s.height * heightFraction / img.height;
-    final w = img.width * scale, h = img.height * scale;
     // The bottom ~10% of each render is empty, so let it dip into the reserve.
-    final bottom = s.height - reserveBottom + (reserveBottom > 0 ? h * 0.1 : 0);
+    final dip = reserveBottom > 0 ? 0.1 : 0.0;
+    if (reserveTop > 0) {
+      // Keep the landmark's top (bounds[1] of the layer) below the clock:
+      // bottom - h + bounds[1] * h >= reserveTop, with bottom depending on h.
+      final room = s.height - reserveBottom - reserveTop;
+      final maxH = room / (1 - dip - bounds[1]).clamp(0.2, 1.0);
+      if (img.height * scale > maxH) scale = math.max(0.0, maxH) / img.height;
+    }
+    final w = img.width * scale, h = img.height * scale;
+    final bottom = s.height - reserveBottom + h * dip;
     return ui.Rect.fromLTWH((s.width - w) / 2, bottom - h, w, h);
   }
 
@@ -231,6 +245,7 @@ class SceneRenderer {
     SceneImages imgs,
     SceneLayout layout,
     double reserveBottom,
+    double reserveTop,
   ) {
     final entries = f.weights.entries.where((e) => e.value > 0.001 && imgs.layers.containsKey(e.key)).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
@@ -242,6 +257,7 @@ class SceneRenderer {
       imgs.heightFraction,
       layout,
       reserveBottom: reserveBottom,
+      reserveTop: reserveTop,
       bounds: imgs.bounds,
     );
     final tint = _white.lerp(Rgb.hex('#A3ABB6'), f.fx.overcast * 0.45);

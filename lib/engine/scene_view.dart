@@ -16,6 +16,7 @@ class SceneView extends StatefulWidget {
     this.images,
     this.seedKey = '',
     this.reserveBottom = 0,
+    this.reserveTop = 0,
     this.loading = false,
     this.wrapLandmark,
   });
@@ -26,6 +27,9 @@ class SceneView extends StatefulWidget {
 
   /// Space kept free at the bottom for UI (see [SceneRenderer.paint]).
   final double reserveBottom;
+
+  /// Where the clock text ends; the landmark stays below it.
+  final double reserveTop;
 
   /// True while the landmark layers decode: the landmark stays hidden and
   /// fades in, instead of the procedural skyline flashing first.
@@ -124,6 +128,7 @@ class _SceneViewState extends State<SceneView>
                   widget.images,
                   widget.seedKey,
                   widget.reserveBottom,
+                  widget.reserveTop,
                 ),
               ),
             ),
@@ -148,11 +153,12 @@ class _BackPainter extends CustomPainter {
 }
 
 class _FrontPainter extends CustomPainter {
-  _FrontPainter(this.frame, this.images, this.seedKey, this.reserveBottom);
+  _FrontPainter(this.frame, this.images, this.seedKey, this.reserveBottom, this.reserveTop);
   final SceneFrame frame;
   final SceneImages? images;
   final String seedKey;
   final double reserveBottom;
+  final double reserveTop;
 
   @override
   void paint(Canvas canvas, Size size) => SceneRenderer.paintFront(
@@ -162,6 +168,7 @@ class _FrontPainter extends CustomPainter {
     images: images,
     seedKey: seedKey,
     reserveBottom: reserveBottom,
+    reserveTop: reserveTop,
   );
 
   @override
@@ -169,7 +176,8 @@ class _FrontPainter extends CustomPainter {
       old.frame != frame ||
       old.images != images ||
       old.seedKey != seedKey ||
-      old.reserveBottom != reserveBottom;
+      old.reserveBottom != reserveBottom ||
+      old.reserveTop != reserveTop;
 }
 
 class _CloudPainter extends CustomPainter {

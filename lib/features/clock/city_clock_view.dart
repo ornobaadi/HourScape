@@ -63,6 +63,9 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
   /// Height of the placard, so the diorama sits above it.
   double _placardHeight = 220;
 
+  /// Where the time line's date ends, from the top of the screen.
+  double _timeBottom = 0;
+
   // ---------------------------------------------------------- time travel
   // Dragging the sun along the day bar moves through time at one bar width
   // per day; a fling coasts on with friction; "Back to now" glides home.
@@ -211,6 +214,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             images: images,
             seedKey: city.id,
             reserveBottom: _placardHeight + padding.bottom + AppSpace.l,
+            reserveTop: _timeBottom == 0 ? 0 : _timeBottom + AppSpace.s,
             loading: !imagesAsync.hasValue,
             wrapLandmark: _parallax,
           ),
@@ -261,12 +265,17 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                         if (widget.onPrevious != null)
                                           const CustomSemanticsAction(label: 'Previous place'): widget.onPrevious!,
                                       },
-                                      child: _TimeLine(
-                                        city: city,
-                                        width: box.maxWidth,
-                                        colors: topColors,
-                                        use24h: use24h,
-                                        travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
+                                      child: _BottomReporter(
+                                        onBottom: (y) {
+                                          if ((y - _timeBottom).abs() > 1) setState(() => _timeBottom = y);
+                                        },
+                                        child: _TimeLine(
+                                          city: city,
+                                          width: box.maxWidth,
+                                          colors: topColors,
+                                          use24h: use24h,
+                                          travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
+                                        ),
                                       ),
                                     ),
                                     // Back to now: appears as soon as you leave the present.
@@ -1018,6 +1027,34 @@ class _DayBarPainter extends CustomPainter {
 
 /// Reports its child's size after layout (used to keep the diorama above the
 /// placard at any text size).
+/// Reports where its child ends, measured from the top of the page (the
+/// scene's canvas starts there too). Used to keep the landmark below the
+/// clock on short screens.
+class _BottomReporter extends StatefulWidget {
+  const _BottomReporter({required this.onBottom, required this.child});
+
+  final ValueChanged<double> onBottom;
+  final Widget child;
+
+  @override
+  State<_BottomReporter> createState() => _BottomReporterState();
+}
+
+class _BottomReporterState extends State<_BottomReporter> {
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final box = context.findRenderObject();
+      final page = context.findAncestorStateOfType<_CityClockViewState>()?.context.findRenderObject();
+      if (box is RenderBox && page is RenderBox && box.hasSize && page.attached) {
+        widget.onBottom(box.localToGlobal(Offset(0, box.size.height), ancestor: page).dy);
+      }
+    });
+    return widget.child;
+  }
+}
+
 class _SizeReporter extends StatefulWidget {
   const _SizeReporter({required this.onSize, required this.child});
 

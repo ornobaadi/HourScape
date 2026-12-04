@@ -67,4 +67,26 @@ void main() {
       }
     }
   });
+
+  test('app: on a short 16:9 phone every landmark stays below the clock', () {
+    const s = ui.Size(411, 731); // 1080 x 1920 at 2.625
+    const reserveBottom = 260.0, reserveTop = 230.0;
+    for (final l in landmarks) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final r = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait,
+          reserveBottom: reserveBottom, reserveTop: reserveTop, bounds: b);
+      expect(r.top + b[1] * r.height, greaterThanOrEqualTo(reserveTop - 0.5), reason: '${l['id']}');
+    }
+  });
+
+  test('app: on a tall 20:9 phone the reserve changes nothing', () {
+    const s = ui.Size(393, 873);
+    for (final l in landmarks.take(10)) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final free = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait, reserveBottom: 260, bounds: b);
+      final kept = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait,
+          reserveBottom: 260, reserveTop: 150, bounds: b);
+      if (free.top + b[1] * free.height >= 150) expect(kept, free, reason: '${l['id']}');
+    }
+  });
 }
