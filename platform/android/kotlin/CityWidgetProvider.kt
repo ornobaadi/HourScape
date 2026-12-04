@@ -49,10 +49,14 @@ class CityWidgetProvider : HomeWidgetProvider() {
             for (id in appWidgetIds) {
                 val p = placeFor(widgetData, id)?.let { "w_${it}_" }
                 val views = RemoteViews(context.packageName, layout).apply {
-                    val fg = textColor(p == null || widgetData.getBoolean("${p}light", true))
+                    val fg = textColor(widgetData.getBoolean(if (p == null) "light_text" else "${p}light", true))
                     if (p == null) {
-                        setTextViewText(R.id.widget_city, "Open HourScape to set up")
-                        setTextViewText(R.id.widget_subtitle, "")
+                        // Keys from before per-widget places, until the app runs once.
+                        setTextViewText(R.id.widget_city, widgetData.getString("city_name", "Open HourScape to set up"))
+                        setTextViewText(R.id.widget_subtitle, widgetData.getString("subtitle", ""))
+                        widgetData.getString("city_tz", null)?.let { setString(R.id.widget_clock, "setTimeZone", it) }
+                        val legacy = if (sceneField == "scene") "scene_path" else "scene_small_path"
+                        bitmap(widgetData.getString(legacy, null))?.let { setImageViewBitmap(R.id.widget_scene, it) }
                     } else {
                         widgetData.getString("${p}tz", null)?.let { setString(R.id.widget_clock, "setTimeZone", it) }
                         setTextViewText(R.id.widget_city, widgetData.getString("${p}name", ""))

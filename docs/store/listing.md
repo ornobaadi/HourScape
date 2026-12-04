@@ -36,11 +36,13 @@ harbour town.
 
 COMPARE PLACES
 The time ruler lines up all your places hour by hour, with daylight and
-night shown for each, so you can see when everyone is awake.
+night shown for each, and tells you the next good time to call when
+everyone is awake.
 
 ON YOUR HOME SCREEN
-Two widgets show your home place's live scene with a clock that is always
-right, even when the app is closed.
+Widgets show any of your places under its live sky with a clock that is
+always right, even when the app is closed. The large one shows four places
+at once.
 
 MADE WITH CARE
 - Real sun and moon positions for every place, every minute

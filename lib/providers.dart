@@ -14,6 +14,7 @@ import 'engine/scene_assets.dart';
 import 'engine/scene_catalog.dart';
 import 'engine/scene_frame.dart';
 import 'engine/scene_renderer.dart';
+import 'widgets_sync/widget_sync.dart';
 
 // ------------------------------------------------------------------ clocks
 /// Ticks every second (clock digits).
@@ -187,6 +188,8 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   Future<void> _set(List<City> list) async {
     state = AsyncData(list);
     await _repo.saveOrder(list);
+    // The widgets' default place and the large widget's four follow the list.
+    WidgetSync.updateAll();
   }
 }
 

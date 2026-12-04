@@ -18,7 +18,7 @@ Design rules: `docs/design.md` (§10 wins over any skill). Code map:
 
 | Area | State |
 |---|---|
-| App code | Phase 0 and Phase 1 features written (clock, places, search, details, settings, onboarding, time travel, ruler, widgets, Scene Lab, tablet two-pane). **Never run on a real phone by an AI session**; the user tests release APKs. |
+| App code | Phase 0 and Phase 1 features written (clock, places, search, details, settings, onboarding, time travel, ruler, widgets, Scene Lab, tablet two-pane). Phase 2 (4 Dec 2026): per-widget place, 4×4 widget, good time to call. **Never run on a real phone by an AI session**; the user tests release APKs. |
 | Tests | ~70 tests in CI (`flutter test --exclude-tags golden`); goldens are renderer-only and local. |
 | Scenes | 88 landmark scenes + 6 generic archetypes (every place gets one). Only 10 landmarks + the archetypes ship in the APK; the rest download on demand (§5b). Rights flags in `tools/blender/PROVENANCE.md`. |
 | Fonts | Outfit (clock Light, names, titles) + Manrope (text), static weights in `assets/fonts/` (OFL); the widget uses the same via `platform/android/res/font/`. Chosen 4 Dec 2026 after the user rejected Newsreader (wanted sans). |

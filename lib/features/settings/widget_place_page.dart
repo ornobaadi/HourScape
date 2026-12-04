@@ -51,7 +51,7 @@ class _WidgetPlacePageState extends ConsumerState<WidgetPlacePage> {
     return Scaffold(
       appBar: AppBar(
         // Leaving without a choice keeps the widget as it was.
-        leading: CloseButton(onPressed: SystemNavigator.pop),
+        leading: const CloseButton(onPressed: SystemNavigator.pop),
         title: const Text('Place for this widget'),
         bottom: _applying == null
             ? null
