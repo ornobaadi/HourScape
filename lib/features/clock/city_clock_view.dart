@@ -290,9 +290,26 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                           setState(() => _placardHeight = s.height);
                                         }
                                       },
-                                      child: travel.open
-                                          ? TimeRuler(places: places, focus: city)
+                                      // The ruler and the placard cross-fade and slide.
+                                      child: AnimatedSwitcher(
+                                        duration: _still ? Duration.zero : const Duration(milliseconds: 260),
+                                        switchInCurve: Curves.easeOutCubic,
+                                        switchOutCurve: Curves.easeInCubic,
+                                        layoutBuilder: (current, previous) => Stack(
+                                          alignment: Alignment.bottomCenter,
+                                          children: [...previous, ?current],
+                                        ),
+                                        transitionBuilder: (child, anim) => FadeTransition(
+                                          opacity: anim,
+                                          child: SlideTransition(
+                                            position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(anim),
+                                            child: child,
+                                          ),
+                                        ),
+                                        child: travel.open
+                                          ? TimeRuler(key: const ValueKey('ruler'), places: places, focus: city)
                                           : Semantics(
+                                              key: const ValueKey('placard'),
                                               button: true,
                                               label: 'Sun, moon and hourly weather for ${city.name}',
                                               excludeSemantics: true,
@@ -330,6 +347,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                                 ),
                                               ),
                                             ),
+                                      ),
                                     ),
                                   ],
                                 ),

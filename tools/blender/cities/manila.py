@@ -94,11 +94,6 @@ def monument(kit, x, y, granite, dk, bronze):
     for sx in (-1, 1):
         kit.lathe("figure", [(0.34, 1.8), (0.3, 2.6), (0.2, 3.1), (0, 3.15)], bronze, 10, (sx * 1.6, -2.6, 0), e)
         kit.ico("figure_head", (sx * 1.6, -2.6, 3.3), 0.16, bronze, e)
-    # sentries
-    for sx in (-1, 1):
-        kit.box("sentry", (sx * 3.4, -4.8, 0), (0.45, 0.35, 1.55), kit.mat("sentry_uniform", "#E9E6DC", 0.6), e,
-                base=True)
-        kit.ico("sentry_cap", (sx * 3.4, -4.8, 1.75), 0.2, kit.M.dark, e)
 
 
 def jeepney(kit, x, y, yaw, body_hex):

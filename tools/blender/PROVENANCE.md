@@ -5,14 +5,16 @@ the shared kit's primitives and flat palette materials. That means:
 
 - no photographs, scans, photogrammetry, purchased models, textures or
   AI-generated meshes;
-- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the other scenes were modelled from memory of published figures and say so in their docstrings;
+- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila) had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
 - the layers are rendered on GitHub Actions (`.github/workflows/render.yml`,
   `bpy` 4.x, Cycles CPU);
 - they are checked with `check_assets.py` and installed with `register_scene.py`.
 
 The scenes are stylised. Heights are compressed to fit the 52 m tile, small
-features are enlarged so they read at widget size, and no logos, signage,
-flags or people appear.
+features are enlarged so they read at widget size, and no logos, signage or
+people appear (Ponte City's advertising crown is a plain band). National
+flags appear only where they belong to the landmark (Chattogram, Nairobi,
+Manila); statues are reduced to simple massing.
 
 ## Rights status (unverified flags, not legal advice — check before the public launch)
 
@@ -35,13 +37,17 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | bangkok | Wat Arun (19th c.) | Public domain; religious site | OK |
 | barcelona | Sagrada Família | Gaudí's work is public domain; later towers follow newer designs, and the basilica foundation licenses its image | Review |
 | beijing | Temple of Heaven (1420) | Public domain | OK |
+| bengaluru | Vidhana Soudha (1956) | Government building; architect's copyright may still run in India (life + 60) | Review |
 | berlin | Brandenburg Gate (1791); TV tower (1969) | Gate is public domain. TV tower: design by state architects, no known enforcement | OK |
 | budapest | Hungarian Parliament (1904) | Public domain | OK |
 | buenos_aires | Obelisco (1936; architect d. 1970) | Architect's copyright may still run in Argentina (life + 70) | Review |
 | cairo | Giza pyramids, Sphinx | Egyptian antiquities law restricts commercial *replicas* of antiquities | Review |
 | cape_town | Table Mountain, Bo-Kaap | Natural landmark; generic houses | OK |
+| chattogram | Court Building (1898) | Public domain | OK |
 | chicago | Willis Tower (1973) | Name and image are trademarked | Review |
+| colombo | Lotus Tower (2019) | Recent architecture; operator may control its image | Review |
 | dhaka | Central Shaheed Minar (Hamidur Rahman, d. 1988) | Architect's copyright may still run in Bangladesh (life + 60) | Review |
+| doha | Museum of Islamic Art (2008, I. M. Pei d. 2019) | Architect's copyright and Qatar Museums' image rights | Review |
 | dubai | Burj Khalifa (2010) | Name and image are registered trademarks of Emaar | Review |
 | edinburgh | Edinburgh Castle, Scott Monument | Public domain | OK |
 | florence | Florence Cathedral, Giotto's Campanile | Public domain; Italy's Cultural Heritage Code may require authorisation for commercial reproduction | Review |
@@ -49,21 +55,25 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | honolulu | Diamond Head, Waikiki | Natural landmark; the hotels are generic | OK |
 | istanbul | Hagia Sophia (537) | Public domain | OK |
 | jakarta | Monas (1975; architect d. 1984) | Architect's copyright may still run in Indonesia | Review |
+| johannesburg | Ponte City (1975), Hillbrow Tower (1971) | Recent architecture; Ponte's crown carries third-party advertising (not shown) | Review |
 | karachi | Mazar-e-Quaid (1970; architect d. 1990) | Architect's copyright may still run in Pakistan | Review |
 | kathmandu | Boudhanath Stupa | Public domain; a religious site. The painted eyes are a sacred motif, so check how they are depicted | Review (sensitivity) |
 | kolkata | Victoria Memorial (1921) | Public domain | OK |
 | kuala_lumpur | Petronas Twin Towers (1998) | PETRONAS trademarks the towers' image and has enforced it | Review (high) |
 | kyoto | Kinkaku-ji (rebuilt 1955) | Temple asks for permission for commercial use of its image | Review |
+| lagos | National Arts Theatre (1976) | Government building; recent architecture | Review |
 | lahore | Badshahi Mosque (1673) | Public domain; religious site | OK |
 | lisbon | Belém Tower (1519) | Public domain | OK |
 | london | Elizabeth Tower (1859) | Public domain. Parliament's portcullis logo isn't used | OK |
 | los_angeles | Griffith Observatory (1935) | US buildings from before 1990 have no architectural copyright. The Hollywood sign (trademark) is deliberately absent | OK |
 | madrid | Puerta de Alcalá (1778) | Public domain | OK |
+| manila | Rizal Monument (1913, Kissling d. 1919) | Public domain; national shrine | OK |
 | marrakesh | Koutoubia Mosque (12th c.) | Public domain; religious site | OK |
 | melbourne | Flinders Street Station (1910) | Public domain | OK |
 | mexico_city | Angel of Independence (1910) | Public domain | OK |
 | moscow | St Basil's (1561), Spasskaya Tower | Public domain | OK |
 | mumbai | Gateway of India (1924); Taj Mahal Palace hotel (1903) | Gateway is public domain. The Taj hotel's facade is reportedly a registered trademark of IHCL | Review |
+| nairobi | KICC (1973, Nostvik d. 1992, Mutiso) | Architects' copyright may still run | Review |
 | new_delhi | India Gate (1931), canopy | Public domain (Lutyens d. 1944) | OK |
 | new_york | Empire State Building (1931) | Name and image are trademarks of Empire State Realty Trust, which licenses them | Review |
 | osaka | Osaka Castle (keep rebuilt 1931) | Public domain | OK |
@@ -72,8 +82,10 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | prague | Týn Church, Old Town Hall | Public domain | OK |
 | reykjavik | Hallgrímskirkja (1986; architect d. 1950) | Copyright likely expired (life + 70) | OK |
 | rio_de_janeiro | Christ the Redeemer (1931) | The Archdiocese of Rio claims rights over the statue's image | Review (high) |
+| riyadh | Kingdom Centre (2002) | Owner likely trademarks the tower's image | Review |
 | rome | Colosseum | Italy's Cultural Heritage Code requires authorisation or a fee for commercial reproductions of state cultural assets | Review |
 | san_francisco | Golden Gate Bridge (1937) | Golden Gate Bridge District holds trademarks on its name and image | Review |
+| sao_paulo | MASP (1968, Lina Bo Bardi d. 1992) | Architect's copyright runs in Brazil (life + 70); the museum guards its image | Review |
 | seattle | Space Needle (1962) | The Space Needle's shape is a registered trademark and actively licensed | Review (high) |
 | seoul | N Seoul Tower (1971), Sungnyemun | Tower name and image are trademarked by its operator. Sungnyemun is public domain | Review |
 | shanghai | Oriental Pearl Tower (1994) | Recent architecture; the operator trademarks the image | Review |
@@ -81,8 +93,10 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | st_petersburg | Church of the Savior on Spilled Blood (1907) | Public domain | OK |
 | stockholm | Stockholm City Hall (1923; architect d. 1945) | Copyright likely expired (life + 70) | OK |
 | sydney | Sydney Opera House (1973) | The SOH Trust registers the building's image as a trademark and asks for permission for commercial use | Review (high) |
+| sylhet | Ali Amjad's Clock (1874), Keane Bridge (1936) | Public domain | OK |
 | tokyo | Tokyo Tower (1958), Zojoji gate | The tower's image is trademarked by its operator | Review |
 | toronto | CN Tower (1976) | Canada Lands Company trademarks the name and image | Review |
+| vancouver | Canada Place (1986) | Canada Place Corporation trademarks the sails | Review |
 | venice | St Mark's Campanile, Basilica, Doge's Palace | Public domain; Italy's Cultural Heritage Code may require authorisation | Review |
 | vienna | St. Stephen's Cathedral | Public domain | OK |
 | washington | United States Capitol | US federal government work, public domain | OK |
