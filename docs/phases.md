@@ -119,7 +119,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P3-02 Live wallpaper**: Kotlin `WallpaperService` with the pre-rendered layers and a code-drawn sky.
 - [x] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year). Done 4 Dec 2026: `core/calendar/festivals.dart` (dates tabled to 2032) + `test/festivals_test.dart`; `engine/festival_painter.dart` draws a string of lights, flags or lanterns across the app scene and fireworks after dark (also on widgets); greeting on the placard; Scene Lab preview chips. New Year added.
 - [ ] **P3-04 Calendar view** with two time zones (read-only device calendar).
-- [ ] **P3-06 Alarms in a place's time** (check Play's exact-alarm policy).
+- [x] **P3-06 Alarms in a place's time** (check Play's exact-alarm policy). Done 4 Dec 2026 as reminders (notifications, not ringing alarms): `data/reminders/reminder_service.dart` (flutter_local_notifications, zoned to the place, daily repeats follow its DST), `nextWallTime` + `test/reminder_test.dart`, Settings → Reminders and "Remind me" in place details. Exact only when the user has allowed Alarms & reminders (SCHEDULE_EXACT_ALARM, never requested unasked), else inexact. Not yet run on a device.
 
 ## Phase 4 — Later
 

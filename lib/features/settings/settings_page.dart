@@ -6,6 +6,7 @@ import '../../data/models/settings.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../lab/scene_lab_page.dart';
+import '../reminders/reminders_page.dart';
 import 'widget_help_page.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -60,6 +61,14 @@ class SettingsPage extends ConsumerWidget {
             subtitle: const Text('No rain, snow or cloud movement. Also on when your phone\'s "Remove animations" is on.'),
             value: s.reduceMotion,
             onChanged: (v) => notifier.update((x) => x.copyWith(reduceMotion: v)),
+          ),
+          section('Reminders'),
+          ListTile(
+            leading: const Icon(Icons.alarm),
+            title: const Text('Reminders in a place's time'),
+            subtitle: const Text('Like 9:00 in London, once or every day'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RemindersPage())),
           ),
           section('Home-screen widget'),
           ListTile(

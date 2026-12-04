@@ -7,8 +7,10 @@ import 'core/time/call_window.dart';
 import 'core/time/city_time.dart';
 import 'data/cities/city_repository.dart';
 import 'data/models/city.dart';
+import 'data/models/reminder.dart';
 import 'data/models/settings.dart';
 import 'data/models/weather.dart';
+import 'data/reminders/reminder_service.dart';
 import 'data/settings/settings_repository.dart';
 import 'data/weather/weather_repository.dart';
 import 'engine/scene_assets.dart';
@@ -331,3 +333,54 @@ final daylightBandsProvider = Provider.family<List<DaySegment>, City>((ref, city
   }
   return daylightSegments(days: days, windowStart: w.start, windowEnd: w.end, lat: city.lat, lon: city.lon);
 });
+
+// --------------------------------------------------------------- reminders
+/// Reminders in a place's time (P3-06), sorted by place then time.
+class RemindersNotifier extends AsyncNotifier<List<Reminder>> {
+  ReminderService get _svc => ReminderService.instance;
+
+  @override
+  Future<List<Reminder>> build() async {
+    final now = DateTime.now().toUtc();
+    final loaded = await _svc.load();
+    // One-off reminders that already fired show as off.
+    final list = [for (final r in loaded) r.isPast(now) && r.enabled ? r.copyWith(enabled: false) : r];
+    if (list.any((r) => !loaded.contains(r))) await _svc.save(list);
+    // Re-arm on every start: cheap, and survives tz database updates.
+    for (final r in list) {
+      _svc.schedule(r);
+    }
+    return _sorted(list);
+  }
+
+  static List<Reminder> _sorted(List<Reminder> l) =>
+      [...l]..sort((a, b) {
+        final c = a.cityName.compareTo(b.cityName);
+        return c != 0 ? c : (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute);
+      });
+
+  Future<void> _set(List<Reminder> list) async {
+    state = AsyncData(_sorted(list));
+    await _svc.save(list);
+  }
+
+  /// Adds or replaces [r] (by id) and schedules it.
+  Future<void> upsert(Reminder r) async {
+    await _set([...?state.value?.where((x) => x.id != r.id), r]);
+    await _svc.schedule(r);
+  }
+
+  Future<void> remove(Reminder r) async {
+    await _set([...?state.value?.where((x) => x.id != r.id)]);
+    await _svc.cancel(r.id);
+  }
+
+  /// Turning a fired one-off back on moves it to the next time it comes round.
+  Future<void> setEnabled(Reminder r, bool on) {
+    final now = DateTime.now().toUtc();
+    final next = !r.daily && on && r.isPast(now) ? nextWallTime(r.timezone, r.hour, r.minute, now) : null;
+    return upsert(r.copyWith(enabled: on, onceUtc: next));
+  }
+}
+
+final remindersProvider = AsyncNotifierProvider<RemindersNotifier, List<Reminder>>(RemindersNotifier.new);

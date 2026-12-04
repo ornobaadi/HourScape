@@ -10,6 +10,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
+import '../reminders/reminder_sheet.dart';
 
 Future<void> showPlaceDetails(BuildContext context, City city) => showModalBottomSheet<void>(
       context: context,
@@ -93,6 +94,15 @@ class PlaceDetailsSheet extends ConsumerWidget {
               ],
             ),
           ],
+          const SizedBox(height: AppSpace.m),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: () => showReminderSheet(context, draftReminder(city, nowUtc)),
+              icon: const Icon(Icons.alarm_add),
+              label: Text('Remind me in ${city.name} time'),
+            ),
+          ),
           const SizedBox(height: AppSpace.l),
           Text('Next hours', style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpace.s),

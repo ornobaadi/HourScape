@@ -45,3 +45,15 @@ DateTime cityMidnightUtc(City city, DateTime utc) {
 /// The holiday [city] is celebrating at [utc] in its own local time (P3-03).
 Festival? festivalFor(City city, DateTime utc) =>
     festivalAt(cityTime(city, utc), city.countryCode, admin: city.admin);
+
+/// The next moment (UTC) strictly after [nowUtc] when the wall clock in
+/// [timezone] reads [hour]:[minute] (P3-06 reminders). Follows that zone's
+/// daylight-saving changes; a time skipped by a spring-forward lands just
+/// after the gap.
+DateTime nextWallTime(String timezone, int hour, int minute, DateTime nowUtc) {
+  final loc = locationFor(timezone);
+  final now = tz.TZDateTime.from(nowUtc, loc);
+  var at = tz.TZDateTime(loc, now.year, now.month, now.day, hour, minute);
+  if (!at.isAfter(now)) at = tz.TZDateTime(loc, now.year, now.month, now.day + 1, hour, minute);
+  return DateTime.fromMillisecondsSinceEpoch(at.millisecondsSinceEpoch, isUtc: true);
+}
