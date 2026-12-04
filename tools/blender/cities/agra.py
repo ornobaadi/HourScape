@@ -9,7 +9,7 @@ an onion dome on a tall drum, ~73 m to the finial; four chhatris round the
 dome; four 40 m minarets at the plinth corners. Scale: 1 unit = 2.4 m."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "agra",
@@ -52,6 +52,7 @@ def build(kit):
             kit.conifer(x, y, 0.62)
 
     taj(kit, 0.0, 10.0, marble, inlay)
+    wash(kit, (0.0, 10.0, 2.2), 24.0, 12.0)
     for sx in (-1, 1):
         mosque(kit, sx * 22.0, 10.0, red, marble)
 

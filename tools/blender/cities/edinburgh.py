@@ -8,7 +8,7 @@ barracks crown it. Scott Monument ~61 m, a Gothic spire of dark sandstone.
 Heights compressed to fit the tile."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "edinburgh",
@@ -48,6 +48,7 @@ def build(kit):
     for _ in range(10):
         kit.conifer(rnd.uniform(-22, 22), rnd.uniform(-6, -2.5), rnd.uniform(0.8, 1.1))
     castle(kit, 2.0, 9.5, 10.0, stone, stone2, slate)
+    wash(kit, (2.0, 9.5, 10.0), 11.0, 16.0)
     scott_monument(kit, 15.0, -11.0, dark_sand)
     for x in (-18, -12, -6, 4):
         kit.tree(x, -14.0, 0.85)

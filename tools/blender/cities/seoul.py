@@ -8,6 +8,8 @@ stone base pierced by a round-headed tunnel, hipped roofs of dark tile.
 Mountain and tower are stylised to fit the tile."""
 import math
 
+from cities._common import wash
+
 CITY = {
     "id": "seoul",
     "title": "N Seoul Tower",
@@ -41,6 +43,7 @@ def build(kit):
         kit.ico("namsan_tree", (mx + math.cos(a) * d, my + math.sin(a) * d * 0.85, h + 0.4), rnd.uniform(1.0, 1.6),
                 rnd.choice(forest), squash=0.8)
     n_seoul_tower(kit, mx, my, 14.6)
+    wash(kit, (mx, my, 14.6), 20.0, 3.0, energy=0.7)
     sungnyemun(kit, -9.0, -10.5)
 
     # city around the mountain

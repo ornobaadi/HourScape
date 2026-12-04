@@ -7,7 +7,7 @@ across, entablature ~3.3 m, low pediments at the ends; the roof is gone.
 Scale: 1 unit = 2.6 m (temple), the rock compressed."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "athens",
@@ -45,6 +45,7 @@ def build(kit):
     kit.box("plateau", (0, 2.5, 6.2), (36, 20, 0.08), kit.mat("plateau", "#D8CBB0"), base=True)
 
     parthenon(kit, 1.5, 4.0, 6.3, marble, weathered)
+    wash(kit, (1.5, 4.0, 6.3), 7.0, 14.0, energy=0.8)
     erechtheion(kit, -12.5, 7.0, 6.3, marble)
     kit.box("propylaea", (-17.0, -1.0, 6.3), (4, 8, 3.6), weathered, base=True)
     for k in range(5):

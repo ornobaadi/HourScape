@@ -8,7 +8,7 @@ minarets ~54 m with white marble chhatris, four smaller minarets at the
 hall corners. Courtyard compressed. Scale: 1 unit = 2.4 m."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "lahore",
@@ -42,6 +42,7 @@ def build(kit):
             kit.opening("cloister_arch", (sx * 19.85, -14.5 + k * 2.6, 0.5), 1.2, 2.2, 0.3, kit.M.dark, None,
                         rot=(0, 0, sx * math.pi / 2))
     prayer_hall(kit, 0.0, 9.5, red, red_dark, marble)
+    wash(kit, (0.0, 9.5, 0.5), 18.0, 17.0)
     for sx in (-1, 1):  # the four great corner minarets of the courtyard
         for sy, yy in ((-1, -15.5), (1, 9.5)):
             minaret(kit, sx * 21.0, yy if sy > 0 else -15.5, red, marble, 54 * S)

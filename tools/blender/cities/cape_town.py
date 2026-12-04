@@ -7,7 +7,7 @@ cliffs; Lion's Head a sharp peak (~669 m) to the west. Heavily
 compressed to fit the tile."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "cape_town",
@@ -76,5 +76,5 @@ def build(kit):
     for x, y in [(-6, -16.5), (8, -16.5), (20, -16.5)]:
         kit.tree(x, y, 0.8)
     lamps(kit, ((-10, -16.5), (2, -16.5), (14, -16.5)), height=4.0)
-    kit.floodlight((0, -2, 0.6), (0, 11, 14), energy=20000, cone_deg=70)
+    wash(kit, (0.0, 16.0, 5.0), 16.0, 22.0, energy=0.7)
     traffic(kit, [(-14, 0, "#E8E4DA", "van"), (0, 1, "#C8322A"), (12, 0, "#2E62B5", "bus")])

@@ -6,6 +6,8 @@ prangs at the terrace corners; surfaces encrusted with white and pastel
 porcelain. Scale: 1 unit = 2.4 m (central prang ~32 units)."""
 import math
 
+from cities._common import wash
+
 CITY = {
     "id": "bangkok",
     "title": "Wat Arun",
@@ -44,6 +46,7 @@ def build(kit):
         dx, dy = math.cos(a - math.pi / 2), math.sin(a - math.pi / 2)
         kit.beam("stair", (cx + dx * 13.5, cy + dy * 13.5, 0.2), (cx + dx * 7.5, cy + dy * 7.5, 5.0), 1.6, accent, d=0.4)
     prang(kit, cx, cy, 4.8, 1.0, porcelain, accent, pastel)
+    wash(kit, (cx, cy, 0.0), 34.0, 13.0)
     for sx in (-1, 1):
         for sy in (-1, 1):
             prang(kit, cx + sx * 10.5, cy + sy * 10.5, 1.6, 0.42, porcelain, accent, pastel)

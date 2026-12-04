@@ -42,6 +42,22 @@ def flood(kit, target, spread=9.0, y=-13.0, energy=13000, cone=50, z=0.6):
         kit.floodlight((tx + sx * spread, y, z), target, energy=energy, cone_deg=cone)
 
 
+def wash(kit, center, height, radius, energy=1.0):
+    """Night floodlighting that actually lights the landmark: three spots on
+    the camera side, set back and raised, aimed at mid-height, with cones
+    sized to cover the whole building. Ground-level spots right next to a
+    plinth only make hot spots on the plinth.
+    center: (x, y, base_z); height/radius: the landmark's size in units."""
+    cx, cy, z0 = center
+    target = (cx, cy, z0 + height * 0.5)
+    dist = radius * 2.2 + 6.0
+    for ang in (-120, -65, -15):   # degrees: the arc facing the camera (+X, -Y)
+        a = math.radians(ang)
+        pos = (cx + math.cos(a) * dist, cy + math.sin(a) * dist, z0 + max(2.0, height * 0.25))
+        cone = math.degrees(2 * math.atan((max(height, radius * 1.4) * 0.62) / dist))
+        kit.floodlight(pos, target, energy=9000 * energy * (dist / 14.0) ** 2, cone_deg=min(85, cone))
+
+
 def traffic(kit, cars):
     """cars: [(x, lane 0|1, colour, kind, extra-kwargs)]; lane 0 heads +X."""
     for c in cars:

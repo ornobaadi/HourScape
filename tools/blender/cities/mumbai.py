@@ -7,6 +7,8 @@ side arches, with an extra storey from which four turrets rise.
 Scale: 1 unit = 1.45 m."""
 import math
 
+from cities._common import wash
+
 CITY = {
     "id": "mumbai",
     "title": "Gateway of India",
@@ -37,6 +39,7 @@ def build(kit):
     kit.road(8.6, 5.0, 52)
 
     gateway(kit, 0, -3.5, basalt, shade, jali)
+    wash(kit, (0.0, -3.5, 0.0), 21.0, 16.0, energy=0.8)
     taj_hotel(kit, -3.0, 16.5)
 
     # Colaba blocks on the right

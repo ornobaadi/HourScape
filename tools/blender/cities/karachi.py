@@ -8,7 +8,7 @@ dome; set on a raised platform reached by terraces. Scale: 1 unit = 2.3 m.
 Rights note: the architect (Yahya Merchant, d. 1990); see PROVENANCE.md."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "karachi",
@@ -40,6 +40,7 @@ def build(kit):
     for k in range(5):
         kit.cyl("jet", (0, -15.5 + k * 2.5, 0.6), 0.08, 1.0, kit.mat("jet", "#F4F8FF", 0.2, "#DDEBFF", 2.0, night=True), 6)
     mazar(kit, 0.0, 6.0, marble, shade, copper)
+    wash(kit, (0.0, 6.0, 2.4), 20.0, 11.0)
     for x in (-20, -15, 15, 20):
         for y in (-12, -4, 4, 12, 20):
             kit.palm(x, y, 0.85) if (x + y) % 2 else kit.tree(x, y, 0.9)

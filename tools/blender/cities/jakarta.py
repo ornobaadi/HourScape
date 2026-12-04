@@ -8,7 +8,7 @@ leaf. Scale: 1 unit = 3.0 m (column ~44 units).
 Rights note: architect Frederich Silaban (d. 1984); see PROVENANCE.md."""
 import math
 
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "jakarta",
@@ -36,6 +36,7 @@ def build(kit):
     for a in (0, math.pi / 2):
         kit.box("path", (2, 3, 0.08), (46, 3.0, 0.04), M.plaza, base=True, rot=(0, 0, a))
     monas(kit, 2.0, 3.0, marble, gold)
+    wash(kit, (2.0, 3.0, 0.0), 44.0, 9.0, energy=0.9)
     for _ in range(28):
         x, y = rnd.uniform(-24, 24), rnd.uniform(-16, 24)
         if abs(x - 2) < 10 and abs(y - 3) < 10:
