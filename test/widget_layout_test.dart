@@ -1,0 +1,66 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hourscape/engine/scene_renderer.dart';
+
+/// The home-screen widget picture is centre-cropped by the launcher to the
+/// widget's shape. Every landmark's outline must stay inside what each crop
+/// keeps and clear of the text column.
+void main() {
+  final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
+  final landmarks = (scenes['landmarks'] as List).cast<Map<String, dynamic>>();
+  const img = ui.Size(1440, 1800);
+
+  ui.Rect outline(ui.Size s, SceneLayout layout, List<double> b) {
+    final r = SceneRenderer.landmarkRect(s, img, 0.72, layout, bounds: b);
+    return ui.Rect.fromLTRB(
+      r.left + b[0] * r.width,
+      r.top + b[1] * r.height,
+      r.left + b[2] * r.width,
+      r.top + b[3] * r.height,
+    );
+  }
+
+  ui.Rect crop(ui.Size s, double aspect) {
+    final w = s.width / s.height > aspect ? s.height * aspect : s.width;
+    final h = w / aspect;
+    return ui.Rect.fromCenter(center: s.center(ui.Offset.zero), width: w, height: h);
+  }
+
+  bool inside(ui.Rect outer, ui.Rect inner) =>
+      inner.left >= outer.left - 0.5 &&
+      inner.top >= outer.top - 0.5 &&
+      inner.right <= outer.right + 0.5 &&
+      inner.bottom <= outer.bottom + 0.5;
+
+  test('every landmark has bounds', () {
+    expect(landmarks.where((l) => l['bounds'] == null).map((l) => l['id']), isEmpty);
+  });
+
+  test('4x2: landmark fits every crop from 1.4:1 to 2.2:1, right of the text', () {
+    const s = ui.Size(840, 480);
+    for (final l in landmarks) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final o = outline(s, SceneLayout.widget, b);
+      for (final a in [1.4, 1.6, 1.75, 2.0, 2.2]) {
+        expect(inside(crop(s, a), o), isTrue, reason: '${l['id']} at $a:1 → $o');
+      }
+      expect(o.left, greaterThanOrEqualTo(crop(s, 1.4).left + crop(s, 1.4).width * 0.42 - 0.5), reason: '${l['id']}');
+      // Big enough to read as the landmark, not a speck.
+      expect(o.height, greaterThan(s.height * 0.35), reason: '${l['id']}');
+    }
+  });
+
+  test('2x2: landmark fits every crop from 0.85:1 to 1.2:1, below the text', () {
+    const s = ui.Size(420, 420);
+    for (final l in landmarks) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final o = outline(s, SceneLayout.square, b);
+      for (final a in [0.85, 1.0, 1.2]) {
+        expect(inside(crop(s, a), o), isTrue, reason: '${l['id']} at $a:1 → $o');
+      }
+    }
+  });
+}

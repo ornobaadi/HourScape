@@ -14,6 +14,11 @@ class SceneAsset {
   final Map<String, dynamic> match; // archetypes: matching rules
   final double heightFraction; // how much of the screen height the art covers
 
+  /// The landmark's opaque area within each layer, 0..1 as [left, top,
+  /// right, bottom] (from tools/blender/make_thumbs.py). Widgets fit this
+  /// rather than the padded render.
+  final List<double> bounds;
+
   const SceneAsset({
     required this.id,
     required this.title,
@@ -22,6 +27,7 @@ class SceneAsset {
     this.cityIds = const [],
     this.match = const {},
     this.heightFraction = 0.72,
+    this.bounds = const [0, 0, 1, 1],
   });
 
   bool get isRemote => basePath.startsWith('http');
@@ -43,7 +49,15 @@ class SceneAsset {
       cityIds: ((j['cities'] as List?) ?? const []).cast<String>(),
       match: ((j['match'] as Map?) ?? const {}).cast<String, dynamic>(),
       heightFraction: (j['heightFraction'] as num?)?.toDouble() ?? 0.72,
+      bounds: _bounds(j['bounds']),
     );
+  }
+
+  static List<double> _bounds(Object? raw) {
+    if (raw is! List || raw.length != 4) return const [0, 0, 1, 1];
+    final b = [for (final v in raw) (v as num).toDouble().clamp(0.0, 1.0)];
+    if (b[2] - b[0] < 0.05 || b[3] - b[1] < 0.05) return const [0, 0, 1, 1];
+    return b;
   }
 }
 

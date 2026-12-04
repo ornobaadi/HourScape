@@ -29,8 +29,6 @@ def register(cid, src):
     os.makedirs(dst, exist_ok=True)
     for k in KEYS:
         shutil.copyfile(os.path.join(src, f"{k}.webp"), os.path.join(dst, f"{k}.webp"))
-    import make_thumbs
-    make_thumbs.make(cid)
 
     path = os.path.join(ROOT, "assets", "catalog", "scenes.json")
     with open(path, encoding="utf-8") as f:
@@ -59,6 +57,8 @@ def register(cid, src):
         lines.insert(last + 1, line)
         with open(pub, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines))
+    import make_thumbs  # thumbnails + landmark bounds in scenes.json
+    make_thumbs.record_bounds({cid: make_thumbs.make(cid)})
     print(f"registered {cid}: {cfg['title']} -> {', '.join(cfg['places'])}")
 
 

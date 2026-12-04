@@ -26,12 +26,16 @@
             android:id="@+id/widget_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/outfit_light"
+            android:letterSpacing="-0.02"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:format12Hour="h:mm"
             android:format24Hour="HH:mm"
             android:includeFontPadding="false"
             android:textColor="#FFFFFF"
-            android:textSize="28sp" />
+            android:textSize="34sp" />
 
         <TextView
             android:id="@+id/widget_city"
@@ -39,13 +43,20 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/outfit_medium"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:maxLines="1"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/widget_subtitle"
+            android:fontFamily="@font/manrope_medium"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone" />

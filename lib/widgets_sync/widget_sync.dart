@@ -76,7 +76,7 @@ class WidgetSync {
         return file.path;
       }
 
-      final medium = await render('widget_scene.png', 840, 420, SceneLayout.widget);
+      final medium = await render('widget_scene.png', 840, 480, SceneLayout.widget);
       final small = await render('widget_scene_small.png', 420, 420, SceneLayout.square);
 
       final weather = wx == null ? '' : '${formatTemp(wx.temperatureC, settings.tempUnit)} ${wx.condition.label}';

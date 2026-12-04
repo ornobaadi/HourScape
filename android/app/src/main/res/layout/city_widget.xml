@@ -18,34 +18,45 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top|start"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <TextClock
             android:id="@+id/widget_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/outfit_light"
+            android:letterSpacing="-0.02"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:format12Hour="h:mm"
             android:format24Hour="HH:mm"
             android:includeFontPadding="false"
             android:textColor="#FFFFFF"
-            android:textSize="36sp" />
+            android:textSize="44sp" />
 
         <TextView
             android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/outfit_medium"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:textColor="#FFFFFF"
-            android:textSize="15sp" />
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/widget_subtitle"
+            android:fontFamily="@font/manrope_medium"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:alpha="0.85"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 </FrameLayout>

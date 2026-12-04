@@ -14,7 +14,10 @@ import 'scene_look.dart';
 class SceneImages {
   final Map<LightKey, ui.Image> layers;
   final double heightFraction;
-  const SceneImages(this.layers, {this.heightFraction = 0.72});
+
+  /// The landmark's opaque area in each layer, 0..1 [left, top, right, bottom].
+  final List<double> bounds;
+  const SceneImages(this.layers, {this.heightFraction = 0.72, this.bounds = const [0, 0, 1, 1]});
 }
 
 /// Where the landmark goes. [portrait]: the app (fitted to width, bottom
@@ -138,7 +141,7 @@ class SceneRenderer {
     final c = layout == SceneLayout.square
         ? ui.Offset(s.width * 0.8, s.height * 0.2)
         : layout == SceneLayout.widget
-        ? ui.Offset(s.width * 0.42, s.height * 0.22)
+        ? ui.Offset(s.width * 0.56, s.height * 0.24) // between the text and the art
         : ui.Offset(s.width * 0.82, s.height * 0.28); // clear of the time line
     final disc = ui.Rect.fromCircle(center: c, radius: r);
     // glow
@@ -180,16 +183,21 @@ class SceneRenderer {
     double heightFraction,
     SceneLayout layout, {
     double reserveBottom = 0,
+    List<double> bounds = const [0, 0, 1, 1],
   }) {
-    if (layout == SceneLayout.square) {
-      final scale = s.height * 1.05 / img.height;
+    if (layout != SceneLayout.portrait) {
+      // Widgets: fit the landmark's own outline into a box that survives the
+      // launcher's centre-crop. The image is drawn at widgetAspect; launchers
+      // show it anywhere from about 1.4:1 to 2.2:1 (4×2) or 0.85:1 to 1.2:1
+      // (2×2), so stay inside what every crop keeps.
+      final box = widgetArtBox(s, layout);
+      final bw = (bounds[2] - bounds[0]) * img.width, bh = (bounds[3] - bounds[1]) * img.height;
+      final scale = math.min(box.width / bw, box.height / bh);
       final w = img.width * scale, h = img.height * scale;
-      return ui.Rect.fromLTWH((s.width - w) / 2 + s.width * 0.04, s.height - h * 0.92, w, h);
-    }
-    if (layout == SceneLayout.widget) {
-      final scale = s.height * 1.1 / img.height;
-      final w = img.width * scale, h = img.height * scale;
-      return ui.Rect.fromLTWH(s.width - w * 0.95, s.height - h * 0.97, w, h);
+      // Right-aligned (4×2, text on the left) or centred (2×2), bottom-aligned.
+      final artLeft = layout == SceneLayout.widget ? box.right - bw * scale : box.center.dx - bw * scale / 2;
+      final artTop = box.bottom - bh * scale;
+      return ui.Rect.fromLTWH(artLeft - bounds[0] * w, artTop - bounds[1] * h, w, h);
     }
     // Slightly wider than the screen: the renders have transparent margins.
     var scale = s.width * 1.1 / img.width;
@@ -198,6 +206,22 @@ class SceneRenderer {
     // The bottom ~10% of each render is empty, so let it dip into the reserve.
     final bottom = s.height - reserveBottom + (reserveBottom > 0 ? h * 0.1 : 0);
     return ui.Rect.fromLTWH((s.width - w) / 2, bottom - h, w, h);
+  }
+
+  /// Where the landmark's outline may go in a widget image of size [s]:
+  /// inside the area every launcher crop keeps, clear of the text.
+  static ui.Rect widgetArtBox(ui.Size s, SceneLayout layout) {
+    if (layout == SceneLayout.square) {
+      // Visible width at 0.85:1, visible height at 1.2:1.
+      final visW = math.min(s.width, s.height * 0.85), visH = math.min(s.height, s.width / 1.2);
+      final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
+      return ui.Rect.fromLTRB(x0 + visW * 0.08, y0 + visH * 0.40, x0 + visW * 0.92, y0 + visH * 0.97);
+    }
+    final visW = math.min(s.width, s.height * 1.4), visH = math.min(s.height, s.width / 2.2);
+    final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
+    // Left 42% is for the clock and place name.
+    final left = x0 + visW * 0.42;
+    return ui.Rect.fromLTRB(left, y0 + visH * 0.10, x0 + visW * 0.96, y0 + visH * 0.97);
   }
 
   static void _landmark(
@@ -218,6 +242,7 @@ class SceneRenderer {
       imgs.heightFraction,
       layout,
       reserveBottom: reserveBottom,
+      bounds: imgs.bounds,
     );
     final tint = _white.lerp(Rgb.hex('#A3ABB6'), f.fx.overcast * 0.45);
     for (var i = 0; i < entries.length; i++) {
@@ -352,7 +377,7 @@ Future<Uint8List> renderScenePng(
   SceneImages? images,
   String seedKey = '',
   int width = 840,
-  int height = 420,
+  int height = 480,
   SceneLayout layout = SceneLayout.widget,
 }) async {
   final rec = ui.PictureRecorder();

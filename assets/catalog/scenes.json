@@ -15,7 +15,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3339,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "amsterdam",
@@ -30,7 +36,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3372,
+        0.9389,
+        0.865
+      ]
     },
     {
       "id": "athens",
@@ -45,7 +57,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4428,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "auckland",
@@ -60,7 +78,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0403,
+        0.1339,
+        0.9181,
+        0.9022
+      ]
     },
     {
       "id": "bangkok",
@@ -75,7 +99,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2072,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "barcelona",
@@ -90,7 +120,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.2106,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "beijing",
@@ -105,7 +141,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4333,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "bengaluru",
@@ -121,7 +163,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3944,
+        0.9389,
+        0.8567
+      ]
     },
     {
       "id": "berlin",
@@ -136,7 +184,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0215,
+        0.0928,
+        0.9354,
+        0.8761
+      ]
     },
     {
       "id": "budapest",
@@ -151,7 +205,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3744,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "buenos_aires",
@@ -166,7 +226,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.3283,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "cairo",
@@ -182,7 +248,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4422,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "cape_town",
@@ -197,7 +269,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2789,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "chattogram",
@@ -212,7 +290,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4122,
+        0.9389,
+        0.865
+      ]
     },
     {
       "id": "chicago",
@@ -227,7 +311,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1667,
+        0.9097,
+        0.9028
+      ]
     },
     {
       "id": "colombo",
@@ -242,7 +332,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.2278,
+        0.9097,
+        0.9189
+      ]
     },
     {
       "id": "dhaka",
@@ -257,7 +353,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2922,
+        0.9389,
+        0.8739
+      ]
     },
     {
       "id": "doha",
@@ -272,7 +374,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2656,
+        0.9389,
+        0.8739
+      ]
     },
     {
       "id": "dubai",
@@ -287,7 +395,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1428,
+        0.9097,
+        0.9028
+      ]
     },
     {
       "id": "edinburgh",
@@ -302,7 +416,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4017,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "florence",
@@ -317,7 +437,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3317,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "hong_kong",
@@ -332,7 +458,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.2583,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "honolulu",
@@ -347,7 +479,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3556,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "istanbul",
@@ -362,7 +500,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3628,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "jakarta",
@@ -377,7 +521,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.2639,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "johannesburg",
@@ -392,7 +542,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1756,
+        0.9097,
+        0.9106
+      ]
     },
     {
       "id": "karachi",
@@ -407,7 +563,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4228,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "kathmandu",
@@ -422,7 +584,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4422,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "kolkata",
@@ -437,7 +605,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4367,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "kuala_lumpur",
@@ -452,7 +626,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1344,
+        0.9097,
+        0.9028
+      ]
     },
     {
       "id": "kyoto",
@@ -467,7 +647,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.415,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "lagos",
@@ -482,7 +668,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0,
+        0.4061,
+        0.9479,
+        0.855
+      ]
     },
     {
       "id": "lahore",
@@ -497,7 +689,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3067,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "lisbon",
@@ -512,7 +710,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3961,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "london",
@@ -527,7 +731,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0215,
+        0.1672,
+        0.9354,
+        0.8933
+      ]
     },
     {
       "id": "los_angeles",
@@ -542,7 +752,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.41,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "madrid",
@@ -557,7 +773,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4239,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "manila",
@@ -572,7 +794,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0,
+        0.3494,
+        0.9479,
+        0.8639
+      ]
     },
     {
       "id": "marrakesh",
@@ -588,7 +816,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3267,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "melbourne",
@@ -603,7 +837,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4278,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "mexico_city",
@@ -618,7 +858,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2567,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "moscow",
@@ -633,7 +879,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3039,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "mumbai",
@@ -648,7 +900,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3472,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "nairobi",
@@ -663,7 +921,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.2522,
+        0.9264,
+        0.8939
+      ]
     },
     {
       "id": "new_delhi",
@@ -679,7 +943,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4289,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "new_york",
@@ -696,7 +966,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.1528,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "osaka",
@@ -711,7 +987,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3333,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "paris",
@@ -726,7 +1008,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.1833,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "pisa",
@@ -741,7 +1029,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3594,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "prague",
@@ -756,7 +1050,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.265,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "reykjavik",
@@ -771,7 +1071,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.3056,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "rio_de_janeiro",
@@ -786,7 +1092,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.3533,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "riyadh",
@@ -801,7 +1113,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.2072,
+        0.9097,
+        0.9106
+      ]
     },
     {
       "id": "rome",
@@ -816,7 +1134,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.4428,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "san_francisco",
@@ -831,7 +1155,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.2878,
+        0.934,
+        0.8917
+      ]
     },
     {
       "id": "sao_paulo",
@@ -846,7 +1176,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3006,
+        0.9389,
+        0.8739
+      ]
     },
     {
       "id": "seattle",
@@ -861,7 +1197,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.1922,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "seoul",
@@ -876,7 +1218,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.2161,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "shanghai",
@@ -891,7 +1239,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1556,
+        0.9097,
+        0.9028
+      ]
     },
     {
       "id": "singapore",
@@ -906,7 +1260,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.2783,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "st_petersburg",
@@ -922,7 +1282,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3817,
+        0.9389,
+        0.8911
+      ]
     },
     {
       "id": "stockholm",
@@ -937,7 +1303,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.2956,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "sydney",
@@ -952,7 +1324,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3339,
+        0.9389,
+        0.8828
+      ]
     },
     {
       "id": "sylhet",
@@ -967,7 +1345,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0,
+        0.3378,
+        0.9576,
+        0.8722
+      ]
     },
     {
       "id": "tokyo",
@@ -982,7 +1366,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0312,
+        0.1589,
+        0.9264,
+        0.9022
+      ]
     },
     {
       "id": "toronto",
@@ -997,7 +1387,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0493,
+        0.1444,
+        0.9097,
+        0.9028
+      ]
     },
     {
       "id": "vancouver",
@@ -1012,7 +1408,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0215,
+        0.3506,
+        0.9354,
+        0.8594
+      ]
     },
     {
       "id": "venice",
@@ -1027,7 +1429,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.3228,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "vienna",
@@ -1042,7 +1450,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.016,
+        0.3517,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "washington",
@@ -1058,7 +1472,13 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.72
+      "heightFraction": 0.72,
+      "bounds": [
+        0.0063,
+        0.3683,
+        0.9389,
+        0.8828
+      ]
     }
   ],
   "archetypes": [],
