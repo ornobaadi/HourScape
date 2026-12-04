@@ -9,7 +9,7 @@ import 'package:hourscape/data/weather/weather_repository.dart';
 import 'package:hourscape/providers.dart';
 import 'package:hourscape/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest_10y.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 
 /// 14:30 UTC on Thursday 3 December 2026 = 20:30 in Dhaka, 14:30 in London.
 final fixedNow = DateTime.utc(2026, 12, 3, 14, 30, 42);

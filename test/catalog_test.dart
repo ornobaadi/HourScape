@@ -1,0 +1,45 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import 'helpers.dart';
+
+/// Every place in the bundled catalogue must work offline: its time zone has
+/// to exist in the bundled tz database, and every scene must point at a place
+/// that exists. A missing zone (Europe/Amsterdam is an alias since tzdata
+/// 2022b) made rows throw and draw as grey boxes in release builds.
+void main() {
+  final cities = (jsonDecode(File('assets/catalog/cities.json').readAsStringSync()) as List)
+      .cast<Map<String, dynamic>>();
+
+  test('every catalogue time zone resolves', () {
+    initTimeZones();
+    final missing = <String>[];
+    for (final c in cities) {
+      try {
+        tz.getLocation(c['tz'] as String);
+      } catch (_) {
+        missing.add('${c['id']} (${c['tz']})');
+      }
+    }
+    expect(missing, isEmpty);
+  });
+
+  test('catalogue ids are unique', () {
+    final ids = cities.map((c) => c['id']).toList();
+    expect(ids.toSet().length, ids.length);
+  });
+
+  test('every scene city id exists in the catalogue', () {
+    final ids = cities.map((c) => c['id'] as String).toSet();
+    final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
+    final unknown = [
+      for (final l in (scenes['landmarks'] as List).cast<Map<String, dynamic>>())
+        for (final id in (l['cities'] as List).cast<String>())
+          if (!ids.contains(id)) '${l['id']} → $id',
+    ];
+    expect(unknown, isEmpty);
+  });
+}
