@@ -68,7 +68,7 @@ void main() {
     AppSettings settings = const AppSettings(clockFormat: ClockFormat.h24, onboarded: true, scrubHintSeen: false),
   }) async {
     initTimeZones();
-    await loadFonts();
+    await tester.runAsync(loadFonts);
     await decodeScenes(tester, saved);
     SharedPreferences.setMockInitialValues({'saved_city_ids': saved});
     tester.view.physicalSize = phone;
