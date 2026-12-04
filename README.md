@@ -27,7 +27,7 @@ flutter run
 
 `scripts/bootstrap.sh` is only for regenerating the platform folders from scratch. The home-screen widgets' Android files live in `platform/android/`; after editing them run `python scripts/install_widget.py`, which copies them into `android/app/src/main/` and patches the manifest.
 
-**No local build needed:** every push to GitHub runs CI (`.github/workflows/ci.yml`), which also builds a debug APK. Download it from the run's *Artifacts* and install it on your phone.
+**No local build needed:** every push to GitHub runs CI (`.github/workflows/ci.yml`), which also builds a release APK (`hourscape-release-apk`, arm64). Download it from the run's *Artifacts* and install it on your phone. It is signed with a throwaway key per build, so uninstall the previous build first.
 
 Launch background colours (`android/app/src/main/res/values*/styles.xml`, `drawable*/launch_background.xml`, `values/colors.xml`) and the `gradle.properties` memory limits are also hand-edited.
 

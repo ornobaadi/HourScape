@@ -45,7 +45,7 @@ Estimates assume one developer working part-time-plus (~25 h/week). ✅ = alread
 - [x] ✅ Scene Lab: long-press a place name (all builds); also in Settings → Developer in debug builds
 - [x] ✅ Performance: four-layer scene (static sky and landmark, animated clouds and weather), LRU layer cache, clipped drawing
 - [x] ✅ Golden tests for the renderer (portrait × 4 times × 4 weathers; 4×2 and 2×2 widget layouts)
-- [x] ✅ CI (GitHub Actions): analyze, test, and a downloadable debug APK built in the cloud
+- [x] ✅ CI (GitHub Actions): analyze, test, and a downloadable release APK built in the cloud
 - [ ] App icon, Play listing assets (use Scene Lab screenshots)
 - [ ] Play Console: internal → closed testing (new personal developer accounts must run a closed test with a minimum number of testers before production — check the current rule)
 

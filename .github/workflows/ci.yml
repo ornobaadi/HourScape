@@ -1,4 +1,4 @@
-# Checks every push and pull request, and builds an installable debug APK in
+# Checks every push and pull request, and builds an installable release APK in
 # the cloud (so it never has to be built on a low-spec machine). Download it
 # from the run's "Artifacts" section.
 name: CI
@@ -45,9 +45,12 @@ jobs:
           flutter-version: 3.47.5
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --debug --target-platform android-arm64
+      # Release (AOT-compiled, fast). Signed with the runner's throwaway debug
+      # key until a real upload key exists, so each build has a different
+      # signature: uninstall the previous one before installing.
+      - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
-          name: hourscape-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: hourscape-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
