@@ -17,7 +17,9 @@ val hasUploadKey = keyProps.getProperty("storeFile") != null
 
 android {
     namespace = "com.ornobaadi.hourscape"
-    compileSdk = flutter.compileSdkVersion
+    // 37: flutter_local_notifications and androidx.core 1.19 (P3-06) compile
+    // against it. targetSdk (runtime behaviour) stays Flutter's default.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
