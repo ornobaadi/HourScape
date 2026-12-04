@@ -62,3 +62,28 @@ flutter:
     - assets/scenes/honolulu/
     - assets/scenes/kathmandu/
     - assets/scenes/stockholm/
+    - assets/scenes/auckland/
+    - assets/scenes/budapest/
+    - assets/scenes/buenos_aires/
+    - assets/scenes/chicago/
+    - assets/scenes/edinburgh/
+    - assets/scenes/florence/
+    - assets/scenes/jakarta/
+    - assets/scenes/lahore/
+    - assets/scenes/lisbon/
+    - assets/scenes/marrakesh/
+    - assets/scenes/osaka/
+    - assets/scenes/pisa/
+    - assets/scenes/prague/
+    - assets/scenes/rio_de_janeiro/
+    - assets/scenes/seattle/
+    - assets/scenes/st_petersburg/
+    - assets/scenes/venice/
+    - assets/scenes/vienna/
+    - assets/scenes/washington/
+    - assets/scenes/agra/
+    - assets/scenes/athens/
+    - assets/scenes/barcelona/
+    - assets/scenes/cape_town/
+    - assets/scenes/karachi/
+    - assets/scenes/kyoto/

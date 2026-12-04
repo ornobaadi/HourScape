@@ -86,7 +86,7 @@ gh run download <run-id> -D out/                         # layers + _sheet.png t
 python tools/blender/register_scene.py --all --src-root out/
 ```
 
-The bundled scenes cover 33 cities (about 150 KB each). See `tools/blender/README.md` for the details and `tools/blender/PROVENANCE.md` for rights notes. Check that file before release: several modern landmarks have trademarked images.
+The bundled scenes cover 58 cities, rendered at 1440×1800 and decoded at screen width (about 430 KB per city, ~25 MB in total). See `tools/blender/README.md` for the details and `tools/blender/PROVENANCE.md` for rights notes. Check that file before release: several modern landmarks have trademarked images.
 
 ## Credits and licences
 

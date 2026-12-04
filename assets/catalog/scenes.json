@@ -3,6 +3,21 @@
   "root": "assets/scenes",
   "landmarks": [
     {
+      "id": "agra",
+      "title": "Taj Mahal",
+      "path": "agra",
+      "cities": [
+        "agra-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "amsterdam",
       "title": "Canal houses",
       "path": "amsterdam",
@@ -18,11 +33,56 @@
       "heightFraction": 0.72
     },
     {
+      "id": "athens",
+      "title": "Parthenon",
+      "path": "athens",
+      "cities": [
+        "athens-gr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "auckland",
+      "title": "Sky Tower",
+      "path": "auckland",
+      "cities": [
+        "auckland-nz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "bangkok",
       "title": "Wat Arun",
       "path": "bangkok",
       "cities": [
         "bangkok-th"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "barcelona",
+      "title": "Sagrada Família",
+      "path": "barcelona",
+      "cities": [
+        "barcelona-es"
       ],
       "files": {
         "night": "night.webp",
@@ -63,12 +123,72 @@
       "heightFraction": 0.72
     },
     {
+      "id": "budapest",
+      "title": "Hungarian Parliament",
+      "path": "budapest",
+      "cities": [
+        "budapest-hu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "buenos_aires",
+      "title": "Obelisco",
+      "path": "buenos_aires",
+      "cities": [
+        "buenos-aires-ar"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "cairo",
       "title": "Pyramids of Giza",
       "path": "cairo",
       "cities": [
         "cairo-eg",
         "giza-eg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "cape_town",
+      "title": "Table Mountain",
+      "path": "cape_town",
+      "cities": [
+        "cape-town-za"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "chicago",
+      "title": "Willis Tower",
+      "path": "chicago",
+      "cities": [
+        "chicago-us"
       ],
       "files": {
         "night": "night.webp",
@@ -91,7 +211,7 @@
         "day": "day.webp",
         "dusk": "dusk.webp"
       },
-      "heightFraction": 0.7
+      "heightFraction": 0.72
     },
     {
       "id": "dubai",
@@ -99,6 +219,36 @@
       "path": "dubai",
       "cities": [
         "dubai-ae"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "edinburgh",
+      "title": "Edinburgh Castle",
+      "path": "edinburgh",
+      "cities": [
+        "edinburgh-gb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "florence",
+      "title": "Florence Cathedral",
+      "path": "florence",
+      "cities": [
+        "florence-it"
       ],
       "files": {
         "night": "night.webp",
@@ -154,6 +304,36 @@
       "heightFraction": 0.72
     },
     {
+      "id": "jakarta",
+      "title": "Monas",
+      "path": "jakarta",
+      "cities": [
+        "jakarta-id"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "karachi",
+      "title": "Mazar-e-Quaid",
+      "path": "karachi",
+      "cities": [
+        "karachi-pk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "kathmandu",
       "title": "Boudhanath Stupa",
       "path": "kathmandu",
@@ -199,6 +379,51 @@
       "heightFraction": 0.72
     },
     {
+      "id": "kyoto",
+      "title": "Kinkaku-ji",
+      "path": "kyoto",
+      "cities": [
+        "kyoto-jp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "lahore",
+      "title": "Badshahi Mosque",
+      "path": "lahore",
+      "cities": [
+        "lahore-pk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "lisbon",
+      "title": "Belém Tower",
+      "path": "lisbon",
+      "cities": [
+        "lisbon-pt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "london",
       "title": "Elizabeth Tower",
       "path": "london",
@@ -234,6 +459,22 @@
       "path": "madrid",
       "cities": [
         "madrid-es"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "marrakesh",
+      "title": "Koutoubia Mosque",
+      "path": "marrakesh",
+      "cities": [
+        "marrakesh-ma",
+        "marrakech-ma"
       ],
       "files": {
         "night": "night.webp",
@@ -337,6 +578,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "osaka",
+      "title": "Osaka Castle",
+      "path": "osaka",
+      "cities": [
+        "osaka-jp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "paris",
       "title": "Eiffel Tower",
       "path": "paris",
@@ -352,11 +608,56 @@
       "heightFraction": 0.72
     },
     {
+      "id": "pisa",
+      "title": "Leaning Tower of Pisa",
+      "path": "pisa",
+      "cities": [
+        "pisa-it"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "prague",
+      "title": "Týn Church and Old Town Square",
+      "path": "prague",
+      "cities": [
+        "prague-cz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "reykjavik",
       "title": "Hallgrímskirkja",
       "path": "reykjavik",
       "cities": [
         "reykjavik-is"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "rio_de_janeiro",
+      "title": "Christ the Redeemer",
+      "path": "rio_de_janeiro",
+      "cities": [
+        "rio-de-janeiro-br"
       ],
       "files": {
         "night": "night.webp",
@@ -387,6 +688,21 @@
       "path": "san_francisco",
       "cities": [
         "san-francisco-us"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "seattle",
+      "title": "Space Needle",
+      "path": "seattle",
+      "cities": [
+        "seattle-us"
       ],
       "files": {
         "night": "night.webp",
@@ -432,6 +748,22 @@
       "path": "singapore",
       "cities": [
         "singapore-sg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "st_petersburg",
+      "title": "Church of the Savior on Spilled Blood",
+      "path": "st_petersburg",
+      "cities": [
+        "st-petersburg-ru",
+        "saint-petersburg-ru"
       ],
       "files": {
         "night": "night.webp",
@@ -492,6 +824,52 @@
       "path": "toronto",
       "cities": [
         "toronto-ca"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "venice",
+      "title": "St Mark's Campanile",
+      "path": "venice",
+      "cities": [
+        "venice-it"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "vienna",
+      "title": "St. Stephen's Cathedral",
+      "path": "vienna",
+      "cities": [
+        "vienna-at"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "washington",
+      "title": "United States Capitol",
+      "path": "washington",
+      "cities": [
+        "washington-us",
+        "washington-district-of-columbia-us"
       ],
       "files": {
         "night": "night.webp",
