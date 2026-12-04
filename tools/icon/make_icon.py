@@ -70,31 +70,35 @@ def background_fixed():
 WALL, WALL_SHADE, GLASS, GLASS_DARK = "#F5F3EE", "#D3DAE3", "#7FA6CF", "#5E86B3"
 # Kept inside the always-visible circle (centre 54, radius 33) so round and
 # squircle launchers both show the sun whole.
-LT = (29.0, 41.5)          # left tower x range
-RT = (55.5, 68.0)          # right tower x range
-TOP_L, TOP_R = 37.0, 33.0  # roof lines (the right tower is a little taller)
-BRIDGE = (55.0, 62.0)      # skybridge y range
+# A small, whole building standing on its base, with open sky around it.
+LT = (36.0, 45.0)          # left tower x range
+RT = (57.0, 66.0)          # right tower x range
+TOP_L, TOP_R = 42.0, 38.5  # roof lines (the right tower is a little taller)
+FOOT = 75.0                # where the towers stand
+BRIDGE = (55.0, 60.0)      # skybridge y range
 
 
 def tower(d, x0, x1, top):
     """A slab tower: lit face, a shaded right return, ribbon windows."""
-    shade_w = 2.8
-    d.rectangle([x0 * SS, top * SS, x1 * SS, N], fill=hexc(WALL))
-    d.rectangle([(x1 - shade_w) * SS, top * SS, x1 * SS, N], fill=hexc(WALL_SHADE))
-    d.rectangle([(x0 - .6) * SS, (top - 1.6) * SS, (x1 + .6) * SS, top * SS], fill=hexc(WALL))  # parapet
-    d.rectangle([(x1 - shade_w + .2) * SS, (top - 1.6) * SS, (x1 + .6) * SS, top * SS], fill=hexc(WALL_SHADE))
-    y = top + 2.8
-    while y < 108:
-        d.rectangle([(x0 + 1.8) * SS, y * SS, (x1 - shade_w - 1.3) * SS, (y + 1.6) * SS], fill=hexc(GLASS))
-        d.rectangle([(x1 - shade_w + .5) * SS, y * SS, (x1 - .5) * SS, (y + 1.6) * SS], fill=hexc(GLASS_DARK))
-        y += 3.6
+    shade_w = 2.0
+    d.rectangle([x0 * SS, top * SS, x1 * SS, FOOT * SS], fill=hexc(WALL))
+    d.rectangle([(x1 - shade_w) * SS, top * SS, x1 * SS, FOOT * SS], fill=hexc(WALL_SHADE))
+    d.rectangle([(x0 - .5) * SS, (top - 1.2) * SS, (x1 + .5) * SS, top * SS], fill=hexc(WALL))  # parapet
+    d.rectangle([(x1 - shade_w + .2) * SS, (top - 1.2) * SS, (x1 + .5) * SS, top * SS], fill=hexc(WALL_SHADE))
+    y = top + 2.2
+    while y < FOOT - 3.0:
+        d.rectangle([(x0 + 1.3) * SS, y * SS, (x1 - shade_w - 1.0) * SS, (y + 1.2) * SS], fill=hexc(GLASS))
+        d.rectangle([(x1 - shade_w + .4) * SS, y * SS, (x1 - .4) * SS, (y + 1.2) * SS], fill=hexc(GLASS_DARK))
+        y += 2.8
+    d.rectangle([(x0 + 2.6) * SS, (FOOT - 2.6) * SS, (x1 - shade_w - 2.4) * SS, FOOT * SS], fill=hexc(GLASS_DARK))
 
 
 def foreground():
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # the sun, peeking out at the right tower's top-right corner
-    sx, sy, r = RT[1] - .5, TOP_R + .5, 6.6
+    # the sun in the open sky to the top right of the building
+    sx, sy, r = 71.0, 33.5, 6.0
     # soft glow: blur only the mask, so the edge fades to sky, not to grey
     mask = Image.new("L", (N, N), 0)
     ImageDraw.Draw(mask).ellipse([(sx - r * 1.9) * SS, (sy - r * 1.9) * SS, (sx + r * 1.9) * SS, (sy + r * 1.9) * SS],
@@ -105,19 +109,22 @@ def foreground():
     d.ellipse([(sx - r) * SS, (sy - r) * SS, (sx + r) * SS, (sy + r) * SS], fill=hexc("#FFD36E"))
     d.ellipse([(sx - r * .72) * SS, (sy - r * .72) * SS, (sx + r * .72) * SS, (sy + r * .72) * SS],
               fill=hexc("#FFE6A3"))
+    # the plaza the towers stand on
+    d.rounded_rectangle([31.0 * SS, FOOT * SS, 71.0 * SS, (FOOT + 2.4) * SS], radius=int(1.2 * SS),
+                        fill=hexc(WALL_SHADE))
     tower(d, *LT, TOP_L)
     tower(d, *RT, TOP_R)
     # the skybridge between them: the H's crossbar
     b0, b1 = BRIDGE
     d.rectangle([LT[1] * SS, b0 * SS, RT[0] * SS, b1 * SS], fill=hexc(WALL))
-    d.rectangle([LT[1] * SS, (b1 - 1.4) * SS, RT[0] * SS, b1 * SS], fill=hexc(WALL_SHADE))
-    d.rectangle([(LT[1] + 1.2) * SS, (b0 + 2.0) * SS, (RT[0] - 1.2) * SS, (b1 - 2.6) * SS], fill=hexc(GLASS))
+    d.rectangle([LT[1] * SS, (b1 - 1.0) * SS, RT[0] * SS, b1 * SS], fill=hexc(WALL_SHADE))
+    d.rectangle([(LT[1] + .9) * SS, (b0 + 1.2) * SS, (RT[0] - .9) * SS, (b1 - 1.9) * SS], fill=hexc(GLASS))
     for k in range(1, 4):
         x = LT[1] + (RT[0] - LT[1]) * k / 4
-        d.rectangle([(x - .3) * SS, (b0 + 2.0) * SS, (x + .3) * SS, (b1 - 2.6) * SS], fill=hexc(WALL))
+        d.rectangle([(x - .25) * SS, (b0 + 1.2) * SS, (x + .25) * SS, (b1 - 1.9) * SS], fill=hexc(WALL))
     # a few warm windows: someone is home
-    for x, y in [(31.6, 44.2), (58.2, 68.6), (34.6, 72.2)]:
-        d.rectangle([x * SS, y * SS, (x + 3.4) * SS, (y + 1.6) * SS], fill=hexc("#FFC878"))
+    for x, y in [(37.3, 49.0), (58.3, 66.0)]:
+        d.rectangle([x * SS, y * SS, (x + 2.6) * SS, (y + 1.2) * SS], fill=hexc("#FFC878"))
     return img
 
 
