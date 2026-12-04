@@ -32,15 +32,16 @@ void main() {
     expect(ids.toSet().length, ids.length);
   });
 
-  test('every scene city id exists in the catalogue', () {
+  test('every scene resolves for at least one catalogue place', () {
+    // Scenes also list ids of the full GeoNames catalogue (P1-04), e.g.
+    // giza-eg, so only require one match in today's catalogue.
     final ids = cities.map((c) => c['id'] as String).toSet();
     final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
-    final unknown = [
+    final orphans = [
       for (final l in (scenes['landmarks'] as List).cast<Map<String, dynamic>>())
-        for (final id in (l['cities'] as List).cast<String>())
-          if (!ids.contains(id)) '${l['id']} → $id',
+        if (!(l['cities'] as List).cast<String>().any(ids.contains)) l['id'],
     ];
-    expect(unknown, isEmpty);
+    expect(orphans, isEmpty);
   });
 
   test('every landmark has day and night thumbnails', () {
