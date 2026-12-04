@@ -34,17 +34,26 @@ def build(kit):
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
     # lower slopes, then the long flat-topped massif with vertical cliffs
     kit.prism("slopes", [(-26, 4), (26, 4), (26, 26), (-26, 26)], 5.0, fynbos, top_scale=0.92)
-    kit.prism("table", [(-20, 12), (22, 11), (24, 22), (-22, 23)], 16.0, cliff, z=5.0, top_scale=0.97)
-    for k in range(22):  # buttresses and gullies on the cliff face
-        bx = -20 + k * 2.0
-        kit.box("buttress", (bx, 11.6 + rnd.uniform(-0.3, 0.3), 5.0), (rnd.uniform(0.8, 1.6), 1.2, rnd.uniform(11, 15.5)),
-                rnd.choice([cliff, cliff2]), base=True)
-    # the tablecloth: a flat cloud pouring over the top edge
+    # the massif: an irregular cliff outline in two rock bands, scree at the foot
+    front = [(-21 + k * 2.1, 11.0 + rnd.uniform(-0.9, 0.9)) for k in range(21)]
+    back = [(23.5, 22.5), (-22.5, 23.0)]
+    outline = front + back
+    kit.prism("table_lower", outline, 9.0, cliff, z=5.0, top_scale=0.985)
+    kit.prism("table_upper", [(px, py + 0.35) for px, py in outline], 7.0, cliff2, z=14.0, top_scale=0.99)
+    kit.prism("table_top", [(px, py + 0.6) for px, py in outline], 0.6, fynbos, z=21.0, top_scale=0.99)
+    for k in range(10):  # a few deep gullies and pinnacles break the face
+        gx = -18 + k * 4.0 + rnd.uniform(-1, 1)
+        kit.box("gully", (gx, 10.4, 6.0), (0.7, 0.6, rnd.uniform(9, 14)), kit.mat("gully_shadow", "#6E655A", 0.95),
+                base=True)
+    for _ in range(18):
+        kit.ico("scree", (rnd.uniform(-21, 22), rnd.uniform(8.5, 10.5), 5.2), rnd.uniform(1.0, 1.8),
+                rnd.choice([cliff, cliff2]), squash=0.55)
+    # the tablecloth: a thin, flat cloud lying on the top and spilling over the edge
     cloud = kit.mat("tablecloth", "#F4F6F8", 0.9)
-    for k in range(9):
-        kit.ico("cloud", (-18 + k * 4.6, 17.0 + rnd.uniform(-1, 1), 21.4), rnd.uniform(2.6, 3.4), cloud, squash=0.35)
-    for k in range(5):
-        kit.ico("cloud_spill", (-14 + k * 7, 12.6, 19.5), 1.8, cloud, squash=0.5)
+    for k in range(11):
+        kit.ico("cloud", (-20 + k * 4.2, 17.5 + rnd.uniform(-1.5, 1.5), 21.9), rnd.uniform(3.2, 4.0), cloud, squash=0.22)
+    for k in range(7):
+        kit.ico("cloud_spill", (-17 + k * 5.6, 11.4, 20.6), rnd.uniform(1.6, 2.2), cloud, squash=0.45)
     # Lion's Head at the left
     kit.lathe("lions_head", [(7, 0), (5.5, 6), (3.5, 12), (2.2, 15.5), (1.0, 17.5), (0, 18)], fynbos, 14,
               (-19.5, 2.0, 0), sx=0.9, sy=0.8)

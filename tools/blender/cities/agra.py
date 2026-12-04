@@ -73,28 +73,29 @@ def taj(kit, x, y, marble, inlay):
 
     # the chamfered cube: an octagon with long faces and short corner faces
     H = 33 * S + 0.6
-    a, c = 55 * S / 2, 55 * S / 2 * 0.62
+    a, c = 55 * S / 2, 55 * S / 2 * 0.78   # small chamfers, wide main faces
+    shadow = kit.mat("niche_shadow", "#77726A", 0.85)
     oct_pts = [(-c, -a), (c, -a), (a, -c), (a, c), (c, a), (-c, a), (-a, c), (-a, -c)]
     kit.prism("body", oct_pts, H, marble, z=ph, parent=e)
     kit.prism("parapet", oct_pts, 0.5, inlay, z=ph + H, parent=e, top_scale=1.0)
     for f in range(4):
         face = kit.empty("face", (0, 0, ph), (0, 0, f * math.pi / 2), e)
         # the great iwan: a pointed arch in a rectangular frame (pishtaq)
-        kit.box("pishtaq", (0, -a - 0.12, 0), (2 * c * 0.82, 0.3, H + 1.6), marble, face, base=True)
-        kit.box("pishtaq_frame", (0, -a - 0.28, 0.4), (2 * c * 0.74, 0.08, H + 0.4), inlay, face, base=True)
-        kit.opening("iwan", (0, -a + 0.4, 0.2), 2 * c * 0.48, H - 1.6, 0.75, kit.M.dark, face)
-        kit.box("iwan_grille", (0, -a + 0.15, 0.2), (2 * c * 0.3, 0.1, (H - 1.6) * 0.38), inlay, face, base=True)
+        kit.box("pishtaq", (0, -a - 0.12, 0), (2 * c * 0.6, 0.3, H + 1.6), marble, face, base=True)
+        kit.box("pishtaq_frame", (0, -a - 0.28, 0.4), (2 * c * 0.54, 0.08, H + 0.4), inlay, face, base=True)
+        kit.opening("iwan", (0, -a - 0.05, 0.2), 2 * c * 0.36, H - 1.6, 0.3, shadow, face)
+        kit.box("iwan_grille", (0, -a - 0.32, 0.2), (2 * c * 0.22, 0.06, (H - 1.6) * 0.38), inlay, face, base=True)
         # two tiers of smaller pointed niches either side of the iwan
         for sx in (-1, 1):
             for tier in (0, 1):
-                kit.opening("niche", (sx * (c + (a - c) * 0.18 + 0.1), -a + 0.3, 0.6 + tier * H * 0.48),
-                            (a - c) * 0.9 + 0.6, H * 0.4, 0.4, kit.M.dark, face)
+                kit.opening("niche", (sx * c * 0.8, -a + 0.1, 0.6 + tier * H * 0.48),
+                            c * 0.3, H * 0.4, 0.25, shadow, face)
         # the chamfered corner face also carries two niches
         corner = kit.empty("corner", (0, 0, 0), (0, 0, math.pi / 4), face)
         r = (a + c) / 2 * math.sqrt(2) * 0.995
         for tier in (0, 1):
-            kit.opening("corner_niche", (0, -r + 0.3, 0.6 + tier * H * 0.48), (a - c) * 1.1, H * 0.4, 0.4,
-                        kit.M.dark, corner)
+            kit.opening("corner_niche", (0, -r + 0.1, 0.6 + tier * H * 0.48), (a - c) * 0.85, H * 0.4, 0.25,
+                        shadow, corner)
     # guldasta pinnacles at the eight corners
     for (px, py) in oct_pts:
         kit.cyl("guldasta", (px, py, ph + H + 1.4), 0.28, 2.8, marble, 8, e, r2=0.1)

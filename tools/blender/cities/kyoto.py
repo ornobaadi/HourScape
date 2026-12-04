@@ -60,7 +60,7 @@ def roof(kit, e, z, w, d, h, shingle, eave=1.4):
 
 
 def pavilion(kit, x, y, gold, wood, plaster, shingle):
-    e = kit.empty("Kinkakuji", (x, y, 0), (0, 0, math.radians(-12)))
+    e = kit.empty("Kinkakuji", (x, y, 0), (0, 0, math.radians(-12)), scale=1.45)
     kit.box("stone_base", (0, 0, 0), (11.5, 8.5, 0.8), kit.mat("base_stone", "#8E8A80"), e, base=True)
     # first floor (Hōsui-in): natural wood posts, white panels, open veranda
     kit.box("floor1", (0, 0, 0.8), (10.0, 7.5, 3.6), plaster, e, base=True)

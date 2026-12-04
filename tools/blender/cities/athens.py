@@ -98,7 +98,6 @@ def parthenon(kit, x, y, z, marble, weathered):
                     base=True)
     kit.box("cornice", (0, 0, ze + 1.05), (L + 0.2, W + 0.2, 0.25), marble, e, base=True)
     # roof is gone: the long sides are open; pediments stand at both ends
-    kit.box("roof_void", (0, 0, ze + 1.0), (L - 1.6, W - 1.6, 0.35), kit.M.dark, e, base=True)
     for fx in (-1, 1):
         kit.gable("pediment", (fx * (L / 2 - 0.4), 0, ze + 1.3), 0.8, W + 0.2, 1.9, marble, e, rot=(0, 0, math.pi / 2))
         kit.gable("pediment_back", (fx * (L / 2 - 0.4), 0, ze + 1.3), 0.6, W - 0.6, 1.6, weathered, e,

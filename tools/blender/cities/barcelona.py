@@ -38,7 +38,7 @@ def build(kit):
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
     kit.box("placa", (0, -2, 0), (44, 30, 0.06), M.plaza, base=True)
-    kit.water(0, -14.0, 14, 5)   # the pond of Plaça de Gaudí in front of the Nativity facade
+    kit.water(0, -14.0, 14, 5, z=0.07)   # the pond of Plaça de Gaudí in front of the Nativity facade
 
     sagrada(kit, 1.5, 3.0, stone, stone_dark, white, mosaic)
 

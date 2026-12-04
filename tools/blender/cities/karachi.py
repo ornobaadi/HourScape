@@ -36,7 +36,7 @@ def build(kit):
     kit.box("gardens", (0, 2, 0), (52, 40, 0.08), M.grass, base=True)
     # fountain avenue up to the platform
     kit.box("avenue", (0, -10.5, 0.08), (6, 13, 0.06), M.plaza, base=True)
-    kit.water(0, -10.5, 2.2, 12)
+    kit.water(0, -10.5, 2.2, 12, z=0.15)
     for k in range(5):
         kit.cyl("jet", (0, -15.5 + k * 2.5, 0.6), 0.08, 1.0, kit.mat("jet", "#F4F8FF", 0.2, "#DDEBFF", 2.0, night=True), 6)
     mazar(kit, 0.0, 6.0, marble, shade, copper)
@@ -59,10 +59,13 @@ def mazar(kit, x, y, marble, shade, copper):
     kit.box("cube", (0, 0, z), (W, W, H), marble, e, base=True)
     for f in range(4):
         face = kit.empty("face", (0, 0, z), (0, 0, f * math.pi / 2), e)
-        kit.opening("great_arch", (0, -W / 2 + 0.5, 0), W * 0.62, H * 0.92, 0.6, kit.M.dark, face)
-        # curved copper grille filling the arch
-        kit.opening("grille", (0, -W / 2 + 0.6, 0.0), W * 0.56, H * 0.86, 0.15, copper, face)
-        kit.box("arch_frame", (0, -W / 2 - 0.08, 0), (W * 0.7, 0.12, H * 0.98), shade, face, base=True)
+        # recessed frame, then the tall Moorish arch, then the copper grille in front of it
+        kit.box("arch_frame", (0, -W / 2 + 0.02, 0), (W * 0.7, 0.08, H * 0.98), shade, face, base=True)
+        kit.opening("great_arch", (0, -W / 2 + 0.2, 0), W * 0.62, H * 0.92, 0.3, kit.mat("mazar_shadow", "#5E6660", 0.8),
+                    face)
+        kit.opening("grille", (0, -W / 2 - 0.1, 0.0), W * 0.5, H * 0.8, 0.08, copper, face)
+        for k in range(-3, 4):  # vertical mullions of the grille
+            kit.box("mullion", (k * W * 0.07, -W / 2 - 0.2, 0), (0.08, 0.06, H * 0.78 - abs(k) * 0.5), shade, face, base=True)
     kit.box("cornice", (0, 0, z + H), (W + 0.4, W + 0.4, 0.4), shade, e, base=True)
     # the dome: shoulders sweeping up from the cube's corners
     zd = z + H + 0.4
