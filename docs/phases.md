@@ -78,7 +78,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P1-05 🤖 Widget render fallback (only if P0-2 fails).** If `renderScenePng` can't run in the background isolate on the user's phone, compose the widget image from the blended pre-rendered layer plus a flat sky colour (architecture.md §7).
   **Done when** the widget shows a scene on the user's phone after 1 h.
 
-- [ ] **P1-06 🤖 Accessibility gaps.** Make the day-bar scrubber reachable by TalkBack: move it out of the placard's `excludeSemantics` while keeping the placard's one-sentence label.
+- [x] **P1-06 🤖 Accessibility gaps.** (Done 4 Dec 2026: placard uses `explicitChildNodes`; test in `screens_test.dart`.) Make the day-bar scrubber reachable by TalkBack: move it out of the placard's `excludeSemantics` while keeping the placard's one-sentence label.
   **Done when** a widget test finds a slider semantics node with increase/decrease actions on the clock screen.
 
 - [ ] **P1-07 🤖☁️ Six archetype scenes** for places without a landmark once the catalogue grows: tropical megacity, temperate old town, desert city, coastal city, mountain town, Nordic town. Model with the kit, render, review, register under `archetypes` in `scenes.json` with `match` rules (climate, country, population). None may imitate a real city.

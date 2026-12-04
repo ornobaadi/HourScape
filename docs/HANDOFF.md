@@ -100,8 +100,6 @@ file's docstring what was checked (shape/colour vs dimensions).
   and the `14_widgets.png` sheet from `screens.yml`). Rows show landmark thumbnails
   (`thumb_day/night.webp`, from `tools/blender/make_thumbs.py`).
 
-- **TalkBack can't reach the day-bar scrubber**: it sits inside the placard's
-  `Semantics(excludeSemantics: true)`. The ruler is the accessible route for now. (P1-06)
 - **Each APK has a new signature** until a real upload key exists. (P1-02)
 - **Widget background render is unproven on real phones** (WorkManager isolate,
   OEM battery savers). Needs the user's device report. (P0-2)

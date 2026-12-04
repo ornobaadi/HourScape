@@ -313,7 +313,9 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                               key: const ValueKey('placard'),
                                               button: true,
                                               label: 'Sun, moon and hourly weather for ${city.name}',
-                                              excludeSemantics: true,
+                                              // Not excludeSemantics: the day bar inside is a
+                                              // slider TalkBack users can adjust (P1-06).
+                                              explicitChildNodes: true,
                                               child: GestureDetector(
                                                 behavior: HitTestBehavior.opaque,
                                                 onTap: () => showPlaceDetails(context, city),
@@ -761,12 +763,19 @@ class _Placard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        // The text is summarised by the placard's button label; only the
+        // day bar (a slider) stays reachable on its own.
+        ExcludeSemantics(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
         Text(
           city.name,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontFamily: AppFonts.text,
+            fontFamily: AppFonts.display,
             fontSize: 40,
             height: 1.1,
             fontWeight: FontWeight.w500,
@@ -812,6 +821,9 @@ class _Placard extends StatelessWidget {
               Flexible(child: Text(setText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular))),
           ],
         ),
+            ],
+          ),
+        ),
         _DayScrubber(
           rise: rise == null ? null : dayFraction(midnightUtc, rise),
           set: set == null ? null : dayFraction(midnightUtc, set),
@@ -822,7 +834,8 @@ class _Placard extends StatelessWidget {
           timeText: _hm(nowUtc),
           placeName: city.name,
         ),
-        AnimatedSize(
+        ExcludeSemantics(
+          child: AnimatedSize(
           duration: const Duration(milliseconds: 240),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topLeft,
@@ -843,6 +856,7 @@ class _Placard extends StatelessWidget {
                   ),
                 )
               : const SizedBox(width: double.infinity),
+          ),
         ),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hourscape/features/cities/places_list.dart';
 import 'package:hourscape/features/cities/places_page.dart';
@@ -33,6 +34,26 @@ void main() {
 
       final sentence = find.bySemanticsLabel(RegExp(r'^Dhaka, Thursday 3 December, 20:30, .*19 degrees, clear\.$'));
       expect(sentence, findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('TalkBack can reach the day bar as a slider (P1-06)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpApp(tester, const ClockPage());
+
+      final slider = find.semantics.byLabel('Time in Dhaka');
+      expect(slider, findsOne);
+      final data = slider.evaluate().single.getSemanticsData();
+      expect(data.hasAction(SemanticsAction.increase), isTrue);
+      expect(data.hasAction(SemanticsAction.decrease), isTrue);
+      expect(find.semantics.byFlag(SemanticsFlag.isSlider), findsAtLeast(1)); // one per built page
+
+      // An hour later through the accessibility action moves the clock.
+      tester.semantics.increase(slider);
+      await tester.pumpAndSettle();
+      expect(find.text('21:30'), findsOneWidget);
+      // The placard's own summary is still one button.
+      expect(find.bySemanticsLabel('Sun, moon and hourly weather for Dhaka'), findsOneWidget);
       handle.dispose();
     });
 
