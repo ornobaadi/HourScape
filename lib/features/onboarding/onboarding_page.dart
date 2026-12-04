@@ -7,6 +7,7 @@ import 'package:home_widget/home_widget.dart';
 import '../../data/models/city.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../../widgets_sync/widget_sync.dart';
 import '../cities/place_search_sheet.dart';
 
@@ -194,6 +195,7 @@ class _OthersStep extends StatelessWidget {
         context: context,
         isScrollControlled: true,
         useSafeArea: true,
+        sheetAnimationStyle: AppMotion.sheet,
         builder: (sheet) => SizedBox(
           height: MediaQuery.sizeOf(sheet).height * 0.85,
           child: Padding(

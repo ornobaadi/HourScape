@@ -6,6 +6,7 @@ import 'features/clock/clock_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'providers.dart';
 import 'theme/app_theme.dart';
+import 'theme/motion.dart';
 
 class HourScapeApp extends ConsumerWidget {
   const HourScapeApp({super.key});
@@ -16,6 +17,7 @@ class HourScapeApp extends ConsumerWidget {
     return MaterialApp(
       title: 'HourScape',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const AppScrollBehavior(),
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       // The user's clock-format and motion choices are applied once here, so

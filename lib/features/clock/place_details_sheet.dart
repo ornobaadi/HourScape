@@ -8,12 +8,14 @@ import '../../data/models/city.dart';
 import '../../data/models/settings.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
 
 Future<void> showPlaceDetails(BuildContext context, City city) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      sheetAnimationStyle: AppMotion.sheet,
       builder: (_) => PlaceDetailsSheet(city: city),
     );
 

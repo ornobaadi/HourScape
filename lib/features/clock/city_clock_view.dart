@@ -14,6 +14,7 @@ import '../../engine/scene_look.dart';
 import '../../engine/scene_view.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
 import 'place_details_sheet.dart';
 import 'time_ruler.dart';
@@ -279,7 +280,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                             ? const SizedBox(width: double.infinity)
                                             : Padding(
                                                 padding: const EdgeInsets.only(top: AppSpace.m),
-                                                child: _NowPill(colors: topColors, onTap: _backToNow),
+                                                child: Pressable(child: _NowPill(colors: topColors, onTap: _backToNow)),
                                               ),
                                       ),
                                     ),
@@ -653,11 +654,13 @@ class _TimeLine extends ConsumerWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.topLeft,
-                child: Text(
+                // Digits roll as the minute turns; still while dragging
+                // through time, where they change too fast to follow.
+                child: RollingText(
                   clockLabel(t.hour, t.minute, use24h: use24h),
                   style: big,
+                  animate: travel == null,
                   textScaler: TextScaler.noScaling,
-                  maxLines: 1,
                 ),
               ),
             ),
@@ -667,7 +670,13 @@ class _TimeLine extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (travel == null) Text(twoDigits(t.second), style: small, textScaler: TextScaler.noScaling),
+                  if (travel == null)
+                    RollingText(
+                      twoDigits(t.second),
+                      style: small,
+                      duration: const Duration(milliseconds: 300),
+                      textScaler: TextScaler.noScaling,
+                    ),
                   if (!use24h) ...[
                     const SizedBox(height: 6),
                     Text(amPm(t.hour), style: small.copyWith(fontSize: 15), textScaler: TextScaler.noScaling),

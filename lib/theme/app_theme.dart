@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'motion.dart';
+
 /// Design tokens. Source of truth: docs/design.md §4, §5 and §10.
 ///
 /// One cool neutral family plus one accent (lamplight). The sky behind the
@@ -104,6 +106,7 @@ class AppTheme {
       colorScheme: scheme,
       fontFamily: AppFonts.text,
       scaffoldBackgroundColor: bg,
+      pageTransitionsTheme: appPageTransitions,
     );
 
     TextStyle? display(TextStyle? s) =>

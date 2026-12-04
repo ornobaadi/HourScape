@@ -9,6 +9,7 @@ import '../../data/models/settings.dart';
 import '../../engine/scene_look.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../common/landmark_thumb.dart';
 import 'place_search_sheet.dart';
 
@@ -52,12 +53,15 @@ class PlacesList extends ConsumerWidget {
           itemBuilder: (context, i) => Padding(
             key: ValueKey(places[i].id),
             padding: const EdgeInsets.only(bottom: AppSpace.s),
-            child: _DismissiblePlace(
+            child: EntranceMotion(
+              delay: EntranceMotion.stagger(i),
+              child: _DismissiblePlace(
               city: places[i],
               index: i,
               count: places.length,
               selected: selectedIndex == i,
               onTap: () => onSelect(i),
+              ),
             ),
           ),
         );
@@ -71,6 +75,7 @@ Future<void> showAddPlaceSheet(BuildContext context) => showModalBottomSheet<voi
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  sheetAnimationStyle: AppMotion.sheet,
   builder: (_) => const PlaceSearchSheet(),
 );
 
@@ -133,7 +138,7 @@ class _DismissiblePlace extends ConsumerWidget {
           if (index < count - 1)
             const CustomSemanticsAction(label: 'Move down'): () => notifier.reorder(index, index + 1),
         },
-        child: PlaceRow(city: city, isHome: index == 0, selected: selected, onTap: onTap),
+        child: Pressable(child: PlaceRow(city: city, isHome: index == 0, selected: selected, onTap: onTap)),
       ),
     );
   }

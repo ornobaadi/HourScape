@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers.dart';
+import '../../theme/motion.dart';
 import '../settings/settings_page.dart';
 import 'places_list.dart';
 
@@ -25,10 +26,12 @@ class PlacesPage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: hasPlaces
-          ? FloatingActionButton.extended(
+          ? Pressable(
+              child: FloatingActionButton.extended(
               onPressed: () => showAddPlaceSheet(context),
               icon: const Icon(Icons.add),
               label: const Text('Add place'),
+              ),
             )
           : null,
       body: SafeArea(
