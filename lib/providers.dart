@@ -68,7 +68,7 @@ class TimeTravelNotifier extends Notifier<TimeTravel> {
   /// How far back and ahead: the hourly weather covers the same range.
   static const past = Duration(hours: 24);
   static const future = Duration(hours: 72);
-  static const span = past + future;
+  static const span = Duration(hours: 96); // past + future
 
   @override
   TimeTravel build() => const TimeTravel();
