@@ -1,10 +1,10 @@
-import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/city.dart';
+import 'catalog_format.dart';
 import 'place_index.dart';
 
 /// Place catalogue (bundled JSON) + the user's saved list (SharedPreferences).
@@ -25,8 +25,7 @@ class CityRepository {
     return _all = list..sort((a, b) => b.population.compareTo(a.population));
   }
 
-  static List<City> _parse(String raw) =>
-      (jsonDecode(raw) as List).cast<Map<String, dynamic>>().map(City.fromJson).toList();
+  static List<City> _parse(String raw) => parseCatalog(raw);
 
   Future<List<City>> search(String query, {int limit = 30}) async {
     final index = _index ??= PlaceIndex(await all());

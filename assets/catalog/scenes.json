@@ -154,8 +154,7 @@
       "title": "Vidhana Soudha",
       "path": "bengaluru",
       "cities": [
-        "bengaluru-in",
-        "bangalore-in"
+        "bengaluru-in"
       ],
       "files": {
         "night": "night.webp",
@@ -807,8 +806,7 @@
       "title": "Koutoubia Mosque",
       "path": "marrakesh",
       "cities": [
-        "marrakesh-ma",
-        "marrakech-ma"
+        "marrakesh-ma"
       ],
       "files": {
         "night": "night.webp",
@@ -957,7 +955,6 @@
       "path": "new_york",
       "cities": [
         "new-york-us",
-        "new-york-city-us",
         "manhattan-us"
       ],
       "files": {
@@ -1273,8 +1270,7 @@
       "title": "Church of the Savior on Spilled Blood",
       "path": "st_petersburg",
       "cities": [
-        "st-petersburg-ru",
-        "saint-petersburg-ru"
+        "st-petersburg-ru"
       ],
       "files": {
         "night": "night.webp",
@@ -1463,8 +1459,7 @@
       "title": "United States Capitol",
       "path": "washington",
       "cities": [
-        "washington-us",
-        "washington-district-of-columbia-us"
+        "washington-us"
       ],
       "files": {
         "night": "night.webp",

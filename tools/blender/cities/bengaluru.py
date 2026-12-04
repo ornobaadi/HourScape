@@ -17,7 +17,7 @@ from cities._common import lamps, three_wheeler, wash
 CITY = {
     "id": "bengaluru",
     "title": "Vidhana Soudha",
-    "places": ["bengaluru-in", "bangalore-in"],
+    "places": ["bengaluru-in"],
     "lat": 12.9791,
     "lon": 77.5913,
     "tz_hours": 5.5,

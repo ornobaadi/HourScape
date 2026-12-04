@@ -13,7 +13,7 @@ from cities._common import lamps
 CITY = {
     "id": "st_petersburg",
     "title": "Church of the Savior on Spilled Blood",
-    "places": ["st-petersburg-ru", "saint-petersburg-ru"],
+    "places": ["st-petersburg-ru"],
     "lat": 59.9400,
     "lon": 30.3289,
     "tz_hours": 3,

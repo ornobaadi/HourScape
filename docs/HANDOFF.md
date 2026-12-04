@@ -23,7 +23,7 @@ Design rules: `docs/design.md` (§10 wins over any skill). Code map:
 | Scenes | 70 landmark scenes, one per catalogue place, 1440×1800 WebP, ~30 MB in the APK. Rights flags in `tools/blender/PROVENANCE.md`. |
 | Fonts | Outfit (clock Light, names, titles) + Manrope (text), static weights in `assets/fonts/` (OFL); the widget uses the same via `platform/android/res/font/`. Chosen 4 Dec 2026 after the user rejected Newsreader (wanted sans). |
 | Build | CI builds a **release** APK (arm64) on every push; signed with the runner's throwaway debug key, so each build needs an uninstall first (fix: Phase 1 task P1-02). |
-| Catalogue | 70 places (`assets/catalog/cities.json`: 50 generated + 20 hand-added). The full ~25k catalogue is task P1-04. |
+| Catalogue | 31,788 places (GeoNames 15k+, compact v2 JSON, 2 MB). Rebuild: `python tools/data/fetch_geonames.py` then `python tools/data/build_cities.py --min-pop 15000 --merge assets/catalog/cities.json --out assets/catalog/cities.json`. |
 | Git | Public repo `ornobaadi/HourScape`, branch `main`. Tags: `phase-1`, `cities-33`, `cities-58`. Commit per finished task; tag at phase ends. |
 
 ## 3. How to work here (hard rules)
@@ -88,7 +88,7 @@ file's docstring what was checked (shape/colour vs dimensions).
 | Theme tokens, fonts | `lib/theme/app_theme.dart`, `pubspec.yaml` `fonts:` |
 | Widget (Android) | `platform/android/` then `python scripts/install_widget.py`; Dart side `lib/widgets_sync/` |
 | A city's scene | `tools/blender/cities/<id>.py`, shared helpers `cities/_common.py`, kit `iso_kit.py` |
-| Place list | `assets/catalog/cities.json` (don't regenerate with `build_cities.py` without merging the 20 hand-added places; see P1-04) |
+| Place list | `assets/catalog/cities.json` (v2; always rebuild with `--merge` so ids stay stable) |
 | Screenshot scenarios | `test/screenshots/app_screens_test.dart` |
 
 ## 6. Known issues and loose ends

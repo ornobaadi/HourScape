@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hourscape/data/cities/catalog_format.dart';
 import 'package:hourscape/engine/scene_catalog.dart';
 import 'package:hourscape/engine/scene_frame.dart';
 
@@ -13,9 +14,7 @@ void main() {
   final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
   final catalog = SceneCatalog.fromJson(scenes);
   final pubspec = File('pubspec.yaml').readAsStringSync();
-  final cityIds = (jsonDecode(File('assets/catalog/cities.json').readAsStringSync()) as List)
-      .map((c) => (c as Map)['id'] as String)
-      .toSet();
+  final cityIds = parseCatalog(File('assets/catalog/cities.json').readAsStringSync()).map((c) => c.id).toSet();
 
   test('every landmark parses with all four light keys', () {
     final raw = (scenes['landmarks'] as List).length;

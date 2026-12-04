@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hourscape/app.dart';
 import 'package:hourscape/core/time/city_time.dart';
+import 'package:hourscape/data/cities/catalog_format.dart';
 import 'package:hourscape/data/models/city.dart';
 import 'package:hourscape/data/models/settings.dart';
 import 'package:hourscape/engine/scene_assets.dart';
@@ -180,9 +181,8 @@ void main() {
       'sydney-au': ('Sydney', 'Australia/Sydney'),
     };
     await decodeScenes(tester, places.keys.toList());
-    final catalog = jsonDecode(File('assets/catalog/cities.json').readAsStringSync()) as List;
-    Map<String, dynamic> cityJson(String id) =>
-        catalog.cast<Map<String, dynamic>>().firstWhere((c) => c['id'] == id);
+    final catalog = parseCatalog(File('assets/catalog/cities.json').readAsStringSync());
+    City cityOf(String id) => catalog.firstWhere((c) => c.id == id);
 
     await tester.runAsync(() async {
       Future<ui.Image> png(Uint8List bytes) async => (await ui.instantiateImageCodec(bytes)).getNextFrame().then((f) => f.image);
@@ -209,9 +209,9 @@ void main() {
       final night = DateTime.utc(2026, 12, 3, 16, 0); // evening in Asia, morning in the Americas
       var row = 0;
       for (final entry in places.entries) {
-        final j = cityJson(entry.key);
+        final city = cityOf(entry.key);
         for (final utc in [night, DateTime.utc(2026, 12, 3, 8, 0)]) {
-          final frame = computeFrame(utc: utc, lat: (j['lat'] as num).toDouble(), lon: (j['lon'] as num).toDouble());
+          final frame = computeFrame(utc: utc, lat: city.lat, lon: city.lon);
           final wide = await png(await renderScenePng(frame,
               images: layers[entry.key], seedKey: entry.key, width: 840, height: 480, layout: SceneLayout.widget));
           final square = await png(await renderScenePng(frame,
@@ -230,7 +230,7 @@ void main() {
             c.save();
             c.clipRRect(ui.RRect.fromRectAndRadius(dst, const ui.Radius.circular(24 * d)));
             c.drawImageRect(img, src, dst, ui.Paint()..filterQuality = ui.FilterQuality.medium);
-            final local = cityTime(City.fromJson(j), utc);
+            final local = cityTime(city, utc);
             final time = '${local.hour}:${local.minute.toString().padLeft(2, '0')}';
             final pad = (kind == 'w' ? 18 : 14) * d;
             final big = (kind == 'w' ? 40 : 30) * d;

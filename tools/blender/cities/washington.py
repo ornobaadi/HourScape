@@ -12,7 +12,7 @@ from cities._common import lamps, traffic
 CITY = {
     "id": "washington",
     "title": "United States Capitol",
-    "places": ["washington-us", "washington-district-of-columbia-us"],
+    "places": ["washington-us"],
     "lat": 38.8899,
     "lon": -77.0091,
     "tz_hours": -5,
