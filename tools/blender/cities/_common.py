@@ -88,3 +88,30 @@ def three_wheeler(kit, x, y, yaw, colour, canopy="#2A2A30"):
     for sy in (-0.62, 0.62):
         kit.cyl("rwheel", (-0.8, sy, 0.32), 0.32, 0.2, M.tire, 10, e, (math.pi / 2, 0, 0))
     return e
+
+
+def eave_roof(kit, center, w, d, h, mat, parent=None, flare=1.2, top_scale=0.35, tip_mat=None):
+    """Chinese/Vietnamese hipped roof: a tapered hip plus four upturned
+    corner tips. center = (x, y, z) of the eave line."""
+    x, y, z = center
+    kit.prism("eave_roof", [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], h, mat,
+              loc=(x, y, z), parent=parent, top_scale=top_scale)
+    tm = tip_mat or mat
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p0 = (x + sx * w / 2 * 0.92, y + sy * d / 2 * 0.92, z + 0.1)
+            p1 = (x + sx * (w / 2 + flare * 0.7), y + sy * (d / 2 + flare * 0.7), z + flare)
+            kit.beam("eave_tip", p0, p1, 0.35, tm, parent)
+
+
+def loft(kit, name, levels, material, parent=None, loc=(0, 0, 0)):
+    """Solid through closed outlines at several heights:
+    levels = [(z, [(x, y), ...]), ...], every outline with the same number
+    of points, counter-clockwise, bottom first."""
+    n = len(levels[0][1])
+    verts = [(px, py, z) for z, pts in levels for px, py in pts]
+    faces = [list(reversed(range(n))), [len(levels) * n - n + i for i in range(n)]]
+    for li in range(len(levels) - 1):
+        a, b = li * n, (li + 1) * n
+        faces += [[a + i, a + (i + 1) % n, b + (i + 1) % n, b + i] for i in range(n)]
+    return kit.mesh(name, verts, faces, material, parent, loc)
