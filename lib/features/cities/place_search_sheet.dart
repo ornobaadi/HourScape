@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/time/city_time.dart';
 import '../../core/time/time_format.dart';
 import '../../data/models/city.dart';
+import '../../engine/scene_frame.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../common/landmark_thumb.dart';
 
 /// "Add a place" sheet (design.md §6).
 class PlaceSearchSheet extends ConsumerWidget {
@@ -152,8 +154,10 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
                   final t = cityTime(c, now);
                   final added = saved.contains(c.id);
                   final time = clockLabel(t.hour, t.minute, use24h: use24h);
+                  final night = computeFrame(utc: now, lat: c.lat, lon: c.lon).look.night > 0.5;
                   return ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                    contentPadding: const EdgeInsets.only(left: 12, right: 20),
+                    leading: LandmarkThumb(city: c, night: night, size: 48),
                     title: Text(c.name, style: theme.textTheme.titleMedium),
                     subtitle: Text(
                       [c.admin, c.country].whereType<String>().join(', '),

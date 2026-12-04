@@ -56,12 +56,12 @@ abstract final class AppBreakpoints {
 }
 
 abstract final class AppFonts {
-  /// The clock, place names and screen titles: Newsreader (Production Type,
-  /// Google Fonts, OFL), cut at its 72 pt optical size. Real tabular figures.
-  static const display = 'Newsreader';
+  /// The clock, place names and screen titles: Outfit (Google Fonts, OFL), a
+  /// geometric sans; Light for the big clock, Medium/SemiBold for names.
+  static const display = 'Outfit';
 
-  /// Everything else: Inter (Google Fonts, OFL), cut at its 14 pt optical size.
-  static const text = 'Inter';
+  /// Everything else: Manrope (Google Fonts, OFL), an open, readable sans.
+  static const text = 'Manrope';
 
   /// Tabular figures stop ticking digits from jiggling.
   static const tabular = [FontFeature.tabularFigures()];
@@ -107,7 +107,7 @@ class AppTheme {
     );
 
     TextStyle? display(TextStyle? s) =>
-        s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w500, color: fg);
+        s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w600, letterSpacing: -0.3, color: fg);
 
     final tt = base.textTheme;
     return base.copyWith(

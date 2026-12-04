@@ -61,17 +61,17 @@ The sky is drawn by code (`lib/engine/scene_renderer.dart`), never baked into th
 
 ## 4. Typography
 
-- **Families (decided):** **Newsreader** (display serif, cut at its 72 pt optical size) for the clock, place names and screen titles; **Inter** (cut at 14 pt) for everything else. Both Google Fonts, SIL OFL 1.1, bundled in `assets/fonts/`; both have real tabular figures. Chosen from 20 pairings mocked up over the real scenes (day and night). Never a third family. Both OFL, bundled in `assets/fonts/` (offline-first, no runtime font download). Never a third family; emphasis is weight within a family.
+- **Families (decided, Dec 2026):** **Outfit** (geometric sans) for the clock, place names and screen titles; **Manrope** for everything else. Both Google Fonts, SIL OFL 1.1, static weights cut from the variable fonts and bundled in `assets/fonts/` (offline-first). Both have tabular figures. Replaced Newsreader + Inter at the user's request (they wanted sans, not serif). Never a third family; emphasis is weight within a family.
 - Always turn on tabular figures (`FontFeature.tabularFigures()`) for anything that ticks or is compared (clock, offsets, ruler) so digits don't shift.
 - **Scale** (phone):
 
 | Use | Family / size / weight |
 |---|---|
-| Time (HH:MM, one line) | Newsreader, 29% of width (72–132), w500, line height 0.95, tracking −2% |
-| Seconds | Newsreader 24 / w400, beside the time, top-aligned |
-| Place name | Newsreader 40 / w500 |
-| Date, details | Inter 15–17 / w500 |
-| Small labels | Inter 13 / w500 (minimum 12) |
+| Time (HH:MM, one line) | Outfit, 29% of width (72–132), w300, line height 0.95, tracking −3% |
+| Seconds | Outfit 24 / w400, beside the time, top-aligned |
+| Place name | Outfit 40 / w500 |
+| Date, details | Manrope 15–17 / w500 |
+| Small labels | Manrope 13 / w500 (minimum 12) |
 
 No all-caps labels.
 

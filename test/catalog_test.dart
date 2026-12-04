@@ -42,4 +42,14 @@ void main() {
     ];
     expect(unknown, isEmpty);
   });
+
+  test('every landmark has day and night thumbnails', () {
+    final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
+    final missing = [
+      for (final l in (scenes['landmarks'] as List).cast<Map<String, dynamic>>())
+        for (final k in ['day', 'night'])
+          if (!File('assets/scenes/${l['path']}/thumb_$k.webp').existsSync()) '${l['id']} $k',
+    ];
+    expect(missing, isEmpty);
+  });
 }

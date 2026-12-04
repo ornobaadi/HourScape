@@ -10,6 +10,7 @@ import 'data/models/weather.dart';
 import 'data/settings/settings_repository.dart';
 import 'data/weather/weather_repository.dart';
 import 'engine/scene_assets.dart';
+import 'engine/scene_catalog.dart';
 import 'engine/scene_frame.dart';
 import 'engine/scene_renderer.dart';
 
@@ -205,6 +206,13 @@ final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city
   if (asset == null) return null;
   final wanted = LightKey.values.where((k) => keys.split(',').contains(k.name));
   return SceneAssets.instance.load(asset, keys: wanted);
+});
+
+/// The artwork that [city] resolves to (landmark or archetype), or null when
+/// the procedural skyline is drawn. Used for the small row thumbnails.
+final sceneAssetProvider = FutureProvider.family<SceneAsset?, City>((ref, city) async {
+  final catalog = await SceneCatalogLoader.load();
+  return catalog.resolve(city);
 });
 
 /// One frame per city per minute (or per Scene Lab change).

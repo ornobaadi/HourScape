@@ -626,10 +626,10 @@ class _TimeLine extends ConsumerWidget {
     final big = TextStyle(
       fontFamily: AppFonts.display,
       fontFeatures: AppFonts.tabular,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w300,
       fontSize: size,
       height: 0.95,
-      letterSpacing: -size * 0.02,
+      letterSpacing: -size * 0.03,
       color: colors.fg,
       shadows: colors.shadow,
     );

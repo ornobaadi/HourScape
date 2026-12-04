@@ -87,7 +87,7 @@ class SettingsPage extends ConsumerWidget {
           const ListTile(
             dense: true,
             title: Text('Fonts'),
-            subtitle: Text('Newsreader and Inter, SIL Open Font License'),
+            subtitle: Text('Outfit and Manrope, SIL Open Font License'),
           ),
           ListTile(
             title: const Text('Open-source licences'),

@@ -48,6 +48,7 @@ final testOverrides = [
   weatherTickProvider.overrideWith((ref) => Stream.value(0)),
   weatherRepositoryProvider.overrideWithValue(FakeWeatherRepository()),
   sceneImagesProvider.overrideWith((ref, city) async => null),
+  sceneAssetProvider.overrideWith((ref, city) async => null),
 ];
 
 /// Pumps the whole app (settings, onboarding and all) with [settings].

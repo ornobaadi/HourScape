@@ -9,6 +9,7 @@ import '../../data/models/settings.dart';
 import '../../engine/scene_look.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../common/landmark_thumb.dart';
 import 'place_search_sheet.dart';
 
 /// Saved places, each row tinted with that place's current sky
@@ -67,11 +68,11 @@ class PlacesList extends ConsumerWidget {
 
 /// Opens the search sheet (also used by the empty state and the FAB).
 Future<void> showAddPlaceSheet(BuildContext context) => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => const PlaceSearchSheet(),
-    );
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => const PlaceSearchSheet(),
+);
 
 class _DismissiblePlace extends ConsumerWidget {
   const _DismissiblePlace({
@@ -194,9 +195,11 @@ class PlaceRow extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 84),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: AppSpace.m - 2),
+              padding: const EdgeInsets.fromLTRB(10, AppSpace.s, 20, AppSpace.s),
               child: Row(
                 children: [
+                  LandmarkThumb(city: city, night: look.night > 0.5, size: 68, color: fg2),
+                  const SizedBox(width: AppSpace.s + 2),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +214,7 @@ class PlaceRow extends ConsumerWidget {
                               city.name,
                               style: TextStyle(
                                 fontFamily: AppFonts.display,
-                                fontSize: 24,
+                                fontSize: 22,
                                 fontWeight: FontWeight.w500,
                                 color: fg,
                               ),
@@ -231,10 +234,7 @@ class PlaceRow extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: 3),
-                        Text(
-                          '${city.country} · $offset',
-                          style: TextStyle(fontSize: 13, color: fg2),
-                        ),
+                        Text('${city.country} · $offset', style: TextStyle(fontSize: 13, color: fg2)),
                       ],
                     ),
                   ),

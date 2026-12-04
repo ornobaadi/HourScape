@@ -29,6 +29,8 @@ def register(cid, src):
     os.makedirs(dst, exist_ok=True)
     for k in KEYS:
         shutil.copyfile(os.path.join(src, f"{k}.webp"), os.path.join(dst, f"{k}.webp"))
+    import make_thumbs
+    make_thumbs.make(cid)
 
     path = os.path.join(ROOT, "assets", "catalog", "scenes.json")
     with open(path, encoding="utf-8") as f:
