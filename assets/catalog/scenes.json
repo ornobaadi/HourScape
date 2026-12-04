@@ -560,6 +560,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "manila",
+      "title": "Rizal Monument",
+      "path": "manila",
+      "cities": [
+        "manila-ph"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "marrakesh",
       "title": "Koutoubia Mosque",
       "path": "marrakesh",
@@ -819,6 +834,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "sao_paulo",
+      "title": "MASP",
+      "path": "sao_paulo",
+      "cities": [
+        "sao-paulo-br"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "seattle",
       "title": "Space Needle",
       "path": "seattle",
@@ -925,6 +955,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "sylhet",
+      "title": "Ali Amjad's Clock",
+      "path": "sylhet",
+      "cities": [
+        "sylhet-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "tokyo",
       "title": "Tokyo Tower",
       "path": "tokyo",
@@ -945,6 +990,21 @@
       "path": "toronto",
       "cities": [
         "toronto-ca"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "vancouver",
+      "title": "Canada Place",
+      "path": "vancouver",
+      "cities": [
+        "vancouver-ca"
       ],
       "files": {
         "night": "night.webp",
