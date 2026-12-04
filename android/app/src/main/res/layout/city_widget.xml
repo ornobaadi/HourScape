@@ -33,7 +33,7 @@
             android:format24Hour="HH:mm"
             android:includeFontPadding="false"
             android:textColor="#FFFFFF"
-            android:textSize="44sp" />
+            android:textSize="40sp" />
 
         <TextView
             android:id="@+id/widget_city"

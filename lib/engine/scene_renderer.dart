@@ -137,11 +137,11 @@ class SceneRenderer {
   static void _moon(ui.Canvas canvas, ui.Size s, SceneFrame f, SceneLayout layout) {
     final vis = ((f.look.night - 0.3) / 0.7).clamp(0.0, 1.0) * (1 - f.fx.cloud * 0.8);
     if (vis <= 0.02 || f.moon.illumination < 0.03) return;
-    final r = math.min(s.width, s.height) * (layout == SceneLayout.portrait ? 0.045 : 0.07);
+    final r = math.min(s.width, s.height) * (layout == SceneLayout.portrait ? 0.045 : 0.06);
     final c = layout == SceneLayout.square
         ? ui.Offset(s.width * 0.8, s.height * 0.2)
         : layout == SceneLayout.widget
-        ? ui.Offset(s.width * 0.56, s.height * 0.24) // between the text and the art
+        ? ui.Offset(s.width * 0.64, s.height * 0.17) // above the art, clear of the clock
         : ui.Offset(s.width * 0.82, s.height * 0.28); // clear of the time line
     final disc = ui.Rect.fromCircle(center: c, radius: r);
     // glow
@@ -215,13 +215,13 @@ class SceneRenderer {
       // Visible width at 0.85:1, visible height at 1.2:1.
       final visW = math.min(s.width, s.height * 0.85), visH = math.min(s.height, s.width / 1.2);
       final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
-      return ui.Rect.fromLTRB(x0 + visW * 0.08, y0 + visH * 0.40, x0 + visW * 0.92, y0 + visH * 0.97);
+      return ui.Rect.fromLTRB(x0 + visW * 0.08, y0 + visH * 0.50, x0 + visW * 0.92, y0 + visH * 0.97);
     }
     final visW = math.min(s.width, s.height * 1.4), visH = math.min(s.height, s.width / 2.2);
     final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
     // Left 42% is for the clock and place name.
     final left = x0 + visW * 0.42;
-    return ui.Rect.fromLTRB(left, y0 + visH * 0.10, x0 + visW * 0.96, y0 + visH * 0.97);
+    return ui.Rect.fromLTRB(left, y0 + visH * 0.16, x0 + visW * 0.96, y0 + visH * 0.97);
   }
 
   static void _landmark(

@@ -233,11 +233,12 @@ void main() {
             final local = cityTime(City.fromJson(j), utc);
             final time = '${local.hour}:${local.minute.toString().padLeft(2, '0')}';
             final pad = (kind == 'w' ? 18 : 14) * d;
-            final big = (kind == 'w' ? 44 : 34) * d;
+            final big = (kind == 'w' ? 40 : 30) * d;
             text(c, time, x + pad, y + pad, big, 'Outfit', FontWeight.w300, 1);
-            text(c, entry.value.$1, x + pad, y + pad + big * 1.05, (kind == 'w' ? 16 : 14) * d, 'Outfit', FontWeight.w500, 1);
-            text(c, '18° Clear', x + pad, y + pad + big * 1.05 + 22 * d, (kind == 'w' ? 13 : 12) * d, 'Manrope',
-                FontWeight.w500, 0.85);
+            text(c, entry.value.$1, x + pad, y + pad + big * 1.05, (kind == 'w' ? 16 : 13) * d, 'Outfit', FontWeight.w500, 1);
+            if (kind == 'w') {
+              text(c, '18° Clear', x + pad, y + pad + big * 1.05 + 22 * d, 13 * d, 'Manrope', FontWeight.w500, 0.85);
+            }
             c.restore();
             x += w + 20;
           }
