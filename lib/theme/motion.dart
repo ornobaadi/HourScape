@@ -100,6 +100,7 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     if (!widget.enabled) return widget.child;
     return Listener(
+      behavior: HitTestBehavior.translucent,
       onPointerDown: (_) => _to(widget.scale),
       onPointerUp: (_) => _to(1),
       onPointerCancel: (_) => _to(1),
@@ -236,32 +237,39 @@ class _RollingTextState extends State<RollingText> with SingleTickerProviderStat
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            Opacity(opacity: 0, child: full),
+            Opacity(opacity: 0, alwaysIncludeSemantics: true, child: full),
             Positioned.fill(
               child: ExcludeSemantics(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var i = 0; i < widget.text.length; i++)
-                      if (_from[i] == widget.text[i])
-                        _glyph(widget.text[i])
-                      else
-                        ClipRect(
-                          child: Stack(
-                            children: [
-                              Opacity(opacity: 0, child: _glyph(widget.text[i])),
-                              Transform.translate(
-                                offset: Offset(0, -t * size),
-                                child: Opacity(opacity: (1 - t * 1.6).clamp(0.0, 1.0), child: _glyph(_from[i])),
-                              ),
-                              Transform.translate(
-                                offset: Offset(0, (1 - t) * size),
-                                child: Opacity(opacity: t.clamp(0.0, 1.0), child: _glyph(widget.text[i])),
-                              ),
-                            ],
+                // Glyph by glyph can differ from the shaped string by a hair;
+                // let it, rather than report an overflow.
+                child: OverflowBox(
+                  alignment: Alignment.topLeft,
+                  minWidth: 0,
+                  maxWidth: double.infinity,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < widget.text.length; i++)
+                        if (_from[i] == widget.text[i])
+                          _glyph(widget.text[i])
+                        else
+                          ClipRect(
+                            child: Stack(
+                              children: [
+                                Opacity(opacity: 0, child: _glyph(widget.text[i])),
+                                Transform.translate(
+                                  offset: Offset(0, -t * size),
+                                  child: Opacity(opacity: (1 - t * 1.6).clamp(0.0, 1.0), child: _glyph(_from[i])),
+                                ),
+                                Transform.translate(
+                                  offset: Offset(0, (1 - t) * size),
+                                  child: Opacity(opacity: t.clamp(0.0, 1.0), child: _glyph(widget.text[i])),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
