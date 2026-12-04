@@ -1,91 +1,149 @@
-# HourScape — Phases
+# HourScape — Phases and task queue
 
-Estimates assume one developer working part-time-plus (~25 h/week). ✅ = already in this starter.
+How to use this file: start each session with `docs/HANDOFF.md`, then take
+the first unchecked task of the current phase. Every task has **Done when**
+(the acceptance test) and, where useful, **Verify** (how an AI session proves
+it without a phone). Tick the box, commit, and keep going. Tag the repo at the
+end of each phase (`git tag phase-N`).
 
-## Phase 0 — Foundation and art proof (weeks 1–2)
+**Current phase: 0 → 1 overlap.** Phase 0's remaining items need the user's
+phone; Phase 1's code tasks can proceed in parallel.
 
-**Goal:** answer "does the art look great at every time of day and in every weather, on a real phone?"
+Legend: 👤 needs the user (device, account, payment or decision) · 🤖 an AI
+session can do it end to end · ☁️ runs on GitHub Actions.
 
-- [x] ✅ Engine core: sun, moon, sky look, layer weights, catalog resolution (13 passing tests)
-- [x] ✅ Scene renderer: sky, stars, moon, clouds, landmark crossfade, procedural fallback, rain, snow, fog, lightning
-- [x] ✅ Blender kit + Dhaka scene + 4 rendered app layers
-- [x] ✅ Clock page, cities list and search, Scene Lab, first widget (code written, not yet run on a device)
-- [x] ✅ Flutter project generated as `com.ornobaadi.hourscape`; `flutter analyze` clean, tests pass
-- [x] ✅ Design canvas for the main screens (new clock layout, places, search, widgets, tablet)
-- [x] ✅ Project rules distilled from the installed skills (design.md §10)
-- [ ] First run on a real phone (`flutter run`), fix whatever comes up
-- [x] ✅ Fonts: Newsreader (clock, names, titles) + Inter (text), Google Fonts, bundled in `assets/fonts` (OFL)
-- [x] ✅ Foundation: theme tokens, edge-to-edge + system bars, predictive back, night launch screen, reduce motion, softer lightning, decode only the blended layers (code done; check on device)
-- [x] ✅ New clock screen (design.md §6), with TalkBack sentence, per-region text colour + scrim, 200% text support (code done; check on device)
-- [x] ✅ Places and Search restyled, with empty state, undo and TalkBack actions (code done; check on device)
-- [x] ✅ Tablet / unfolded two-pane layout (≥ 600 dp) (code done; check on device)
-- [x] ✅ Widget tests for clock, places, search and two-pane; contrast sweep over every sky (35 tests)
-- [ ] Widget spike: does `renderScenePng` run in the WorkManager isolate on your phone (then Samsung / Xiaomi)?
-- [ ] Device checklist: TalkBack, max font size, remove animations, airplane mode, rotation, split-screen
-- [ ] Show 5 target users the Scene Lab on your phone. Do they get "it's night in Dhaka" without explanation?
-- Moved to Phase 1: model London and New York with the kit.
+---
 
-**Exit criteria:** Dhaka looks right across 24 h × 6 weathers on a real phone; widget shows the scene and the correct time; animation steady at 30 fps; the design.md §10 checklist passes.
+## Done so far (summary)
 
-## Phase 1 — MVP (weeks 3–7)
+- **Engine**: sun, moon, sky look, layer weights, catalog resolution, procedural
+  skyline fallback, clouds/rain/snow/fog/lightning; four-layer `SceneView`.
+- **Art pipeline**: procedural Blender kit, cloud rendering (`render.yml`),
+  review sheets, `register_scene.py`; **70 landmark scenes** (every catalogue
+  place) at 1440×1800, decoded at screen width.
+- **Screens**: clock (time line, placard, day-bar scrubber, Back to now), Places
+  (reorder, swipe-remove with undo, sky-tinted rows), search (popular places,
+  ranked accent-insensitive index), place details (sun, moon, wind, 12 h
+  forecast), settings (12/24 h, °C/°F, reduce motion, widget help, About),
+  onboarding (home, others, pin widget), Scene Lab, tablet two-pane.
+- **Time travel**: drag the sun from 24 h back to 72 h ahead with past and
+  forecast weather interpolated hourly; fling, tap-to-glide, hour haptics; the
+  ruler compares all places.
+- **Polish**: Newsreader + Inter, colour cross-fades at dawn/dusk, landmark
+  fade-in, parallax swipe, weather at display rate, ruler/placard cross-fade,
+  page haptic.
+- **Widgets**: 4×2 and 2×2 (Kotlin RemoteViews + TextClock, Dart-rendered scene
+  PNG via WorkManager).
+- **CI**: analyze, ~70 tests, release APK artifact; cloud screenshots (`screens.yml`).
 
-**Goal:** a complete free app in closed testing.
+---
 
-- [x] ✅ **Time ruler** (design.md §6): drag from 24 h back to 72 h ahead in 15-min steps with haptics, day/night bands for up to 5 places, live scene updates, TalkBack slider (code done; check on device)
-- [x] ✅ Fast search: ranked, accent-insensitive in-memory index; large catalogue parsed off the UI thread
-- [ ] Full catalogue: run `tools/data/fetch_geonames.py` then `build_cities.py --min-pop 15000 --out assets/catalog/cities.json` (needs a download; ~25k places)
-- [x] ✅ Place details sheet: sunrise, sunset, daylight, solar noon, moon, wind, next 12 h weather (code done; check on device)
-- [x] ✅ London and New York first (moved from Phase 0) to prove the style holds across very different architecture
-- [x] ✅ **Bespoke cities** (PRD F7): 70 landmark scenes (every catalogue place) at 1440×1800, rendered in the cloud (`render.yml`), every day and night layer reviewed (contact sheets and mosaics); proportions checked against sources for 7, shapes and colours against photos for 17, the rest from memory; rights review pending for the scenes flagged in `tools/blender/PROVENANCE.md`
-- [x] ✅ Sylhet (Ali Amjad's Clock, Keane Bridge) and Chattogram (Court Building, port) scenes, from Wikipedia photos; better references welcome
-- [ ] **6 archetypes** (tropical megacity, temperate old town, desert, coastal, mountain, Nordic)
-- [x] ✅ Widgets: small 2×2 + medium 4×2; refresh on app open; battery-settings help screen; TalkBack description (code done; check on device)
-- [x] ✅ Settings: 12/24 h override, °C/°F, reduce motion, About (GeoNames, Open-Meteo, fonts, licences) (code done; check on device)
-- [x] ✅ Onboarding: pick home + others, then offer the widget (`HomeWidget.requestPinWidget`) (code done; check on device)
-- [x] ✅ Scene Lab: long-press a place name (all builds); also in Settings → Developer in debug builds
-- [x] ✅ Performance: four-layer scene (static sky and landmark, animated clouds and weather), LRU layer cache, clipped drawing
-- [x] ✅ Golden tests for the renderer (portrait × 4 times × 4 weathers; 4×2 and 2×2 widget layouts)
-- [x] ✅ CI (GitHub Actions): analyze, test, and a downloadable release APK built in the cloud
-- [ ] App icon, Play listing assets (use Scene Lab screenshots)
-- [ ] Play Console: internal → closed testing (new personal developer accounts must run a closed test with a minimum number of testers before production — check the current rule)
+## Phase 0 — Prove it on a real phone (open)
 
-**Exit criteria:** crash-free ≥ 99.5% in closed testing; ≥ 35% of testers place a widget; no P0 bugs.
+**Goal:** the art, the motion and the widget work on the user's phone.
+**Exit:** P0-1..P0-3 pass; bugs found are fixed in P1-01.
 
-## Phase 2 — Pro and public launch (weeks 8–11)
+- [ ] **P0-1 👤 First run of the release APK.** Uninstall any old build; install the latest `hourscape-release-apk`.
+  Check: onboarding, swiping between places, dragging the sun (scene, clock and weather follow; Back to now glides home), the ruler, the details sheet, Places (reorder, remove, undo), search, settings.
+  **Done when** the user reports it runs without crashes, or their bug list is captured in P1-01.
+- [ ] **P0-2 👤 Widget spike.** Add the 4×2 and 2×2 widgets; leave the phone 1–2 h; open the app once.
+  **Done when** the widget shows the right scene and time, and the scene refreshes after opening the app. If the image never appears, the WorkManager-isolate render failed: do P1-05.
+- [ ] **P0-3 👤 Device checklist.** TalkBack (one sentence per place; every button named), font size at max (nothing cut off), "Remove animations" (no particles), airplane mode (cached weather), rotation and split-screen (no overflow), a 24 h scrub on 3 places in the Scene Lab (text readable on every sky).
+  **Done when** each item is OK or logged in P1-01.
+- [ ] **P0-4 👤 Five-person test.** Show 5 target users. Do they get "it's night in Dhaka" without explanation? Do they find the drag-the-sun gesture (hint under the bar)?
 
-- [ ] Move to a commercial weather plan or another provider (licence!)
-- [ ] RevenueCat + paywall; free limit of 4 cities; yearly and lifetime products
-- [ ] Per-widget city configuration; large multi-city widget
-- [ ] "Good time to call" (PRD F6)
-- [ ] CDN delivery: remote `scenes.json` + on-demand layer download (already stubbed in `SceneAssets`)
-- [ ] Crashlytics or Sentry, plus minimal privacy-friendly analytics (widget added, city added, paywall viewed/converted)
-- [ ] Bangla localisation (if confirmed in the PRD open questions)
-- [ ] Production launch: Play listing, short demo video of a day-to-night scrub, posts in BD tech groups and r/androidapps
+---
 
-**Exit criteria:** live on Play; Pro conversion measured; rating ≥ 4.5 from the first 100 reviews.
+## Phase 1 — MVP to closed testing
 
-## Phase 3 — Growth (weeks 12–20)
+**Goal:** a complete free app in a Play closed test.
+**Exit:** crash-free ≥ 99.5 % in closed testing; ≥ 35 % of testers place a widget; no P0 bugs. Tag `phase-1-done`.
 
-- [ ] Monthly **city drops** (2–4 cities), announced in-app and on social media; users vote for the next cities
-- [ ] Live wallpaper (Kotlin `WallpaperService` showing pre-rendered frames, or a Flutter engine if performance allows)
-- [ ] Holiday decorations per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year)
-- [ ] Calendar view with two time zones (read-only device calendar)
-- [ ] Wear OS tile and complication
-- [ ] Alarms in a city's time zone (check Play's exact-alarm policy)
+- [ ] **P1-01 🤖 Device bug-fix pass.** Fix everything reported from P0-1..P0-4.
+  **Done when** each report has a commit or a written "won't fix" reason. **Verify:** CI green; `screens.yml` images for UI fixes.
+
+- [ ] **P1-02 👤🤖 Stable release signing (in-place updates).**
+  User, on their own machine (JDK `keytool`):
+  `keytool -genkey -v -keystore hourscape-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`,
+  then GitHub → Settings → Secrets → Actions: `UPLOAD_KEYSTORE_BASE64` (base64 of the file), `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS` (`upload`), `UPLOAD_KEY_PASSWORD`. Keep an offline backup: losing the key blocks updates.
+  AI: in `ci.yml`, when the secrets exist, decode the keystore into the runner's temp dir and write `android/key.properties` (already git-ignored, as is `*.jks`); in `android/app/build.gradle.kts` use `key.properties` for a `release` signing config, falling back to debug signing when it's absent (forks, PRs). Set `versionCode` from `github.run_number`.
+  **Done when** two consecutive CI APKs install over each other on the phone. **Verify:** `apksigner verify --print-certs` in CI prints the same SHA-256 for two runs.
+
+- [ ] **P1-03 🤖 Release hardening.** Build an AAB in CI as well (`flutter build appbundle --release`, artifact). Confirm R8 keeps the WorkManager callback and `home_widget` receivers (add `proguard-rules.pro` keeps if needed). Show the app version in Settings → About.
+  **Done when** CI uploads both APK and AAB, and the release build's widget still updates (user re-checks P0-2).
+
+- [ ] **P1-04 🤖☁️ Full place catalogue (~25k).** Add a workflow step that downloads GeoNames `cities15000` in Actions and runs `tools/data/build_cities.py --min-pop 15000`, then **merges** the 20 hand-added places and keeps the existing 70 ids stable (scenes are keyed by id). Check the ids scenes claim still exist. Commit the generated `cities.json` (budget ≤ 3 MB).
+  **Done when** search finds small towns, all 70 scenes still resolve, and search stays < 100 ms (the index already parses off the UI thread). **Verify:** a unit test that every `scenes.json` city id exists in the catalogue, plus a size check.
+
+- [ ] **P1-05 🤖 Widget render fallback (only if P0-2 fails).** If `renderScenePng` can't run in the background isolate on the user's phone, compose the widget image from the blended pre-rendered layer plus a flat sky colour (architecture.md §7).
+  **Done when** the widget shows a scene on the user's phone after 1 h.
+
+- [ ] **P1-06 🤖 Accessibility gaps.** Make the day-bar scrubber reachable by TalkBack: move it out of the placard's `excludeSemantics` while keeping the placard's one-sentence label.
+  **Done when** a widget test finds a slider semantics node with increase/decrease actions on the clock screen.
+
+- [ ] **P1-07 🤖☁️ Six archetype scenes** for places without a landmark once the catalogue grows: tropical megacity, temperate old town, desert city, coastal city, mountain town, Nordic town. Model with the kit, render, review, register under `archetypes` in `scenes.json` with `match` rules (climate, country, population). None may imitate a real city.
+  **Done when** `SceneCatalog.resolve` picks a sensible archetype for 20 sample places (unit test) and the procedural skyline only appears when nothing matches.
+
+- [ ] **P1-08 👤🤖 App size decision.** 70 bundled scenes ≈ 30 MB; the PRD wants an AAB under 25 MB. Options: (a) bundle ~10 popular scenes and fetch the rest (pulls P2-06 forward), (b) a Play Asset Delivery install-time pack, (c) accept the size for closed testing. Present measured AAB sizes from CI; the user decides.
+  **Done when** the decision is written in architecture.md §5 and implemented or scheduled.
+
+- [ ] **P1-09 👤🤖 App icon, splash, store assets.** Adaptive icon (foreground + background) derived from a scene; store screenshots from `screens.yml` (add store-sized scenarios); short and full description drafts in `docs/store/`.
+  **Done when** the icon shows in the launcher on the user's phone and the listing assets exist.
+
+- [ ] **P1-10 👤 Play Console closed testing.** Developer account, app entry, data-safety form ("No data collected"), content rating, internal → closed test (check the current tester-count and days rule for new personal accounts), upload the AAB from P1-03.
+  **Done when** testers can install from Play.
+
+- [ ] **P1-11 🤖 Performance check.** A `profile` APK on demand (workflow_dispatch input to `ci.yml`) so the user can capture a DevTools trace if anything stutters. Budget: < 4 ms raster per frame on the clock page while raining; 60 fps while dragging through time.
+  **Done when** the user confirms smooth dragging and swiping, or a trace leads to a fix.
+
+---
+
+## Phase 2 — Pro and public launch
+
+**Goal:** live on Play with Pro.
+**Exit:** live on Play; Pro conversion measured; rating ≥ 4.5 from the first 100 reviews. Tag `phase-2`.
+
+- [ ] **P2-01 👤🤖 Weather licence.** Open-Meteo commercial plan (key in `OpenMeteoClient`) or another provider behind `WeatherRepository`; must keep hourly past and forecast for time travel.
+- [ ] **P2-02 👤🤖 Pro with RevenueCat.** `purchases_flutter`; yearly ($7.99) and lifetime ($14.99) with localised BDT prices; entitlement `pro`; restore. The user creates the Play products and the RevenueCat project and supplies the public SDK key (never commit secret keys).
+- [ ] **P2-03 🤖 Free limits and paywall.** Free: 4 saved places (PRD open question: 4 or 6, 👤 decides). Paywall per design.md §6. Gates: 5th place, per-widget city, large widget, full forecast.
+- [ ] **P2-04 🤖 Per-widget city.** Configuration activity per `appWidgetId`; a PNG per widget; `WidgetSync` renders each.
+- [ ] **P2-05 🤖 Large multi-city widget** (4×4): 3–4 places with mini scenes and TextClocks.
+- [ ] **P2-06 🤖☁️ CDN scene delivery.** Cloudflare R2 (👤 account) or Firebase Storage; upload layers from a workflow; remote `scenes.json` with ETag; `SceneAssets._remoteBytes` is already stubbed; versioned paths (`dhaka@2`); keep 5–10 scenes bundled.
+- [ ] **P2-07 🤖 Good time to call (PRD F6).** Overlapping waking/working hours on the ruler and a one-line suggestion; pure-Dart overlap maths with unit tests.
+- [ ] **P2-08 🤖 Crash reporting + minimal analytics.** Sentry or Crashlytics with PII scrubbing; events: widget added, place added, paywall viewed/converted. 👤 updates the data-safety form.
+- [ ] **P2-09 👤 Rights review** of every scene marked Review in `tools/blender/PROVENANCE.md`; replace any that fail with an archetype.
+- [ ] **P2-10 🤖 Bangla localisation** (if 👤 confirms): `flutter_localizations`, ARB files, Bangla digits option.
+- [ ] **P2-11 👤🤖 Launch.** Production release, listing, a short day-to-night scrub video, posts in BD tech groups and r/androidapps.
+
+---
+
+## Phase 3 — Growth
+
+- [ ] **P3-01 City drops**: 2–4 cities a month via the CDN, an in-app "new city" note, users vote for the next.
+- [ ] **P3-02 Live wallpaper**: Kotlin `WallpaperService` with the pre-rendered layers and a code-drawn sky.
+- [ ] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year).
+- [ ] **P3-04 Calendar view** with two time zones (read-only device calendar).
+- [ ] **P3-05 Wear OS** tile and complication.
+- [ ] **P3-06 Alarms in a place's time** (check Play's exact-alarm policy).
 
 ## Phase 4 — Later
 
-- [ ] iOS (WidgetKit extension; same engine)
-- [ ] 3D mode (Pro): live rendering of the same low-poly meshes
-- [ ] Experiment: AI-assisted "your hometown" archetype customisation
-- [ ] Tablet and foldable layouts
+- [ ] **P4-01 iOS**: WidgetKit extension reading the same PNG from an App Group; BGTaskScheduler instead of WorkManager.
+- [ ] **P4-02 3D mode (Pro)**: live rendering of the same meshes (glTF export from the kit).
+- [ ] **P4-03 "Your hometown"**: a user-customised archetype.
 
-## City production cadence (from Phase 1)
+---
 
-| Day | Task |
+## City production cadence
+
+| Step | Task |
 |---|---|
-| 1 | Reference photos, block out the landmark in `cities/<id>.py` |
-| 2 | Details, local props, `--times` previews, render `--asset-keys` |
-| 2 | Scene Lab check (24 h × weathers), register in `scenes.json`, upload to CDN |
+| 1 | Reference photo(s) → contact sheet; note in the docstring what was checked |
+| 2 | Write `cities/<id>.py`, `dryrun.py`, render in the cloud |
+| 3 | Review day/night mosaics and full-size crops; fix; re-render |
+| 4 | `register_scene.py`, a PROVENANCE row, push, CI green |
 
-Track the queue in a simple sheet: city, status, landmark, rights check, release.
+Earlier versions of this plan are in `git log -p docs/phases.md`. Key decisions
+so far: Riverpod without codegen; pre-rendered 4-key layers + code-drawn sky;
+TextClock in widgets; scenes rendered at 1440×1800 on GitHub Actions; fonts
+chosen from mock-ups over real scenes.

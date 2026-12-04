@@ -116,14 +116,14 @@ Two layouts: `portrait` (art fitted to width, bottom-aligned, capped by `heightF
 
 ### 4.3 Performance budget
 - Clock page: under 4 ms per frame on a mid-range device (4 WebP draws + ≤ 360 particles).
-- Ticker at 30 fps, and only when something moves.
-- Decoded images are cached per scene (about 2.6 MB per scene at 720×900 RGBA). Evict scenes more than 2 pages away once there are more than 8 saved cities.
+- Ticker at the display rate, and only while weather moves (rain, snow, clouds, thunder); a still scene costs no frames.
+- Layers are 1440×1800 WebP, decoded at screen width (`SceneAssets`, `decodeImage(maxWidth:)`, about 7 MB RGBA per layer on a 1080 px phone). Normally only the 1–2 layers the frame blends are decoded; while time-travelling all four are kept so dragging through dawn and dusk never waits. The LRU cache holds 10 layers.
 - **Layer split (done):** `SceneView` paints four layers, each behind its own `RepaintBoundary`: back (sky, stars, moon) and front (landmark, fog) repaint once a minute; clouds and weather repaint on the ticker. `SceneRenderer.paint` still draws all four in order for widget images and tests. Drawing is clipped to the scene's bounds.
 
 ## 5. Asset pipeline and delivery
 
 1. **Author** `tools/blender/cities/<id>.py` (landmark only; the kit supplies everything else).
-2. **Render** `--asset-keys` → `dawn|day|dusk|night.webp` (transparent, 720×900).
+2. **Render** in the cloud (`render.yml`) `--asset-keys` → `dawn|day|dusk|night.webp` (transparent, 1440×1800, ≤ 450 KB each).
 3. **Register** in `scenes.json`:
 ```json
 {
@@ -152,7 +152,7 @@ Two layouts: `portrait` (art fitted to width, bottom-aligned, capped by `heightF
 |---|---|---|---|
 | City catalogue | GeoNames `cities15000` → `build_cities.py` | bundled JSON (later SQLite + FTS) | each app release |
 | Saved cities | user | SharedPreferences (`saved_city_ids`) | on change |
-| Weather | Open-Meteo `/v1/forecast?current=…` | SharedPreferences `wx_<cityId>` | cache-first, 30 min; stale value shown offline |
+| Weather | Open-Meteo `/v1/forecast?current=…&hourly=…&past_days=1&forecast_days=4` | SharedPreferences `wx_<cityId>` | cache-first, 30 min; stale value shown offline |
 | Time-zone rules | `timezone` package (IANA) | bundled | update the package when IANA ships rule changes |
 | Sun and moon | computed | — | every minute |
 
@@ -184,15 +184,16 @@ CityWidgetProvider.kt ─► RemoteViews: ImageView(bitmap) + TextClock(setTimeZ
 | `minuteProvider` | Stream (distinct) | drives frames |
 | `weatherTickProvider` | Stream (10 min) | drives weather refresh |
 | `savedCitiesProvider` | AsyncNotifier | add / remove / reorder → prefs |
-| `weatherProvider(city)` | FutureProvider.family | cache-first repo |
+| `weatherProvider(city)` | FutureProvider.family | cache-first repo; current + hourly from 1 day back to 3 days ahead |
 | `sceneImagesProvider(city)` | FutureProvider.family | catalog resolve + decode |
 | `sceneFrameProvider(city)` | Provider.family | pure `computeFrame` |
 | `sceneLabProvider` | Notifier | debug time offset + forced weather |
 | `settingsProvider` | Notifier | clock format, °C/°F, reduce motion, onboarded; seeded by `initialSettingsProvider` in `main()` |
-| `timeTravelProvider` | Notifier | ruler open/closed + offset (15-min steps, ±24 h) |
+| `timeTravelProvider` | Notifier | ruler open/closed + offset, 24 h back to 72 h ahead (15-min steps from the ruler, minute steps from the day-bar drag) |
+| `weatherMomentProvider(city)` | Provider.family | weather at the shown moment: live now, else interpolated from the hourly past/forecast (`WeatherNow.at`) |
 | `timeOffsetProvider` | Provider | ruler + lab offset; every frame and clock adds it |
 | `sunEventsProvider((city, midnight))` | Provider.family | sunrise/noon/sunset, once per place per day |
-| `daylightBandsProvider(city)` | Provider.family | ruler bands over the ±24 h window |
+| `daylightBandsProvider(city)` | Provider.family | ruler bands over the −24 h…+72 h window |
 
 ## 9. Errors and offline behaviour
 
@@ -204,9 +205,10 @@ CityWidgetProvider.kt ─► RemoteViews: ImageView(bitmap) + TextClock(setTimeZ
 
 | Level | What | Tool |
 |---|---|---|
-| Unit | solar, moon, look, weights, catalog resolution, formatting | `flutter test` (pure Dart; 13 tests included) |
+| Unit | solar, moon, look, weights, catalog resolution, formatting, weather interpolation, time travel | `flutter test` (~70 tests in all, run in CI) |
 | Golden | renderer at fixed frames (Dhaka × 4 times × 3 weathers) | `matchesGoldenFile` |
 | Widget | clock layout, 12/24 h, RTL, text scale | `flutter_test` |
+| Screenshots | phone-sized images of the real app (real fonts and scene layers) | `screens.yml` → artifact `app-screens` (review, not compared) |
 | Device | widget refresh on Pixel, Samsung, Xiaomi; Doze; low memory | manual checklist each release |
 | Art | every scene scrubbed 24 h × all weathers in the Scene Lab | manual, per city |
 

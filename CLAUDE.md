@@ -1,6 +1,6 @@
 # Notes for AI coding assistants
 
-Read `docs/architecture.md` first. For any UI work, follow `docs/design.md` §10 (rules distilled from the skills in `.claude/skills/`; where skills disagree, §10 wins). Key rules:
+**Start every session with `docs/HANDOFF.md`** (state, rules, cloud loops, known issues), then take the next task from `docs/phases.md`. Code map: `docs/architecture.md`. For any UI work, follow `docs/design.md` §10 (rules distilled from the skills in `.claude/skills/`; where skills disagree, §10 wins). Key rules:
 
 - **Nothing heavy runs on this machine** (8 GB RAM): no `flutter run`/`flutter build`/Gradle, no Blender, and no full `flutter test` suite. Push and let GitHub Actions run them (`ci.yml`: analyze, tests, APK; `render.yml`: scene renders). Small Python scripts and `python tools/blender/dryrun.py` are fine locally.
 

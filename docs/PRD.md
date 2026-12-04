@@ -1,7 +1,7 @@
 # HourScape — Product Requirements
 
 > Name: HourScape (may still change before release). Package: `com.ornobaadi.hourscape`.
-> Status: draft v0.1 · Dec 2026 · Owner: Nazmul
+> Status: draft v0.2 · Dec 2026 · Owner: Nazmul. Progress and next steps: `docs/phases.md`; start a work session from `docs/HANDOFF.md`.
 
 ## 1. Summary
 
@@ -70,7 +70,7 @@ Full-screen scene per saved city, with large stacked HH/MM, date, seconds, city,
 - **Acceptance:** search returns results in under 100 ms on a mid-range phone. The order persists across restarts.
 
 ### F3. Time ruler (P0)
-Drag a ruler to scrub ±24 h. Every saved city's time and scene update live, and a strip shows each city's day/night band.
+Drag the day bar (or the multi-place ruler) from 24 h back to 72 h ahead; past and forecast weather follow. Every saved city's time and scene update live, and a strip shows each city's day/night band.
 - **Acceptance:** 60 fps while dragging on a mid-range device. Snaps to 15 minutes.
 
 ### F4. Home-screen widgets (P0: medium · P1: small, large/multi-city)
@@ -86,7 +86,7 @@ Current conditions per city (temperature, condition), cached 30 min, still works
 For 2+ cities, highlight overlapping waking and working hours ("Good time to call London and New York now, 2h 15m left").
 
 ### F7. Bespoke cities and fallback archetypes (P0)
-- Launch with **12 bespoke landmarks**: Dhaka, London, New York, Dubai, Kolkata, Tokyo, Paris, Singapore, Riyadh, Toronto, Sydney, Kuala Lumpur.
+- Launch with bespoke landmarks for every catalogue place (**done: 70**, see `assets/catalog/scenes.json`).
 - **6–8 archetype scenes** (tropical megacity, temperate old town, desert city, coastal city, mountain town, Nordic town…) chosen by climate, country and population.
 - Any remaining city falls back to a skyline drawn by code, so nothing is ever blank.
 - New cities arrive from the CDN without an app update.
@@ -106,7 +106,7 @@ Live wallpaper, Wear OS tile and complication, calendar with two time zones, ala
 ## 8. Constraints
 
 - **Offline-first:** clock, scenes and search work with no network.
-- **Battery:** no background work more than every 30 min. In-app animation is capped at 30 fps and stops when the scene is still.
+- **Battery:** no background work more than every 30 min. In-app animation runs only while weather moves and stops when the scene is still.
 - **Size:** AAB under 25 MB. Only a few scenes are bundled; the rest download on demand.
 - **Privacy:** no account and no location permission by default. If location is ever used to suggest a home city, use coarse location only and make it optional.
 - **Data licences:** GeoNames (CC BY 4.0, credit required). Open-Meteo's free tier is **non-commercial**, so a commercial plan or a different provider is needed before Pro launches.
@@ -125,6 +125,6 @@ Live wallpaper, Wear OS tile and complication, calendar with two time zones, ala
 
 1. Final name and icon.
 2. The first 12 cities: confirm with a quick poll among target users.
-3. Clock typeface (see design.md, Typography).
+3. ~~Clock typeface~~ Decided: Newsreader + Inter (design.md §4).
 4. Free city limit: 4 or 6?
 5. Is Bangla localisation part of v1 for the home market?

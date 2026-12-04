@@ -1,5 +1,7 @@
 # HourScape — world clock with living places
 
+> Working on the code? Start with [docs/HANDOFF.md](docs/HANDOFF.md), then [docs/phases.md](docs/phases.md).
+
 Android world clock (Flutter) where every place is a small isometric diorama lit by its **real** sun, moon and weather. "HourScape" may still change before release. Package: `com.ornobaadi.hourscape`.
 
 ![mockup](docs/images/app_mockup.png)

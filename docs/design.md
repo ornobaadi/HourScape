@@ -131,7 +131,7 @@ Corner radius 24 dp (system radius on Android 12+). Text colour comes from the `
 
 - **Lighting:** recomputed every minute. Layer crossfades follow sun elevation, so a full dusk takes about 45–60 real minutes.
 - **Page swipe:** scene and text move together. (P1: parallax with the sky at 0.5×.)
-- **Ambient animation:** capped at 30 fps, only while weather moves (rain, snow, clouds, thunder). Stars are static, so a clear night costs no frames.
+- **Ambient animation:** at the display rate, only while weather moves (rain, snow, clouds, thunder). Stars are static, so a clear night costs no frames.
 - **Lightning:** a short, soft brightening (≤ 18% white, ~0.1 s) about every 7 s; never more than 3 flashes per second.
 - **Reduce motion** ("Remove animations" system setting): no particles, cloud drift or lightning. The scene is drawn once.
 
