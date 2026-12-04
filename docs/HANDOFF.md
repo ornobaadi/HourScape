@@ -21,7 +21,7 @@ Design rules: `docs/design.md` (§10 wins over any skill). Code map:
 | App code | Phase 0 and Phase 1 features written (clock, places, search, details, settings, onboarding, time travel, ruler, widgets, Scene Lab, tablet two-pane). **Never run on a real phone by an AI session**; the user tests release APKs. |
 | Tests | ~70 tests in CI (`flutter test --exclude-tags golden`); goldens are renderer-only and local. |
 | Scenes | 70 landmark scenes, one per catalogue place, 1440×1800 WebP, ~30 MB in the APK. Rights flags in `tools/blender/PROVENANCE.md`. |
-| Fonts | Newsreader (clock, names, titles) + Inter (text), static instances in `assets/fonts/` (OFL). The user rejected the earlier fontzz pick; don't change fonts without showing mock-ups. |
+| Fonts | Outfit (clock Light, names, titles) + Manrope (text), static weights in `assets/fonts/` (OFL); the widget uses the same via `platform/android/res/font/`. Chosen 4 Dec 2026 after the user rejected Newsreader (wanted sans). |
 | Build | CI builds a **release** APK (arm64) on every push; signed with the runner's throwaway debug key, so each build needs an uninstall first (fix: Phase 1 task P1-02). |
 | Catalogue | 70 places (`assets/catalog/cities.json`: 50 generated + 20 hand-added). The full ~25k catalogue is task P1-04. |
 | Git | Public repo `ornobaadi/HourScape`, branch `main`. Tags: `phase-1`, `cities-33`, `cities-58`. Commit per finished task; tag at phase ends. |
@@ -92,6 +92,13 @@ file's docstring what was checked (shape/colour vs dimensions).
 | Screenshot scenarios | `test/screenshots/app_screens_test.dart` |
 
 ## 6. Known issues and loose ends
+
+- **Fixed 4 Dec 2026 (first device report):** grey boxes for Amsterdam, Stockholm,
+  Reykjavik and Kuala Lumpur (trimmed tz database; now `latest_all` + `locationFor`
+  fallback + `test/catalog_test.dart`); 4×2 widget cut off the landmark (now fitted
+  by the outline `bounds` in scenes.json, checked by `test/widget_layout_test.dart`
+  and the `14_widgets.png` sheet from `screens.yml`). Rows show landmark thumbnails
+  (`thumb_day/night.webp`, from `tools/blender/make_thumbs.py`).
 
 - **TalkBack can't reach the day-bar scrubber**: it sits inside the placard's
   `Semantics(excludeSemantics: true)`. The ruler is the accessible route for now. (P1-06)

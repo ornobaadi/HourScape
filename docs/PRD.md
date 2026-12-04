@@ -125,6 +125,6 @@ Live wallpaper, Wear OS tile and complication, calendar with two time zones, ala
 
 1. Final name and icon.
 2. The first 12 cities: confirm with a quick poll among target users.
-3. ~~Clock typeface~~ Decided: Newsreader + Inter (design.md §4).
+3. ~~Clock typeface~~ Decided: Outfit + Manrope (design.md §4; replaced Newsreader + Inter in Dec 2026).
 4. Free city limit: 4 or 6?
 5. Is Bangla localisation part of v1 for the home market?

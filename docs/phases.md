@@ -29,7 +29,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - **Time travel**: drag the sun from 24 h back to 72 h ahead with past and
   forecast weather interpolated hourly; fling, tap-to-glide, hour haptics; the
   ruler compares all places.
-- **Polish**: Newsreader + Inter, colour cross-fades at dawn/dusk, landmark
+- **Polish**: Outfit + Manrope, landmark thumbnails in Places/search, colour cross-fades at dawn/dusk, landmark
   fade-in, parallax swipe, weather at display rate, ruler/placard cross-fade,
   page haptic.
 - **Widgets**: 4×2 and 2×2 (Kotlin RemoteViews + TextClock, Dart-rendered scene

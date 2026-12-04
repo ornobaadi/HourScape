@@ -234,7 +234,12 @@ class PlaceRow extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: 3),
-                        Text('${city.country} · $offset', style: TextStyle(fontSize: 13, color: fg2)),
+                        Text(
+                          '${city.country} · $offset',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13, color: fg2),
+                        ),
                       ],
                     ),
                   ),
