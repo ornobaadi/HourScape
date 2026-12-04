@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launch screen: plain night colour (docs/design.md §10, Android). -->
+<!-- Launch screen before Android 12: the night colour with the app icon's
+     foreground (tools/icon/make_icon.py) in the middle. Android 12+ uses the
+     system splash set in values-v31/styles.xml. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/hourscape_night" />
+    <item>
+        <bitmap android:gravity="center" android:src="@mipmap/ic_launcher_foreground" />
+    </item>
 </layer-list>
