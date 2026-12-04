@@ -9,6 +9,14 @@ class SceneAsset {
   final String id;
   final String title; // e.g. "Central Shaheed Minar"
   final String basePath; // "assets/scenes/dhaka" or "https://cdn…/scenes/dhaka"
+
+  /// Mirrors of [basePath] tried in order when a download fails (remote
+  /// scenes only).
+  final List<String> mirrors;
+
+  /// The bundled folder; row thumbnails are always bundled here, even for
+  /// scenes whose layers download on demand.
+  final String localPath;
   final Map<LightKey, String> files; // LightKey -> file name
   final List<String> cityIds; // bespoke scenes list their cities
   final Map<String, dynamic> match; // archetypes: matching rules
@@ -24,27 +32,35 @@ class SceneAsset {
     required this.title,
     required this.basePath,
     required this.files,
+    this.mirrors = const [],
+    String? localPath,
     this.cityIds = const [],
     this.match = const {},
     this.heightFraction = 0.72,
     this.bounds = const [0, 0, 1, 1],
-  });
+  }) : localPath = localPath ?? basePath;
 
   bool get isRemote => basePath.startsWith('http');
 
   String pathFor(LightKey key) => '$basePath/${files[key]}';
 
-  factory SceneAsset.fromJson(Map<String, dynamic> j, {required String root}) {
+  /// [remoteRoots]: where scenes marked `"bundled": false` download from,
+  /// first choice first (P1-08: only ~10 landmarks ship in the app).
+  factory SceneAsset.fromJson(Map<String, dynamic> j, {required String root, List<String> remoteRoots = const []}) {
     final files = <LightKey, String>{};
     final raw = (j['files'] as Map).cast<String, dynamic>();
     for (final k in LightKey.values) {
       final f = raw[k.name];
       if (f is String) files[k] = f;
     }
+    final path = j['path'] as String;
+    final remote = j['bundled'] == false && remoteRoots.isNotEmpty;
     return SceneAsset(
       id: j['id'] as String,
       title: j['title'] as String? ?? '',
-      basePath: '$root/${j['path'] as String}',
+      basePath: remote ? '${remoteRoots.first}/$path' : '$root/$path',
+      mirrors: remote ? [for (final r in remoteRoots.skip(1)) '$r/$path'] : const [],
+      localPath: '$root/$path',
       files: files,
       cityIds: ((j['cities'] as List?) ?? const []).cast<String>(),
       match: ((j['match'] as Map?) ?? const {}).cast<String, dynamic>(),
@@ -70,8 +86,9 @@ class SceneCatalog {
 
   factory SceneCatalog.fromJson(Map<String, dynamic> j) {
     final root = j['root'] as String? ?? 'assets/scenes';
+    final remoteRoots = ((j['remoteRoots'] as List?) ?? const []).cast<String>();
     List<SceneAsset> parse(String key) => ((j[key] as List?) ?? const [])
-        .map((e) => SceneAsset.fromJson((e as Map).cast<String, dynamic>(), root: root))
+        .map((e) => SceneAsset.fromJson((e as Map).cast<String, dynamic>(), root: root, remoteRoots: remoteRoots))
         .where((s) => s.files.length == LightKey.values.length)
         .toList();
     return SceneCatalog(
@@ -86,6 +103,13 @@ class SceneCatalog {
     for (final s in landmarks) {
       if (s.cityIds.contains(city.id)) return s;
     }
+    return resolveArchetype(city);
+  }
+
+  /// The best generic scene for [city], ignoring landmarks. Archetypes are
+  /// always bundled, so this is the offline stand-in while a downloadable
+  /// landmark isn't on the phone yet.
+  SceneAsset? resolveArchetype(City city) {
     SceneAsset? best;
     var bestScore = 0;
     for (final a in archetypes) {

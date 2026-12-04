@@ -28,10 +28,11 @@ class LandmarkThumb extends ConsumerWidget {
       size: size * 0.5,
       color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
     );
-    final Widget child = asset == null || asset.isRemote
+    // Thumbnails are always bundled, also for landmarks that download.
+    final Widget child = asset == null
         ? fallback
         : Image.asset(
-            '${asset.basePath}/thumb_${night ? 'night' : 'day'}.webp',
+            '${asset.localPath}/thumb_${night ? 'night' : 'day'}.webp',
             key: ValueKey('${asset.id}-$night'),
             width: size,
             height: size,

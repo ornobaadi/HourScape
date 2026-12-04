@@ -88,16 +88,55 @@ class SceneAssets {
   }
 
   Future<Uint8List> _remoteBytes(SceneAsset asset, LightKey key) async {
-    final dir = await getApplicationSupportDirectory();
-    final file = File('${dir.path}/scenes/${asset.id}/${asset.files[key]}');
+    final file = await _cacheFile(asset, key);
     if (await file.exists()) return file.readAsBytes();
-    final res = await http.get(Uri.parse(asset.pathFor(key)));
-    if (res.statusCode != 200) {
-      throw HttpException('scene ${asset.id}/${key.name}: HTTP ${res.statusCode}');
+    return _download(asset, key, file);
+  }
+
+  /// Downloads every layer of a remote [asset] to the phone (no decoding),
+  /// so the scene is there offline later. Safe to call repeatedly; returns
+  /// false if any layer could not be fetched.
+  Future<bool> prefetch(SceneAsset asset) async {
+    if (!asset.isRemote) return true;
+    var ok = true;
+    for (final key in asset.files.keys) {
+      final file = await _cacheFile(asset, key);
+      if (await file.exists()) continue;
+      try {
+        await _download(asset, key, file);
+      } catch (_) {
+        ok = false;
+      }
     }
-    await file.parent.create(recursive: true);
-    await file.writeAsBytes(res.bodyBytes, flush: true);
-    return res.bodyBytes;
+    return ok;
+  }
+
+  Future<File> _cacheFile(SceneAsset asset, LightKey key) async {
+    final dir = await getApplicationSupportDirectory();
+    return File('${dir.path}/scenes/${asset.id}/${asset.files[key]}');
+  }
+
+  /// Tries the main host, then each mirror. Writes to a temp file first so
+  /// a dropped connection never leaves a half file in the cache.
+  Future<Uint8List> _download(SceneAsset asset, LightKey key, File file) async {
+    Object? last;
+    for (final base in [asset.basePath, ...asset.mirrors]) {
+      try {
+        final res = await http.get(Uri.parse('$base/${asset.files[key]}')).timeout(const Duration(seconds: 30));
+        if (res.statusCode != 200 || res.bodyBytes.length < 1024) {
+          last = HttpException('scene ${asset.id}/${key.name}: HTTP ${res.statusCode}');
+          continue;
+        }
+        await file.parent.create(recursive: true);
+        final tmp = File('${file.path}.part');
+        await tmp.writeAsBytes(res.bodyBytes, flush: true);
+        await tmp.rename(file.path);
+        return res.bodyBytes;
+      } catch (e) {
+        last = e;
+      }
+    }
+    throw last ?? HttpException('scene ${asset.id}/${key.name}: no host');
   }
 }
 

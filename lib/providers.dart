@@ -134,14 +134,36 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   CityRepository get _repo => ref.read(cityRepositoryProvider);
 
   @override
-  Future<List<City>> build() => _repo.loadSaved();
+  Future<List<City>> build() async {
+    final list = await _repo.loadSaved();
+    _prefetch(list); // places saved before their landmark moved online
+    return list;
+  }
 
-  Future<void> add(City c) => _set([...?state.value?.where((x) => x != c), c]);
+  Future<void> add(City c) async {
+    await _set([...?state.value?.where((x) => x != c), c]);
+    _prefetch([c]);
+  }
+
+  /// Downloads the landmark layers of [cities] in the background, so their
+  /// scenes work offline later (and on the widget). Failures are retried
+  /// whenever the scene is next shown.
+  void _prefetch(List<City> cities) {
+    SceneCatalogLoader.load().then((catalog) async {
+      for (final c in cities) {
+        final a = catalog.resolve(c);
+        if (a != null && a.isRemote) await SceneAssets.instance.prefetch(a);
+      }
+    }).catchError((Object _) {});
+  }
 
   Future<void> remove(City c) => _set([...?state.value?.where((x) => x != c)]);
 
   /// Replaces the whole list (onboarding).
-  Future<void> replaceAll(List<City> list) => _set([...{...list}]);
+  Future<void> replaceAll(List<City> list) async {
+    await _set([...{...list}]);
+    _prefetch(list);
+  }
 
   /// Puts [c] back at [index] (Undo after removing a place).
   Future<void> insertAt(int index, City c) async {
@@ -193,6 +215,9 @@ final weatherMomentProvider = Provider.family<WeatherMoment?, City>((ref, city) 
 /// keys changes, e.g. night → night+dawn at first light; while it reloads,
 /// `.value` keeps the previous layers so the scene never blanks.
 final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city) async {
+  // Retries a landmark download that failed earlier; bundled layers come
+  // straight from the cache, so this costs nothing for them.
+  ref.watch(weatherTickProvider);
   // While time-travelling all four layers are kept, so dragging through
   // dawn or dusk never waits for a decode.
   final travelling = ref.watch(timeTravelProvider.select((t) => t.offset != Duration.zero || t.open));
@@ -205,7 +230,16 @@ final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city
   final asset = catalog.resolve(city);
   if (asset == null) return null;
   final wanted = LightKey.values.where((k) => keys.split(',').contains(k.name));
-  return SceneAssets.instance.load(asset, keys: wanted);
+  if (!asset.isRemote) return SceneAssets.instance.load(asset, keys: wanted);
+  // A landmark that downloads on demand (P1-08): until it's on the phone
+  // (offline, or still downloading) show the bundled generic scene, and try
+  // again on the next weather tick (10 min, watched above).
+  try {
+    return await SceneAssets.instance.load(asset, keys: wanted);
+  } catch (_) {
+    final stand = catalog.resolveArchetype(city);
+    return stand == null ? null : SceneAssets.instance.load(stand, keys: wanted);
+  }
 });
 
 /// The artwork that [city] resolves to (landmark or archetype), or null when

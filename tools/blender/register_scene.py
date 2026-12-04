@@ -23,7 +23,9 @@ sys.path.insert(0, HERE)
 KEYS = ["dawn", "day", "dusk", "night"]
 
 
-def register(cid, src):
+def register(cid, src, remote=None):
+    """remote: True = layers download on demand (only thumbnails bundled),
+    False = bundled, None = keep the current setting (new landmarks: remote)."""
     cfg = importlib.import_module(f"cities.{cid}").CITY
     dst = os.path.join(ROOT, "assets", "scenes", cid)
     os.makedirs(dst, exist_ok=True)
@@ -43,6 +45,13 @@ def register(cid, src):
     }
     # Archetypes (P1-07) are matched by rules instead of listing places.
     section = "archetypes" if cfg.get("archetype") else "landmarks"
+    # P1-08: landmarks download on demand unless bundled; archetypes always ship.
+    prev = next((m for m in cat.get("landmarks", []) if m["id"] == cid), None)
+    if remote is None:
+        remote = prev.get("bundled", True) is False if prev else True
+    remote = remote and section == "landmarks"
+    if remote:
+        entry["bundled"] = False
     if section == "archetypes":
         entry.pop("cities")
         entry["match"] = cfg["match"]
@@ -56,12 +65,16 @@ def register(cid, src):
     pub = os.path.join(ROOT, "pubspec.yaml")
     with open(pub, encoding="utf-8") as f:
         lines = f.read().split("\n")
-    line = f"    - assets/scenes/{cid}/"
-    if line not in lines:
-        last = max(i for i, l in enumerate(lines) if l.startswith("    - assets/"))
-        lines.insert(last + 1, line)
-        with open(pub, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join(lines))
+    # Remote scenes ship only their row thumbnails.
+    want = ([f"    - assets/scenes/{cid}/thumb_day.webp", f"    - assets/scenes/{cid}/thumb_night.webp"]
+            if remote else [f"    - assets/scenes/{cid}/"])
+    lines = [l for l in lines if not l.startswith(f"    - assets/scenes/{cid}/")]
+    last = max(i for i, l in enumerate(lines) if l.startswith("    - assets/"))
+    lines[last + 1:last + 1] = want
+    with open(pub, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+    if remote:
+        print(f"  {cid} downloads on demand: push a new scenes-vN tag and point remoteRoots at it (docs/HANDOFF.md)")
     import make_thumbs  # thumbnails + landmark bounds in scenes.json
     make_thumbs.record_bounds({cid: make_thumbs.make(cid)})
     print(f"registered {cid}: {cfg['title']} -> {', '.join(cfg['places']) or 'archetype'}")
@@ -73,13 +86,14 @@ def main():
     ap.add_argument("--src", help="folder with the four .webp files (single id)")
     ap.add_argument("--src-root", help="folder holding scene-<id>/ artifact folders")
     ap.add_argument("--all", action="store_true", help="every scene-<id> folder under --src-root")
+    ap.add_argument("--bundle", action="store_true", help="ship the layers in the app (default for new landmarks: download)")
     a = ap.parse_args()
     ids = a.ids
     if a.all:
         ids = sorted(d[len("scene-"):] for d in os.listdir(a.src_root) if d.startswith("scene-"))
     for cid in ids:
         src = a.src or os.path.join(a.src_root, f"scene-{cid}")
-        register(cid, src)
+        register(cid, src, remote=False if a.bundle else None)
 
 
 if __name__ == "__main__":

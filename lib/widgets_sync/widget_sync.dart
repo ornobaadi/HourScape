@@ -65,8 +65,17 @@ class WidgetSync {
 
       final catalog = await SceneCatalogLoader.load();
       final asset = catalog.resolve(city);
-      final images =
-          asset == null ? null : await SceneAssets.instance.load(asset, keys: frame.weights.keys);
+      SceneImages? images;
+      if (asset != null) {
+        try {
+          images = await SceneAssets.instance.load(asset, keys: frame.weights.keys);
+        } catch (_) {
+          // A downloadable landmark that isn't on the phone yet: use the
+          // bundled generic scene for this refresh.
+          final stand = catalog.resolveArchetype(city);
+          if (stand != null) images = await SceneAssets.instance.load(stand, keys: frame.weights.keys);
+        }
+      }
 
       final dir = await getApplicationSupportDirectory();
       Future<String> render(String name, int w, int h, SceneLayout layout) async {

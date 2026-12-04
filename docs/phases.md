@@ -84,11 +84,14 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [x] **P1-07 🤖☁️ Six archetype scenes** Done 4 Dec 2026: `tools/blender/cities/arch_*.py`, rules in `CITY['match']` (supports `anyOf`), test `archetype_test.dart` (20 places; every catalogue place gets a scene). Old-town fountain fix waits for the next render. for places without a landmark once the catalogue grows: tropical megacity, temperate old town, desert city, coastal city, mountain town, Nordic town. Model with the kit, render, review, register under `archetypes` in `scenes.json` with `match` rules (climate, country, population). None may imitate a real city.
   **Done when** `SceneCatalog.resolve` picks a sensible archetype for 20 sample places (unit test) and the procedural skyline only appears when nothing matches.
 
-- [ ] **P1-08 👤🤖 App size decision.** 70 bundled scenes ≈ 30 MB; the PRD wants an AAB under 25 MB. Options: (a) bundle ~10 popular scenes and fetch the rest (pulls P2-06 forward), (b) a Play Asset Delivery install-time pack, (c) accept the size for closed testing. Present measured AAB sizes from CI; the user decides.
+- [x] **P1-08 👤🤖 App size decision.** Decided 4 Dec 2026: bundle 10 landmarks (Dhaka, Sylhet, Chattogram, Kolkata, London, New York, Paris, Dubai, Tokyo, Toronto) + the 6 archetypes; the other 60 download on demand from `raw.githubusercontent.com` (jsDelivr mirror), pinned to the `scenes-v1` tag. Offline: the matching archetype stands in. 70 bundled scenes ≈ 30 MB; the PRD wants an AAB under 25 MB. Options: (a) bundle ~10 popular scenes and fetch the rest (pulls P2-06 forward), (b) a Play Asset Delivery install-time pack, (c) accept the size for closed testing. Present measured AAB sizes from CI; the user decides.
   **Done when** the decision is written in architecture.md §5 and implemented or scheduled.
 
-- [ ] **P1-09 👤🤖 App icon, splash, store assets.** Adaptive icon (foreground + background) derived from a scene; store screenshots from `screens.yml` (add store-sized scenarios); short and full description drafts in `docs/store/`.
+- [ ] **P1-09 👤🤖 App icon, splash, store assets.** Round 2 of concepts shown 4 Dec 2026 (review artifact); the user narrowed to Diorama, Lit window, Many skies and will pick the final later. Adaptive icon (foreground + background) derived from a scene; store screenshots from `screens.yml` (add store-sized scenarios); short and full description drafts in `docs/store/`.
   **Done when** the icon shows in the launcher on the user's phone and the listing assets exist.
+
+- [ ] **P1-12 🤖☁️ Bangladesh landmarks.** Khulna, Rajshahi, Cox's Bazar, Srimangal, Barishal, Rangpur, Mymensingh, Cumilla. Real landmark per place (reference photos first; see City production cadence). Register remote (default) and push a new `scenes-vN` tag.
+- [ ] **P1-13 🤖☁️ Popular cities still generic.** Ho Chi Minh City, Chennai, Guangzhou, Houston, Lima, Kinshasa, Jeddah, Hyderabad, Ahmedabad, Philadelphia (pick by population among places without a landmark).
 
 - [ ] **P1-10 👤 Play Console closed testing.** Developer account, app entry, data-safety form ("No data collected"), content rating, internal → closed test (check the current tester-count and days rule for new personal accounts), upload the AAB from P1-03.
   **Done when** testers can install from Play.

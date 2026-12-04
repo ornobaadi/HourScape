@@ -91,6 +91,20 @@ file's docstring what was checked (shape/colour vs dimensions).
 | Place list | `assets/catalog/cities.json` (v2; always rebuild with `--merge` so ids stay stable) |
 | Screenshot scenarios | `test/screenshots/app_screens_test.dart` |
 
+## 5b. Scenes that download (P1-08)
+
+Only 10 landmarks + the 6 archetypes ship in the APK; the other landmarks are
+marked `"bundled": false` in `scenes.json` and download from `remoteRoots`
+(raw.githubusercontent.com, then jsDelivr), pinned to a git tag. Their row
+thumbnails are always bundled. Offline, the matching archetype stands in
+(`SceneCatalog.resolveArchetype`), and the download retries every 10 minutes;
+adding a place prefetches its layers.
+
+New landmark: `register_scene.py` makes it remote by default (`--bundle` to
+ship it). Then commit, tag and push, and point `remoteRoots` at the new tag:
+`git tag scenes-v2 && git push origin scenes-v2`. Never move or delete an old
+`scenes-vN` tag: installed apps download from it.
+
 ## 6. Known issues and loose ends
 
 - **Fixed 4 Dec 2026 (first device report):** grey boxes for Amsterdam, Stockholm,

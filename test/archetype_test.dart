@@ -61,6 +61,14 @@ void main() {
     expect(catalog.resolve(places['amsterdam-nl']!)!.id, 'amsterdam');
   });
 
+  test('a downloadable landmark has a bundled stand-in for offline use', () {
+    final amsterdam = places['amsterdam-nl']!;
+    expect(catalog.resolve(amsterdam)!.isRemote, isTrue);
+    final stand = catalog.resolveArchetype(amsterdam)!;
+    expect(stand.id, 'arch_old_town');
+    expect(stand.isRemote, isFalse);
+  });
+
   test('every catalogue place gets a scene (no procedural skyline needed)', () {
     final bare = places.values.where((c) => catalog.resolve(c) == null).map((c) => c.id).take(5).toList();
     expect(bare, isEmpty);
