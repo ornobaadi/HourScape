@@ -39,8 +39,8 @@ List<PlanHour> planDay(DateTime day, City there, {String? hereZone}) {
   for (var t = start; t.isBefore(end); t = t.add(const Duration(hours: 1))) {
     final utc = DateTime.fromMillisecondsSinceEpoch(t.millisecondsSinceEpoch, isUtc: true);
     final here = toHere(utc);
-    final there = cityTime(there, utc);
-    out.add(PlanHour(utc: utc, here: here, there: there, dayShift: _dayNumber(there) - _dayNumber(here)));
+    final away = cityTime(there, utc);
+    out.add(PlanHour(utc: utc, here: here, there: away, dayShift: _dayNumber(away) - _dayNumber(here)));
   }
   return out;
 }
