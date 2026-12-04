@@ -14,7 +14,7 @@ Estimates assume one developer working part-time-plus (~25 h/week). ✅ = alread
 - [x] ✅ Design canvas for the main screens (new clock layout, places, search, widgets, tablet)
 - [x] ✅ Project rules distilled from the installed skills (design.md §10)
 - [ ] First run on a real phone (`flutter run`), fix whatever comes up
-- [x] ✅ Fonts: Plaza (clock) + Halden (text) from fontzz, bundled in `assets/fonts` (OFL)
+- [x] ✅ Fonts: Newsreader (clock, names, titles) + Inter (text), Google Fonts, bundled in `assets/fonts` (OFL)
 - [x] ✅ Foundation: theme tokens, edge-to-edge + system bars, predictive back, night launch screen, reduce motion, softer lightning, decode only the blended layers (code done; check on device)
 - [x] ✅ New clock screen (design.md §6), with TalkBack sentence, per-region text colour + scrim, 200% text support (code done; check on device)
 - [x] ✅ Places and Search restyled, with empty state, undo and TalkBack actions (code done; check on device)
@@ -31,7 +31,7 @@ Estimates assume one developer working part-time-plus (~25 h/week). ✅ = alread
 
 **Goal:** a complete free app in closed testing.
 
-- [x] ✅ **Time ruler** (design.md §6): drag ±24 h in 15-min steps with haptics, day/night bands for up to 5 places, live scene updates, TalkBack slider (code done; check on device)
+- [x] ✅ **Time ruler** (design.md §6): drag from 24 h back to 72 h ahead in 15-min steps with haptics, day/night bands for up to 5 places, live scene updates, TalkBack slider (code done; check on device)
 - [x] ✅ Fast search: ranked, accent-insensitive in-memory index; large catalogue parsed off the UI thread
 - [ ] Full catalogue: run `tools/data/fetch_geonames.py` then `build_cities.py --min-pop 15000 --out assets/catalog/cities.json` (needs a download; ~25k places)
 - [x] ✅ Place details sheet: sunrise, sunset, daylight, solar noon, moon, wind, next 12 h weather (code done; check on device)

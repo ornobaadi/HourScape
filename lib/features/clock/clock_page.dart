@@ -99,6 +99,8 @@ class _ClockPageState extends ConsumerState<ClockPage> {
               final pages = _pages ??= PageController(initialPage: _index);
               return PageView.builder(
                 controller: pages,
+                // Keep the neighbours built so a swipe never waits on a layout.
+                allowImplicitScrolling: true,
                 itemCount: cities.length,
                 onPageChanged: (i) => _index = i,
                 itemBuilder: (_, i) => CityClockView(
@@ -110,6 +112,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                   onOpenLab: _openLab,
                   onNext: i < cities.length - 1 ? () => _goTo(i + 1) : null,
                   onPrevious: i > 0 ? () => _goTo(i - 1) : null,
+                  pager: pages,
                 ),
               );
             },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,9 +32,14 @@ class CityClockView extends ConsumerStatefulWidget {
     this.onOpenPlaces,
     this.onNext,
     this.onPrevious,
+    this.pager,
   });
 
   final City city;
+
+  /// The home PageView's controller: the landmark drifts at a slower pace
+  /// than the page while swiping (parallax). Null in the two-pane layout.
+  final PageController? pager;
 
   /// Position among the saved places, for the page dots.
   final int index;
@@ -52,16 +58,113 @@ class CityClockView extends ConsumerStatefulWidget {
   ConsumerState<CityClockView> createState() => _CityClockViewState();
 }
 
-class _CityClockViewState extends ConsumerState<CityClockView> {
+class _CityClockViewState extends ConsumerState<CityClockView> with SingleTickerProviderStateMixin {
   /// Height of the placard, so the diorama sits above it.
   double _placardHeight = 220;
+
+  // ---------------------------------------------------------- time travel
+  // Dragging the sun along the day bar moves through time at one bar width
+  // per day; a fling coasts on with friction; "Back to now" glides home.
+  // The controller's value is the offset in minutes.
+  late final AnimationController _travel = AnimationController.unbounded(vsync: this)
+    ..addListener(() => _apply(_travel.value));
+  double _dragMinutes = 0;
+  int? _lastHour;
+  bool _ticks = false; // hour haptics while the finger (or its fling) drives
+  bool _dragging = false;
+
+  static final double _lo = -TimeTravelNotifier.past.inMinutes.toDouble();
+  static final double _hi = TimeTravelNotifier.future.inMinutes.toDouble();
+
+  double get _offsetMinutes => ref.read(timeTravelProvider).offset.inMinutes.toDouble();
+  bool get _still => MediaQuery.disableAnimationsOf(context) || ref.read(settingsProvider).reduceMotion;
+
+  void _apply(double minutes) {
+    final m = minutes.clamp(_lo, _hi);
+    if (m != minutes && _travel.isAnimating) _travel.stop();
+    ref.read(timeTravelProvider.notifier).setOffset(Duration(minutes: m.round()), fine: true);
+    // A light tick for every hour crossed.
+    final hour = (DateTime.now().millisecondsSinceEpoch ~/ 60000 + m.round()) ~/ 60;
+    if (_ticks && _lastHour != null && hour != _lastHour) HapticFeedback.selectionClick();
+    _lastHour = hour;
+  }
+
+  void _scrubStart() {
+    _travel.stop();
+    _dragMinutes = _offsetMinutes;
+    _lastHour = null;
+    _ticks = true;
+    setState(() => _dragging = true);
+    HapticFeedback.lightImpact();
+    if (!ref.read(settingsProvider).scrubHintSeen) {
+      ref.read(settingsProvider.notifier).update((s) => s.copyWith(scrubHintSeen: true));
+    }
+  }
+
+  void _scrubBy(double dayFraction) {
+    _dragMinutes = (_dragMinutes + dayFraction * 1440).clamp(_lo, _hi);
+    _apply(_dragMinutes);
+  }
+
+  void _scrubEnd(double dayFractionsPerSecond) {
+    setState(() => _dragging = false);
+    final v = dayFractionsPerSecond * 1440; // minutes per second
+    if (v.abs() < 240 || _still) return;
+    _travel.value = _dragMinutes;
+    _travel.animateWith(FrictionSimulation(0.12, _dragMinutes, v));
+  }
+
+  /// Glides to [minutes] (instantly with reduced motion).
+  void _glideTo(double minutes) {
+    _travel.stop();
+    _ticks = false;
+    final from = _offsetMinutes;
+    if (_still || (minutes - from).abs() < 1) {
+      _apply(minutes);
+      return;
+    }
+    _travel.value = from;
+    final ms = (320 + (minutes - from).abs() / 5).clamp(320, 900).round();
+    _travel.animateTo(minutes, duration: Duration(milliseconds: ms), curve: Curves.easeInOutCubic);
+  }
+
+  void _backToNow() {
+    HapticFeedback.selectionClick();
+    _glideTo(0);
+  }
+
+  @override
+  void dispose() {
+    _travel.dispose();
+    super.dispose();
+  }
+
+  Widget _parallax(Widget landmark) {
+    final pager = widget.pager;
+    if (pager == null) return landmark;
+    return AnimatedBuilder(
+      animation: pager,
+      child: landmark,
+      builder: (context, child) {
+        var d = 0.0;
+        if (pager.hasClients && pager.position.hasContentDimensions && !_still) {
+          d = (pager.page ?? widget.index.toDouble()) - widget.index;
+        }
+        // The page slides a full width; the landmark only 65% of it, so it
+        // lags behind like a scene seen through a window.
+        return FractionalTranslation(translation: Offset(d.clamp(-1.0, 1.0) * 0.35, 0), child: child);
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final city = widget.city;
     final frame = ref.watch(sceneFrameProvider(city));
-    final images = ref.watch(sceneImagesProvider(city)).value;
-    final wx = ref.watch(weatherProvider(city)).value;
+    final imagesAsync = ref.watch(sceneImagesProvider(city));
+    final images = imagesAsync.value;
+    final moment = ref.watch(weatherMomentProvider(city));
+    final hintSeen = ref.watch(settingsProvider.select((s) => s.scrubHintSeen));
     final lab = ref.watch(sceneLabProvider);
     final travel = ref.watch(timeTravelProvider);
     final unit = ref.watch(settingsProvider).tempUnit;
@@ -92,8 +195,8 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
       use24h: use24h,
       offset: offsetPhrase(offset, myOffset),
       moon: frame.look.night > 0.3 ? frame.moon.name : null,
-      temperature: wx == null ? null : spokenTemp(wx.temperatureC, unit),
-      condition: (lab.weather ?? wx?.condition)?.label,
+      temperature: moment == null ? null : spokenTemp(moment.temperatureC, unit),
+      condition: (lab.weather ?? moment?.condition)?.label,
       travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
     );
 
@@ -107,18 +210,26 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
             images: images,
             seedKey: city.id,
             reserveBottom: _placardHeight + padding.bottom + AppSpace.l,
+            loading: !imagesAsync.hasValue,
+            wrapLandmark: _parallax,
           ),
           if (top.scrim > 0) _Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim),
           if (bottom.scrim > 0)
             _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),
-          SafeArea(
+          // Text colours cross-fade when the sky flips between light and dark
+          // (dawn and dusk, or while dragging through time).
+          _SkyTween(
+            light: top.light,
+            builder: (topColors) => _SkyTween(
+              light: bottom.light,
+              builder: (bottomColors) => SafeArea(
             child: LayoutBuilder(
               builder: (context, box) {
                 final margin = AppSpace.margin(box.maxWidth);
                 return Column(
                   children: [
                     _TopBar(
-                      color: _fg(top),
+                      color: topColors.fg,
                       index: widget.index,
                       count: widget.count,
                       onOpenPlaces: widget.onOpenPlaces,
@@ -152,9 +263,24 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
                                       child: _TimeLine(
                                         city: city,
                                         width: box.maxWidth,
-                                        colors: _colors(top),
+                                        colors: topColors,
                                         use24h: use24h,
                                         travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
+                                      ),
+                                    ),
+                                    // Back to now: appears as soon as you leave the present.
+                                    AnimatedSize(
+                                      duration: const Duration(milliseconds: 240),
+                                      curve: Curves.easeOutCubic,
+                                      alignment: Alignment.topLeft,
+                                      child: AnimatedSwitcher(
+                                        duration: const Duration(milliseconds: 200),
+                                        child: travel.offset == Duration.zero || _dragging
+                                            ? const SizedBox(width: double.infinity)
+                                            : Padding(
+                                                padding: const EdgeInsets.only(top: AppSpace.m),
+                                                child: _NowPill(colors: topColors, onTap: _backToNow),
+                                              ),
                                       ),
                                     ),
                                     const Spacer(),
@@ -178,9 +304,9 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
                                                 onLongPress: widget.onOpenLab,
                                                 child: _Placard(
                                                   city: city,
-                                                  colors: _colors(bottom),
+                                                  colors: bottomColors,
                                                   offsetText: _offsetText(offset, myOffset),
-                                                  weather: wx,
+                                                  weather: moment,
                                                   unit: unit,
                                                   forcedWeather: lab.weather,
                                                   moon: frame.look.night > 0.3 ? frame.moon.name : null,
@@ -189,6 +315,18 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
                                                   nowUtc: now,
                                                   use24h: use24h,
                                                   isLab: isLab,
+                                                  scrubber: _ScrubCallbacks(
+                                                    active: _dragging,
+                                                    showHint: !hintSeen && travel.offset == Duration.zero,
+                                                    onStart: _scrubStart,
+                                                    onDelta: _scrubBy,
+                                                    onEnd: _scrubEnd,
+                                                    // Lands on the quarter hour nearest the tap.
+                                                    onTapAt: (from, to) => _glideTo(
+                                                      _offsetMinutes + (to * 1440 / 15).round() * 15 - (from * 1440).floorToDouble(),
+                                                    ),
+                                                    onStep: (hours) => _glideTo(_offsetMinutes + hours * 60),
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -205,16 +343,12 @@ class _CityClockViewState extends ConsumerState<CityClockView> {
               },
             ),
           ),
+            ),
+          ),
         ],
       ),
     );
   }
-
-  static Color _fg(TextOnSky t) => t.light ? AppColors.onDarkSky : AppColors.onLightSky;
-
-  static _SkyColors _colors(TextOnSky t) => t.light
-      ? const _SkyColors(AppColors.onDarkSky, AppColors.onDarkSky2, true)
-      : const _SkyColors(AppColors.onLightSky, AppColors.onLightSky2, false);
 
   static String _offsetText(Duration city, Duration mine) {
     final s = offsetLabel(city, mine);
@@ -226,9 +360,101 @@ class _SkyColors {
   final Color fg;
   final Color fg2;
   final bool light;
-  const _SkyColors(this.fg, this.fg2, this.light);
 
-  List<Shadow> get shadow => [Shadow(color: Colors.black.withValues(alpha: light ? 0.15 : 0.0), blurRadius: 12)];
+  /// 0 = dark text on a light sky, 1 = light text on a dark sky.
+  final double t;
+  const _SkyColors(this.fg, this.fg2, this.light, this.t);
+
+  factory _SkyColors.at(double t) => _SkyColors(
+        Color.lerp(AppColors.onLightSky, AppColors.onDarkSky, t)!,
+        Color.lerp(AppColors.onLightSky2, AppColors.onDarkSky2, t)!,
+        t >= 0.5,
+        t,
+      );
+
+  List<Shadow> get shadow => [Shadow(color: Colors.black.withValues(alpha: 0.15 * t), blurRadius: 12)];
+}
+
+/// Animates text colours between the light-sky and dark-sky sets.
+class _SkyTween extends StatelessWidget {
+  const _SkyTween({required this.light, required this.builder});
+
+  final bool light;
+  final Widget Function(_SkyColors colors) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: light ? 1 : 0),
+      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 420),
+      curve: Curves.easeInOut,
+      builder: (_, t, _) => builder(_SkyColors.at(t)),
+    );
+  }
+}
+
+/// "Back to now", shown while time-travelling.
+class _NowPill extends StatelessWidget {
+  const _NowPill({required this.colors, required this.onTap});
+
+  final _SkyColors colors;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = colors.light ? Colors.white.withValues(alpha: 0.16) : Colors.black.withValues(alpha: 0.08);
+    return Material(
+      color: bg,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpace.m),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.restore_rounded, size: 20, color: colors.fg),
+                const SizedBox(width: AppSpace.s),
+                Text('Back to now', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.fg)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What the day bar needs to act as the time scrubber.
+class _ScrubCallbacks {
+  const _ScrubCallbacks({
+    required this.active,
+    required this.showHint,
+    required this.onStart,
+    required this.onDelta,
+    required this.onEnd,
+    required this.onTapAt,
+    required this.onStep,
+  });
+
+  final bool active;
+  final bool showHint;
+  final VoidCallback onStart;
+
+  /// Drag distance as a fraction of the bar (one bar = one day).
+  final ValueChanged<double> onDelta;
+
+  /// Release velocity in bars per second.
+  final ValueChanged<double> onEnd;
+
+  /// Tap on the bar: glide from the current fraction to the tapped one.
+  final void Function(double from, double to) onTapAt;
+
+  /// TalkBack: an hour earlier or later.
+  final ValueChanged<int> onStep;
 }
 
 /// Soft veil behind text when the sky alone can't reach 4.5:1.
@@ -377,9 +603,7 @@ class _TimeLine extends ConsumerWidget {
     final now = (ref.watch(secondProvider).value ?? DateTime.now()).toUtc().add(offset);
     final t = cityTime(city, now);
     // Scales with the window, not with the font-size setting (design.md §9).
-    // Plaza is extended (~3.4 em for "08:42"), so 0.235 of the width fills
-    // the line with room for the seconds.
-    final size = (width * 0.235).clamp(60.0, 108.0);
+    final size = (width * 0.29).clamp(72.0, 132.0);
 
     final big = TextStyle(
       fontFamily: AppFonts.display,
@@ -387,14 +611,14 @@ class _TimeLine extends ConsumerWidget {
       fontWeight: FontWeight.w500,
       fontSize: size,
       height: 0.95,
-      letterSpacing: -size * 0.04,
+      letterSpacing: -size * 0.02,
       color: colors.fg,
       shadows: colors.shadow,
     );
     final small = TextStyle(
       fontFamily: AppFonts.display,
       fontFeatures: AppFonts.tabular,
-      fontSize: 22,
+      fontSize: 24,
       height: 1,
       color: colors.fg2,
       shadows: colors.shadow,
@@ -462,12 +686,16 @@ class _Placard extends StatelessWidget {
     required this.nowUtc,
     required this.use24h,
     required this.isLab,
+    required this.scrubber,
   });
 
   final City city;
   final _SkyColors colors;
   final String offsetText;
-  final WeatherNow? weather;
+
+  /// Weather at the shown moment (live, past or forecast).
+  final WeatherMoment? weather;
+  final _ScrubCallbacks scrubber;
   final TempUnit unit;
   final WeatherCondition? forcedWeather;
   final String? moon;
@@ -528,12 +756,21 @@ class _Placard extends StatelessWidget {
           runSpacing: AppSpace.s,
           children: [
             if (weather != null || forcedWeather != null)
-              _IconText(
-                icon: weatherIcon(condition!, night: night),
-                text: weather != null && forcedWeather == null
-                    ? '${formatTemp(weather!.temperatureC, unit)} ${condition.label}'
-                    : condition.label,
-                style: detail,
+              // Cross-fades as the weather changes while dragging.
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.centerLeft,
+                  children: [...previous, ?current],
+                ),
+                child: _IconText(
+                  key: ValueKey('${condition!.name}$night'),
+                  icon: weatherIcon(condition, night: night),
+                  text: weather != null && forcedWeather == null
+                      ? '${formatTemp(weather!.temperatureC, unit)} ${condition.label}'
+                      : condition.label,
+                  style: detail,
+                ),
               ),
             if (moon != null) _IconText(icon: Icons.dark_mode_outlined, text: moon!, style: detail),
             if (isLab) _IconText(icon: Icons.tune_rounded, text: 'Scene lab', style: detail),
@@ -548,20 +785,37 @@ class _Placard extends StatelessWidget {
               Flexible(child: Text(setText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular))),
           ],
         ),
-        const SizedBox(height: AppSpace.s),
-        SizedBox(
-          height: 14,
-          width: double.infinity,
-          child: CustomPaint(
-            painter: _DayBarPainter(
-              rise: rise == null ? null : dayFraction(midnightUtc, rise),
-              set: set == null ? null : dayFraction(midnightUtc, set),
-              now: dayFraction(midnightUtc, nowUtc),
-              allDay: rise == null && set == null && riseText == 'Sun up all day',
-              fg: colors.fg,
-              ring: colors.light ? Colors.black.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.5),
-            ),
-          ),
+        _DayScrubber(
+          rise: rise == null ? null : dayFraction(midnightUtc, rise),
+          set: set == null ? null : dayFraction(midnightUtc, set),
+          now: dayFraction(midnightUtc, nowUtc),
+          allDay: rise == null && set == null && riseText == 'Sun up all day',
+          colors: colors,
+          callbacks: scrubber,
+          timeText: _hm(nowUtc),
+          placeName: city.name,
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topLeft,
+          child: scrubber.showHint
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Row(
+                    children: [
+                      Icon(Icons.swipe_rounded, size: 16, color: colors.fg2),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'Drag the dot to see other hours and the forecast',
+                          style: muted.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
         ),
       ],
     );
@@ -569,7 +823,7 @@ class _Placard extends StatelessWidget {
 }
 
 class _IconText extends StatelessWidget {
-  const _IconText({required this.icon, required this.text, required this.style});
+  const _IconText({super.key, required this.icon, required this.text, required this.style});
 
   final IconData icon;
   final String text;
@@ -588,6 +842,77 @@ class _IconText extends StatelessWidget {
   }
 }
 
+/// The local day as a track with a draggable sun: drag to move through time
+/// (one bar width = one day), fling to coast, tap a spot to glide there.
+/// A 48 dp tall touch area around the 6 dp track.
+class _DayScrubber extends StatelessWidget {
+  const _DayScrubber({
+    required this.rise,
+    required this.set,
+    required this.now,
+    required this.allDay,
+    required this.colors,
+    required this.callbacks,
+    required this.timeText,
+    required this.placeName,
+  });
+
+  final double? rise;
+  final double? set;
+  final double now;
+  final bool allDay;
+  final _SkyColors colors;
+  final _ScrubCallbacks callbacks;
+  final String timeText;
+  final String placeName;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      slider: true,
+      label: 'Time in $placeName',
+      value: timeText,
+      increasedValue: 'One hour later',
+      decreasedValue: 'One hour earlier',
+      onIncrease: () => callbacks.onStep(1),
+      onDecrease: () => callbacks.onStep(-1),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth <= 0 ? 1.0 : box.maxWidth;
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onHorizontalDragStart: (_) => callbacks.onStart(),
+            onHorizontalDragUpdate: (d) => callbacks.onDelta((d.primaryDelta ?? 0) / w),
+            onHorizontalDragEnd: (d) => callbacks.onEnd((d.primaryVelocity ?? 0) / w),
+            onHorizontalDragCancel: () => callbacks.onEnd(0),
+            onTapUp: (d) => callbacks.onTapAt(now, (d.localPosition.dx / w).clamp(0.0, 1.0)),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: callbacks.active ? 1 : 0),
+              duration: const Duration(milliseconds: 160),
+              curve: Curves.easeOut,
+              builder: (_, grow, _) => SizedBox(
+                height: 48,
+                width: double.infinity,
+                child: CustomPaint(
+                  painter: _DayBarPainter(
+                    rise: rise,
+                    set: set,
+                    now: now,
+                    allDay: allDay,
+                    fg: colors.fg,
+                    ring: colors.light ? Colors.black.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.5),
+                    grow: grow,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// Local day as a track, daylight in lamplight, a dot for now.
 class _DayBarPainter extends CustomPainter {
   _DayBarPainter({
@@ -597,6 +922,7 @@ class _DayBarPainter extends CustomPainter {
     required this.allDay,
     required this.fg,
     required this.ring,
+    this.grow = 0,
   });
 
   final double? rise;
@@ -605,6 +931,9 @@ class _DayBarPainter extends CustomPainter {
   final bool allDay;
   final Color fg;
   final Color ring;
+
+  /// 0..1: the sun swells while it is being dragged.
+  final double grow;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -626,13 +955,22 @@ class _DayBarPainter extends CustomPainter {
     }
 
     final x = now * size.width;
-    canvas.drawCircle(Offset(x, cy), 9.5, Paint()..color = ring);
-    canvas.drawCircle(Offset(x, cy), 7, Paint()..color = fg);
+    if (grow > 0) {
+      canvas.drawCircle(Offset(x, cy), 22 * grow, Paint()..color = fg.withValues(alpha: 0.14 * grow));
+    }
+    canvas.drawCircle(Offset(x, cy), 9.5 + 3 * grow, Paint()..color = ring);
+    canvas.drawCircle(Offset(x, cy), 7 + 3 * grow, Paint()..color = fg);
   }
 
   @override
   bool shouldRepaint(_DayBarPainter old) =>
-      old.rise != rise || old.set != set || old.now != now || old.fg != fg || old.allDay != allDay;
+      old.rise != rise ||
+      old.set != set ||
+      old.now != now ||
+      old.fg != fg ||
+      old.ring != ring ||
+      old.allDay != allDay ||
+      old.grow != grow;
 }
 
 /// Reports its child's size after layout (used to keep the diorama above the

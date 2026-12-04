@@ -61,17 +61,17 @@ The sky is drawn by code (`lib/engine/scene_renderer.dart`), never baked into th
 
 ## 4. Typography
 
-- **Families (decided):** **Plaza** (extended grotesque) for clock numerals only, **Halden** (neo-grotesque) for headings and all other text. Both from fontzz (github.com/Luffixos/fontzz), SIL OFL 1.1; digits are tabular by default; Latin only (missing glyphs fall back to the system font). Both OFL, bundled in `assets/fonts/` (offline-first, no runtime font download). Never a third family; emphasis is weight within a family.
+- **Families (decided):** **Newsreader** (display serif, cut at its 72 pt optical size) for the clock, place names and screen titles; **Inter** (cut at 14 pt) for everything else. Both Google Fonts, SIL OFL 1.1, bundled in `assets/fonts/`; both have real tabular figures. Chosen from 20 pairings mocked up over the real scenes (day and night). Never a third family. Both OFL, bundled in `assets/fonts/` (offline-first, no runtime font download). Never a third family; emphasis is weight within a family.
 - Always turn on tabular figures (`FontFeature.tabularFigures()`) for anything that ticks or is compared (clock, offsets, ruler) so digits don't shift.
 - **Scale** (phone):
 
 | Use | Family / size / weight |
 |---|---|
-| Time (HH:MM, one line) | Plaza, 23.5% of width (60–108), w500, line height 0.95, tracking −4% |
-| Seconds | Plaza 22 / w400, beside the time, top-aligned |
-| Place name | Halden 40 / w500 |
-| Date, details | Halden 15–17 / w500 |
-| Small labels | Halden 13 / w500 (minimum 12) |
+| Time (HH:MM, one line) | Newsreader, 29% of width (72–132), w500, line height 0.95, tracking −2% |
+| Seconds | Newsreader 24 / w400, beside the time, top-aligned |
+| Place name | Newsreader 40 / w500 |
+| Date, details | Inter 15–17 / w500 |
+| Small labels | Inter 13 / w500 (minimum 12) |
 
 No all-caps labels.
 
@@ -95,7 +95,9 @@ Screens follow the HourScape Screens design canvas (Dec 2026). The old stacked H
 
 **Tablet / unfolded (≥ 600 dp wide)** — scene pane on the left, Places pane on the right.
 
-**Time ruler** — the clock icon (top right) swaps the placard for the ruler: drag or tap the track to move ±24 h in 15-minute steps (a light haptic tick on each step); "Now" returns; × closes. Tick labels are the current place's local hours. TalkBack treats it as a slider (swipe up/down for ±15 min).
+**Drag through time** — the sunrise/sunset bar is a scrubber: drag the sun (one bar width = one day, minute precision, a haptic tick per hour), fling to coast with friction, or tap a spot to glide to that quarter hour. Range: 24 h back to 72 h ahead, matching Open-Meteo's hourly data (`past_days=1`, `forecast_days=4`); the scene's weather and the placard's temperature follow, interpolated between hours. "Back to now" appears under the date and glides home. A one-time hint sits under the bar until the first drag.
+
+**Time ruler** — the clock icon (top right) swaps the placard for the multi-place ruler: drag or tap the track to move from 24 h back to 72 h ahead in 15-minute steps (a light haptic tick on each step); "Now" returns; × closes. Tick labels are the current place's local hours. TalkBack treats it as a slider (swipe up/down for ±15 min).
 ```
  Dhaka      ███████████░░░░░░░░██████   20:30
  London     ░░░░░████████████████░░░░   14:30

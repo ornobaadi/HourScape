@@ -59,12 +59,15 @@ void main() {
   });
 
   group('time travel', () {
-    test('snaps to 15 minutes and clamps to ±24 h', () {
+    test('snaps to 15 minutes, or to the minute, within -24 h..+72 h', () {
       expect(TimeTravelNotifier.snapOffset(const Duration(minutes: 7)), Duration.zero);
       expect(TimeTravelNotifier.snapOffset(const Duration(minutes: 8)), const Duration(minutes: 15));
       expect(TimeTravelNotifier.snapOffset(const Duration(minutes: -52)), const Duration(minutes: -45));
-      expect(TimeTravelNotifier.snapOffset(const Duration(hours: 30)), const Duration(hours: 24));
+      expect(TimeTravelNotifier.snapOffset(const Duration(hours: 30)), const Duration(hours: 30));
+      expect(TimeTravelNotifier.snapOffset(const Duration(hours: 80)), const Duration(hours: 72));
       expect(TimeTravelNotifier.snapOffset(const Duration(hours: -30)), const Duration(hours: -24));
+      expect(TimeTravelNotifier.clampOffset(const Duration(minutes: 7)), const Duration(minutes: 7));
+      expect(TimeTravelNotifier.clampOffset(const Duration(hours: -25)), const Duration(hours: -24));
     });
 
     test('labels', () {
@@ -164,6 +167,43 @@ void main() {
   });
 
   group('weather', () {
+    test('weather at a moment: live now, interpolated past and forecast', () {
+      final w = WeatherNow(
+        temperatureC: 20,
+        wmoCode: 0,
+        cloudCover: 0,
+        precipitationMm: 0,
+        windKph: 3,
+        fetchedAt: DateTime.utc(2026, 12, 3, 12, 10),
+        hourly: [
+          HourlyWeather(timeUtc: DateTime.utc(2026, 12, 3, 9), temperatureC: 10, wmoCode: 0, cloudCover: 0),
+          HourlyWeather(timeUtc: DateTime.utc(2026, 12, 3, 10), temperatureC: 14, wmoCode: 61, cloudCover: 1),
+          HourlyWeather(timeUtc: DateTime.utc(2026, 12, 3, 15), temperatureC: 30, wmoCode: 3, cloudCover: 1),
+        ],
+      );
+      // Within half an hour of the fetch: the live conditions.
+      expect(w.at(DateTime.utc(2026, 12, 3, 12, 30))!.temperatureC, 20);
+      // Halfway between 09:00 and 10:00: halfway temperature and effects.
+      final m = w.at(DateTime.utc(2026, 12, 3, 9, 30))!;
+      expect(m.temperatureC, closeTo(12, 1e-9));
+      expect(m.fx.rain, closeTo(0.65 / 2, 1e-9));
+      expect(w.at(DateTime.utc(2026, 12, 3, 9, 40))!.condition, WeatherCondition.rain);
+      // Beyond the data by more than an hour: unknown.
+      expect(w.at(DateTime.utc(2026, 12, 3, 17)), isNull);
+      expect(w.at(DateTime.utc(2026, 12, 3, 7, 30)), isNull);
+    });
+
+    test('hourly cloud cover parses and survives the cache', () {
+      final h = OpenMeteoClient.parseHourly({
+        'time': ['2026-12-03T14:00'],
+        'temperature_2m': [19.2],
+        'weather_code': [2],
+        'cloud_cover': [55],
+      });
+      expect(h.single.cloudCover, closeTo(0.55, 1e-9));
+      expect(HourlyWeather.fromJson(h.single.toJson()).cloudCover, closeTo(0.55, 1e-9));
+    });
+
     test('hourly forecast parses Open-Meteo arrays as UTC', () {
       final h = OpenMeteoClient.parseHourly({
         'time': ['2026-12-03T14:00', '2026-12-03T15:00', '2026-12-03T16:00'],

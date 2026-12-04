@@ -16,6 +16,8 @@ class SceneView extends StatefulWidget {
     this.images,
     this.seedKey = '',
     this.reserveBottom = 0,
+    this.loading = false,
+    this.wrapLandmark,
   });
 
   final SceneFrame frame;
@@ -25,6 +27,13 @@ class SceneView extends StatefulWidget {
   /// Space kept free at the bottom for UI (see [SceneRenderer.paint]).
   final double reserveBottom;
 
+  /// True while the landmark layers decode: the landmark stays hidden and
+  /// fades in, instead of the procedural skyline flashing first.
+  final bool loading;
+
+  /// Wraps the landmark layer (the page parallax moves it).
+  final Widget Function(Widget landmark)? wrapLandmark;
+
   @override
   State<SceneView> createState() => _SceneViewState();
 }
@@ -33,7 +42,6 @@ class _SceneViewState extends State<SceneView>
     with SingleTickerProviderStateMixin {
   final _time = ValueNotifier<double>(0);
   late final Ticker _ticker;
-  Duration _last = Duration.zero;
   bool _reduceMotion = false;
 
   bool get _animates {
@@ -45,10 +53,9 @@ class _SceneViewState extends State<SceneView>
   @override
   void initState() {
     super.initState();
+    // Full display rate while weather moves: rain and drifting clouds at
+    // 30 fps read as stutter. Still scenes cost no frames at all.
     _ticker = createTicker((elapsed) {
-      // ~30 fps is plenty for ambient motion and halves the battery cost.
-      if ((elapsed - _last).inMilliseconds < 33) return;
-      _last = elapsed;
       _time.value = elapsed.inMicroseconds / 1e6;
     });
   }
@@ -71,7 +78,6 @@ class _SceneViewState extends State<SceneView>
       _ticker.start();
     } else if (!_animates && _ticker.isActive) {
       _ticker.stop();
-      _last = Duration.zero;
       _time.value = 0;
     }
   }
@@ -81,6 +87,16 @@ class _SceneViewState extends State<SceneView>
     _ticker.dispose();
     _time.dispose();
     super.dispose();
+  }
+
+  Widget _landmark(Widget layer) {
+    final faded = AnimatedOpacity(
+      opacity: widget.loading ? 0 : 1,
+      duration: _reduceMotion ? Duration.zero : const Duration(milliseconds: 380),
+      curve: Curves.easeOut,
+      child: layer,
+    );
+    return widget.wrapLandmark?.call(faded) ?? faded;
   }
 
   @override
@@ -101,12 +117,14 @@ class _SceneViewState extends State<SceneView>
           children: [
             layer(_BackPainter(f)),
             if (SceneRenderer.hasClouds(f)) layer(_CloudPainter(f, _time)),
-            layer(
-              _FrontPainter(
-                f,
-                widget.images,
-                widget.seedKey,
-                widget.reserveBottom,
+            _landmark(
+              layer(
+                _FrontPainter(
+                  f,
+                  widget.images,
+                  widget.seedKey,
+                  widget.reserveBottom,
+                ),
               ),
             ),
             if (SceneRenderer.hasWeather(f)) layer(_WeatherPainter(f, _time)),

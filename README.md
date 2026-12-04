@@ -34,7 +34,7 @@ Launch background colours (`android/app/src/main/res/values*/styles.xml`, `drawa
 Then:
 - First run walks you through picking home, other places and the widget.
 - Swipe between places. The grid icon (top left) opens Places; the gear there opens Settings. The first place feeds the widgets.
-- The clock icon (top right) opens **time travel**: drag ±24 h and every scene follows.
+- **Drag the sun** on the sunrise/sunset bar to move from yesterday to three days ahead: the scene, clock and weather (past and forecast) follow. The clock icon (top right) opens the ruler to compare all your places.
 - Tap the place name for sunrise, sunset, moon and the next hours of weather. Long-press it for the **Scene Lab** (force any weather, scrub time).
 - Long-press the home screen → Widgets → "City clock" (4×2) or "City clock (small)" (2×2).
 
@@ -51,7 +51,7 @@ python tools/data/build_cities.py --min-pop 15000 --out assets/catalog/cities.js
 
 ### Fonts
 
-The app uses **Plaza** for the clock numerals and **Halden** for everything else, both from [fontzz](https://github.com/Luffixos/fontzz) under the SIL Open Font License 1.1. The static Regular, Medium and SemiBold files are bundled in `assets/fonts/` with their licences (`OFL-*.txt`), registered in `pubspec.yaml`, and named in `AppFonts` (`lib/theme/app_theme.dart`). They cover Latin only; other scripts fall back to the system font.
+The app uses **Newsreader** for the clock, place names and titles and **Inter** for everything else, both Google Fonts under the SIL Open Font License 1.1. Static Regular/Medium(/SemiBold) instances, cut from the variable fonts at fixed optical sizes (Newsreader 72 pt, Inter 14 pt) with fontTools, are bundled in `assets/fonts/` with their licences (`OFL-*.txt`), registered in `pubspec.yaml`, and named in `AppFonts` (`lib/theme/app_theme.dart`).
 
 ## What's tested and what isn't
 

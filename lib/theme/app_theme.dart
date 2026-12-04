@@ -56,13 +56,12 @@ abstract final class AppBreakpoints {
 }
 
 abstract final class AppFonts {
-  /// Clock numerals only: Plaza, an extended grotesque (fontzz, OFL). It is
-  /// wide (~3.4 em for "08:42"), so size it by width, not by height.
-  static const display = 'Plaza';
+  /// The clock, place names and screen titles: Newsreader (Production Type,
+  /// Google Fonts, OFL), cut at its 72 pt optical size. Real tabular figures.
+  static const display = 'Newsreader';
 
-  /// Headings and all other text: Halden, a neo-grotesque (fontzz, OFL).
-  /// Headings are Halden w500/w600, not a third family.
-  static const text = 'Halden';
+  /// Everything else: Inter (Google Fonts, OFL), cut at its 14 pt optical size.
+  static const text = 'Inter';
 
   /// Tabular figures stop ticking digits from jiggling.
   static const tabular = [FontFeature.tabularFigures()];
@@ -108,7 +107,7 @@ class AppTheme {
     );
 
     TextStyle? display(TextStyle? s) =>
-        s?.copyWith(fontFamily: AppFonts.text, fontWeight: FontWeight.w600, color: fg);
+        s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w500, color: fg);
 
     final tt = base.textTheme;
     return base.copyWith(

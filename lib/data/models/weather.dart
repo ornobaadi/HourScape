@@ -1,20 +1,41 @@
-/// One hour of forecast.
+/// One hour of observed (past) or forecast (future) weather.
 class HourlyWeather {
   final DateTime timeUtc;
   final double temperatureC;
   final int wmoCode;
 
-  const HourlyWeather({required this.timeUtc, required this.temperatureC, required this.wmoCode});
+  /// 0..1; null in caches written before it was stored.
+  final double? cloudCover;
+
+  const HourlyWeather({required this.timeUtc, required this.temperatureC, required this.wmoCode, this.cloudCover});
 
   WeatherCondition get condition => WeatherCondition.fromWmo(wmoCode);
+
+  WeatherFx get fx => WeatherFx.fromCondition(condition, cloudCover: cloudCover);
 
   factory HourlyWeather.fromJson(Map<String, dynamic> j) => HourlyWeather(
         timeUtc: DateTime.parse(j['at'] as String),
         temperatureC: (j['t'] as num).toDouble(),
         wmoCode: (j['code'] as num).toInt(),
+        cloudCover: (j['cc'] as num?)?.toDouble(),
       );
 
-  Map<String, dynamic> toJson() => {'at': timeUtc.toIso8601String(), 't': temperatureC, 'code': wmoCode};
+  Map<String, dynamic> toJson() => {
+        'at': timeUtc.toIso8601String(),
+        't': temperatureC,
+        'code': wmoCode,
+        if (cloudCover != null) 'cc': cloudCover,
+      };
+}
+
+/// The weather at one moment, interpolated between hourly values so the
+/// scene changes smoothly while the user drags through time.
+class WeatherMoment {
+  final double temperatureC;
+  final WeatherCondition condition;
+  final WeatherFx fx;
+
+  const WeatherMoment({required this.temperatureC, required this.condition, required this.fx});
 }
 
 /// Current conditions for one city (provider-agnostic), plus the next hours.
@@ -26,7 +47,8 @@ class WeatherNow {
   final double windKph;
   final DateTime fetchedAt;
 
-  /// The coming hours (up to 12), oldest first. Empty if unknown.
+  /// Hourly values from about a day ago to about three days ahead, oldest
+  /// first. Empty if unknown.
   final List<HourlyWeather> hourly;
 
   const WeatherNow({
@@ -46,6 +68,33 @@ class WeatherNow {
 
   bool isStale(DateTime now, {Duration maxAge = const Duration(minutes: 30)}) =>
       now.difference(fetchedAt) > maxAge;
+
+  /// Weather at [utc]: the live conditions within 30 minutes of when they
+  /// were fetched, otherwise interpolated from the hourly values. Null when
+  /// [utc] is outside the hourly range by more than an hour.
+  WeatherMoment? at(DateTime utc) {
+    final live = WeatherMoment(temperatureC: temperatureC, condition: condition, fx: fx);
+    if (utc.difference(fetchedAt).abs() <= const Duration(minutes: 30) || hourly.isEmpty) {
+      return utc.difference(fetchedAt).abs() <= const Duration(hours: 1) ? live : null;
+    }
+    final first = hourly.first.timeUtc, last = hourly.last.timeUtc;
+    if (utc.isBefore(first.subtract(const Duration(hours: 1))) || utc.isAfter(last.add(const Duration(hours: 1)))) {
+      return null;
+    }
+    var i = 0;
+    while (i < hourly.length - 1 && !hourly[i + 1].timeUtc.isAfter(utc)) {
+      i++;
+    }
+    final a = hourly[i];
+    final b = i + 1 < hourly.length ? hourly[i + 1] : a;
+    final span = b.timeUtc.difference(a.timeUtc).inSeconds;
+    final t = span <= 0 ? 0.0 : (utc.difference(a.timeUtc).inSeconds / span).clamp(0.0, 1.0);
+    return WeatherMoment(
+      temperatureC: a.temperatureC + (b.temperatureC - a.temperatureC) * t,
+      condition: t < 0.5 ? a.condition : b.condition,
+      fx: WeatherFx.lerp(a.fx, b.fx, t),
+    );
+  }
 
   factory WeatherNow.fromJson(Map<String, dynamic> j) => WeatherNow(
         temperatureC: (j['t'] as num).toDouble(),
@@ -118,6 +167,30 @@ class WeatherFx {
   });
 
   static const none = WeatherFx();
+
+  /// Blends two effect sets (thunder switches at the midpoint).
+  static WeatherFx lerp(WeatherFx a, WeatherFx b, double t) {
+    double l(double x, double y) => x + (y - x) * t;
+    return WeatherFx(
+      cloud: l(a.cloud, b.cloud),
+      rain: l(a.rain, b.rain),
+      snow: l(a.snow, b.snow),
+      fog: l(a.fog, b.fog),
+      thunder: t < 0.5 ? a.thunder : b.thunder,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is WeatherFx &&
+      other.cloud == cloud &&
+      other.rain == rain &&
+      other.snow == snow &&
+      other.fog == fog &&
+      other.thunder == thunder;
+
+  @override
+  int get hashCode => Object.hash(cloud, rain, snow, fog, thunder);
 
   /// How much to grey/flatten the scene.
   double get overcast => (cloud * 0.6 + rain * 0.3 + fog * 0.3).clamp(0.0, 1.0);

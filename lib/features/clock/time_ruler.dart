@@ -9,7 +9,8 @@ import '../../data/models/city.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 
-/// Time ruler (design.md §6, PRD F3): drag to scrub ±24 h in 15-minute steps.
+/// Time ruler (design.md §6, PRD F3): drag from a day back to three days
+/// ahead in 15-minute steps.
 /// Every scene and clock follows live. Each place gets a day/night band so
 /// overlapping waking hours are easy to see.
 ///
@@ -37,7 +38,7 @@ class TimeRuler extends ConsumerWidget {
     final scaler = MediaQuery.textScalerOf(context);
     final rows = _rows;
     final rowH = (scaler.scale(14) + 10).clamp(22.0, 48.0);
-    final at = window.start.add(TimeTravelNotifier.limit).add(travel.offset);
+    final at = window.start.add(TimeTravelNotifier.past).add(travel.offset);
 
     String timeIn(City c) {
       final t = cityTime(c, at);
@@ -45,19 +46,19 @@ class TimeRuler extends ConsumerWidget {
       return use24h ? hm : '$hm ${amPm(t.hour)}';
     }
 
-    // Tick labels every 6 local hours of the focused place.
+    // Tick labels every 12 local hours of the focused place.
     final ticks = <(double, String)>[];
     final span = window.end.difference(window.start).inMinutes;
     for (var m = 0; m <= span; m += 60) {
       final local = cityTime(focus, window.start.add(Duration(minutes: m)));
-      if (local.minute == 0 && local.hour % 6 == 0) {
+      if (local.minute == 0 && local.hour % 12 == 0) {
         ticks.add((m / span, twoDigits(local.hour)));
       }
     }
 
     void dragTo(Offset local, double width) {
       final f = (local.dx / width).clamp(0.0, 1.0);
-      final d = Duration(minutes: ((f - 0.5) * span).round());
+      final d = Duration(minutes: (f * span).round()) - TimeTravelNotifier.past;
       if (notifier.setOffset(d)) HapticFeedback.selectionClick();
     }
 
@@ -86,11 +87,11 @@ class TimeRuler extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Time travel',
+                      'All places',
                       style: TextStyle(fontFamily: AppFonts.text, fontSize: 18, fontWeight: FontWeight.w600, color: fg),
                     ),
                     Text(
-                      label == 'Now' ? 'Drag through the day' : label,
+                      label == 'Now' ? 'Compare your places across the days' : label,
                       style: const TextStyle(fontSize: 13, color: muted),
                     ),
                   ],
@@ -160,8 +161,8 @@ class TimeRuler extends ConsumerWidget {
                       painter: _RulerPainter(
                         bands: [for (final c in rows) ref.watch(daylightBandsProvider(c))],
                         ticks: ticks,
-                        marker: 0.5 + travel.offset.inMinutes / span,
-                        now: 0.5,
+                        marker: (travel.offset + TimeTravelNotifier.past).inMinutes / span,
+                        now: TimeTravelNotifier.past.inMinutes / span,
                         rowH: rowH,
                       ),
                     ),

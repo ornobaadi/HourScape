@@ -16,19 +16,30 @@ class AppSettings {
   /// False until the first-run flow has been finished or skipped.
   final bool onboarded;
 
+  /// True once the user has dragged through time (hides the hint).
+  final bool scrubHintSeen;
+
   const AppSettings({
     this.clockFormat = ClockFormat.system,
     this.tempUnit = TempUnit.celsius,
     this.reduceMotion = false,
     this.onboarded = false,
+    this.scrubHintSeen = false,
   });
 
-  AppSettings copyWith({ClockFormat? clockFormat, TempUnit? tempUnit, bool? reduceMotion, bool? onboarded}) =>
+  AppSettings copyWith({
+    ClockFormat? clockFormat,
+    TempUnit? tempUnit,
+    bool? reduceMotion,
+    bool? onboarded,
+    bool? scrubHintSeen,
+  }) =>
       AppSettings(
         clockFormat: clockFormat ?? this.clockFormat,
         tempUnit: tempUnit ?? this.tempUnit,
         reduceMotion: reduceMotion ?? this.reduceMotion,
         onboarded: onboarded ?? this.onboarded,
+        scrubHintSeen: scrubHintSeen ?? this.scrubHintSeen,
       );
 
   Map<String, dynamic> toJson() => {
@@ -36,6 +47,7 @@ class AppSettings {
         'temp': tempUnit.name,
         'motion': reduceMotion,
         'onboarded': onboarded,
+        'scrubHint': scrubHintSeen,
       };
 
   /// Unknown or missing values fall back to defaults, so old or partial
@@ -48,6 +60,7 @@ class AppSettings {
       tempUnit: pick(TempUnit.values, j['temp'], TempUnit.celsius),
       reduceMotion: j['motion'] == true,
       onboarded: j['onboarded'] == true,
+      scrubHintSeen: j['scrubHint'] == true,
     );
   }
 
@@ -57,10 +70,11 @@ class AppSettings {
       other.clockFormat == clockFormat &&
       other.tempUnit == tempUnit &&
       other.reduceMotion == reduceMotion &&
-      other.onboarded == onboarded;
+      other.onboarded == onboarded &&
+      other.scrubHintSeen == scrubHintSeen;
 
   @override
-  int get hashCode => Object.hash(clockFormat, tempUnit, reduceMotion, onboarded);
+  int get hashCode => Object.hash(clockFormat, tempUnit, reduceMotion, onboarded, scrubHintSeen);
 }
 
 /// "19°" in the chosen unit (rounded).

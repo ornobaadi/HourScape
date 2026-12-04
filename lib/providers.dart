@@ -53,7 +53,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
 
 // ------------------------------------------------------------- time travel
-/// The time ruler (design.md §6): scrub ±24 h; every scene and clock follows.
+/// Time travel (design.md §6): drag the day bar, or open the ruler, to move
+/// from a day back to three days ahead; every scene, clock and weather
+/// follows. [open] is the multi-place ruler panel.
 class TimeTravel {
   final bool open;
   final Duration offset;
@@ -62,7 +64,11 @@ class TimeTravel {
 
 class TimeTravelNotifier extends Notifier<TimeTravel> {
   static const step = Duration(minutes: 15);
-  static const limit = Duration(hours: 24);
+
+  /// How far back and ahead: the hourly weather covers the same range.
+  static const past = Duration(hours: 24);
+  static const future = Duration(hours: 72);
+  static const span = past + future;
 
   @override
   TimeTravel build() => const TimeTravel();
@@ -72,19 +78,25 @@ class TimeTravelNotifier extends Notifier<TimeTravel> {
   /// Closes the ruler and returns to now.
   void close() => state = const TimeTravel();
 
-  /// Sets the offset, snapped to 15 minutes and clamped to ±24 h.
-  /// Returns true when the snapped value changed (for haptics).
-  bool setOffset(Duration d) {
-    final snapped = snapOffset(d);
-    if (snapped == state.offset) return false;
-    state = TimeTravel(open: state.open, offset: snapped);
+  /// Sets the offset, clamped to [past]..[future]: snapped to 15 minutes
+  /// (ruler, TalkBack steps) or, with [fine], to the minute (dragging).
+  /// Returns true when the value changed.
+  bool setOffset(Duration d, {bool fine = false}) {
+    final next = fine ? clampOffset(d) : snapOffset(d);
+    if (next == state.offset) return false;
+    state = TimeTravel(open: state.open, offset: next);
     return true;
   }
 
   static Duration snapOffset(Duration d) {
     final steps = (d.inSeconds / step.inSeconds).round();
-    final clamped = steps.clamp(-limit.inMinutes ~/ 15, limit.inMinutes ~/ 15);
+    final clamped = steps.clamp(-past.inMinutes ~/ 15, future.inMinutes ~/ 15);
     return step * clamped;
+  }
+
+  static Duration clampOffset(Duration d) {
+    final m = (d.inSeconds / 60).round().clamp(-past.inMinutes, future.inMinutes);
+    return Duration(minutes: m);
   }
 }
 
@@ -161,15 +173,33 @@ final weatherProvider = FutureProvider.family<WeatherNow?, City>((ref, city) {
   return ref.read(weatherRepositoryProvider).get(city);
 });
 
+/// The weather shown for [city]: live now, or past/forecast values at the
+/// time-travel moment (interpolated, so dragging changes it smoothly).
+final weatherMomentProvider = Provider.family<WeatherMoment?, City>((ref, city) {
+  final wx = ref.watch(weatherProvider(city)).value;
+  if (wx == null) return null;
+  final offset = ref.watch(timeOffsetProvider);
+  if (offset == Duration.zero) {
+    return WeatherMoment(temperatureC: wx.temperatureC, condition: wx.condition, fx: wx.fx);
+  }
+  final minute = ref.watch(minuteProvider).value ?? DateTime.now();
+  return wx.at(minute.toUtc().add(offset));
+});
+
 // ------------------------------------------------------------------- scene
 /// Decoded landmark layers for [city]: only the keys the current frame blends
 /// (design.md §10: decode no more than is drawn). Re-runs when the set of
 /// keys changes, e.g. night → night+dawn at first light; while it reloads,
 /// `.value` keeps the previous layers so the scene never blanks.
 final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city) async {
-  final keys = ref.watch(sceneFrameProvider(city).select(
-    (f) => (f.weights.keys.map((k) => k.name).toList()..sort()).join(','),
-  ));
+  // While time-travelling all four layers are kept, so dragging through
+  // dawn or dusk never waits for a decode.
+  final travelling = ref.watch(timeTravelProvider.select((t) => t.offset != Duration.zero || t.open));
+  final keys = travelling
+      ? LightKey.values.map((k) => k.name).join(',')
+      : ref.watch(sceneFrameProvider(city).select(
+          (f) => (f.weights.keys.map((k) => k.name).toList()..sort()).join(','),
+        ));
   final catalog = await SceneCatalogLoader.load();
   final asset = catalog.resolve(city);
   if (asset == null) return null;
@@ -182,10 +212,10 @@ final sceneFrameProvider = Provider.family<SceneFrame, City>((ref, city) {
   final minute = ref.watch(minuteProvider).value ?? DateTime.now();
   final offset = ref.watch(timeOffsetProvider);
   final lab = ref.watch(sceneLabProvider);
-  final wx = ref.watch(weatherProvider(city)).value;
+  final moment = ref.watch(weatherMomentProvider(city));
   final fx = lab.weather != null
       ? WeatherFx.fromCondition(lab.weather!)
-      : (wx?.fx ?? WeatherFx.none);
+      : (moment?.fx ?? WeatherFx.none);
   return computeFrame(
     utc: minute.toUtc().add(offset),
     lat: city.lat,
@@ -201,10 +231,11 @@ final sunEventsProvider = Provider.family<SunEvents, ({City city, DateTime midni
   (ref, k) => sunEvents(k.midnightUtc, k.city.lat, k.city.lon),
 );
 
-/// The time ruler's 48-hour window, centred on the real current minute.
+/// The time ruler's window around the real current minute: a day back,
+/// three days ahead.
 final rulerWindowProvider = Provider<({DateTime start, DateTime end})>((ref) {
   final now = (ref.watch(minuteProvider).value ?? DateTime.now()).toUtc();
-  return (start: now.subtract(TimeTravelNotifier.limit), end: now.add(TimeTravelNotifier.limit));
+  return (start: now.subtract(TimeTravelNotifier.past), end: now.add(TimeTravelNotifier.future));
 });
 
 /// Daylight bands for [city] across the ruler window, as 0..1 fractions.

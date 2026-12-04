@@ -33,8 +33,9 @@ class SceneAssets {
   SceneAssets._();
   static final instance = SceneAssets._();
 
-  /// About three places' worth of blended layers.
-  static const maxLayers = 6;
+  /// The visible place's four layers while time-travelling, plus the
+  /// neighbours' blended pairs.
+  static const maxLayers = 10;
 
   // Insertion order = recency (re-inserted on every hit).
   final _cache = <String, Future<ui.Image>>{};

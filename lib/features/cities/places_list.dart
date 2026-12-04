@@ -210,9 +210,9 @@ class PlaceRow extends ConsumerWidget {
                             Text(
                               city.name,
                               style: TextStyle(
-                                fontFamily: AppFonts.text,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
+                                fontFamily: AppFonts.display,
+                                fontSize: 24,
+                                fontWeight: FontWeight.w500,
                                 color: fg,
                               ),
                             ),
@@ -248,10 +248,10 @@ class PlaceRow extends ConsumerWidget {
                         style: TextStyle(
                           fontFamily: AppFonts.display,
                           fontFeatures: AppFonts.tabular,
-                          fontSize: use24h ? 28 : 22,
+                          fontSize: use24h ? 34 : 28,
                           height: 1.05,
                           fontWeight: FontWeight.w500,
-                          letterSpacing: -1,
+                          letterSpacing: -0.5,
                           color: fg,
                         ),
                       ),

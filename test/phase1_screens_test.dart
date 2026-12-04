@@ -9,6 +9,10 @@ Finder get _rulerTrack => find.byWidgetPredicate(
       (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_RulerPainter',
     );
 
+Finder get _dayBar => find.byWidgetPredicate(
+      (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_DayBarPainter',
+    );
+
 void main() {
   group('time travel', () {
     testWidgets('opens, scrubs back 12 hours, returns to now, closes', (tester) async {
@@ -18,11 +22,11 @@ void main() {
       await tester.tap(find.byTooltip('Time travel'));
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsOneWidget);
-      expect(find.text('Drag through the day'), findsOneWidget);
+      expect(find.text('Compare your places across the days'), findsOneWidget);
 
-      // A quarter of the way along a ±24 h track is 12 hours ago.
+      // The track runs from 24 h back to 72 h ahead: 1/8 along is 12 h ago.
       final box = tester.getRect(_rulerTrack);
-      await tester.tapAt(Offset(box.left + box.width * 0.25, box.top + 30));
+      await tester.tapAt(Offset(box.left + box.width * 0.125, box.top + 30));
       await tester.pumpAndSettle();
       expect(find.text('08:30'), findsNWidgets(2)); // the big clock and Dhaka's ruler row
       expect(find.text('12 h ago'), findsOneWidget);
@@ -30,13 +34,44 @@ void main() {
       await tester.tap(find.text('Now'));
       await tester.pumpAndSettle();
       expect(find.text('20:30'), findsNWidgets(2)); // ruler still open
-      expect(find.text('Drag through the day'), findsOneWidget);
+      expect(find.text('Compare your places across the days'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Close time travel'));
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsNothing);
       expect(find.text('20:30'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('drag through time', () {
+    testWidgets('dragging the sun moves the clock; Back to now returns', (tester) async {
+      await pumpHourScape(tester);
+      expect(find.text('20:30'), findsOneWidget);
+      expect(find.text('Drag the dot to see other hours and the forecast'), findsOneWidget);
+
+      final bar = tester.getRect(_dayBar);
+      await tester.timedDragFrom(bar.center, Offset(-bar.width * 0.3, 0), const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('20:30'), findsNothing);
+      expect(find.text('Back to now'), findsOneWidget);
+      expect(find.text('Drag the dot to see other hours and the forecast'), findsNothing);
+
+      await tester.tap(find.text('Back to now'));
+      await tester.pumpAndSettle();
+      expect(find.text('20:30'), findsOneWidget);
+      expect(find.text('Back to now'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('tapping the bar glides to that time of day', (tester) async {
+      await pumpHourScape(tester);
+      final bar = tester.getRect(_dayBar);
+      // Dhaka 20:30 sits at 0.854 of the day; a quarter along is 06:00.
+      await tester.tapAt(Offset(bar.left + bar.width * 0.25, bar.center.dy));
+      await tester.pumpAndSettle();
+      expect(find.text('06:00'), findsOneWidget);
+      expect(find.text('Back to now'), findsOneWidget);
     });
   });
 

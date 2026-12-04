@@ -5,7 +5,8 @@ import 'package:http/http.dart' as http;
 import '../models/city.dart';
 import '../models/weather.dart';
 
-/// Open-Meteo current conditions. No API key needed.
+/// Open-Meteo current conditions plus hourly values from a day ago to three
+/// days ahead. No API key needed.
 /// NOTE: the free tier is for non-commercial use. Before you charge money
 /// (Pro), move to their commercial plan or swap this class for another
 /// provider — the rest of the app only sees [WeatherNow].
@@ -18,8 +19,10 @@ class OpenMeteoClient {
       'latitude': city.lat.toStringAsFixed(4),
       'longitude': city.lon.toStringAsFixed(4),
       'current': 'temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m',
-      'hourly': 'temperature_2m,weather_code',
-      'forecast_hours': '13',
+      // Yesterday through three days ahead, for dragging through time.
+      'hourly': 'temperature_2m,weather_code,cloud_cover',
+      'past_days': '1',
+      'forecast_days': '4',
       'timezone': 'GMT',
     });
     final res = await _http.get(uri).timeout(const Duration(seconds: 10));
@@ -45,6 +48,7 @@ class OpenMeteoClient {
     final times = (h['time'] as List?) ?? const [];
     final temps = (h['temperature_2m'] as List?) ?? const [];
     final codes = (h['weather_code'] as List?) ?? const [];
+    final clouds = (h['cloud_cover'] as List?) ?? const [];
     final out = <HourlyWeather>[];
     for (var i = 0; i < times.length && i < temps.length && i < codes.length; i++) {
       if (temps[i] == null || codes[i] == null) continue;
@@ -52,6 +56,7 @@ class OpenMeteoClient {
         timeUtc: DateTime.parse('${times[i]}Z'),
         temperatureC: (temps[i] as num).toDouble(),
         wmoCode: (codes[i] as num).toInt(),
+        cloudCover: i < clouds.length && clouds[i] != null ? (clouds[i] as num).toDouble() / 100 : null,
       ));
     }
     return out;
