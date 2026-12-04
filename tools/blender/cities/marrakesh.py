@@ -1,7 +1,7 @@
 """Marrakesh: the Koutoubia minaret over its mosque and the gardens, the
 red city walls, palms, orange-juice stalls of Jemaa el-Fnaa.
 
-Proportions from memory of published figures, not verified this session:
+Proportions from memory of published figures; silhouette checked against a photo:
 minaret ~77 m including the spire, a square shaft ~12.8 m wide with
 different carved arch panels on each face and a band of turquoise tile
 at the top, crenellations, a smaller lantern tower with a ribbed dome and
@@ -68,7 +68,7 @@ def build(kit):
 def koutoubia(kit, x, y, stone, dark, tile):
     e = kit.empty("Koutoubia", (x, y, 0))
     w = 12.8 * S
-    h = 69 * S * 0.62
+    h = 69 * S          # shaft ~69 m on a 12.8 m square: the slender ~5:1 proportion
     kit.box("shaft", (0, 0, 0), (w, w, h), stone, e, base=True)
     for f in range(4):
         face = kit.empty("face", (0, 0, 0), (0, 0, f * math.pi / 2), e)

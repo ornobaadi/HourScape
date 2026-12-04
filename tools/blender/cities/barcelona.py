@@ -41,6 +41,21 @@ def build(kit):
     kit.water(0, -14.0, 14, 5, z=0.07)   # the pond of Plaça de Gaudí in front of the Nativity facade
 
     sagrada(kit, 1.5, 3.0, stone, stone_dark, white, mosaic)
+    # construction is still going on (2026): two tower cranes
+    yellow = kit.mat("crane_yellow", "#E8B52A", 0.5)
+    for (cx, cy, h, jib_a) in [(-9.0, 10.0, 44.0, 0.4), (12.0, 14.0, 38.0, 2.6)]:
+        for dx in (-0.45, 0.45):
+            for dy in (-0.45, 0.45):
+                kit.box("crane_mast", (cx + dx, cy + dy, 0), (0.12, 0.12, h), yellow, base=True)
+        for z in range(2, int(h), 2):
+            kit.beam("crane_brace", (cx - 0.45, cy - 0.45, z - 2), (cx + 0.45, cy - 0.45, z), 0.06, yellow)
+        e = kit.empty("crane_top", (cx, cy, h), (0, 0, jib_a))
+        kit.box("jib", (5.0, 0, 0), (14.0, 0.6, 0.6), yellow, e, base=True)
+        kit.box("counter_jib", (-3.0, 0, 0), (5.0, 0.6, 0.6), yellow, e, base=True)
+        kit.box("counterweight", (-5.0, 0, -0.6), (1.4, 0.9, 1.0), kit.M.stone, e, base=True)
+        kit.box("cab", (0.6, 0, -1.0), (1.0, 0.9, 1.0), kit.M.window_glow, e, base=True)
+        kit.cyl("apex", (0, 0, 1.6), 0.25, 3.2, yellow, 4, e, r2=0.05)
+        kit.ico("crane_light", (11.8, 0, 0.8), 0.15, kit.mat("crane_red", "#FF3030", 0.3, "#FF3030", 6.0, night=True), e)
 
     # Eixample: blocks with chamfered (xamfrà) corners on the sides
     for sx in (-1, 1):
