@@ -269,8 +269,8 @@ class _WidgetStep extends StatelessWidget {
       children: [
         const _Heading(
           'Keep it on your home screen',
-          'The widget shows your first place under its sky, with a clock that is always right. '
-              'You can also add it later: long-press your home screen, then Widgets.',
+          'A widget shows a place under its sky, with a clock that is always right; the large one shows four. '
+              'You can also add them later: long-press your home screen, then Widgets.',
         ),
         const Spacer(),
         Padding(

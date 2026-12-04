@@ -161,19 +161,20 @@ Two layouts: `portrait` (art fitted to width, bottom-aligned, capped by `heightF
 ## 7. Home-screen widget
 
 ```
-App open / resume ─┐
-WorkManager 30 min ┴─► WidgetSync.updateAll()   (Dart; background isolate is OK)
-                         ├─ first saved city, its weather (cache-first)
-                         ├─ computeFrame(now) → renderScenePng(widget layout, 840×420)
-                         ├─ write <appSupport>/widget_scene.png
-                         ├─ HomeWidget.saveWidgetData: scene_path, city_name, city_tz, subtitle, light_text
-                         └─ HomeWidget.updateWidget('CityWidgetProvider')
-CityWidgetProvider.kt ─► RemoteViews: ImageView(bitmap) + TextClock(setTimeZone(city_tz))
+App open / resume / places changed ─┐
+WorkManager 30 min ─────────────────┴─► WidgetSync.updateAll()   (Dart; background isolate is OK)
+   ├─ HomeWidget.getInstalledWidgets() + widget_choice_<id> → planWidgets()   (widget_plan.dart, pure)
+   ├─ per place it needs: weather (cache-first), computeFrame(now)
+   │     └─ renderScenePng: 4×2 widget 840×480 · 2×2 square 420×420 · 4×4 band 840×210
+   ├─ saveWidgetData: w_<place>_{scene,scene_small,band,name,tz,subtitle,temp,spoken,light,band_light}
+   │                  wc_<widgetId>, default_city, large_cities
+   └─ updateWidget: CityWidgetProvider, CityWidgetSmallProvider, CityWidgetLargeProvider
+*.kt ─► RemoteViews: ImageView(bitmap) + TextClock(setTimeZone(tz)) per place
 ```
 - **TextClock** shows the time, so the minute is never wrong even if Android delays our job.
-- **Known limits:** WorkManager's minimum interval is 15 min, and OEM battery savers may delay it further. The scene can lag but the time can't. Add a help screen with OEM-specific battery settings (dontkillmyapp.com).
-- **Two sizes (done):** `CityWidgetProvider` (4×2, `SceneLayout.widget`, 840×420) and `CityWidgetSmallProvider` (2×2, `SceneLayout.square`, 420×420) share one Kotlin render function and the same data keys. Sources live in `platform/android/`; `python scripts/install_widget.py` copies them into `android/` and patches the manifest.
-- **Phase 2:** per-widget city via a configuration activity (a separate image per `appWidgetId`) and the large multi-city widget. Consider Jetpack Glance only if we need interactive widgets.
+- **Known limits:** WorkManager's minimum interval is 15 min, and OEM battery savers may delay it further. The scene can lag but the time can't. `WidgetHelpPage` has OEM-specific battery settings.
+- **Three sizes:** 4×2 (`SceneLayout.widget`) and 2×2 (`SceneLayout.square`) show one place each and share one Kotlin render function; the 4×4 `CityWidgetLargeProvider` (P2-05) shows the first four saved places as bands (`SceneLayout.band`). Sources live in `platform/android/`; `python scripts/install_widget.py` copies them into `android/` (replacing `PACKAGE_NAME` in Kotlin and XML) and patches the manifest.
+- **Per-widget place (P2-04):** the 4×2 and 2×2 provider infos name `MainActivity` as their `configure` activity (optional and reconfigurable on Android 12+). home_widget reports the CONFIGURE launch; `main()` reads it and the app opens `WidgetPlacePage`, which saves `widget_choice_<id>`, runs `updateAll()` and calls `finishHomeWidgetConfigure()`. A choice that is no longer saved falls back to the first place.
 - **Phase 1 spike:** confirm that `renderScenePng` works in the WorkManager isolate on Pixel, Samsung and Xiaomi. If it doesn't, fall back to copying the right pre-rendered layer and setting a background colour.
 
 ## 8. State (Riverpod)

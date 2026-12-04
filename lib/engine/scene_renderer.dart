@@ -24,7 +24,9 @@ class SceneImages {
 /// aligned). [widget]: 4×2 home-screen widget (fitted to height, right
 /// aligned, text on the left). [square]: 2×2 widget (landmark centred low,
 /// text at the top).
-enum SceneLayout { portrait, widget, square }
+/// portrait: the app. widget: 4×2 widget. square: 2×2 widget. band: one row
+/// of the 4×4 widget (about 4:1).
+enum SceneLayout { portrait, widget, square, band }
 
 ui.Color _c(Rgb c, [double a = 1]) => ui.Color(c.toArgb(a.clamp(0.0, 1.0)));
 
@@ -147,6 +149,8 @@ class SceneRenderer {
         ? ui.Offset(s.width * 0.8, s.height * 0.2)
         : layout == SceneLayout.widget
         ? ui.Offset(s.width * 0.64, s.height * 0.17) // above the art, clear of the clock
+        : layout == SceneLayout.band
+        ? ui.Offset(s.width * 0.5, s.height * 0.26)
         : ui.Offset(s.width * 0.82, s.height * 0.28); // clear of the time line
     final disc = ui.Rect.fromCircle(center: c, radius: r);
     // glow
@@ -200,8 +204,9 @@ class SceneRenderer {
       final bw = (bounds[2] - bounds[0]) * img.width, bh = (bounds[3] - bounds[1]) * img.height;
       final scale = math.min(box.width / bw, box.height / bh);
       final w = img.width * scale, h = img.height * scale;
-      // Right-aligned (4×2, text on the left) or centred (2×2), bottom-aligned.
-      final artLeft = layout == SceneLayout.widget ? box.right - bw * scale : box.center.dx - bw * scale / 2;
+      // Right-aligned (4×2 and bands, text on the left) or centred (2×2),
+      // bottom-aligned.
+      final artLeft = layout != SceneLayout.square ? box.right - bw * scale : box.center.dx - bw * scale / 2;
       final artTop = box.bottom - bh * scale;
       return ui.Rect.fromLTWH(artLeft - bounds[0] * w, artTop - bounds[1] * h, w, h);
     }
@@ -230,6 +235,12 @@ class SceneRenderer {
       final visW = math.min(s.width, s.height * 0.85), visH = math.min(s.height, s.width / 1.2);
       final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
       return ui.Rect.fromLTRB(x0 + visW * 0.08, y0 + visH * 0.50, x0 + visW * 0.92, y0 + visH * 0.97);
+    }
+    if (layout == SceneLayout.band) {
+      // A band is shown at about 3:1 to 5:1; the left 45% holds the time.
+      final visW = math.min(s.width, s.height * 3), visH = math.min(s.height, s.width / 5);
+      final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;
+      return ui.Rect.fromLTRB(x0 + visW * 0.45, y0 + visH * 0.10, x0 + visW * 0.97, y0 + visH * 0.98);
     }
     final visW = math.min(s.width, s.height * 1.4), visH = math.min(s.height, s.width / 2.2);
     final x0 = (s.width - visW) / 2, y0 = (s.height - visH) / 2;

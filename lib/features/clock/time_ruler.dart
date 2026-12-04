@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/solar/daylight.dart';
+import '../../core/time/call_window.dart';
 import '../../core/time/city_time.dart';
 import '../../core/time/time_format.dart';
 import '../../data/models/city.dart';
@@ -11,8 +12,9 @@ import '../../theme/app_theme.dart';
 
 /// Time ruler (design.md §6, PRD F3): drag from a day back to three days
 /// ahead in 15-minute steps.
-/// Every scene and clock follows live. Each place gets a day/night band so
-/// overlapping waking hours are easy to see.
+/// Every scene and clock follows live. Each place gets a day/night band, and
+/// the hours when every shown place is awake are lit across all rows with a
+/// one-line "good time to call" under them (PRD F6, P2-07).
 ///
 /// It sits on a fixed dark panel, so it reads the same over any sky.
 class TimeRuler extends ConsumerWidget {
@@ -39,6 +41,8 @@ class TimeRuler extends ConsumerWidget {
     final rows = _rows;
     final rowH = (scaler.scale(14) + 10).clamp(22.0, 48.0);
     final at = window.start.add(TimeTravelNotifier.past).add(travel.offset);
+    final spans = rows.length < 2 ? const <Span>[] : ref.watch(sharedAwakeProvider(PlaceSet(rows)));
+    final call = callSuggestion(focus: focus, places: rows, spans: spans, at: at, use24h: use24h);
 
     String timeIn(City c) {
       final t = cityTime(c, at);
@@ -49,6 +53,7 @@ class TimeRuler extends ConsumerWidget {
     // Tick labels every 12 local hours of the focused place.
     final ticks = <(double, String)>[];
     final span = window.end.difference(window.start).inMinutes;
+    double frac(DateTime t) => t.difference(window.start).inMinutes / span;
     for (var m = 0; m <= span; m += 60) {
       final local = cityTime(focus, window.start.add(Duration(minutes: m)));
       if (local.minute == 0 && local.hour % 12 == 0) {
@@ -164,6 +169,7 @@ class TimeRuler extends ConsumerWidget {
                         marker: (travel.offset + TimeTravelNotifier.past).inMinutes / span,
                         now: TimeTravelNotifier.past.inMinutes / span,
                         rowH: rowH,
+                        awake: [for (final s in spans) (frac(s.start), frac(s.end))],
                       ),
                     ),
                   ),
@@ -199,6 +205,25 @@ class TimeRuler extends ConsumerWidget {
               ),
             ],
           ),
+          if (call != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpace.s, right: AppSpace.s),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Icon(
+                      Icons.call_outlined,
+                      size: 16,
+                      color: spans.any((s) => !at.isBefore(s.start) && at.isBefore(s.end)) ? _awake : muted,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpace.s),
+                  Expanded(child: Text(call, style: const TextStyle(fontSize: 13, color: fg))),
+                ],
+              ),
+            ),
           if (places.length > maxRows)
             Padding(
               padding: const EdgeInsets.only(top: AppSpace.xs),
@@ -233,8 +258,13 @@ class _Track extends StatelessWidget {
   }
 }
 
+/// Shared waking hours: a cool mint that reads next to the lamplight
+/// daylight bands without competing with them.
+const _awake = Color(0xFF7FD8BE);
+
 class _RulerPainter extends CustomPainter {
   _RulerPainter({
+    this.awake = const [],
     required this.bands,
     required this.ticks,
     required this.marker,
@@ -247,6 +277,9 @@ class _RulerPainter extends CustomPainter {
   final double marker;
   final double now;
   final double rowH;
+
+  /// Spans (0..1) when every row's place is awake.
+  final List<(double, double)> awake;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -282,6 +315,15 @@ class _RulerPainter extends CustomPainter {
       y += rowH + 10;
     }
 
+    // Shared waking hours over the rows, with a mint edge on top.
+    for (final (a, b) in awake) {
+      canvas.drawRect(Rect.fromLTRB(a * w, 20, b * w, y - 5), Paint()..color = _awake.withValues(alpha: 0.22));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTRB(a * w, 16, b * w, 19), const Radius.circular(1.5)),
+        Paint()..color = _awake,
+      );
+    }
+
     // "Now" tick, then the travel marker and its handle.
     final nowX = now * w;
     canvas.drawLine(Offset(nowX, 18), Offset(nowX, y), Paint()
@@ -300,5 +342,10 @@ class _RulerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RulerPainter old) =>
-      old.marker != marker || old.rowH != rowH || old.bands != bands || old.ticks.length != ticks.length;
+      old.marker != marker ||
+      old.rowH != rowH ||
+      old.bands != bands ||
+      old.ticks.length != ticks.length ||
+      old.awake.length != awake.length ||
+      (awake.isNotEmpty && old.awake.first != awake.first);
 }

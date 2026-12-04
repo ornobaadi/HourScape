@@ -17,9 +17,10 @@ import 'place_search_sheet.dart';
 /// (design.md §6, "Places"). Used full screen on phones and as the side pane
 /// on tablets.
 ///
-/// Reorder with a long-press drag (the first place feeds the home-screen
-/// widget), swipe to remove with Undo. TalkBack users get the same actions as
-/// custom actions on each row.
+/// Reorder with a long-press drag (the first place is the home-screen
+/// widgets' default, the first four fill the large widget), swipe to remove
+/// with Undo. TalkBack users get the same actions as custom actions on each
+/// row.
 class PlacesList extends ConsumerWidget {
   const PlacesList({super.key, required this.onSelect, this.selectedIndex, this.bottomPadding = 96});
 

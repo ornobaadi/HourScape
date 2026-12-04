@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/solar/daylight.dart';
 import 'core/solar/solar.dart';
+import 'core/time/call_window.dart';
 import 'core/time/city_time.dart';
 import 'data/cities/city_repository.dart';
 import 'data/models/city.dart';
@@ -38,6 +39,10 @@ final weatherTickProvider = StreamProvider<int>((ref) async* {
 /// Settings as loaded before the first frame. `main()` overrides this with the
 /// stored value so nothing flickers from defaults to the real settings.
 final initialSettingsProvider = Provider<AppSettings>((ref) => const AppSettings());
+
+/// The home-screen widget id when the launcher opened the app to choose that
+/// widget's place (P2-04); overridden in main().
+final widgetConfigureProvider = Provider<int?>((ref) => null);
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => SettingsRepository());
 
@@ -278,6 +283,27 @@ final sunEventsProvider = Provider.family<SunEvents, ({City city, DateTime midni
 final rulerWindowProvider = Provider<({DateTime start, DateTime end})>((ref) {
   final now = (ref.watch(minuteProvider).value ?? DateTime.now()).toUtc();
   return (start: now.subtract(TimeTravelNotifier.past), end: now.add(TimeTravelNotifier.future));
+});
+
+/// Places compared by id, in order: a provider key for a list.
+class PlaceSet {
+  const PlaceSet(this.places);
+  final List<City> places;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PlaceSet &&
+      other.places.length == places.length &&
+      Iterable.generate(places.length).every((i) => other.places[i] == places[i]);
+
+  @override
+  int get hashCode => Object.hashAll(places);
+}
+
+/// P2-07: when every place in the set is awake, across the ruler window.
+final sharedAwakeProvider = Provider.family<List<Span>, PlaceSet>((ref, set) {
+  final w = ref.watch(rulerWindowProvider);
+  return sharedAwake(set.places, w.start, w.end);
 });
 
 /// Daylight bands for [city] across the ruler window, as 0..1 fractions.

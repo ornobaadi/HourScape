@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Small 2×2 widget. The time is a TextClock; only the picture needs updates. -->
+<!-- configure: P2-04, the user picks this widget's place in the app
+     (MainActivity handles APPWIDGET_CONFIGURE via home_widget). On Android 12+
+     it is optional (the first place is used) and can be changed later from
+     the widget's long-press menu. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.ornobaadi.hourscape.MainActivity"
+    android:description="@string/widget_small_description"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:initialLayout="@layout/city_widget_small"
     android:previewLayout="@layout/city_widget_small"
     android:minWidth="110dp"

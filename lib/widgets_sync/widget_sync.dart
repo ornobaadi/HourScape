@@ -10,14 +10,17 @@ import 'package:workmanager/workmanager.dart';
 import '../core/time/city_time.dart';
 import '../core/time/time_format.dart';
 import '../data/cities/city_repository.dart';
+import '../data/models/city.dart';
 import '../data/models/settings.dart';
 import '../data/models/weather.dart';
 import '../data/settings/settings_repository.dart';
 import '../data/weather/weather_repository.dart';
 import '../engine/scene_assets.dart';
+import '../engine/scene_catalog.dart';
 import '../engine/scene_frame.dart';
 import '../engine/scene_look.dart';
 import '../engine/scene_renderer.dart';
+import 'widget_plan.dart';
 
 /// Runs in a background isolate (WorkManager). Must be top-level.
 @pragma('vm:entry-point')
@@ -31,11 +34,21 @@ void widgetCallbackDispatcher() {
   });
 }
 
-/// Pushes the current scene into the Android home-screen widgets.
+/// Pushes the current scenes into the Android home-screen widgets.
 ///
 /// The time itself is a native TextClock inside each widget, so it ticks every
-/// minute for free. We only re-render the pictures: on app open/resume and
-/// every ~30 min in the background (WorkManager's minimum is 15 min).
+/// minute for free. We only re-render the pictures: on app open/resume, when
+/// the places change and every ~30 min in the background (WorkManager's
+/// minimum is 15 min).
+///
+/// Shared-preference keys read by `platform/android/kotlin/*.kt`:
+/// - `widget_choice_<widgetId>`: the place the user picked for that widget
+///   (written by the picker, P2-04).
+/// - `wc_<widgetId>`: the place that widget shows now (the choice, or the
+///   first place). `default_city`: for widgets we haven't seen yet.
+/// - `large_cities`: comma-separated place ids for the 4×4 widget (P2-05).
+/// - `w_<placeId>_<field>`: name, tz, subtitle, spoken, light, band_light,
+///   scene (4×2), scene_small (2×2), band (one 4×4 row).
 class WidgetSync {
   WidgetSync._();
 
@@ -43,7 +56,10 @@ class WidgetSync {
   /// (sources in `platform/android/kotlin/`).
   static const androidName = 'CityWidgetProvider';
   static const androidSmallName = 'CityWidgetSmallProvider';
+  static const androidLargeName = 'CityWidgetLargeProvider';
   static const _task = 'scene-refresh';
+
+  static String choiceKey(int widgetId) => 'widget_choice_$widgetId';
 
   static Future<void> init() async {
     if (!Platform.isAndroid) return;
@@ -51,64 +67,123 @@ class WidgetSync {
     await Workmanager().registerPeriodicTask(_task, _task, frequency: const Duration(minutes: 30));
   }
 
-  static Future<void> updateAll() async {
-    if (!Platform.isAndroid) return;
+  static Future<void>? _running;
+  static bool _again = false;
+
+  /// Safe to call often: overlapping calls collapse into one more run.
+  static Future<void> updateAll() {
+    if (!Platform.isAndroid) return Future.value();
+    if (_running != null) {
+      _again = true;
+      return _running!;
+    }
+    Future<void> loop() async {
+      do {
+        _again = false;
+        await _update();
+      } while (_again);
+      _running = null;
+    }
+
+    return _running = loop();
+  }
+
+  static Future<List<InstalledWidget>> _installed() async {
+    try {
+      final out = <InstalledWidget>[];
+      for (final w in await HomeWidget.getInstalledWidgets()) {
+        final id = w.androidWidgetId, kind = WidgetKind.fromClassName(w.androidClassName);
+        if (id == null || kind == null) continue;
+        out.add(InstalledWidget(id, kind, await HomeWidget.getWidgetData<String>(choiceKey(id))));
+      }
+      return out;
+    } catch (e) {
+      debugPrint('WidgetSync: could not list widgets: $e');
+      return const [];
+    }
+  }
+
+  static Future<void> _update() async {
     try {
       final saved = await CityRepository().loadSaved();
-      if (saved.isEmpty) return;
-      final city = saved.first; // v1: widgets show the first saved place
+      final plan = planWidgets([for (final c in saved) c.id], await _installed());
+      if (plan == null) return;
+      final byId = {for (final c in saved) c.id: c};
       final settings = await SettingsRepository().load();
-
-      final wx = await WeatherRepository().get(city);
-      final now = DateTime.now().toUtc();
-      final frame = computeFrame(utc: now, lat: city.lat, lon: city.lon, fx: wx?.fx ?? WeatherFx.none);
-
       final catalog = await SceneCatalogLoader.load();
-      final asset = catalog.resolve(city);
-      SceneImages? images;
-      if (asset != null) {
-        try {
-          images = await SceneAssets.instance.load(asset, keys: frame.weights.keys);
-        } catch (_) {
-          // A downloadable landmark that isn't on the phone yet: use the
-          // bundled generic scene for this refresh.
-          final stand = catalog.resolveArchetype(city);
-          if (stand != null) images = await SceneAssets.instance.load(stand, keys: frame.weights.keys);
-        }
-      }
-
       final dir = await getApplicationSupportDirectory();
-      Future<String> render(String name, int w, int h, SceneLayout layout) async {
-        final png = await renderScenePng(frame, images: images, seedKey: city.id, width: w, height: h, layout: layout);
-        final file = File('${dir.path}/$name');
-        await file.writeAsBytes(png, flush: true);
-        return file.path;
+      final now = DateTime.now().toUtc();
+
+      for (final MapEntry(key: id, value: kinds) in plan.renders.entries) {
+        await _renderPlace(byId[id]!, kinds, catalog, settings, dir, now);
       }
-
-      final medium = await render('widget_scene.png', 840, 480, SceneLayout.widget);
-      final small = await render('widget_scene_small.png', 420, 420, SceneLayout.square);
-
-      final weather = wx == null ? '' : '${formatTemp(wx.temperatureC, settings.tempUnit)} ${wx.condition.label}';
-      final local = cityTime(city, now);
-      final spoken = [
-        city.name,
-        clockLabel(local.hour, local.minute, use24h: true),
-        if (wx != null) '${spokenTemp(wx.temperatureC, settings.tempUnit)}, ${wx.condition.label}',
-        'Opens HourScape',
-      ].join(', ');
-
-      await HomeWidget.saveWidgetData<String>('scene_path', medium);
-      await HomeWidget.saveWidgetData<String>('scene_small_path', small);
-      await HomeWidget.saveWidgetData<String>('city_name', city.name);
-      await HomeWidget.saveWidgetData<String>('city_tz', city.timezone);
-      await HomeWidget.saveWidgetData<String>('subtitle', weather);
-      await HomeWidget.saveWidgetData<String>('spoken', spoken);
-      // Both widgets put their text at the top left, over open sky.
-      await HomeWidget.saveWidgetData<bool>('light_text', textOn(frame.look.skyAt(0.25)).light);
-      await HomeWidget.updateWidget(androidName: androidName);
-      await HomeWidget.updateWidget(androidName: androidSmallName);
+      for (final MapEntry(key: widgetId, value: city) in plan.cityFor.entries) {
+        await HomeWidget.saveWidgetData<String>('wc_$widgetId', city);
+      }
+      await HomeWidget.saveWidgetData<String>('default_city', plan.defaultCity);
+      await HomeWidget.saveWidgetData<String>('large_cities', plan.large.join(','));
+      for (final name in [androidName, androidSmallName, androidLargeName]) {
+        await HomeWidget.updateWidget(androidName: name);
+      }
     } catch (e, st) {
       debugPrint('WidgetSync failed: $e\n$st');
     }
+  }
+
+  static Future<void> _renderPlace(
+    City city,
+    Set<WidgetKind> kinds,
+    SceneCatalog catalog,
+    AppSettings settings,
+    Directory dir,
+    DateTime now,
+  ) async {
+    final wx = await WeatherRepository().get(city);
+    final frame = computeFrame(utc: now, lat: city.lat, lon: city.lon, fx: wx?.fx ?? WeatherFx.none);
+
+    final asset = catalog.resolve(city);
+    SceneImages? images;
+    if (asset != null) {
+      try {
+        images = await SceneAssets.instance.load(asset, keys: frame.weights.keys);
+      } catch (_) {
+        // A downloadable landmark that isn't on the phone yet: use the
+        // bundled generic scene for this refresh.
+        final stand = catalog.resolveArchetype(city);
+        if (stand != null) images = await SceneAssets.instance.load(stand, keys: frame.weights.keys);
+      }
+    }
+
+    final p = 'w_${city.id}_';
+    Future<void> render(String field, int w, int h, SceneLayout layout) async {
+      final png = await renderScenePng(frame, images: images, seedKey: city.id, width: w, height: h, layout: layout);
+      final file = File('${dir.path}/widget_${city.id}_$field.png');
+      await file.writeAsBytes(png, flush: true);
+      await HomeWidget.saveWidgetData<String>('$p$field', file.path);
+    }
+
+    if (kinds.contains(WidgetKind.medium)) await render('scene', 840, 480, SceneLayout.widget);
+    if (kinds.contains(WidgetKind.small)) await render('scene_small', 420, 420, SceneLayout.square);
+    if (kinds.contains(WidgetKind.large)) await render('band', 840, 210, SceneLayout.band);
+
+    final local = cityTime(city, now);
+    final spoken = [
+      city.name,
+      clockLabel(local.hour, local.minute, use24h: true),
+      if (wx != null) '${spokenTemp(wx.temperatureC, settings.tempUnit)}, ${wx.condition.label}',
+    ].join(', ');
+
+    await HomeWidget.saveWidgetData<String>('${p}name', city.name);
+    await HomeWidget.saveWidgetData<String>('${p}tz', city.timezone);
+    await HomeWidget.saveWidgetData<String>(
+      '${p}subtitle',
+      wx == null ? '' : '${formatTemp(wx.temperatureC, settings.tempUnit)} ${wx.condition.label}',
+    );
+    await HomeWidget.saveWidgetData<String>('${p}temp', wx == null ? '' : formatTemp(wx.temperatureC, settings.tempUnit));
+    await HomeWidget.saveWidgetData<String>('${p}spoken', spoken);
+    // The single-place widgets put their text at the top left, over open sky;
+    // a band's text is centred vertically.
+    await HomeWidget.saveWidgetData<bool>('${p}light', textOn(frame.look.skyAt(0.25)).light);
+    await HomeWidget.saveWidgetData<bool>('${p}band_light', textOn(frame.look.skyAt(0.5)).light);
   }
 }

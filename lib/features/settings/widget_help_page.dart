@@ -37,6 +37,13 @@ class WidgetHelpPage extends StatelessWidget {
             style: theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: AppSpace.m),
+          Text(
+            'Each 4×2 or 2×2 widget can show a different place: touch and hold the widget, then choose '
+            'Reconfigure or the pencil (Android 12 and newer). The large 4×4 widget shows your first four '
+            'places; drag places in the Places list to change which.',
+            style: theme.textTheme.bodyLarge,
+          ),
+          const SizedBox(height: AppSpace.m),
           Text('To let it update, allow HourScape to run in the background:', style: theme.textTheme.bodyLarge),
           const SizedBox(height: AppSpace.s),
           for (final (maker, steps) in _makers)

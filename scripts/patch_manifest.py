@@ -1,5 +1,5 @@
 """Adds INTERNET permission, predictive back and the home-screen widget
-receivers to the Flutter-generated AndroidManifest.xml, and names the app
+receivers (and the widget configure action) to the Flutter-generated AndroidManifest.xml, and names the app
 "HourScape". Safe to run more than once."""
 import sys
 
@@ -19,7 +19,19 @@ s = s.replace('android:label="hourscape"', 'android:label="HourScape"', 1)
 RECEIVERS = [
     ("CityWidgetProvider", "City clock", "city_widget_info"),
     ("CityWidgetSmallProvider", "City clock (small)", "city_widget_small_info"),
+    ("CityWidgetLargeProvider", "Places (large)", "city_widget_large_info"),
 ]
+
+# P2-04: the launcher opens MainActivity to pick a widget's place; home_widget
+# reads the CONFIGURE intent and the app shows the picker.
+configure = '<action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />'
+if configure not in s:
+    main = s.index('android:name=".MainActivity"')
+    end = s.index("</activity>", main)
+    s = s[:end] + f"""    <intent-filter>
+                {configure}
+            </intent-filter>
+        """ + s[end:]
 
 for cls, label, info in RECEIVERS:
     if f'".{cls}"' in s:

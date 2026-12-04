@@ -18,6 +18,6 @@ class CityWidgetSmallProvider : HomeWidgetProvider() {
         appWidgetIds,
         widgetData,
         R.layout.city_widget_small,
-        "scene_small_path",
+        "scene_small",
     )
 }

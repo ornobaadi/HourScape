@@ -30,7 +30,12 @@ for dirpath, _, files in os.walk(res_src):
     out = os.path.join(MAIN, "res", rel)
     os.makedirs(out, exist_ok=True)
     for name in files:
-        shutil.copyfile(os.path.join(dirpath, name), os.path.join(out, name))
+        if name.endswith(".xml"):  # e.g. android:configure names the package
+            text = open(os.path.join(dirpath, name), encoding="utf-8").read()
+            with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as f:
+                f.write(text.replace("PACKAGE_NAME", PKG))
+        else:
+            shutil.copyfile(os.path.join(dirpath, name), os.path.join(out, name))
         print("res", os.path.join(rel, name))
 
 subprocess.check_call([sys.executable, os.path.join(ROOT, "scripts", "patch_manifest.py"),

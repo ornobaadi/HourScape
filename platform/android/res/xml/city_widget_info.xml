@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- updatePeriodMillis: Android's floor is 30 min. The time is a TextClock,
      so it never needs an update; only the scene image does. -->
+<!-- configure: P2-04, the user picks this widget's place in the app
+     (MainActivity handles APPWIDGET_CONFIGURE via home_widget). On Android 12+
+     it is optional (the first place is used) and can be changed later from
+     the widget's long-press menu. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="PACKAGE_NAME.MainActivity"
+    android:description="@string/widget_medium_description"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:initialLayout="@layout/city_widget"
     android:previewLayout="@layout/city_widget"
     android:minWidth="250dp"

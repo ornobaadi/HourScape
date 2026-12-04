@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import 'app.dart';
@@ -16,9 +19,19 @@ Future<void> main() async {
   tzdata.initializeTimeZones();
   final settings = await SettingsRepository().load();
   await WidgetSync.init();
+  // P2-04: opened by the launcher to choose a widget's place.
+  int? configure;
+  if (Platform.isAndroid) {
+    try {
+      configure = int.tryParse(await HomeWidget.initiallyLaunchedFromHomeWidgetConfigure() ?? '');
+    } catch (_) {}
+  }
   runApp(
     ProviderScope(
-      overrides: [initialSettingsProvider.overrideWithValue(settings)],
+      overrides: [
+        initialSettingsProvider.overrideWithValue(settings),
+        widgetConfigureProvider.overrideWithValue(configure),
+      ],
       child: const HourScapeApp(),
     ),
   );

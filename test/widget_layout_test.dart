@@ -68,6 +68,19 @@ void main() {
     }
   });
 
+  test('4x4 band: landmark fits every crop from 3:1 to 5:1, right of the time', () {
+    const s = ui.Size(840, 210);
+    for (final l in landmarks) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final o = outline(s, SceneLayout.band, b);
+      for (final a in [3.0, 4.0, 5.0]) {
+        expect(inside(crop(s, a), o), isTrue, reason: '${l['id']} at $a:1 → $o');
+      }
+      expect(o.left, greaterThanOrEqualTo(crop(s, 3).left + crop(s, 3).width * 0.45 - 0.5), reason: '${l['id']}');
+      expect(o.height, greaterThan(s.height * 0.3), reason: '${l['id']}');
+    }
+  });
+
   test('app: on a short 16:9 phone every landmark stays below the clock', () {
     const s = ui.Size(411, 731); // 1080 x 1920 at 2.625
     const reserveBottom = 260.0, reserveTop = 230.0;

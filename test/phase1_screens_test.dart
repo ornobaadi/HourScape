@@ -23,6 +23,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsOneWidget);
       expect(find.text('Compare your places across the days'), findsOneWidget);
+      // P2-07: 14:30 UTC is inside the 13:00-16:00 UTC window when Dhaka,
+      // London and New York are all awake.
+      expect(find.text('Good time to call London and New York · 1h 30m left'), findsOneWidget);
 
       // The track runs from 24 h back to 72 h ahead: 1/8 along is 12 h ago.
       final box = tester.getRect(_rulerTrack);
@@ -30,6 +33,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('08:30'), findsNWidgets(2)); // the big clock and Dhaka's ruler row
       expect(find.text('12 h ago'), findsOneWidget);
+      expect(find.text('Good time to call London and New York in 10h 30m (19:00 in Dhaka)'), findsOneWidget);
 
       await tester.tap(find.text('Now'));
       await tester.pumpAndSettle();

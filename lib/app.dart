@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'data/models/settings.dart';
 import 'features/clock/clock_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/settings/widget_place_page.dart';
 import 'providers.dart';
 import 'theme/app_theme.dart';
 import 'theme/motion.dart';
@@ -14,6 +15,7 @@ class HourScapeApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    final configure = ref.watch(widgetConfigureProvider);
     return MaterialApp(
       title: 'HourScape',
       debugShowCheckedModeBanner: false,
@@ -28,7 +30,11 @@ class HourScapeApp extends ConsumerWidget {
       ),
       // First run shows onboarding; finishing it flips `onboarded`, which
       // swaps this for the clock. Back from the clock never returns here.
-      home: settings.onboarded ? const ClockPage() : const OnboardingPage(),
+      home: configure != null
+          ? WidgetPlacePage(widgetId: configure)
+          : settings.onboarded
+          ? const ClockPage()
+          : const OnboardingPage(),
     );
   }
 }
