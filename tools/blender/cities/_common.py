@@ -1,0 +1,56 @@
+"""Shared set dressing for city files: the standard front street, side
+blocks, lamps and traffic. Keeps each city file about its landmark.
+(Files starting with "_" are not cities; dryrun --all skips them.)"""
+import math
+
+
+def street(kit, plaza_hex=None, plaza=(0, -2, 44, 30)):
+    """Diorama tile, the road along the front edge, kerb, and a plaza."""
+    M = kit.M
+    kit.diorama(52)
+    kit.road(-22.5, 6.0, 52)
+    kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
+    if plaza:
+        x, y, w, d = plaza
+        mat = kit.mat("plaza_" + plaza_hex, plaza_hex) if plaza_hex else M.plaza
+        kit.box("plaza", (x, y, 0), (w, d, 0.06), mat, base=True)
+
+
+def side_blocks(kit, roof="mansard", sides=(-1, 1), y0=-16.0, y1=17.0, h=(6.5, 9.0), roof_h=1.8,
+                roof_mat=None, x=22.8, depth=5.4):
+    """Rows of period buildings down the left/right edges of the tile."""
+    rnd = kit.rnd
+    for sx in sides:
+        y = y0
+        while y < y1 - 0.5:
+            d = min(rnd.uniform(5.0, 7.0), y1 - y)
+            if roof == "flat":
+                kit.building(sx * x, y + d / 2, depth, d - 0.4, rnd.uniform(*h), rooftop_tank=0, stair_room=0.3)
+            else:
+                kit.roofed(sx * x, y + d / 2, depth, d - 0.4, rnd.uniform(*h), roof, roof_h=roof_h, roof_mat=roof_mat)
+            y += d
+
+
+def lamps(kit, pts=((-14, -16.5), (14, -16.5), (-14, 13), (14, 13)), height=5.0):
+    for p in pts:
+        kit.lamp(*p, height=height)
+
+
+def flood(kit, target, spread=9.0, y=-13.0, energy=13000, cone=50, z=0.6):
+    tx = target[0]
+    for sx in (-1, 1):
+        kit.floodlight((tx + sx * spread, y, z), target, energy=energy, cone_deg=cone)
+
+
+def traffic(kit, cars):
+    """cars: [(x, lane 0|1, colour, kind, extra-kwargs)]; lane 0 heads +X."""
+    for c in cars:
+        x, lane, col = c[0], c[1], c[2]
+        kind = c[3] if len(c) > 3 else "car"
+        kw = c[4] if len(c) > 4 else {}
+        kit.vehicle(x, -21.2 if lane == 0 else -23.8, 0 if lane == 0 else math.pi, col, kind, **kw)
+
+
+def trees(kit, pts, s=0.85, kind="tree"):
+    for x, y in pts:
+        getattr(kit, kind)(x, y, s)

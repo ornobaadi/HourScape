@@ -95,7 +95,7 @@ def sala(kit, x, y, red, green, accent):
     kit.gable("roof_lower", (0, 0, 3.6), 8.4, 5.4, 1.4, green, e)
     kit.gable("roof_upper", (0, 0, 4.6), 6.4, 3.6, 2.2, red, e)
     for sx in (-1, 1):  # chofa finials
-        kit.beam("chofa", (sx * 3.2, 0, 6.6), (sx * 3.7, 0, 7.6), 0.15, kit.M.gold)
+        kit.beam("chofa", (sx * 3.2, 0, 6.6), (sx * 3.7, 0, 7.6), 0.15, kit.M.gold, e)
 
 
 def longtail(kit, x, y, yaw):

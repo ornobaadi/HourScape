@@ -498,5 +498,205 @@
   "lon": 174.7633,
   "tz": "Pacific/Auckland",
   "pop": 1695200
+ },
+ {
+  "id": "lahore-pk",
+  "name": "Lahore",
+  "country": "Pakistan",
+  "cc": "PK",
+  "lat": 31.5204,
+  "lon": 74.3587,
+  "tz": "Asia/Karachi",
+  "pop": 11126285
+ },
+ {
+  "id": "rio-de-janeiro-br",
+  "name": "Rio de Janeiro",
+  "country": "Brazil",
+  "cc": "BR",
+  "lat": -22.9068,
+  "lon": -43.1729,
+  "tz": "America/Sao_Paulo",
+  "pop": 6747815
+ },
+ {
+  "id": "st-petersburg-ru",
+  "name": "Saint Petersburg",
+  "country": "Russia",
+  "cc": "RU",
+  "lat": 59.9343,
+  "lon": 30.3351,
+  "tz": "Europe/Moscow",
+  "pop": 5384342
+ },
+ {
+  "id": "cape-town-za",
+  "name": "Cape Town",
+  "country": "South Africa",
+  "cc": "ZA",
+  "lat": -33.9249,
+  "lon": 18.4241,
+  "tz": "Africa/Johannesburg",
+  "pop": 4618000
+ },
+ {
+  "id": "osaka-jp",
+  "name": "Osaka",
+  "country": "Japan",
+  "cc": "JP",
+  "lat": 34.6937,
+  "lon": 135.5023,
+  "tz": "Asia/Tokyo",
+  "pop": 2752412
+ },
+ {
+  "id": "vienna-at",
+  "name": "Vienna",
+  "country": "Austria",
+  "cc": "AT",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "tz": "Europe/Vienna",
+  "pop": 1911191
+ },
+ {
+  "id": "budapest-hu",
+  "name": "Budapest",
+  "country": "Hungary",
+  "cc": "HU",
+  "lat": 47.4979,
+  "lon": 19.0402,
+  "tz": "Europe/Budapest",
+  "pop": 1752286
+ },
+ {
+  "id": "barcelona-es",
+  "name": "Barcelona",
+  "country": "Spain",
+  "cc": "ES",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "tz": "Europe/Madrid",
+  "pop": 1620343
+ },
+ {
+  "id": "agra-in",
+  "name": "Agra",
+  "country": "India",
+  "cc": "IN",
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "tz": "Asia/Kolkata",
+  "pop": 1585704
+ },
+ {
+  "id": "kyoto-jp",
+  "name": "Kyoto",
+  "country": "Japan",
+  "cc": "JP",
+  "lat": 35.0116,
+  "lon": 135.7681,
+  "tz": "Asia/Tokyo",
+  "pop": 1463723
+ },
+ {
+  "id": "prague-cz",
+  "name": "Prague",
+  "country": "Czechia",
+  "cc": "CZ",
+  "lat": 50.0755,
+  "lon": 14.4378,
+  "tz": "Europe/Prague",
+  "pop": 1309000
+ },
+ {
+  "id": "marrakesh-ma",
+  "name": "Marrakesh",
+  "country": "Morocco",
+  "cc": "MA",
+  "lat": 31.6295,
+  "lon": -7.9811,
+  "tz": "Africa/Casablanca",
+  "pop": 928850
+ },
+ {
+  "id": "seattle-us",
+  "name": "Seattle",
+  "country": "United States",
+  "cc": "US",
+  "lat": 47.6062,
+  "lon": -122.3321,
+  "tz": "America/Los_Angeles",
+  "pop": 737015
+ },
+ {
+  "id": "washington-us",
+  "name": "Washington, D.C.",
+  "country": "United States",
+  "cc": "US",
+  "lat": 38.9072,
+  "lon": -77.0369,
+  "tz": "America/New_York",
+  "pop": 689545
+ },
+ {
+  "id": "athens-gr",
+  "name": "Athens",
+  "country": "Greece",
+  "cc": "GR",
+  "lat": 37.9838,
+  "lon": 23.7275,
+  "tz": "Europe/Athens",
+  "pop": 664046
+ },
+ {
+  "id": "lisbon-pt",
+  "name": "Lisbon",
+  "country": "Portugal",
+  "cc": "PT",
+  "lat": 38.7223,
+  "lon": -9.1393,
+  "tz": "Europe/Lisbon",
+  "pop": 544851
+ },
+ {
+  "id": "edinburgh-gb",
+  "name": "Edinburgh",
+  "country": "United Kingdom",
+  "cc": "GB",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "tz": "Europe/London",
+  "pop": 506520
+ },
+ {
+  "id": "florence-it",
+  "name": "Florence",
+  "country": "Italy",
+  "cc": "IT",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "tz": "Europe/Rome",
+  "pop": 382258
+ },
+ {
+  "id": "venice-it",
+  "name": "Venice",
+  "country": "Italy",
+  "cc": "IT",
+  "lat": 45.4408,
+  "lon": 12.3155,
+  "tz": "Europe/Rome",
+  "pop": 261905
+ },
+ {
+  "id": "pisa-it",
+  "name": "Pisa",
+  "country": "Italy",
+  "cc": "IT",
+  "lat": 43.7228,
+  "lon": 10.4017,
+  "tz": "Europe/Rome",
+  "pop": 90488
  }
 ]

@@ -78,11 +78,11 @@ def half_width(z_m):
 
 def tower(kit, mat):
     """Four lattice legs that lean in and join above the 2nd floor, then one shaft."""
-    t = 0.32
+    t = 0.26
     # legs: each a square tube whose outer corner follows the profile and whose
     # width shrinks from 25 m at the ground to the size of the shaft corner.
-    leg_levels = [0, 16, 32, 57, 80, 115]
-    leg_w = {0: 25, 16: 22, 32: 19.5, 57: 16, 80: 13, 115: 9}
+    leg_levels = [0, 8, 16, 24, 32, 44, 57, 68, 80, 97, 115]
+    leg_w = {0: 25, 8: 23.5, 16: 22, 24: 20.7, 32: 19.5, 44: 17.8, 57: 16, 68: 14.5, 80: 13, 97: 11, 115: 9}
     for sx in (-1, 1):
         for sy in (-1, 1):
             rings = []
@@ -116,7 +116,7 @@ def tower(kit, mat):
         kit.box("rail", (0, 0, z + h / 2), (size + 0.2, size + 0.2, 0.25), mat, base=True)
 
     # upper shaft: four corner posts and bracing from the 2nd floor to the top
-    levels = [115, 150, 190, 235, 276]
+    levels = [115, 132, 150, 170, 190, 212, 235, 255, 276]
     for k in range(len(levels) - 1):
         z0, z1 = levels[k] * S, levels[k + 1] * S
         w0, w1 = half_width(levels[k]), half_width(levels[k + 1])
@@ -129,8 +129,8 @@ def tower(kit, mat):
             kit.beam("brace", (*corners0[j], z0), (*corners1[i], z1), t * 0.55, mat)
             kit.beam("ring", (*corners1[i], z1), (*corners1[j], z1), t * 0.8, mat)
     # inner core so the shaft reads solid at widget size
-    kit.prism("core", [(-1.6, -1.6), (1.6, -1.6), (1.6, 1.6), (-1.6, 1.6)], (276 - 115) * S, mat,
-              z=115 * S, top_scale=0.55)
+    kit.prism("core", [(-0.9, -0.9), (0.9, -0.9), (0.9, 0.9), (-0.9, 0.9)], (276 - 115) * S, mat,
+              z=115 * S, top_scale=0.6)
 
     # top: observation cabin, campanile, antenna
     top = 276 * S

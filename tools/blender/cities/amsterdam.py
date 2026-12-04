@@ -119,7 +119,7 @@ def bike(kit, x, y, yaw):
     frame = kit.mat("bike_black", "#1E1F22", 0.5)
     for wx in (-0.55, 0.55):
         kit.cyl("wheel", (wx, 0, 0.45), 0.42, 0.06, frame, 12, e, (math.pi / 2, 0, 0))
-    kit.beam("frame", (-0.55, 0, 0.45), (0.3, 0, 0.95), 0.06, frame)
+    kit.beam("frame", (-0.55, 0, 0.45), (0.3, 0, 0.95), 0.06, frame, e)
     kit.box("bar", (0.4, 0, 0.95), (0.08, 0.5, 0.08), frame, e, base=True)
     kit.box("seat", (-0.25, 0, 0.95), (0.3, 0.15, 0.08), frame, e, base=True)
 

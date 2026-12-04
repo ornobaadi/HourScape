@@ -28,39 +28,64 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 
 | Scene | Landmark | Concern | Status |
 |---|---|---|---|
+| agra | Taj Mahal (1653) | Public domain; ASI rules govern commercial filming at the site, not illustrations | OK |
 | amsterdam | Canal houses (generic) | None: no specific building | OK |
+| athens | Parthenon, Erechtheion | Public domain; Greek law restricts commercial use of images of antiquities | Review |
+| auckland | Sky Tower (1997) | Operator trademarks the tower's image | Review |
 | bangkok | Wat Arun (19th c.) | Public domain; religious site | OK |
+| barcelona | Sagrada Família | Gaudí's work is public domain; later towers follow newer designs, and the basilica foundation licenses its image | Review |
 | beijing | Temple of Heaven (1420) | Public domain | OK |
 | berlin | Brandenburg Gate (1791); TV tower (1969) | Gate is public domain. TV tower: design by state architects, no known enforcement | OK |
+| budapest | Hungarian Parliament (1904) | Public domain | OK |
+| buenos_aires | Obelisco (1936; architect d. 1970) | Architect's copyright may still run in Argentina (life + 70) | Review |
 | cairo | Giza pyramids, Sphinx | Egyptian antiquities law restricts commercial *replicas* of antiquities | Review |
+| cape_town | Table Mountain, Bo-Kaap | Natural landmark; generic houses | OK |
+| chicago | Willis Tower (1973) | Name and image are trademarked | Review |
 | dhaka | Central Shaheed Minar (Hamidur Rahman, d. 1988) | Architect's copyright may still run in Bangladesh (life + 60) | Review |
 | dubai | Burj Khalifa (2010) | Name and image are registered trademarks of Emaar | Review |
+| edinburgh | Edinburgh Castle, Scott Monument | Public domain | OK |
+| florence | Florence Cathedral, Giotto's Campanile | Public domain; Italy's Cultural Heritage Code may require authorisation for commercial reproduction | Review |
 | hong_kong | Clock Tower (1915), Star Ferry | Public domain. The backdrop towers are generic | OK |
 | honolulu | Diamond Head, Waikiki | Natural landmark; the hotels are generic | OK |
 | istanbul | Hagia Sophia (537) | Public domain | OK |
+| jakarta | Monas (1975; architect d. 1984) | Architect's copyright may still run in Indonesia | Review |
+| karachi | Mazar-e-Quaid (1970; architect d. 1990) | Architect's copyright may still run in Pakistan | Review |
 | kathmandu | Boudhanath Stupa | Public domain; a religious site. The painted eyes are a sacred motif, so check how they are depicted | Review (sensitivity) |
 | kolkata | Victoria Memorial (1921) | Public domain | OK |
 | kuala_lumpur | Petronas Twin Towers (1998) | PETRONAS trademarks the towers' image and has enforced it | Review (high) |
+| kyoto | Kinkaku-ji (rebuilt 1955) | Temple asks for permission for commercial use of its image | Review |
+| lahore | Badshahi Mosque (1673) | Public domain; religious site | OK |
+| lisbon | Belém Tower (1519) | Public domain | OK |
 | london | Elizabeth Tower (1859) | Public domain. Parliament's portcullis logo isn't used | OK |
 | los_angeles | Griffith Observatory (1935) | US buildings from before 1990 have no architectural copyright. The Hollywood sign (trademark) is deliberately absent | OK |
 | madrid | Puerta de Alcalá (1778) | Public domain | OK |
+| marrakesh | Koutoubia Mosque (12th c.) | Public domain; religious site | OK |
 | melbourne | Flinders Street Station (1910) | Public domain | OK |
 | mexico_city | Angel of Independence (1910) | Public domain | OK |
 | moscow | St Basil's (1561), Spasskaya Tower | Public domain | OK |
 | mumbai | Gateway of India (1924); Taj Mahal Palace hotel (1903) | Gateway is public domain. The Taj hotel's facade is reportedly a registered trademark of IHCL | Review |
 | new_delhi | India Gate (1931), canopy | Public domain (Lutyens d. 1944) | OK |
 | new_york | Empire State Building (1931) | Name and image are trademarks of Empire State Realty Trust, which licenses them | Review |
+| osaka | Osaka Castle (keep rebuilt 1931) | Public domain | OK |
 | paris | Eiffel Tower (1889) | Structure is public domain. The *night illumination* is protected, so the night layer uses a generic warm glow with no sparkle | OK (keep night generic) |
+| pisa | Leaning Tower, Duomo | Public domain; Italy's Cultural Heritage Code may require authorisation | Review |
+| prague | Týn Church, Old Town Hall | Public domain | OK |
 | reykjavik | Hallgrímskirkja (1986; architect d. 1950) | Copyright likely expired (life + 70) | OK |
+| rio_de_janeiro | Christ the Redeemer (1931) | The Archdiocese of Rio claims rights over the statue's image | Review (high) |
 | rome | Colosseum | Italy's Cultural Heritage Code requires authorisation or a fee for commercial reproductions of state cultural assets | Review |
 | san_francisco | Golden Gate Bridge (1937) | Golden Gate Bridge District holds trademarks on its name and image | Review |
+| seattle | Space Needle (1962) | The Space Needle's shape is a registered trademark and actively licensed | Review (high) |
 | seoul | N Seoul Tower (1971), Sungnyemun | Tower name and image are trademarked by its operator. Sungnyemun is public domain | Review |
 | shanghai | Oriental Pearl Tower (1994) | Recent architecture; the operator trademarks the image | Review |
 | singapore | Marina Bay Sands (2010) | The building's silhouette is a registered trademark of Las Vegas Sands | Review (high) |
+| st_petersburg | Church of the Savior on Spilled Blood (1907) | Public domain | OK |
 | stockholm | Stockholm City Hall (1923; architect d. 1945) | Copyright likely expired (life + 70) | OK |
 | sydney | Sydney Opera House (1973) | The SOH Trust registers the building's image as a trademark and asks for permission for commercial use | Review (high) |
 | tokyo | Tokyo Tower (1958), Zojoji gate | The tower's image is trademarked by its operator | Review |
 | toronto | CN Tower (1976) | Canada Lands Company trademarks the name and image | Review |
+| venice | St Mark's Campanile, Basilica, Doge's Palace | Public domain; Italy's Cultural Heritage Code may require authorisation | Review |
+| vienna | St. Stephen's Cathedral | Public domain | OK |
+| washington | United States Capitol | US federal government work, public domain | OK |
 
 The scene *titles* in `assets/catalog/scenes.json` are used only as descriptive
 labels inside the app.
