@@ -61,17 +61,17 @@ The sky is drawn by code (`lib/engine/scene_renderer.dart`), never baked into th
 
 ## 4. Typography
 
-- **Families (decided):** **Space Grotesk** for numerals and headings, **Inter** for all other text. Both OFL, bundled in `assets/fonts/` (offline-first, no runtime font download). Never a third family; emphasis is weight within a family.
+- **Families (decided):** **Plaza** (extended grotesque) for clock numerals only, **Halden** (neo-grotesque) for headings and all other text. Both from fontzz (github.com/Luffixos/fontzz), SIL OFL 1.1; digits are tabular by default; Latin only (missing glyphs fall back to the system font). Both OFL, bundled in `assets/fonts/` (offline-first, no runtime font download). Never a third family; emphasis is weight within a family.
 - Always turn on tabular figures (`FontFeature.tabularFigures()`) for anything that ticks or is compared (clock, offsets, ruler) so digits don't shift.
 - **Scale** (phone):
 
 | Use | Family / size / weight |
 |---|---|
-| Time (HH:MM, one line) | Space Grotesk, 29% of width (72–132), w500, line height 0.95, tracking −4% |
-| Seconds | Space Grotesk 22 / w400, beside the time, top-aligned |
-| Place name | Space Grotesk 40 / w500 |
-| Date, details | Inter 15–17 / w500 |
-| Small labels | Inter 13 / w500 (minimum 12) |
+| Time (HH:MM, one line) | Plaza, 23.5% of width (60–108), w500, line height 0.95, tracking −4% |
+| Seconds | Plaza 22 / w400, beside the time, top-aligned |
+| Place name | Halden 40 / w500 |
+| Date, details | Halden 15–17 / w500 |
+| Small labels | Halden 13 / w500 (minimum 12) |
 
 No all-caps labels.
 

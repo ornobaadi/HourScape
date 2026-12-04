@@ -377,7 +377,9 @@ class _TimeLine extends ConsumerWidget {
     final now = (ref.watch(secondProvider).value ?? DateTime.now()).toUtc().add(offset);
     final t = cityTime(city, now);
     // Scales with the window, not with the font-size setting (design.md §9).
-    final size = (width * 0.29).clamp(72.0, 132.0);
+    // Plaza is extended (~3.4 em for "08:42"), so 0.235 of the width fills
+    // the line with room for the seconds.
+    final size = (width * 0.235).clamp(60.0, 108.0);
 
     final big = TextStyle(
       fontFamily: AppFonts.display,
@@ -509,7 +511,7 @@ class _Placard extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontFamily: AppFonts.display,
+            fontFamily: AppFonts.text,
             fontSize: 40,
             height: 1.1,
             fontWeight: FontWeight.w500,

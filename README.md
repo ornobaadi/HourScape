@@ -51,11 +51,7 @@ python tools/data/build_cities.py --min-pop 15000 --out assets/catalog/cities.js
 
 ### Fonts
 
-The app uses **Space Grotesk** (numbers, headings) and **Inter** (text), bundled so they work offline. Until they are added it falls back to the system font.
-
-1. Download both families from Google Fonts (OFL licence): Space Grotesk and Inter.
-2. Copy these static files into `assets/fonts/`: `SpaceGrotesk-Regular.ttf`, `SpaceGrotesk-Medium.ttf`, `Inter-Regular.ttf`, `Inter-Medium.ttf`, `Inter-SemiBold.ttf`.
-3. Register them in `pubspec.yaml` under `flutter: fonts:` as families `SpaceGrotesk` and `Inter` (the names in `lib/theme/app_theme.dart`).
+The app uses **Plaza** for the clock numerals and **Halden** for everything else, both from [fontzz](https://github.com/Luffixos/fontzz) under the SIL Open Font License 1.1. The static Regular, Medium and SemiBold files are bundled in `assets/fonts/` with their licences (`OFL-*.txt`), registered in `pubspec.yaml`, and named in `AppFonts` (`lib/theme/app_theme.dart`). They cover Latin only; other scripts fall back to the system font.
 
 ## What's tested and what isn't
 

@@ -87,3 +87,20 @@ flutter:
     - assets/scenes/cape_town/
     - assets/scenes/karachi/
     - assets/scenes/kyoto/
+
+  # fontzz (SIL OFL 1.1, https://github.com/Luffixos/fontzz); licences in assets/fonts/OFL-*.txt
+  fonts:
+    - family: Plaza
+      fonts:
+        - asset: assets/fonts/Plaza-Regular.ttf
+        - asset: assets/fonts/Plaza-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Plaza-SemiBold.ttf
+          weight: 600
+    - family: Halden
+      fonts:
+        - asset: assets/fonts/Halden-Regular.ttf
+        - asset: assets/fonts/Halden-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Halden-SemiBold.ttf
+          weight: 600

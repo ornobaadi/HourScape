@@ -56,12 +56,13 @@ abstract final class AppBreakpoints {
 }
 
 abstract final class AppFonts {
-  /// Numerals and headings. Falls back to the platform font until the .ttf
-  /// files are added to assets/fonts and registered in pubspec.yaml.
-  static const display = 'SpaceGrotesk';
+  /// Clock numerals only: Plaza, an extended grotesque (fontzz, OFL). It is
+  /// wide (~3.4 em for "08:42"), so size it by width, not by height.
+  static const display = 'Plaza';
 
-  /// All other text.
-  static const text = 'Inter';
+  /// Headings and all other text: Halden, a neo-grotesque (fontzz, OFL).
+  /// Headings are Halden w500/w600, not a third family.
+  static const text = 'Halden';
 
   /// Tabular figures stop ticking digits from jiggling.
   static const tabular = [FontFeature.tabularFigures()];
@@ -107,7 +108,7 @@ class AppTheme {
     );
 
     TextStyle? display(TextStyle? s) =>
-        s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w500, color: fg);
+        s?.copyWith(fontFamily: AppFonts.text, fontWeight: FontWeight.w600, color: fg);
 
     final tt = base.textTheme;
     return base.copyWith(

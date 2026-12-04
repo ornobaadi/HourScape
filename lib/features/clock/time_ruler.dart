@@ -87,7 +87,7 @@ class TimeRuler extends ConsumerWidget {
                   children: [
                     const Text(
                       'Time travel',
-                      style: TextStyle(fontFamily: AppFonts.display, fontSize: 18, fontWeight: FontWeight.w500, color: fg),
+                      style: TextStyle(fontFamily: AppFonts.text, fontSize: 18, fontWeight: FontWeight.w600, color: fg),
                     ),
                     Text(
                       label == 'Now' ? 'Drag through the day' : label,

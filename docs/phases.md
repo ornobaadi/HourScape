@@ -14,7 +14,7 @@ Estimates assume one developer working part-time-plus (~25 h/week). ✅ = alread
 - [x] ✅ Design canvas for the main screens (new clock layout, places, search, widgets, tablet)
 - [x] ✅ Project rules distilled from the installed skills (design.md §10)
 - [ ] First run on a real phone (`flutter run`), fix whatever comes up
-- [ ] Fonts: Space Grotesk + Inter bundled in `assets/fonts`
+- [x] ✅ Fonts: Plaza (clock) + Halden (text) from fontzz, bundled in `assets/fonts` (OFL)
 - [x] ✅ Foundation: theme tokens, edge-to-edge + system bars, predictive back, night launch screen, reduce motion, softer lightning, decode only the blended layers (code done; check on device)
 - [x] ✅ New clock screen (design.md §6), with TalkBack sentence, per-region text colour + scrim, 200% text support (code done; check on device)
 - [x] ✅ Places and Search restyled, with empty state, undo and TalkBack actions (code done; check on device)
