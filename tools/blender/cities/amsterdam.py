@@ -92,7 +92,7 @@ def museum(kit, x, y, brick, dk, stone, slate, glass, gold):
             kit.box("quoin", (tx + k * 2.45, front - 0.62, 0), (0.25, 0.25, 17.5), stone, e, base=True)
         for z0, h in ((3.6, 2.2), (7.0, 2.2), (10.4, 2.4), (14.0, 2.4)):
             for k in (-0.8, 0.8):
-                kit.opening("tower_win", (tx + k, front - 0.35, z0), 0.6, h, 0.3, kit.M.window_glow, e, pointed=False)
+                kit.opening("tower_win", (tx + k, front - 0.45, z0), 0.6, h, 0.3, kit.M.window_glow, e, pointed=False)
         kit.box("tower_cornice", (tx, front + 2.0, 17.5), (5.5, 5.7, 0.5), stone, e, base=True)
         kit.box("tower_gallery", (tx, front + 2.0, 18.0), (5.2, 5.4, 0.6), stone, e, base=True)
         # steep truncated slate roof, dormers, gilded finials
@@ -108,25 +108,26 @@ def museum(kit, x, y, brick, dk, stone, slate, glass, gold):
             kit.ico("finial_ball", (tx + k, front + 1.9, 28.2), 0.14, gold, e)
     # central block over the passage
     C = 9.4
+    cf = -0.4 - (D + 0.8) / 2  # the centre block's front face
     kit.box("centre", (0, -0.4, 0), (C, D + 0.8, 13.6), brick, e, base=True)
     for z in (6.4, 9.8):
         kit.box("centre_band", (0, -0.4, z), (C + 0.1, D + 0.9, 0.35), stone, e, base=True)
     # the passage: one big round arch and two smaller ones
-    kit.opening("passage", (0, front - 0.2, 0), 4.0, 5.6, 0.4, kit.M.dark, e, pointed=False)
-    kit.arch("passage_arch", (0, front - 0.5, 3.6), 4.0, 0.45, 0.4, stone, e, segs=14)
+    kit.opening("passage", (0, cf + 0.2, 0), 4.0, 5.6, 0.4, kit.M.dark, e, pointed=False)
+    kit.arch("passage_arch", (0, cf - 0.15, 3.6), 4.0, 0.45, 0.4, stone, e, segs=14)
     for k in (-1, 1):
-        kit.opening("side_passage", (k * 3.4, front - 0.2, 0), 1.6, 3.6, 0.4, kit.M.dark, e, pointed=False)
-        kit.arch("side_arch", (k * 3.4, front - 0.5, 2.8), 1.6, 0.3, 0.4, stone, e, segs=10)
-        kit.box("pier_stone", (k * 2.35, front - 0.45, 0), (0.6, 0.5, 6.4), stone, e, base=True)
+        kit.opening("side_passage", (k * 3.4, cf + 0.2, 0), 1.6, 3.6, 0.4, kit.M.dark, e, pointed=False)
+        kit.arch("side_arch", (k * 3.4, cf - 0.15, 2.8), 1.6, 0.3, 0.4, stone, e, segs=10)
+        kit.box("pier_stone", (k * 2.35, cf - 0.1, 0), (0.6, 0.5, 6.4), stone, e, base=True)
     # upper floor: big arched windows with stone frames, statues on the parapet
     for k in (-1, 0, 1):
-        kit.opening("hall_win", (k * 2.8, front - 0.2, 7.0), 1.7, 2.6, 0.35, kit.M.window_glow, e, pointed=False)
-        kit.arch("hall_win_arch", (k * 2.8, front - 0.45, 8.75), 1.7, 0.25, 0.3, stone, e, segs=10)
-    kit.box("banner_field", (0, front - 0.25, 10.4), (3.2, 0.1, 2.8), stone, e, base=True)
+        kit.opening("hall_win", (k * 2.8, cf + 0.2, 7.0), 1.7, 2.6, 0.35, kit.M.window_glow, e, pointed=False)
+        kit.arch("hall_win_arch", (k * 2.8, cf - 0.12, 8.75), 1.7, 0.25, 0.3, stone, e, segs=10)
+    kit.box("banner_field", (0, cf - 0.04, 10.4), (3.2, 0.1, 2.8), stone, e, base=True)
     kit.box("centre_cornice", (0, -0.4, 13.6), (C + 0.6, D + 1.4, 0.5), stone, e, base=True)
     for k in range(5):
-        kit.box("statue", (-3.6 + k * 1.8, front - 0.3, 14.1), (0.45, 0.45, 1.3), stone, e, base=True)
-    kit.box("centre_parapet", (0, front + 0.1, 14.1), (C, 0.5, 0.7), stone, e, base=True)
+        kit.box("statue", (-3.6 + k * 1.8, cf + 0.3, 14.1), (0.45, 0.45, 1.3), stone, e, base=True)
+    kit.box("centre_parapet", (0, cf + 0.3, 14.1), (C, 0.5, 0.7), stone, e, base=True)
     # slate roof with a ridge running back, a gabled dormer front and a lantern
     kit.gable("centre_roof", (0, 0.6, 14.1), C - 0.2, D - 1.2, 5.0, slate, e, rot=(0, 0, math.pi / 2))
     kit.box("centre_skylight", (0, front + 3.0, 15.9), (4.2, 0.12, 1.6), kit.mat("rijks_skylight", "#7FA6B4", 0.2), e,
