@@ -70,3 +70,21 @@ def traffic(kit, cars):
 def trees(kit, pts, s=0.85, kind="tree"):
     for x, y in pts:
         getattr(kit, kind)(x, y, s)
+
+
+def three_wheeler(kit, x, y, yaw, colour, canopy="#2A2A30"):
+    """Auto-rickshaw / CNG / tuk-tuk: short body, one front wheel, two rear
+    wheels, a rounded canopy. Faces +X before yaw."""
+    M = kit.M
+    e = kit.empty("three_wheeler", (x, y, 0.06), (0, 0, yaw))
+    body = kit.mat(f"tw_{colour}", colour, 0.45)
+    top = kit.mat(f"tw_top_{canopy}", canopy, 0.6)
+    kit.box("tub", (-0.2, 0, 0.35), (2.2, 1.3, 0.75), body, e, base=True)
+    kit.box("nose", (1.1, 0, 0.35), (0.6, 0.7, 0.9), body, e, base=True)
+    kit.box("screen", (0.75, 0, 1.1), (0.08, 1.1, 0.7), kit.mat("glass", "#2C3A4E", 0.2), e, base=True)
+    kit.shell("canopy", (-0.25, 0, 1.0), 1.0, top, parent=e, rot=(0, 0, math.pi / 2), sx=1.25, sy=0.7, sz=0.95,
+              part=1.0)
+    kit.cyl("fwheel", (1.2, 0, 0.32), 0.32, 0.2, M.tire, 10, e, (math.pi / 2, 0, 0))
+    for sy in (-0.62, 0.62):
+        kit.cyl("rwheel", (-0.8, sy, 0.32), 0.32, 0.2, M.tire, 10, e, (math.pi / 2, 0, 0))
+    return e
