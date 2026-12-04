@@ -10,7 +10,11 @@ import 'package:hourscape/engine/scene_renderer.dart';
 /// keeps and clear of the text column.
 void main() {
   final scenes = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
-  final landmarks = (scenes['landmarks'] as List).cast<Map<String, dynamic>>();
+  // Landmarks and archetypes alike end up on the widget.
+  final landmarks = [
+    ...(scenes['landmarks'] as List).cast<Map<String, dynamic>>(),
+    ...((scenes['archetypes'] as List?) ?? const []).cast<Map<String, dynamic>>(),
+  ];
   const img = ui.Size(1440, 1800);
 
   ui.Rect outline(ui.Size s, SceneLayout layout, List<double> b) {

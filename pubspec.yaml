@@ -99,6 +99,12 @@ flutter:
     - assets/scenes/sao_paulo/
     - assets/scenes/sylhet/
     - assets/scenes/vancouver/
+    - assets/scenes/arch_coastal_town/
+    - assets/scenes/arch_desert_town/
+    - assets/scenes/arch_mountain_town/
+    - assets/scenes/arch_nordic_town/
+    - assets/scenes/arch_old_town/
+    - assets/scenes/arch_tropical_city/
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts: Newsreader at opsz 72, Inter at opsz 14.

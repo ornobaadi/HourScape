@@ -100,6 +100,12 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | venice | St Mark's Campanile, Basilica, Doge's Palace | Public domain; Italy's Cultural Heritage Code may require authorisation | Review |
 | vienna | St. Stephen's Cathedral | Public domain | OK |
 | washington | United States Capitol | US federal government work, public domain | OK |
+| arch_coastal_town | Generic harbour town (archetype, invented) | Original design, imitates no real place | OK |
+| arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
+| arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
+| arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |
+| arch_old_town | Generic old town square (archetype, invented) | Original design, imitates no real place | OK |
+| arch_tropical_city | Generic tropical city centre (archetype, invented) | Original design, imitates no real place | OK |
 
 The scene *titles* in `assets/catalog/scenes.json` are used only as descriptive
 labels inside the app.

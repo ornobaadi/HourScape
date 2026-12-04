@@ -1476,7 +1476,247 @@
       ]
     }
   ],
-  "archetypes": [],
+  "archetypes": [
+    {
+      "id": "arch_coastal_town",
+      "title": "Harbour",
+      "path": "arch_coastal_town",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "climate": [
+          "tropical",
+          "subtropical"
+        ]
+      },
+      "bounds": [
+        0.0063,
+        0.3517,
+        0.9458,
+        0.8567
+      ]
+    },
+    {
+      "id": "arch_desert_town",
+      "title": "Market quarter",
+      "path": "arch_desert_town",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "countries": [
+          "AE",
+          "BH",
+          "DZ",
+          "DJ",
+          "EG",
+          "EH",
+          "IQ",
+          "IR",
+          "JO",
+          "KW",
+          "LY",
+          "MR",
+          "ML",
+          "NE",
+          "OM",
+          "QA",
+          "SA",
+          "SD",
+          "TD",
+          "TN",
+          "YE",
+          "AF",
+          "TM"
+        ]
+      },
+      "bounds": [
+        0.0063,
+        0.3411,
+        0.9389,
+        0.8567
+      ]
+    },
+    {
+      "id": "arch_mountain_town",
+      "title": "Mountain village",
+      "path": "arch_mountain_town",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "countries": [
+          "CH",
+          "AT",
+          "LI",
+          "AD",
+          "NP",
+          "BT",
+          "KG",
+          "TJ",
+          "LS",
+          "BO"
+        ]
+      },
+      "bounds": [
+        0.0125,
+        0.2678,
+        0.9076,
+        0.8683
+      ]
+    },
+    {
+      "id": "arch_nordic_town",
+      "title": "Harbour town",
+      "path": "arch_nordic_town",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "anyOf": [
+          {
+            "countries": [
+              "NO",
+              "SE",
+              "FI",
+              "DK",
+              "IS",
+              "EE",
+              "LV",
+              "LT",
+              "GL",
+              "FO"
+            ]
+          },
+          {
+            "climate": [
+              "cold"
+            ]
+          }
+        ]
+      },
+      "bounds": [
+        0.0063,
+        0.3689,
+        0.9389,
+        0.8567
+      ]
+    },
+    {
+      "id": "arch_old_town",
+      "title": "Old town square",
+      "path": "arch_old_town",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "anyOf": [
+          {
+            "countries": [
+              "AL",
+              "AT",
+              "BA",
+              "BE",
+              "BG",
+              "BY",
+              "CH",
+              "CY",
+              "CZ",
+              "DE",
+              "ES",
+              "FR",
+              "GB",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LU",
+              "MD",
+              "ME",
+              "MK",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "RS",
+              "SI",
+              "SK",
+              "UA",
+              "XK"
+            ]
+          },
+          {
+            "climate": [
+              "temperate"
+            ]
+          }
+        ]
+      },
+      "bounds": [
+        0.0063,
+        0.3222,
+        0.9389,
+        0.865
+      ]
+    },
+    {
+      "id": "arch_tropical_city",
+      "title": "City centre",
+      "path": "arch_tropical_city",
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "match": {
+        "anyOf": [
+          {
+            "climate": [
+              "tropical"
+            ],
+            "minPopulation": 1000000
+          },
+          {
+            "climate": [
+              "subtropical"
+            ],
+            "minPopulation": 2000000
+          }
+        ]
+      },
+      "bounds": [
+        0.0257,
+        0.2089,
+        0.9208,
+        0.8839
+      ]
+    }
+  ],
   "_archetype_example": {
     "id": "tropical_megacity",
     "title": "Tropical megacity",

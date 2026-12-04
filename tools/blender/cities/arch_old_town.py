@@ -56,7 +56,7 @@ def build(kit):
 
     # fountain
     kit.cyl("basin", (0, -7, 0.4), 3.0, 0.8, M.stone, 24)
-    kit.cyl("water", (0, -7, 0.75), 2.6, 0.1, M.water, 24)
+    kit.cyl("water", (0, -7, 0.82), 2.6, 0.1, M.water, 24)  # top above the rim: coplanar faces render black
     kit.cyl("column", (0, -7, 1.8), 0.35, 2.6, M.stone, 10)
     kit.ico("finial", (0, -7, 3.3), 0.5, M.gold)
 

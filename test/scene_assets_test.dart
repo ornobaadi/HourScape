@@ -35,6 +35,20 @@ void main() {
     });
   }
 
+  for (final s in catalog.archetypes) {
+    test('${s.id} (archetype): layers and thumbnails exist and are listed in pubspec', () {
+      for (final key in LightKey.values) {
+        final f = File(s.pathFor(key));
+        expect(f.existsSync(), isTrue, reason: '${f.path} missing');
+        expect(f.lengthSync(), lessThan(450 * 1024), reason: '${f.path} is over the size budget');
+      }
+      for (final k in ['day', 'night']) {
+        expect(File('${s.basePath}/thumb_$k.webp').existsSync(), isTrue, reason: '${s.id} thumb_$k');
+      }
+      expect(pubspec.contains('- ${s.basePath}/'), isTrue, reason: 'add "- ${s.basePath}/" to pubspec.yaml assets');
+    });
+  }
+
   test('no two landmarks claim the same place', () {
     final seen = <String>{};
     for (final s in catalog.landmarks) {
