@@ -74,6 +74,7 @@ void main() {
     WidgetTester tester,
     DateTime utc, {
     required List<String> saved,
+    Size size = phone,
     AppSettings settings = const AppSettings(clockFormat: ClockFormat.h24, onboarded: true, scrubHintSeen: false),
   }) async {
     initTimeZones();
@@ -81,7 +82,7 @@ void main() {
     await decodeScenes(tester, saved);
     await tester.runAsync(() => CityRepository().all());
     SharedPreferences.setMockInitialValues({'saved_city_ids': saved});
-    tester.view.physicalSize = phone;
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = dpr;
     tester.view.padding = const FakeViewPadding(top: 66, bottom: 44);
     addTearDown(tester.view.reset);
@@ -260,6 +261,27 @@ void main() {
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes!.buffer.asUint8List());
     });
+  });
+
+  // Play Store screenshots (P1-09): 1080 x 1920, since Play rejects anything
+  // longer than 2:1. Written as out/store_*.png.
+  testWidgets('store screenshots', (tester) async {
+    const store = Size(1080, 1920);
+    await pumpAt(tester, DateTime.utc(2026, 12, 3, 14, 30, 42),
+        saved: ['dhaka-bd', 'paris-fr', 'london-gb', 'tokyo-jp'], size: store,
+        settings: const AppSettings(clockFormat: ClockFormat.h12, onboarded: true, scrubHintSeen: true));
+    await shot('store_1_dhaka_night', tester);
+    await tester.fling(find.byType(PageView), const Offset(-600, 0), 2000);
+    await tester.pumpAndSettle();
+    await shot('store_2_paris_afternoon', tester);
+    await tester.tap(find.byTooltip('Time travel'));
+    await tester.pumpAndSettle();
+    await shot('store_3_time_ruler', tester);
+    await tester.tap(find.byTooltip('Close time travel'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Places'));
+    await tester.pumpAndSettle();
+    await shot('store_4_places', tester);
   });
 
   testWidgets('onboarding', (tester) async {
