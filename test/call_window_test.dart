@@ -41,35 +41,36 @@ void main() {
 
   group('callSuggestion', () {
     final places = [dhaka, london, newYork];
-    final spans = sharedAwake(places, utc(4, 0), utc(5, 0));
+    // Computed inside each test: the time-zone data loads in setUpAll.
+    List<Span> spans() => sharedAwake(places, utc(4, 0), utc(5, 0));
 
     test('inside a shared span: who and how long is left', () {
       expect(
-        callSuggestion(focus: dhaka, places: places, spans: spans, at: utc(4, 13, 45), use24h: true),
+        callSuggestion(focus: dhaka, places: places, spans: spans(), at: utc(4, 13, 45), use24h: true),
         'Good time to call London and New York · 2h 15m left',
       );
     });
 
     test('before it: how long until, in the focused place\'s time', () {
       expect(
-        callSuggestion(focus: dhaka, places: places, spans: spans, at: utc(4, 10), use24h: true),
+        callSuggestion(focus: dhaka, places: places, spans: spans(), at: utc(4, 10), use24h: true),
         'Good time to call London and New York in 3h (19:00 in Dhaka)',
       );
       expect(
-        callSuggestion(focus: dhaka, places: places, spans: spans, at: utc(4, 10), use24h: false),
+        callSuggestion(focus: dhaka, places: places, spans: spans(), at: utc(4, 10), use24h: false),
         'Good time to call London and New York in 3h (7:00 PM in Dhaka)',
       );
     });
 
     test('nothing left in the window', () {
       expect(
-        callSuggestion(focus: dhaka, places: places, spans: spans, at: utc(4, 17), use24h: true),
+        callSuggestion(focus: dhaka, places: places, spans: spans(), at: utc(4, 17), use24h: true),
         'No hours when everyone is awake in the next few days',
       );
     });
 
     test('a single place has nobody to call', () {
-      expect(callSuggestion(focus: dhaka, places: const [dhaka], spans: spans, at: utc(4, 14), use24h: true), isNull);
+      expect(callSuggestion(focus: dhaka, places: const [dhaka], spans: spans(), at: utc(4, 14), use24h: true), isNull);
     });
   });
 

@@ -6,9 +6,9 @@ the first unchecked task of the current phase. Every task has **Done when**
 it without a phone). Tick the box, commit, and keep going. Tag the repo at the
 end of each phase (`git tag phase-N`).
 
-**Current phase: 2.** Phase 0/1 items left need the user's phone or accounts.
-Phase 2 tasks that need no account (P2-04, P2-05, P2-07) are written; Pro,
-CDN, analytics and launch wait on the user.
+**Current phase: 3.** Phases 0–2 are closed for app code; everything that
+needs the user's phone, accounts or decisions is collected in "Manual and
+launch work" near the end.
 
 Legend: 👤 needs the user (device, account, payment or decision) · 🤖 an AI
 session can do it end to end · ☁️ runs on GitHub Actions.
@@ -104,20 +104,12 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 
 ## Phase 2 — Pro and public launch
 
-**Goal:** live on Play with Pro.
+**Goal:** live on Play with Pro. **Closed 4 Dec 2026** for app code: the items below are done; everything that needs the user's accounts, payments or decisions moved to "Manual and launch work" at the end of this file.
 **Exit:** live on Play; Pro conversion measured; rating ≥ 4.5 from the first 100 reviews. Tag `phase-2`.
 
-- [ ] **P2-01 👤🤖 Weather licence.** Open-Meteo commercial plan (key in `OpenMeteoClient`) or another provider behind `WeatherRepository`; must keep hourly past and forecast for time travel.
-- [ ] **P2-02 👤🤖 Pro with RevenueCat.** `purchases_flutter`; yearly ($7.99) and lifetime ($14.99) with localised BDT prices; entitlement `pro`; restore. The user creates the Play products and the RevenueCat project and supplies the public SDK key (never commit secret keys).
-- [ ] **P2-03 🤖 Free limits and paywall.** Free: 4 saved places (PRD open question: 4 or 6, 👤 decides). Paywall per design.md §6. Gates: 5th place, per-widget city, large widget, full forecast.
 - [x] **P2-04 🤖 Per-widget city.** Done 4 Dec 2026 (free for now; Pro gate comes with P2-03): `WidgetPlacePage` via home_widget's configure flow, `widget_plan.dart` + `test/widget_plan_test.dart`. Not yet run on a device: 👤 add a 4×2 (11 and older: picker opens; 12+: long-press → Reconfigure). Configuration activity per `appWidgetId`; a PNG per widget; `WidgetSync` renders each.
 - [x] **P2-05 🤖 Large multi-city widget** Done 4 Dec 2026: `CityWidgetLargeProvider`, the first four places as bands (`SceneLayout.band`, checked in `test/widget_layout_test.dart`). Not yet run on a device. (4×4): 3–4 places with mini scenes and TextClocks.
-- [ ] **P2-06 🤖☁️ CDN scene delivery.** Cloudflare R2 (👤 account) or Firebase Storage; upload layers from a workflow; remote `scenes.json` with ETag; `SceneAssets._remoteBytes` is already stubbed; versioned paths (`dhaka@2`); keep 5–10 scenes bundled.
 - [x] **P2-07 🤖 Good time to call (PRD F6).** Done 4 Dec 2026: `core/time/call_window.dart` (everyone awake 08:00–22:00 local) + `test/call_window_test.dart`; mint spans on the ruler and a call line under it. Overlapping waking/working hours on the ruler and a one-line suggestion; pure-Dart overlap maths with unit tests.
-- [ ] **P2-08 🤖 Crash reporting + minimal analytics.** Sentry or Crashlytics with PII scrubbing; events: widget added, place added, paywall viewed/converted. 👤 updates the data-safety form.
-- [ ] **P2-09 👤 Rights review** of every scene marked Review in `tools/blender/PROVENANCE.md`; replace any that fail with an archetype.
-- [ ] **P2-10 🤖 Bangla localisation** (if 👤 confirms): `flutter_localizations`, ARB files, Bangla digits option.
-- [ ] **P2-11 👤🤖 Launch.** Production release, listing, a short day-to-night scrub video, posts in BD tech groups and r/androidapps.
 
 ---
 
@@ -127,7 +119,6 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P3-02 Live wallpaper**: Kotlin `WallpaperService` with the pre-rendered layers and a code-drawn sky.
 - [ ] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year).
 - [ ] **P3-04 Calendar view** with two time zones (read-only device calendar).
-- [ ] **P3-05 Wear OS** tile and complication.
 - [ ] **P3-06 Alarms in a place's time** (check Play's exact-alarm policy).
 
 ## Phase 4 — Later
@@ -135,6 +126,25 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P4-01 iOS**: WidgetKit extension reading the same PNG from an App Group; BGTaskScheduler instead of WorkManager.
 - [ ] **P4-02 3D mode (Pro)**: live rendering of the same meshes (glTF export from the kit).
 - [ ] **P4-03 "Your hometown"**: a user-customised archetype.
+
+---
+
+## Manual and launch work (moved here 4 Dec 2026)
+
+The user asked to finish the app first and do the hands-on work after. Open
+items from Phases 0 and 1 stay in their sections above (device tests P0-1..4,
+P1-01 bug pass, P1-02 signing keys, P1-03/P1-05 device re-checks, P1-09 final
+icon, P1-10 Play Console, P1-11 smoothness report). Moved from Phase 2:
+
+- [ ] **P2-01 👤🤖 Weather licence.** Open-Meteo commercial plan (key in `OpenMeteoClient`) or another provider behind `WeatherRepository`; must keep hourly past and forecast for time travel.
+- [ ] **P2-02 👤🤖 Pro with RevenueCat.** `purchases_flutter`; yearly ($7.99) and lifetime ($14.99) with localised BDT prices; entitlement `pro`; restore. The user creates the Play products and the RevenueCat project and supplies the public SDK key (never commit secret keys).
+- [ ] **P2-03 🤖 Free limits and paywall.** Free: 4 saved places (PRD open question: 4 or 6, 👤 decides). Paywall per design.md §6. Gates: 5th place, per-widget city, large widget, full forecast.
+- [ ] **P2-06 🤖☁️ CDN scene delivery.** Cloudflare R2 (👤 account) or Firebase Storage; upload layers from a workflow; remote `scenes.json` with ETag; `SceneAssets._remoteBytes` is already stubbed; versioned paths (`dhaka@2`); keep 5–10 scenes bundled.
+- [ ] **P2-08 🤖 Crash reporting + minimal analytics.** Sentry or Crashlytics with PII scrubbing; events: widget added, place added, paywall viewed/converted. 👤 updates the data-safety form.
+- [ ] **P2-09 👤 Rights review** of every scene marked Review in `tools/blender/PROVENANCE.md`; replace any that fail with an archetype.
+- [ ] **P2-10 🤖 Bangla localisation** (if 👤 confirms): `flutter_localizations`, ARB files, Bangla digits option.
+- [ ] **P2-11 👤🤖 Launch.** Production release, listing, a short day-to-night scrub video, posts in BD tech groups and r/androidapps.
+- [ ] **P3-05 👤🤖 Wear OS** tile and complication (moved from Phase 3: needs a watch to verify).
 
 ---
 
