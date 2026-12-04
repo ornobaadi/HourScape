@@ -1,7 +1,7 @@
 """Chicago: Willis Tower's stepped bundle of black tubes, the elevated
 "L" train on its steel structure, river-front towers.
 
-Proportions from memory of published figures, not verified this session:
+Proportions (Structurae, Designing Buildings; tube heights checked):
 442 m (527 m to the antenna tips); nine 23 m square tubes in a 3x3
 bundle, ending at floors 50, 66, 90 and 108 (two tubes reach the top),
 black aluminium and bronze-tinted glass, two white antennas.
@@ -56,7 +56,9 @@ def build(kit):
 def willis(kit, x, y, black):
     t = 23 * S
     # floors where each of the nine tubes stops (3x3 grid, row-major from -Y)
-    tops = [[50, 66, 90], [66, 108, 108], [90, 90, 66]]
+    # rows south -> north, columns west -> east. Two tubes stop at floor 50 (NW, SE),
+    # two at 66 (NE, SW), three at 90 (N, E, S); the centre and west tubes reach 108.
+    tops = [[66, 90, 50], [108, 108, 90], [50, 90, 66]]
     fh = 442 / 108
     for i in range(3):
         for j in range(3):
@@ -67,6 +69,6 @@ def willis(kit, x, y, black):
                     base=True)
     top = 108 * fh * S
     for dx in (-0.6, 0.6):
-        kit.cyl("antenna", (x + dx, y + t / 2, top + 4.0), 0.18, 8.0, kit.mat("antenna_white", "#EDEDED", 0.5), 8)
-        kit.ico("antenna_beacon", (x + dx, y + t / 2, top + 8.1), 0.18, kit.M.bulb)
+        kit.cyl("antenna", (x - t / 2 + dx, y, top + 4.0), 0.18, 8.0, kit.mat("antenna_white", "#EDEDED", 0.5), 8)
+        kit.ico("antenna_beacon", (x - t / 2 + dx, y, top + 8.1), 0.18, kit.M.bulb)
     kit.box("skydeck_ledge", (x - 1.0, y - t / 2 - 0.25, 103 * fh * S), (1.2, 0.5, 0.9), kit.M.window_glow, base=True)

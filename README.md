@@ -47,6 +47,8 @@ python tools/data/fetch_geonames.py
 python tools/data/build_cities.py --min-pop 15000 --out assets/catalog/cities.json
 ```
 
+> **Careful:** this overwrites `assets/catalog/cities.json`, including the 20 places added by hand for the landmark scenes (Agra, Athens, Venice, …). `test/scene_assets_test.dart` will flag any scene whose place ids are no longer in the catalogue; add the missing places back or adjust `CITY["places"]` before shipping.
+
 ### Fonts
 
 The app uses **Space Grotesk** (numbers, headings) and **Inter** (text), bundled so they work offline. Until they are added it falls back to the system font.

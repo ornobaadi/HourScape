@@ -55,7 +55,7 @@ def build(kit):
 
 def tower(kit, x, y, marble, grey):
     # lean ~4 degrees towards the south (-Y), pivoting at the base
-    e = kit.empty("LeaningTower", (x, y, 0), (math.radians(-4.0), 0, 0))
+    e = kit.empty("LeaningTower", (x, y, 0), (math.radians(4.0), 0, 0))  # Rx(+4°): top moves to -Y (south)
     r = 15.5 * S / 2
     core = r * 0.78
     kit.cyl("base_step", (0, 0, 0.3), r + 0.5, 0.6, grey, 32, e)
