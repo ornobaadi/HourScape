@@ -876,16 +876,18 @@ class _DayScrubber extends StatelessWidget {
       decreasedValue: 'One hour earlier',
       onIncrease: () => callbacks.onStep(1),
       onDecrease: () => callbacks.onStep(-1),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final w = box.maxWidth <= 0 ? 1.0 : box.maxWidth;
+      // Width is read at touch time: a LayoutBuilder here would break the
+      // intrinsic sizing SliverFillRemaining does on the placard.
+      child: Builder(
+        builder: (context) {
+          double w() => (context.size?.width ?? 1).clamp(1.0, double.infinity);
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onHorizontalDragStart: (_) => callbacks.onStart(),
-            onHorizontalDragUpdate: (d) => callbacks.onDelta((d.primaryDelta ?? 0) / w),
-            onHorizontalDragEnd: (d) => callbacks.onEnd((d.primaryVelocity ?? 0) / w),
+            onHorizontalDragUpdate: (d) => callbacks.onDelta((d.primaryDelta ?? 0) / w()),
+            onHorizontalDragEnd: (d) => callbacks.onEnd((d.primaryVelocity ?? 0) / w()),
             onHorizontalDragCancel: () => callbacks.onEnd(0),
-            onTapUp: (d) => callbacks.onTapAt(now, (d.localPosition.dx / w).clamp(0.0, 1.0)),
+            onTapUp: (d) => callbacks.onTapAt(now, (d.localPosition.dx / w()).clamp(0.0, 1.0)),
             child: TweenAnimationBuilder<double>(
               tween: Tween(end: callbacks.active ? 1 : 0),
               duration: const Duration(milliseconds: 160),
