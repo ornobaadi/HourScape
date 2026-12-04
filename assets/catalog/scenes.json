@@ -108,6 +108,22 @@
       "heightFraction": 0.72
     },
     {
+      "id": "bengaluru",
+      "title": "Vidhana Soudha",
+      "path": "bengaluru",
+      "cities": [
+        "bengaluru-in",
+        "bangalore-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "berlin",
       "title": "Brandenburg Gate",
       "path": "berlin",
@@ -184,6 +200,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "chattogram",
+      "title": "Chattogram Court Building",
+      "path": "chattogram",
+      "cities": [
+        "chattogram-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "chicago",
       "title": "Willis Tower",
       "path": "chicago",
@@ -199,11 +230,41 @@
       "heightFraction": 0.72
     },
     {
+      "id": "colombo",
+      "title": "Lotus Tower",
+      "path": "colombo",
+      "cities": [
+        "colombo-lk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "dhaka",
       "title": "Central Shaheed Minar",
       "path": "dhaka",
       "cities": [
         "dhaka-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "doha",
+      "title": "Museum of Islamic Art",
+      "path": "doha",
+      "cities": [
+        "doha-qa"
       ],
       "files": {
         "night": "night.webp",
@@ -319,6 +380,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "johannesburg",
+      "title": "Ponte City",
+      "path": "johannesburg",
+      "cities": [
+        "johannesburg-za"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "karachi",
       "title": "Mazar-e-Quaid",
       "path": "karachi",
@@ -384,6 +460,21 @@
       "path": "kyoto",
       "cities": [
         "kyoto-jp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "lagos",
+      "title": "National Arts Theatre",
+      "path": "lagos",
+      "cities": [
+        "lagos-ng"
       ],
       "files": {
         "night": "night.webp",
@@ -545,6 +636,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "nairobi",
+      "title": "Kenyatta International Convention Centre",
+      "path": "nairobi",
+      "cities": [
+        "nairobi-ke"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "new_delhi",
       "title": "India Gate",
       "path": "new_delhi",
@@ -658,6 +764,21 @@
       "path": "rio_de_janeiro",
       "cities": [
         "rio-de-janeiro-br"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
+      "id": "riyadh",
+      "title": "Kingdom Centre",
+      "path": "riyadh",
+      "cities": [
+        "riyadh-sa"
       ],
       "files": {
         "night": "night.webp",

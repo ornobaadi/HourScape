@@ -87,6 +87,14 @@ flutter:
     - assets/scenes/cape_town/
     - assets/scenes/karachi/
     - assets/scenes/kyoto/
+    - assets/scenes/bengaluru/
+    - assets/scenes/chattogram/
+    - assets/scenes/colombo/
+    - assets/scenes/doha/
+    - assets/scenes/johannesburg/
+    - assets/scenes/lagos/
+    - assets/scenes/nairobi/
+    - assets/scenes/riyadh/
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts: Newsreader at opsz 72, Inter at opsz 14.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers.dart';
@@ -102,7 +103,10 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                 // Keep the neighbours built so a swipe never waits on a layout.
                 allowImplicitScrolling: true,
                 itemCount: cities.length,
-                onPageChanged: (i) => _index = i,
+                onPageChanged: (i) {
+                  _index = i;
+                  HapticFeedback.selectionClick(); // a soft detent as each place settles
+                },
                 itemBuilder: (_, i) => CityClockView(
                   key: ValueKey(cities[i].id),
                   city: cities[i],
