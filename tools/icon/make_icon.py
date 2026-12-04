@@ -1,10 +1,10 @@
 """
-HourScape app icon, drawn from code (like the scenes): the "Clock island".
+HourScape app icon, drawn from code (like the scenes): "Skybridge H".
 
-A diorama tile shaped like a clock dial, at dusk, with five real landmarks
-standing on its rim: Shaheed Minar (Dhaka), the Taj Mahal (Agra), the Eiffel
-Tower (Paris), the Elizabeth Tower / Big Ben (London) and the Sydney Opera
-House. Chosen by the user from the 4 Dec 2026 review (concept "Clock island").
+Two towers joined by a skybridge make the H of HourScape, with the sun at
+the right tower's top-right corner, against a real clear-day sky (deep blue
+overhead, hazy at the horizon). Chosen by the user on 4 Dec 2026 (it
+replaced the "Clock island" from the same day; see git history).
 
     python tools/icon/make_icon.py            # writes everything below
     python tools/icon/make_icon.py --preview out.png
@@ -57,201 +57,67 @@ def gradient(stops):
 
 
 # --------------------------------------------------------------- background
-def background():
-    img = gradient([(0, "#1B2154"), (0.55, "#5B4C8C"), (1, "#F2A27C")])
-    glow = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([30 * SS, 40 * SS, 78 * SS, 88 * SS], fill=hexc("#FFC878", 90))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10 * SS)))
-    d = ImageDraw.Draw(img)
-    for x, y, r in [(30, 26, .5), (40, 18, .4), (74, 20, .5), (82, 30, .4), (24, 38, .35), (62, 14, .35), (88, 44, .3)]:
-        d.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], fill=hexc("#FFFFFF", 220))
-    # crescent moon, upper left
-    d.ellipse([22 * SS, 22 * SS, 30 * SS, 30 * SS], fill=hexc("#F4F1E4"))
-    d.ellipse([24.4 * SS, 20.6 * SS, 32.4 * SS, 28.6 * SS], fill=(0, 0, 0, 0))
-    return img
+# A clear midday sky as it really looks: deep blue overhead fading to a
+# hazy pale blue at the horizon (no artificial colour shifts).
+SKY = [(0, "#2F6DB5"), (0.55, "#5C97D3"), (1, "#B9D7EE")]
 
 
 def background_fixed():
-    """The crescent above punches a hole; repaint it with the sky."""
-    sky = gradient([(0, "#1B2154"), (0.55, "#5B4C8C"), (1, "#F2A27C")])
-    bg = background()
-    sky.alpha_composite(bg)
-    return sky
+    return gradient(SKY)
 
 
 # --------------------------------------------------------------- foreground
-CX, CY, RX, RY, THICK = 54.0, 69.0, 24.0, 11.0, 4.5
+WALL, WALL_SHADE, GLASS, GLASS_DARK = "#F5F3EE", "#D3DAE3", "#7FA6CF", "#5E86B3"
+# Kept inside the always-visible circle (centre 54, radius 33) so round and
+# squircle launchers both show the sun whole.
+LT = (29.0, 41.5)          # left tower x range
+RT = (55.5, 68.0)          # right tower x range
+TOP_L, TOP_R = 37.0, 33.0  # roof lines (the right tower is a little taller)
+BRIDGE = (55.0, 62.0)      # skybridge y range
 
 
-def rim(a_deg):
-    a = math.radians(a_deg)
-    return CX + RX * math.cos(a), CY - RY * math.sin(a)
-
-
-def island(d):
-    # side (soil), grass lip, dial face
-    d.ellipse([(CX - RX) * SS, (CY - RY + THICK) * SS, (CX + RX) * SS, (CY + RY + THICK) * SS], fill=hexc("#7A4A2E"))
-    d.rectangle([(CX - RX) * SS, CY * SS, (CX + RX) * SS, (CY + THICK) * SS], fill=hexc("#7A4A2E"))
-    d.ellipse([(CX - RX) * SS, (CY - RY + 1.4) * SS, (CX + RX) * SS, (CY + RY + 1.4) * SS], fill=hexc("#5E9A4C"))
-    d.ellipse([(CX - RX) * SS, (CY - RY) * SS, (CX + RX) * SS, (CY + RY) * SS], fill=hexc("#F6F1E6"))
-    d.ellipse([(CX - RX * .88) * SS, (CY - RY * .88) * SS, (CX + RX * .88) * SS, (CY + RY * .88) * SS],
-              outline=hexc("#D8CCB4"), width=int(.5 * SS))
-    for k in range(12):  # hour marks
-        a = math.radians(k * 30)
-        x0, y0 = CX + RX * .78 * math.sin(a), CY - RY * .78 * math.cos(a)
-        x1, y1 = CX + RX * .66 * math.sin(a), CY - RY * .66 * math.cos(a)
-        d.line([x0 * SS, y0 * SS, x1 * SS, y1 * SS], fill=hexc("#3A3328"), width=int((.9 if k % 3 == 0 else .5) * SS))
-
-
-def hands(d):
-    def hand(angle_deg, length, width):
-        a = math.radians(angle_deg)
-        x, y = CX + RX * length * math.sin(a), CY - RY * length * math.cos(a)
-        d.line([CX * SS, CY * SS, x * SS, y * SS], fill=hexc("#1B1D22"), width=int(width * SS))
-    hand(300, .42, 1.3)   # hour hand at ten
-    hand(60, .62, .9)     # minute hand at ten past
-    d.ellipse([(CX - 1.1) * SS, (CY - 1.1) * SS, (CX + 1.1) * SS, (CY + 1.1) * SS], fill=hexc("#C4161C"))
-
-
-def shaheed_minar(d, x, y):
-    """Central Shaheed Minar, Dhaka: a red sun behind a tall frame whose top
-    bows forward, flanked by two pairs of shorter frames on a stepped base."""
-    white, steel = hexc("#F4F1E8"), hexc("#A7ADB8")
-    d.ellipse([(x - 3.3) * SS, (y - 12.0) * SS, (x + 3.3) * SS, (y - 5.4) * SS], fill=hexc("#D8262C"))
-    d.rectangle([(x - 5.6) * SS, (y - .9) * SS, (x + 5.6) * SS, y * SS], fill=hexc("#DDD6C6"))
-
-    def frame(cx, h, w, lean=0.0):
-        base = y - .9
-        for sx in (-1, 1):
-            d.polygon(P([(cx + sx * w / 2 - .34, base), (cx + sx * w / 2 + .34, base),
-                         (cx + sx * w / 2 + .34 + lean, base - h), (cx + sx * w / 2 - .34 + lean, base - h)]), fill=white)
-        if lean:
-            d.rectangle([(cx - w / 2 - .34 + lean) * SS, (base - h - .5) * SS, (cx + w / 2 + .34 + lean) * SS,
-                         (base - h + .1) * SS], fill=white)
-        for k in range(1, 4):
-            bx = cx - w / 2 + w * k / 4
-            d.line([bx * SS, base * SS, (bx + lean) * SS, (base - h) * SS], fill=steel, width=max(1, int(.12 * SS)))
-    frame(x, 9.0, 3.2)
-    # the bowed head of the mother column
-    for sx in (-1, 1):  # the head leans forward: posts tilt, a beam across the top
-        px = x + sx * 1.6
-        d.polygon(P([(px - .34, y - 9.9), (px + .34, y - 9.9), (px + .34 - 1.0, y - 13.4), (px - .34 - 1.0, y - 13.4)]),
-                  fill=white)
-    d.rectangle([(x - 2.94) * SS, (y - 13.9) * SS, (x + .94) * SS, (y - 13.2) * SS], fill=white)
-    for k in (-.8, 0, .8):
-        d.line([(x + k) * SS, (y - 9.9) * SS, (x + k - 1.0) * SS, (y - 13.3) * SS], fill=steel,
-               width=max(1, int(.12 * SS)))
-    for sx in (-1, 1):
-        frame(x + sx * 3.9, 6.2, 1.7, lean=sx * .5)
-
-
-def taj_mahal(d, x, y):
-    """Taj Mahal: plinth, iwan facade, drum and onion dome with finial,
-    two of the four minarets and the side chhatris."""
-    marble, shade, dark = hexc("#F7F3EA"), hexc("#D9D0BE"), hexc("#B9AE98")
-    d.rectangle([(x - 8) * SS, (y - 1.5) * SS, (x + 8) * SS, y * SS], fill=shade)
-    for sx in (-1, 1):  # minarets
-        mx = x + sx * 7.1
-        d.polygon(P([(mx - .55, y - 1.5), (mx + .55, y - 1.5), (mx + .4, y - 12), (mx - .4, y - 12)]), fill=marble)
-        for t in (5, 8.5):
-            d.rectangle([(mx - .75) * SS, (y - 1.5 - t) * SS, (mx + .75) * SS, (y - 1.5 - t + .4) * SS], fill=shade)
-        d.ellipse([(mx - .75) * SS, (y - 13.2) * SS, (mx + .75) * SS, (y - 11.7) * SS], fill=marble)
-    d.rectangle([(x - 4.6) * SS, (y - 7.8) * SS, (x + 4.6) * SS, (y - 1.5) * SS], fill=marble)
-    d.rectangle([(x + 1.6) * SS, (y - 7.8) * SS, (x + 4.6) * SS, (y - 1.5) * SS], fill=shade)
-    # central iwan: pointed arch
-    d.polygon(P([(x - 1.5, y - 1.5), (x - 1.5, y - 5), (x, y - 6.6), (x + 1.5, y - 5), (x + 1.5, y - 1.5)]), fill=dark)
-    for sx in (-1, 1):  # chhatris
-        d.rectangle([(x + sx * 3.4 - .7) * SS, (y - 8.8) * SS, (x + sx * 3.4 + .7) * SS, (y - 7.8) * SS], fill=marble)
-        d.ellipse([(x + sx * 3.4 - .9) * SS, (y - 10.2) * SS, (x + sx * 3.4 + .9) * SS, (y - 8.4) * SS], fill=marble)
-    d.rectangle([(x - 2.2) * SS, (y - 9.2) * SS, (x + 2.2) * SS, (y - 7.8) * SS], fill=marble)  # drum
-    # onion dome: swells past the drum, then narrows to the finial
-    prof = [(2.2, 0), (3.0, 1.0), (3.25, 2.2), (3.0, 3.5), (2.2, 4.6), (1.1, 5.6), (.35, 6.2), (0, 6.4)]
-    pts = [(x - r, y - 9.2 - h) for r, h in prof] + [(x + r, y - 9.2 - h) for r, h in reversed(prof)]
-    d.polygon(P(pts), fill=marble)
-    d.polygon(P([(x, y - 9.2 - h) for r, h in prof[:1]] + [(x + r, y - 9.2 - h) for r, h in prof]), fill=shade)
-    d.line([x * SS, (y - 15.6) * SS, x * SS, (y - 17.2) * SS], fill=hexc("#D7A93B"), width=int(.35 * SS))
-
-
-def eiffel(d, x, y, h=37.0):
-    """Eiffel Tower: four splayed legs meeting under the first platform, the
-    great arch between them, two platforms, the taper to the top."""
-    bronze, dark = hexc("#B8783F"), hexc("#7A4A24")
-
-    def half(z):  # half-width of the tower at height z (0..1), the famous curve
-        return .28 + 5.9 * (1 - z) ** 2.6
-
-    left = [(x - half(z), y - z * h) for z in [i / 20 for i in range(21)]]
-    right = [(x + half(z), y - z * h) for z in [i / 20 for i in range(20, -1, -1)]]
-    d.polygon(P(left + right), fill=bronze)
-    d.polygon(P([(x, y - h)] + [(x + half(z), y - z * h) for z in [i / 20 for i in range(20, -1, -1)]] + [(x, y)]),
-              fill=hexc("#9C6232"))
-    # the arch: erase the sky-shaped opening between the legs
-    arch = [(x - 3.1, y)] + [(x - 3.1 * math.cos(math.pi * k / 12), y - 4.8 * math.sin(math.pi * k / 12))
-                             for k in range(13)] + [(x + 3.1, y)]
-    d.polygon(P(arch), fill=(0, 0, 0, 0))
-    for z, w in ((.17, 1.25), (.43, 1.15), (.8, 1.0)):
-        hw = half(z) * w + .5
-        d.rectangle([(x - hw) * SS, (y - z * h - .45) * SS, (x + hw) * SS, (y - z * h + .45) * SS], fill=dark)
-    d.line([x * SS, (y - h) * SS, x * SS, (y - h - 1.4) * SS], fill=dark, width=int(.35 * SS))
-
-
-def big_ben(d, x, y, h=33.0):
-    """Elizabeth Tower (Big Ben): sand-coloured shaft, clock stage with a
-    white dial, belfry, and the slate-and-gilt spire with corner pinnacles."""
-    stone, shade, slate, gilt = hexc("#E2C48A"), hexc("#C3A46B"), hexc("#4A4F5E"), hexc("#D7A93B")
-    w = 4.4
-    d.rectangle([(x - w / 2) * SS, (y - h * .64) * SS, (x + w / 2) * SS, y * SS], fill=stone)
-    d.rectangle([x * SS + .7 * SS, (y - h * .64) * SS, (x + w / 2) * SS, y * SS], fill=shade)
-    for k in range(1, 7):  # stone courses / windows
-        d.rectangle([(x - 1.2) * SS, (y - k * h * .09 - .9) * SS, (x - .4) * SS, (y - k * h * .09) * SS], fill=shade)
-    top = y - h * .64
-    d.rectangle([(x - w / 2 - .5) * SS, (top - 5.6) * SS, (x + w / 2 + .5) * SS, top * SS], fill=stone)
-    d.ellipse([(x - 1.9) * SS, (top - 4.8) * SS, (x + 1.9) * SS, (top - 1.0) * SS], fill=hexc("#FFF8E6"))
-    d.ellipse([(x - 1.9) * SS, (top - 4.8) * SS, (x + 1.9) * SS, (top - 1.0) * SS], outline=gilt, width=int(.3 * SS))
-    d.line([x * SS, (top - 2.9) * SS, x * SS, (top - 4.2) * SS], fill=hexc("#1B1D22"), width=int(.25 * SS))
-    d.line([x * SS, (top - 2.9) * SS, (x + 1.0) * SS, (top - 2.6) * SS], fill=hexc("#1B1D22"), width=int(.25 * SS))
-    d.rectangle([(x - w / 2) * SS, (top - 8.0) * SS, (x + w / 2) * SS, (top - 5.6) * SS], fill=shade)  # belfry
-    for k in range(3):
-        d.rectangle([(x - 1.6 + k * 1.2) * SS, (top - 7.6) * SS, (x - 1.0 + k * 1.2) * SS, (top - 6.0) * SS],
-                    fill=hexc("#6A5A40"))
-    d.polygon(P([(x - w / 2 - .2, top - 8.0), (x + w / 2 + .2, top - 8.0), (x, top - h * .36 - 8.0)]), fill=slate)
-    for sx in (-1, 1):
-        d.polygon(P([(x + sx * (w / 2) - .4, top - 8.0), (x + sx * (w / 2) + .4, top - 8.0),
-                     (x + sx * (w / 2), top - 10.6)]), fill=gilt)
-    d.line([x * SS, (top - h * .36 - 8.0) * SS, x * SS, (top - h * .36 - 9.4) * SS], fill=gilt, width=int(.3 * SS))
-
-
-def opera_house(d, x, y):
-    """Sydney Opera House: stepped podium and the interlocking white shells,
-    the tallest at the harbour end."""
-    white, shade = hexc("#FBFAF6"), hexc("#D9DCE2")
-    d.rectangle([(x - 7.5) * SS, (y - 1.4) * SS, (x + 7.5) * SS, y * SS], fill=hexc("#C99F72"))
-
-    def shell(cx, w, h, lean):
-        pts = [(cx - w / 2, y - 1.4)]
-        for k in range(1, 12):
-            t = k / 12
-            pts.append((cx - w / 2 + w * t * .55 + lean * t, y - 1.4 - h * math.sin(t * math.pi / 2)))
-        pts += [(cx + lean + w * .05, y - 1.4 - h), (cx + w / 2, y - 1.4)]
-        d.polygon(P(pts), fill=white)
-        d.line([(cx + lean * .6) * SS, (y - 1.4 - h * .92) * SS, (cx + w * .32) * SS, (y - 1.4) * SS],
-               fill=shade, width=int(.3 * SS))
-    for cx, w, h, lean in [(x + 4.6, 4.4, 4.0, -1.2), (x + 1.4, 5.2, 5.8, -1.6), (x - 2.4, 5.8, 7.6, -2.0)]:
-        shell(cx, w, h, lean)
+def tower(d, x0, x1, top):
+    """A slab tower: lit face, a shaded right return, ribbon windows."""
+    shade_w = 2.8
+    d.rectangle([x0 * SS, top * SS, x1 * SS, N], fill=hexc(WALL))
+    d.rectangle([(x1 - shade_w) * SS, top * SS, x1 * SS, N], fill=hexc(WALL_SHADE))
+    d.rectangle([(x0 - .6) * SS, (top - 1.6) * SS, (x1 + .6) * SS, top * SS], fill=hexc(WALL))  # parapet
+    d.rectangle([(x1 - shade_w + .2) * SS, (top - 1.6) * SS, (x1 + .6) * SS, top * SS], fill=hexc(WALL_SHADE))
+    y = top + 2.8
+    while y < 108:
+        d.rectangle([(x0 + 1.8) * SS, y * SS, (x1 - shade_w - 1.3) * SS, (y + 1.6) * SS], fill=hexc(GLASS))
+        d.rectangle([(x1 - shade_w + .5) * SS, y * SS, (x1 - .5) * SS, (y + 1.6) * SS], fill=hexc(GLASS_DARK))
+        y += 3.6
 
 
 def foreground():
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    island(d)
-    hands(d)
-    # back rim, left to right; painted far to near so nearer ones overlap
-    order = [("minar", 124), ("eiffel", 86), ("bigben", 44), ("taj", 162), ("opera", 10)]
-    for name, a in order:
-        x, y = rim(a)
-        y += 1.2  # stand on the face, just inside the rim
-        {"eiffel": lambda: eiffel(d, x, y), "taj": lambda: taj_mahal(d, x, y), "bigben": lambda: big_ben(d, x, y),
-         "minar": lambda: shaheed_minar(d, x, y), "opera": lambda: opera_house(d, x, y)}[name]()
+    # the sun, peeking out at the right tower's top-right corner
+    sx, sy, r = RT[1] - .5, TOP_R + .5, 6.6
+    # soft glow: blur only the mask, so the edge fades to sky, not to grey
+    mask = Image.new("L", (N, N), 0)
+    ImageDraw.Draw(mask).ellipse([(sx - r * 1.9) * SS, (sy - r * 1.9) * SS, (sx + r * 1.9) * SS, (sy + r * 1.9) * SS],
+                                 fill=120)
+    halo = Image.new("RGBA", (N, N), hexc("#FFF4D6"))
+    halo.putalpha(mask.filter(ImageFilter.GaussianBlur(4 * SS)))
+    img.alpha_composite(halo)
+    d.ellipse([(sx - r) * SS, (sy - r) * SS, (sx + r) * SS, (sy + r) * SS], fill=hexc("#FFD36E"))
+    d.ellipse([(sx - r * .72) * SS, (sy - r * .72) * SS, (sx + r * .72) * SS, (sy + r * .72) * SS],
+              fill=hexc("#FFE6A3"))
+    tower(d, *LT, TOP_L)
+    tower(d, *RT, TOP_R)
+    # the skybridge between them: the H's crossbar
+    b0, b1 = BRIDGE
+    d.rectangle([LT[1] * SS, b0 * SS, RT[0] * SS, b1 * SS], fill=hexc(WALL))
+    d.rectangle([LT[1] * SS, (b1 - 1.4) * SS, RT[0] * SS, b1 * SS], fill=hexc(WALL_SHADE))
+    d.rectangle([(LT[1] + 1.2) * SS, (b0 + 2.0) * SS, (RT[0] - 1.2) * SS, (b1 - 2.6) * SS], fill=hexc(GLASS))
+    for k in range(1, 4):
+        x = LT[1] + (RT[0] - LT[1]) * k / 4
+        d.rectangle([(x - .3) * SS, (b0 + 2.0) * SS, (x + .3) * SS, (b1 - 2.6) * SS], fill=hexc(WALL))
+    # a few warm windows: someone is home
+    for x, y in [(31.6, 44.2), (58.2, 68.6), (34.6, 72.2)]:
+        d.rectangle([x * SS, y * SS, (x + 3.4) * SS, (y + 1.6) * SS], fill=hexc("#FFC878"))
     return img
 
 
