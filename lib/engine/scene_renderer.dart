@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'festival_painter.dart';
 import 'scene_frame.dart';
 import 'scene_look.dart';
 
@@ -60,7 +61,7 @@ class SceneRenderer {
     canvas.save();
     canvas.clipRect(ui.Offset.zero & size);
     paintBack(canvas, size, f, layout: layout);
-    paintClouds(canvas, size, f, t);
+    paintClouds(canvas, size, f, t, layout: layout);
     paintFront(canvas, size, f,
         images: images, seedKey: seedKey, layout: layout, reserveBottom: reserveBottom, reserveTop: reserveTop);
     paintWeather(canvas, size, f, t);
@@ -78,8 +79,18 @@ class SceneRenderer {
     _moon(canvas, size, f, layout);
   }
 
-  /// Animated (drifts with [t]): clouds, behind the landmark.
-  static void paintClouds(ui.Canvas canvas, ui.Size size, SceneFrame f, double t) => _clouds(canvas, size, f, t);
+  /// Animated (drifts with [t]): clouds and holiday fireworks, behind the
+  /// landmark.
+  static void paintClouds(
+    ui.Canvas canvas,
+    ui.Size size,
+    SceneFrame f,
+    double t, {
+    SceneLayout layout = SceneLayout.portrait,
+  }) {
+    FestivalPainter.fireworks(canvas, size, f, t, wide: layout != SceneLayout.portrait);
+    _clouds(canvas, size, f, t);
+  }
 
   /// Static: landmark (or the procedural skyline) and fog.
   static void paintFront(
@@ -98,6 +109,7 @@ class SceneRenderer {
       _skyline(canvas, size, f, seedKey, layout, reserveBottom);
     }
     _fog(canvas, size, f);
+    if (layout == SceneLayout.portrait) FestivalPainter.garland(canvas, size, f);
   }
 
   /// Animated: rain, snow and lightning, in front of everything.

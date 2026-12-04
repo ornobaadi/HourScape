@@ -795,6 +795,18 @@ class _Placard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpace.xs),
         Text('${city.country} · $offsetText', style: muted),
+        // P3-03: the place's holiday, matching the decorations in the scene.
+        if (festivalFor(city, nowUtc) case final fest?) ...[
+          const SizedBox(height: AppSpace.xs),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.celebration_outlined, size: 16, color: colors.fg, shadows: colors.shadow),
+              const SizedBox(width: 6),
+              Flexible(child: Text('${fest.greeting} · ${fest.title}', style: detail)),
+            ],
+          ),
+        ],
         const SizedBox(height: AppSpace.m),
         Wrap(
           spacing: 18,

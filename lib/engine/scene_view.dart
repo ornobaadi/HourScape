@@ -5,7 +5,8 @@ import 'scene_frame.dart';
 import 'scene_renderer.dart';
 
 /// Live, animated scene. Animates only while weather moves (rain, snow,
-/// clouds, thunder), so a clear day or a clear night costs no frames. With the
+/// clouds, thunder) or holiday fireworks are up, so a clear day or a clear
+/// night costs no frames. With the
 /// system "Remove animations" setting on, the scene is drawn once and stays
 /// still (design.md §8). The scene is decoration for TalkBack; the page reads
 /// out its own sentence instead.
@@ -51,7 +52,7 @@ class _SceneViewState extends State<SceneView>
   bool get _animates {
     if (_reduceMotion) return false;
     final fx = widget.frame.fx;
-    return fx.rain > 0 || fx.snow > 0 || fx.cloud > 0.05 || fx.thunder;
+    return fx.rain > 0 || fx.snow > 0 || fx.cloud > 0.05 || fx.thunder || widget.frame.fireworks;
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/calendar/festivals.dart';
 import '../../data/models/weather.dart';
 import '../../providers.dart';
 import '../../widgets_sync/widget_sync.dart';
@@ -58,6 +59,26 @@ class SceneLabPage extends ConsumerWidget {
                   label: Text(c.label),
                   selected: lab.weather == c,
                   onSelected: (_) => notifier.setWeather(c),
+                ),
+            ],
+          ),
+          const SizedBox(height: 28),
+          Text('Holiday decorations', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ChoiceChip(
+                label: const Text('Calendar'),
+                selected: lab.festival == null,
+                onSelected: (_) => notifier.setFestival(null),
+              ),
+              for (final f in Festival.values)
+                ChoiceChip(
+                  label: Text(f.title),
+                  selected: lab.festival == f,
+                  onSelected: (_) => notifier.setFestival(f),
                 ),
             ],
           ),

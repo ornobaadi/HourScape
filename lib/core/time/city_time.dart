@@ -1,6 +1,7 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../data/models/city.dart';
+import '../calendar/festivals.dart';
 
 /// Zones that newer tzdata turned into aliases; some trimmed databases drop
 /// them. Map to the zone that keeps the same clock.
@@ -40,3 +41,7 @@ DateTime cityMidnightUtc(City city, DateTime utc) {
   final local = cityTime(city, utc);
   return tz.TZDateTime(local.location, local.year, local.month, local.day).toUtc();
 }
+
+/// The holiday [city] is celebrating at [utc] in its own local time (P3-03).
+Festival? festivalFor(City city, DateTime utc) =>
+    festivalAt(cityTime(city, utc), city.countryCode, admin: city.admin);

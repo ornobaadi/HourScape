@@ -117,7 +117,7 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 
 - [ ] **P3-01 City drops**: 2–4 cities a month via the CDN, an in-app "new city" note, users vote for the next.
 - [ ] **P3-02 Live wallpaper**: Kotlin `WallpaperService` with the pre-rendered layers and a code-drawn sky.
-- [ ] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year).
+- [x] **P3-03 Holiday decorations** per city (Pohela Boishakh, Eid, Diwali, Christmas, Lunar New Year). Done 4 Dec 2026: `core/calendar/festivals.dart` (dates tabled to 2032) + `test/festivals_test.dart`; `engine/festival_painter.dart` draws a string of lights, flags or lanterns across the app scene and fireworks after dark (also on widgets); greeting on the placard; Scene Lab preview chips. New Year added.
 - [ ] **P3-04 Calendar view** with two time zones (read-only device calendar).
 - [ ] **P3-06 Alarms in a place's time** (check Play's exact-alarm policy).
 

@@ -3,6 +3,7 @@
 /// test and to reuse in the background widget renderer.
 library;
 
+import '../core/calendar/festivals.dart';
 import '../core/solar/moon.dart';
 import '../core/solar/solar.dart';
 import '../data/models/weather.dart';
@@ -21,7 +22,14 @@ class SceneFrame {
   /// Blend weights for the landmark layers; non-zero entries sum to 1.
   final Map<LightKey, double> weights;
 
+  /// Holiday decorations to draw (P3-03), or null.
+  final Festival? festival;
+
+  /// Fireworks are up: a fireworks festival after dark.
+  bool get fireworks => (festival?.fireworks ?? false) && look.night > 0.6;
+
   const SceneFrame({
+    this.festival,
     required this.utc,
     required this.sun,
     required this.moon,
@@ -48,9 +56,11 @@ SceneFrame computeFrame({
   required double lat,
   required double lon,
   WeatherFx fx = WeatherFx.none,
+  Festival? festival,
 }) {
   final sun = solarPosition(utc, lat, lon);
   return SceneFrame(
+    festival: festival,
     utc: utc,
     sun: sun,
     moon: moonPhase(utc),

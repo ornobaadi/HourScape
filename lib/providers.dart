@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/calendar/festivals.dart';
 import 'core/solar/daylight.dart';
 import 'core/solar/solar.dart';
 import 'core/time/call_window.dart';
@@ -119,15 +120,19 @@ final timeOffsetProvider = Provider<Duration>(
 class SceneLab {
   final Duration offset;
   final WeatherCondition? weather;
-  const SceneLab({this.offset = Duration.zero, this.weather});
+
+  /// Preview a holiday's decorations on every place (null: the real calendar).
+  final Festival? festival;
+  const SceneLab({this.offset = Duration.zero, this.weather, this.festival});
 }
 
 class SceneLabNotifier extends Notifier<SceneLab> {
   @override
   SceneLab build() => const SceneLab();
 
-  void setOffset(Duration d) => state = SceneLab(offset: d, weather: state.weather);
-  void setWeather(WeatherCondition? w) => state = SceneLab(offset: state.offset, weather: w);
+  void setOffset(Duration d) => state = SceneLab(offset: d, weather: state.weather, festival: state.festival);
+  void setWeather(WeatherCondition? w) => state = SceneLab(offset: state.offset, weather: w, festival: state.festival);
+  void setFestival(Festival? f) => state = SceneLab(offset: state.offset, weather: state.weather, festival: f);
   void reset() => state = const SceneLab();
 }
 
@@ -266,11 +271,13 @@ final sceneFrameProvider = Provider.family<SceneFrame, City>((ref, city) {
   final fx = lab.weather != null
       ? WeatherFx.fromCondition(lab.weather!)
       : (moment?.fx ?? WeatherFx.none);
+  final utc = minute.toUtc().add(offset);
   return computeFrame(
-    utc: minute.toUtc().add(offset),
+    utc: utc,
     lat: city.lat,
     lon: city.lon,
     fx: fx,
+    festival: lab.festival ?? festivalFor(city, utc),
   );
 });
 

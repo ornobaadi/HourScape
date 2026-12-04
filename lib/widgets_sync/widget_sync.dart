@@ -139,7 +139,13 @@ class WidgetSync {
     DateTime now,
   ) async {
     final wx = await WeatherRepository().get(city);
-    final frame = computeFrame(utc: now, lat: city.lat, lon: city.lon, fx: wx?.fx ?? WeatherFx.none);
+    final frame = computeFrame(
+      utc: now,
+      lat: city.lat,
+      lon: city.lon,
+      fx: wx?.fx ?? WeatherFx.none,
+      festival: festivalFor(city, now),
+    );
 
     final asset = catalog.resolve(city);
     SceneImages? images;
