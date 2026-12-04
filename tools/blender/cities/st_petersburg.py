@@ -31,7 +31,7 @@ def build(kit):
     white = kit.mat("savior_white", "#EFEBE0", 0.75)
     kit.set_walls(["#E9D58E", "#D9A3A0", "#BFD1C9", "#E8C9A6", "#C9D6E3"])
     kit.diorama(52)
-    kit.water(-4.0, -10.0, 8, 32)            # Griboyedov Canal running from the front
+    kit.water(-4.0, -10.0, 8, 32, z=0.07)    # Griboyedov Canal (above the embankment slab: no coplanar faces)
     for sx in (-1, 1):
         kit.box("granite_quay", (-4.0 + sx * 4.3, -10.0, 0), (0.6, 32, 0.8), kit.mat("quay_granite", "#8E7A72"),
                 base=True)
