@@ -9,7 +9,9 @@ s = open(path, encoding="utf-8").read()
 for name in ["INTERNET",
              # P3-06 reminders: re-arm after a reboot; exact timing when the
              # user allows "Alarms & reminders" (never requested unasked).
-             "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM", "POST_NOTIFICATIONS"]:
+             "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM", "POST_NOTIFICATIONS",
+             # P3-04 day planner: read-only, asked for on a tap.
+             "READ_CALENDAR"]:
     if f"android.permission.{name}" not in s:
         perm = f'<uses-permission android:name="android.permission.{name}" />'
         s = s.replace("<application", perm + "\n    <application", 1)
@@ -69,6 +71,27 @@ if "ScheduledNotificationReceiver" not in s:
 """
     i = s.rindex("</application>")
     s = s[:i].rstrip(" ") + rec + "    " + s[i:]
+
+# P3-02 live wallpaper.
+if "SceneWallpaperService" not in s:
+    svc = """        <service
+            android:name=".SceneWallpaperService"
+            android:exported="true"
+            android:label="HourScape"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/scene_wallpaper" />
+        </service>
+"""
+    i = s.rindex("</application>")
+    s = s[:i].rstrip(" ") + svc + "    " + s[i:]
+feature = '<uses-feature android:name="android.software.live_wallpaper" android:required="false" />'
+if "android.software.live_wallpaper" not in s:
+    s = s.replace("<application", feature + "\n    <application", 1)
 
 open(path, "w", encoding="utf-8").write(s)
 print("patched", path)

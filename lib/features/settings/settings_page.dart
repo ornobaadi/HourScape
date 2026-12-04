@@ -7,6 +7,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../lab/scene_lab_page.dart';
 import '../reminders/reminders_page.dart';
+import 'wallpaper_page.dart';
 import 'widget_help_page.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -65,18 +66,25 @@ class SettingsPage extends ConsumerWidget {
           section('Reminders'),
           ListTile(
             leading: const Icon(Icons.alarm),
-            title: const Text('Reminders in a place's time'),
+            title: const Text("Reminders in a place's time"),
             subtitle: const Text('Like 9:00 in London, once or every day'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RemindersPage())),
           ),
-          section('Home-screen widget'),
+          section('Home screen'),
           ListTile(
             leading: const Icon(Icons.battery_alert_outlined),
             title: const Text('Widget picture not updating?'),
             subtitle: const Text('Battery settings on some phones stop background updates'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const WidgetHelpPage())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.wallpaper),
+            title: const Text('Live wallpaper'),
+            subtitle: const Text('A place under its real sky on your home screen'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const WallpaperPage())),
           ),
           section('About'),
           const ListTile(

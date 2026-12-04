@@ -10,6 +10,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
+import '../planner/day_planner_page.dart';
 import '../reminders/reminder_sheet.dart';
 
 Future<void> showPlaceDetails(BuildContext context, City city) => showModalBottomSheet<void>(
@@ -95,13 +96,23 @@ class PlaceDetailsSheet extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AppSpace.m),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              onPressed: () => showReminderSheet(context, draftReminder(city, nowUtc)),
-              icon: const Icon(Icons.alarm_add),
-              label: Text('Remind me in ${city.name} time'),
-            ),
+          Wrap(
+            spacing: AppSpace.s,
+            runSpacing: AppSpace.s,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => showReminderSheet(context, draftReminder(city, nowUtc)),
+                icon: const Icon(Icons.alarm_add),
+                label: Text('Remind me in ${city.name} time'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => DayPlannerPage(city: city)),
+                ),
+                icon: const Icon(Icons.view_day_outlined),
+                label: const Text('Plan a day'),
+              ),
+            ],
           ),
           const SizedBox(height: AppSpace.l),
           Text('Next hours', style: theme.textTheme.titleMedium),

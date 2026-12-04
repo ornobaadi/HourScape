@@ -10,3 +10,7 @@
 -keep class be.tramckrijte.workmanager.** { *; }
 -keep class androidx.work.** { *; }
 -dontwarn com.google.android.play.core.**
+# Live wallpaper and the activity's channels (P3-02, P3-04).
+-keep class com.ornobaadi.hourscape.SceneWallpaperService { *; }
+-keep class com.ornobaadi.hourscape.SceneWallpaperService$* { *; }
+-keep class com.ornobaadi.hourscape.CityWidgetLargeProvider { *; }

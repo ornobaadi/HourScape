@@ -69,10 +69,14 @@ class WidgetSync {
 
   static Future<void>? _running;
   static bool _again = false;
+  static bool _forceWallpaper = false;
 
   /// Safe to call often: overlapping calls collapse into one more run.
-  static Future<void> updateAll() {
+  /// [wallpaper] renders the live wallpaper picture even if it isn't set yet
+  /// (the wallpaper page, before opening Android's preview).
+  static Future<void> updateAll({bool wallpaper = false}) {
     if (!Platform.isAndroid) return Future.value();
+    if (wallpaper) _forceWallpaper = true;
     if (_running != null) {
       _again = true;
       return _running!;
@@ -125,17 +129,51 @@ class WidgetSync {
       for (final name in [androidName, androidSmallName, androidLargeName]) {
         await HomeWidget.updateWidget(androidName: name);
       }
+      await _wallpaper(saved, catalog, dir, now);
     } catch (e, st) {
       debugPrint('WidgetSync failed: $e\n$st');
     }
   }
 
-  static Future<void> _renderPlace(
+  /// Live wallpaper (P3-02) keys: `wallpaper_choice` (place id, else the
+  /// first place), `wallpaper_w`/`wallpaper_h` (screen pixels, written by the
+  /// app), `wallpaper_active` (written by SceneWallpaperService),
+  /// `wallpaper_path` and `wallpaper_stamp` (read by it).
+  static Future<void> _wallpaper(List<City> saved, SceneCatalog catalog, Directory dir, DateTime now) async {
+    final force = _forceWallpaper;
+    _forceWallpaper = false;
+    final active = await HomeWidget.getWidgetData<bool>('wallpaper_active') ?? false;
+    if (!active && !force) return;
+    final choice = await HomeWidget.getWidgetData<String>('wallpaper_choice');
+    final city = saved.where((c) => c.id == choice).firstOrNull ?? saved.first;
+    final scene = await _scene(city, catalog, now);
+    var w = await HomeWidget.getWidgetData<int>('wallpaper_w') ?? 1080;
+    var h = await HomeWidget.getWidgetData<int>('wallpaper_h') ?? 2340;
+    if (w > 1440) {
+      h = (h * 1440 / w).round();
+      w = 1440;
+    }
+    final png = await renderScenePng(
+      scene.frame,
+      images: scene.images,
+      seedKey: city.id,
+      width: w,
+      height: h,
+      layout: SceneLayout.portrait,
+      // Room for the lock-screen clock above and the dock below.
+      reserveTop: h * 0.3,
+      reserveBottom: h * 0.12,
+    );
+    final file = File('${dir.path}/wallpaper.png');
+    await file.writeAsBytes(png, flush: true);
+    await HomeWidget.saveWidgetData<String>('wallpaper_path', file.path);
+    await HomeWidget.saveWidgetData<int>('wallpaper_stamp', now.millisecondsSinceEpoch);
+  }
+
+  /// The frame and artwork for [city] now (weather from the cache first).
+  static Future<({SceneFrame frame, SceneImages? images, WeatherNow? wx})> _scene(
     City city,
-    Set<WidgetKind> kinds,
     SceneCatalog catalog,
-    AppSettings settings,
-    Directory dir,
     DateTime now,
   ) async {
     final wx = await WeatherRepository().get(city);
@@ -146,7 +184,6 @@ class WidgetSync {
       fx: wx?.fx ?? WeatherFx.none,
       festival: festivalFor(city, now),
     );
-
     final asset = catalog.resolve(city);
     SceneImages? images;
     if (asset != null) {
@@ -159,6 +196,19 @@ class WidgetSync {
         if (stand != null) images = await SceneAssets.instance.load(stand, keys: frame.weights.keys);
       }
     }
+    return (frame: frame, images: images, wx: wx);
+  }
+
+  static Future<void> _renderPlace(
+    City city,
+    Set<WidgetKind> kinds,
+    SceneCatalog catalog,
+    AppSettings settings,
+    Directory dir,
+    DateTime now,
+  ) async {
+    final scene = await _scene(city, catalog, now);
+    final frame = scene.frame, images = scene.images, wx = scene.wx;
 
     final p = 'w_${city.id}_';
     Future<void> render(String field, int w, int h, SceneLayout layout) async {

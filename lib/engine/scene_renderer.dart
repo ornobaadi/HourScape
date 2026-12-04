@@ -410,7 +410,8 @@ class SceneRenderer {
   }
 }
 
-/// Off-screen render to PNG bytes (used for home-screen widgets).
+/// Off-screen render to PNG bytes (home-screen widgets and the live
+/// wallpaper; reserves apply to the portrait layout only).
 Future<Uint8List> renderScenePng(
   SceneFrame frame, {
   SceneImages? images,
@@ -418,11 +419,22 @@ Future<Uint8List> renderScenePng(
   int width = 840,
   int height = 480,
   SceneLayout layout = SceneLayout.widget,
+  double reserveTop = 0,
+  double reserveBottom = 0,
 }) async {
   final rec = ui.PictureRecorder();
   final canvas = ui.Canvas(rec);
   final size = ui.Size(width.toDouble(), height.toDouble());
-  SceneRenderer.paint(canvas, size, frame, images: images, seedKey: seedKey, layout: layout);
+  SceneRenderer.paint(
+    canvas,
+    size,
+    frame,
+    images: images,
+    seedKey: seedKey,
+    layout: layout,
+    reserveTop: reserveTop,
+    reserveBottom: reserveBottom,
+  );
   final img = await rec.endRecording().toImage(width, height);
   final data = await img.toByteData(format: ui.ImageByteFormat.png);
   img.dispose();
