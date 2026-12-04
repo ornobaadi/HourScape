@@ -100,6 +100,24 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | venice | St Mark's Campanile, Basilica, Doge's Palace | Public domain; Italy's Cultural Heritage Code may require authorisation | Review |
 | vienna | St. Stephen's Cathedral | Public domain | OK |
 | washington | United States Capitol | US federal government work, public domain | OK |
+| khulna | Sixty Dome Mosque, Bagerhat (15th c.) | Public domain; UNESCO World Heritage site | OK |
+| barishal | Barishal launch terminal and river launches | Generic port scene, no single protected design | OK |
+| coxs_bazar | Cox's Bazar sea beach | Natural site | OK |
+| srimangal | Srimangal tea gardens | Generic landscape | OK |
+| rangpur | Tajhat Palace (early 20th c.) | Public domain (built ~1917) | OK |
+| mymensingh | Shashi Lodge (1905-11) | Public domain | OK |
+| cumilla | Shalban Vihara (7th-8th c.) | Public domain archaeological site | OK |
+| rajshahi | Varendra Research Museum courtyard (1910) | Public domain | OK |
+| guangzhou | Canton Tower (2010) | Modern building; check image rights in China | Review |
+| ho_chi_minh_city | Notre-Dame Cathedral Basilica of Saigon (1880) | Public domain | OK |
+| hyderabad | Charminar (1591) | Public domain | OK |
+| taipei | Taipei 101 (2004) | Taipei Financial Center Corp. trademarks the name and shape | Review |
+| hanoi | One Pillar Pagoda (1049, rebuilt 1955) | Public domain | OK |
+| lima | Cathedral of Lima (17th c.) | Public domain | OK |
+| tehran | Azadi Tower (1971) | Architect Hossein Amanat (living); check | Review |
+| xian | Bell Tower of Xi'an (1384) | Public domain | OK |
+| wuhan | Yellow Crane Tower (rebuilt 1985) | Traditional design, modern rebuild | OK |
+| alexandria | Citadel of Qaitbay (1477) | Public domain | OK |
 | arch_coastal_town | Generic harbour town (archetype, invented) | Original design, imitates no real place | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |

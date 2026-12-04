@@ -163,8 +163,44 @@ flutter:
     - assets/scenes/arch_desert_town/
     - assets/scenes/arch_mountain_town/
     - assets/scenes/arch_nordic_town/
-    - assets/scenes/arch_old_town/
     - assets/scenes/arch_tropical_city/
+    - assets/scenes/khulna/thumb_day.webp
+    - assets/scenes/khulna/thumb_night.webp
+    - assets/scenes/barishal/thumb_day.webp
+    - assets/scenes/barishal/thumb_night.webp
+    - assets/scenes/coxs_bazar/thumb_day.webp
+    - assets/scenes/coxs_bazar/thumb_night.webp
+    - assets/scenes/rangpur/thumb_day.webp
+    - assets/scenes/rangpur/thumb_night.webp
+    - assets/scenes/mymensingh/thumb_day.webp
+    - assets/scenes/mymensingh/thumb_night.webp
+    - assets/scenes/rajshahi/thumb_day.webp
+    - assets/scenes/rajshahi/thumb_night.webp
+    - assets/scenes/arch_old_town/
+    - assets/scenes/alexandria/thumb_day.webp
+    - assets/scenes/alexandria/thumb_night.webp
+    - assets/scenes/guangzhou/thumb_day.webp
+    - assets/scenes/guangzhou/thumb_night.webp
+    - assets/scenes/hanoi/thumb_day.webp
+    - assets/scenes/hanoi/thumb_night.webp
+    - assets/scenes/ho_chi_minh_city/thumb_day.webp
+    - assets/scenes/ho_chi_minh_city/thumb_night.webp
+    - assets/scenes/hyderabad/thumb_day.webp
+    - assets/scenes/hyderabad/thumb_night.webp
+    - assets/scenes/lima/thumb_day.webp
+    - assets/scenes/lima/thumb_night.webp
+    - assets/scenes/taipei/thumb_day.webp
+    - assets/scenes/taipei/thumb_night.webp
+    - assets/scenes/tehran/thumb_day.webp
+    - assets/scenes/tehran/thumb_night.webp
+    - assets/scenes/wuhan/thumb_day.webp
+    - assets/scenes/wuhan/thumb_night.webp
+    - assets/scenes/xian/thumb_day.webp
+    - assets/scenes/xian/thumb_night.webp
+    - assets/scenes/srimangal/thumb_day.webp
+    - assets/scenes/srimangal/thumb_night.webp
+    - assets/scenes/cumilla/thumb_day.webp
+    - assets/scenes/cumilla/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts: Newsreader at opsz 72, Inter at opsz 14.

@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v1/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v1/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v2/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v2/assets/scenes"
   ],
   "landmarks": [
     {
@@ -27,6 +27,28 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "alexandria",
+      "title": "Citadel of Qaitbay",
+      "path": "alexandria",
+      "cities": [
+        "alexandria-eg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3583,
+        0.9479,
+        0.8111
+      ]
     },
     {
       "id": "amsterdam",
@@ -137,6 +159,28 @@
         0.9022
       ],
       "bundled": false
+    },
+    {
+      "id": "barishal",
+      "title": "Barishal Launch Terminal",
+      "path": "barishal",
+      "cities": [
+        "barishal-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2833,
+        0.9479,
+        0.8378
+      ]
     },
     {
       "id": "beijing",
@@ -359,6 +403,50 @@
       "bundled": false
     },
     {
+      "id": "coxs_bazar",
+      "title": "Cox's Bazar Sea Beach",
+      "path": "coxs_bazar",
+      "cities": [
+        "coxs-bazar-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2489,
+        0.9576,
+        0.8267
+      ]
+    },
+    {
+      "id": "cumilla",
+      "title": "Shalban Vihara",
+      "path": "cumilla",
+      "cities": [
+        "comilla-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3083,
+        0.9896,
+        0.8206
+      ]
+    },
+    {
       "id": "dhaka",
       "title": "Central Shaheed Minar",
       "path": "dhaka",
@@ -467,6 +555,72 @@
       "bundled": false
     },
     {
+      "id": "guangzhou",
+      "title": "Canton Tower",
+      "path": "guangzhou",
+      "cities": [
+        "guangzhou-cn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0528,
+        0.205,
+        0.8972,
+        0.9094
+      ]
+    },
+    {
+      "id": "hanoi",
+      "title": "One Pillar Pagoda",
+      "path": "hanoi",
+      "cities": [
+        "hanoi-vn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.335,
+        1.0,
+        0.8378
+      ]
+    },
+    {
+      "id": "ho_chi_minh_city",
+      "title": "Notre-Dame Cathedral Basilica",
+      "path": "ho_chi_minh_city",
+      "cities": [
+        "ho-chi-minh-city-vn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0257,
+        0.2428,
+        0.9208,
+        0.8839
+      ]
+    },
+    {
       "id": "hong_kong",
       "title": "Clock Tower and Victoria Harbour",
       "path": "hong_kong",
@@ -509,6 +663,28 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "hyderabad",
+      "title": "Charminar",
+      "path": "hyderabad",
+      "cities": [
+        "hyderabad-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.1839,
+        0.9299,
+        0.8917
+      ]
     },
     {
       "id": "istanbul",
@@ -621,6 +797,29 @@
       "bundled": false
     },
     {
+      "id": "khulna",
+      "title": "Sixty Dome Mosque",
+      "path": "khulna",
+      "cities": [
+        "khulna-bd",
+        "bagerhat-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.345,
+        1.0,
+        0.8478
+      ]
+    },
+    {
       "id": "kolkata",
       "title": "Victoria Memorial",
       "path": "kolkata",
@@ -728,6 +927,28 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "lima",
+      "title": "Cathedral of Lima",
+      "path": "lima",
+      "cities": [
+        "lima-pe"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.2628,
+        0.9299,
+        0.8661
+      ]
     },
     {
       "id": "lisbon",
@@ -949,6 +1170,28 @@
       "bundled": false
     },
     {
+      "id": "mymensingh",
+      "title": "Shashi Lodge",
+      "path": "mymensingh",
+      "cities": [
+        "mymensingh-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3672,
+        0.9785,
+        0.8511
+      ]
+    },
+    {
       "id": "nairobi",
       "title": "Kenyatta International Convention Centre",
       "path": "nairobi",
@@ -1101,6 +1344,50 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "rajshahi",
+      "title": "Varendra Research Museum",
+      "path": "rajshahi",
+      "cities": [
+        "rajshahi-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2839,
+        0.9785,
+        0.8322
+      ]
+    },
+    {
+      "id": "rangpur",
+      "title": "Tajhat Palace",
+      "path": "rangpur",
+      "cities": [
+        "rangpur-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3561,
+        0.9681,
+        0.8528
+      ]
     },
     {
       "id": "reykjavik",
@@ -1323,6 +1610,28 @@
       "bundled": false
     },
     {
+      "id": "srimangal",
+      "title": "Tea gardens",
+      "path": "srimangal",
+      "cities": [
+        "srimangal-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3678,
+        0.9576,
+        0.8267
+      ]
+    },
+    {
       "id": "st_petersburg",
       "title": "Church of the Savior on Spilled Blood",
       "path": "st_petersburg",
@@ -1407,6 +1716,50 @@
         0.3378,
         0.9576,
         0.8722
+      ]
+    },
+    {
+      "id": "taipei",
+      "title": "Taipei 101",
+      "path": "taipei",
+      "cities": [
+        "taipei-tw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0528,
+        0.2122,
+        0.8972,
+        0.9172
+      ]
+    },
+    {
+      "id": "tehran",
+      "title": "Azadi Tower",
+      "path": "tehran",
+      "cities": [
+        "tehran-ir"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2617,
+        0.9389,
+        0.865
       ]
     },
     {
@@ -1538,6 +1891,50 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "wuhan",
+      "title": "Yellow Crane Tower",
+      "path": "wuhan",
+      "cities": [
+        "wuhan-cn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0257,
+        0.345,
+        0.9208,
+        0.8839
+      ]
+    },
+    {
+      "id": "xian",
+      "title": "Bell Tower of Xi'an",
+      "path": "xian",
+      "cities": [
+        "xian-cn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.3244,
+        0.9299,
+        0.8494
+      ]
     }
   ],
   "archetypes": [

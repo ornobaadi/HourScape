@@ -15,7 +15,7 @@ void main() {
   final places = {for (final c in parseCatalog(File('assets/catalog/cities.json').readAsStringSync())) c.id: c};
 
   const expected = {
-    'ho-chi-minh-city-vn': 'arch_tropical_city',
+    'surat-in': 'arch_tropical_city',
     'chennai-in': 'arch_tropical_city',
     'kinshasa-cd': 'arch_tropical_city',
     'houston-us': 'arch_tropical_city',
@@ -29,7 +29,7 @@ void main() {
     'muscat-om': 'arch_desert_town',
     'amman-jo': 'arch_desert_town',
     'tampa-us': 'arch_coastal_town',
-    'coxs-bazar-bd': 'arch_coastal_town',
+    'puri-in': 'arch_coastal_town',
     'innsbruck-at': 'arch_mountain_town',
     'pokhara-np': 'arch_mountain_town',
     'oslo-no': 'arch_nordic_town',
