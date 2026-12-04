@@ -36,8 +36,8 @@ Estimates assume one developer working part-time-plus (~25 h/week). ✅ = alread
 - [ ] Full catalogue: run `tools/data/fetch_geonames.py` then `build_cities.py --min-pop 15000 --out assets/catalog/cities.json` (needs a download; ~25k places)
 - [x] ✅ Place details sheet: sunrise, sunset, daylight, solar noon, moon, wind, next 12 h weather (code done; check on device)
 - [x] ✅ London and New York first (moved from Phase 0) to prove the style holds across very different architecture
-- [x] ✅ **Bespoke cities** (PRD F7): 58 landmark scenes at 1440×1800, rendered in the cloud (`render.yml`), every day and night layer reviewed (contact sheets and mosaics); proportions checked against sources for 7, the rest from memory; rights review pending for the scenes flagged in `tools/blender/PROVENANCE.md`
-- [ ] Sylhet and Chattogram scenes (need reference photos)
+- [x] ✅ **Bespoke cities** (PRD F7): 70 landmark scenes (every catalogue place) at 1440×1800, rendered in the cloud (`render.yml`), every day and night layer reviewed (contact sheets and mosaics); proportions checked against sources for 7, shapes and colours against photos for 17, the rest from memory; rights review pending for the scenes flagged in `tools/blender/PROVENANCE.md`
+- [x] ✅ Sylhet (Ali Amjad's Clock, Keane Bridge) and Chattogram (Court Building, port) scenes, from Wikipedia photos; better references welcome
 - [ ] **6 archetypes** (tropical megacity, temperate old town, desert, coastal, mountain, Nordic)
 - [x] ✅ Widgets: small 2×2 + medium 4×2; refresh on app open; battery-settings help screen; TalkBack description (code done; check on device)
 - [x] ✅ Settings: 12/24 h override, °C/°F, reduce motion, About (GeoNames, Open-Meteo, fonts, licences) (code done; check on device)

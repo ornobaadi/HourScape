@@ -5,7 +5,7 @@ name: CI
 
 on:
   push:
-    paths-ignore: ['tools/blender/**', 'docs/**', '.github/workflows/render.yml']
+    paths-ignore: ['tools/blender/**', 'docs/**', '.github/workflows/render.yml', '.github/workflows/screens.yml']
   pull_request:
   workflow_dispatch:
 

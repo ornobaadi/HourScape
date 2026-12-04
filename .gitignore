@@ -63,3 +63,6 @@ GoogleService-Info.plist
 
 # Logs
 *.log
+
+# Cloud screenshots (screens.yml), never committed
+test/screenshots/out/
