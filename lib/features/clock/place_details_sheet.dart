@@ -57,7 +57,9 @@ class PlaceDetailsSheet extends ConsumerWidget {
       if (wx != null) (Icons.air, 'Wind', '${wx.windKph.round()} km/h'),
     ];
 
-    final hourStart = DateTime.now().toUtc().subtract(const Duration(minutes: 59));
+    // The app clock (not DateTime.now) so tests, and any clock override, drive the forecast too.
+    final nowUtc = (ref.watch(minuteProvider).value ?? DateTime.now()).toUtc();
+    final hourStart = nowUtc.subtract(const Duration(minutes: 59));
     final hours = (wx?.hourly ?? const []).where((h) => h.timeUtc.isAfter(hourStart)).take(12).toList();
 
     return DraggableScrollableSheet(

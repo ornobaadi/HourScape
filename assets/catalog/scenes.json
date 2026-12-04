@@ -442,6 +442,21 @@
       "heightFraction": 0.72
     },
     {
+      "id": "stockholm",
+      "title": "Stockholm City Hall",
+      "path": "stockholm",
+      "cities": [
+        "stockholm-se"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72
+    },
+    {
       "id": "sydney",
       "title": "Sydney Opera House",
       "path": "sydney",
