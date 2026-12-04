@@ -41,13 +41,12 @@ def build(kit):
     kit.box("cycle_lane", (0, -19.9, 0.06), (52, 0.8, 0.02), kit.mat("ciclovia", "#B5453B"), base=True)
 
     masp(kit, 0.5, -5.0, red, concrete, glass)
-    wash(kit, (0.5, -5.0, 0.0), 10.0, 18.0, energy=0.7)
+    wash(kit, (0.5, -5.0, 0.0), 10.0, 18.0, energy=0.35)
 
     # Paulista's towers behind and at the sides
-    for x0, w, h in [(-23, 7, 34), (-15, 6, 26), (-8, 7, 40), (0, 6, 30), (7, 7, 44), (15, 6, 28), (22, 6, 36)]:
-        kit.building(x0 + w / 2 - 1, 17.5 + rnd.uniform(-1, 1), w, 7.0, h, rooftop_tank=0.3, stair_room=0.6)
-    for y0 in (-14, -7, 0):
-        kit.building(23.5, y0 + 3, 4.5, 6.0, rnd.uniform(16, 30), rooftop_tank=0.3, stair_room=0.4)
+    for x0, w, h in [(-23, 7, 16), (-14, 6, 12), (-6, 7, 18), (3, 6, 13), (11, 7, 20), (20, 6, 15)]:
+        kit.building(x0 + w / 2 - 1, 20.0 + rnd.uniform(-0.5, 0.5), w, 6.0, h, rooftop_tank=0.3, stair_room=0.6)
+    kit.building(23.5, 10.0, 4.5, 6.0, 10, rooftop_tank=0.3, stair_room=0.4)
     # Trianon park across the avenue edge: dense trees on the left
     for _ in range(9):
         kit.tree(rnd.uniform(-24, -21), rnd.uniform(-15, 10), rnd.uniform(1.0, 1.3))

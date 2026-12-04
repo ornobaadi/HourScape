@@ -44,7 +44,7 @@ def build(kit):
     kit.box("bank_steps", (-4, 1.6, 0), (40, 1.2, 0.5), M.stone, base=True)
 
     clock_tower(kit, -7.0, -8.0, red, red_roof, cream)
-    wash(kit, (-7.0, -8.0, 0.0), 17.0, 4.0, energy=0.7)
+    wash(kit, (-7.0, -8.0, 0.0), 23.0, 6.0, energy=0.8)
     keane_bridge(kit, 9.0, steel)
 
     # far bank: low town and trees
@@ -75,7 +75,7 @@ def build(kit):
 def clock_tower(kit, x, y, red, roof, cream):
     """Open pavilion with a wide hipped corrugated roof, the square clock
     shaft rising through it, four clock faces, pyramid cap and finial."""
-    e = kit.empty("AliAmjadsClock", (x, y, 0))
+    e = kit.empty("AliAmjadsClock", (x, y, 0), scale=1.35)
     kit.box("plinth", (0, 0, 0), (8.6, 8.6, 0.7), cream, e, base=True)
     for i in range(4):
         for j in range(4):

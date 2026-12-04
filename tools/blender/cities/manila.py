@@ -42,7 +42,7 @@ def build(kit):
     kit.box("baywalk", (0, 15.6, 0), (52, 1.0, 0.6), M.stone, base=True)
 
     monument(kit, 0.0, 5.0, granite, granite_dk, bronze)
-    wash(kit, (0.0, 5.0, 0.0), 20.0, 4.0, energy=0.7)
+    wash(kit, (0.0, 5.0, 0.0), 22.0, 6.0, energy=1.6)
 
     # stanchions and chain along the approach
     for k in range(5):
@@ -73,7 +73,7 @@ def build(kit):
 
 
 def monument(kit, x, y, granite, dk, bronze):
-    e = kit.empty("RizalMonument", (x, y, 0))
+    e = kit.empty("RizalMonument", (x, y, 0), scale=1.25)
     for k, (w, h) in enumerate([(9.0, 0.6), (7.6, 0.6), (6.2, 0.6)]):
         kit.box("step", (0, 0, k * 0.6), (w, w, h), dk, e, base=True)
     kit.box("pedestal", (0, 0, 1.8), (4.6, 4.6, 3.6), granite, e, base=True)

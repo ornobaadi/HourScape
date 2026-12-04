@@ -53,8 +53,7 @@ def build(kit):
         top = [(cx + (px - cx) * 0.32, 23.4 + (py - 23.4) * 0.32) for px, py in base]
         kit.prism("snowcap", top, h * 0.28, snow, z=h * 0.72, top_scale=0.05)
     # downtown edge and conifers on the waterfront
-    for x in (-23.0, 17.0, 22.5):
-        kit.building(x, -15.0, 5.0, 5.0, rnd.uniform(16, 26), rooftop_tank=0, stair_room=0.4)
+    kit.building(-23.0, -15.0, 5.0, 5.0, 14, rooftop_tank=0, stair_room=0.4)
     for x in (-12, -6, 5, 11):
         kit.conifer(x, -12.5, rnd.uniform(0.8, 1.0))
     lamps(kit, ((-15, -16.5), (0, -16.5), (14, -16.5)))
@@ -88,8 +87,8 @@ def pier(kit, x, y, white, concrete):
     # the domed IMAX / hotel block at the landward end
     kit.box("hotel_podium", (0, -L / 2 - 2.5, 0), (W + 2, 5, 6), concrete, e, base=True)
     kit.prism("pan_pacific", [(-6, -L / 2 - 5.0), (6, -L / 2 - 5.0), (5, -L / 2 - 1.4), (0, -L / 2 - 0.6),
-                              (-5, -L / 2 - 1.4)], 22.0, kit.mat("pp_glass", "#8FA9BE", 0.2), z=6.0, parent=e)
-    for z in range(8, 28, 2):
+                              (-5, -L / 2 - 1.4)], 11.0, kit.mat("pp_glass", "#8FA9BE", 0.2), z=6.0, parent=e)
+    for z in range(8, 17, 2):
         kit.prism("pp_band", [(-6.05, -L / 2 - 5.05), (6.05, -L / 2 - 5.05), (5.05, -L / 2 - 1.35), (0, -L / 2 - 0.55),
                               (-5.05, -L / 2 - 1.35)], 0.35, white, z=z, parent=e)
     kit.dome("imax_dome", (4.0, L / 2 - 1.5, 5.5), 2.4, white, segs=20, parent=e)
