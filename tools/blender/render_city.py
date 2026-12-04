@@ -3,7 +3,7 @@ Render a city scene.
 
 App layers (transparent, fixed lighting keys -> drop straight into the app):
     blender -b -P tools/blender/render_city.py -- --city dhaka --asset-keys \
-        --out assets/scenes/dhaka --res 720x900
+        --out assets/scenes/dhaka --res 1440x1800
 
 Preview with sky at real sun positions for a date (dawn/noon/sunset/night):
     blender -b -P tools/blender/render_city.py -- --city dhaka --date 2026-12-03 --out tools/blender/out

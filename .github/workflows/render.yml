@@ -15,7 +15,7 @@ on:
         required: true
       samples:
         description: Cycles samples
-        default: '32'
+        default: '96'
 
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -53,7 +53,7 @@ jobs:
         env:
           CITY: ${{ matrix.city }}
           SAMPLES: ${{ inputs.samples }}
-        run: python tools/blender/render_city.py --city "$CITY" --asset-keys --out "out/$CITY" --res 720x900 --samples "$SAMPLES"
+        run: python tools/blender/render_city.py --city "$CITY" --asset-keys --out "out/$CITY" --res 1440x1800 --samples "$SAMPLES"
       - name: Check and contact sheet
         env:
           CITY: ${{ matrix.city }}

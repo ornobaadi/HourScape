@@ -34,10 +34,10 @@ Rights notes for every landmark are in `PROVENANCE.md`.
 
 ```bash
 blender -b -P tools/blender/render_city.py -- --city dhaka --asset-keys \
-    --out assets/scenes/dhaka --res 720x900
+    --out assets/scenes/dhaka --res 1440x1800
 ```
 
-This writes `dawn.webp`, `day.webp`, `dusk.webp` and `night.webp` with transparent backgrounds, about 45 KB each. The app draws the sky behind them and crossfades between them by sun elevation (`lib/engine/scene_frame.dart → lightWeights`). Takes about 2 minutes on a laptop CPU.
+This writes `dawn.webp`, `day.webp`, `dusk.webp` and `night.webp` with transparent backgrounds, about 150-250 KB each. The app draws the sky behind them and crossfades between them by sun elevation (`lib/engine/scene_frame.dart → lightWeights`). Takes about 2 minutes on a laptop CPU.
 
 ## Preview at real times of day (with sky)
 

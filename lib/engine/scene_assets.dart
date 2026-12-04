@@ -24,7 +24,7 @@ class SceneCatalogLoader {
 
 /// Decodes and caches landmark layers, one lighting key at a time.
 ///
-/// A 720×900 layer is ~2.6 MB once decoded, so only the layers the current
+/// Layers are decoded at screen width (see [displayWidth]), so only the layers the current
 /// frame actually blends (at most two) are decoded, and the cache keeps at
 /// most [maxLayers] of them (least recently used goes first). Bundled assets
 /// load from the bundle; remote scenes are downloaded once into app support
@@ -71,7 +71,19 @@ class SceneAssets {
     final bytes = asset.isRemote
         ? await _remoteBytes(asset, key)
         : (await rootBundle.load(asset.pathFor(key))).buffer.asUint8List();
-    return decodeImage(bytes);
+    return decodeImage(bytes, maxWidth: displayWidth);
+  }
+
+  /// Layers are rendered at 1440 px wide (2x) so they stay sharp on large
+  /// phones; decode them no wider than the screen needs (the portrait layout
+  /// draws them at 1.1x the screen width) to keep memory in check.
+  static int get displayWidth {
+    final views = ui.PlatformDispatcher.instance.views;
+    if (views.isEmpty) return 1440;
+    final size = views.first.physicalSize;
+    final short = size.shortestSide;
+    if (short <= 0) return 1440;
+    return (short * 1.1).round().clamp(480, 1440);
   }
 
   Future<Uint8List> _remoteBytes(SceneAsset asset, LightKey key) async {
@@ -88,7 +100,21 @@ class SceneAssets {
   }
 }
 
-Future<ui.Image> decodeImage(Uint8List bytes) async {
+/// Decodes [bytes]; if [maxWidth] is given and the image is wider, it is
+/// downscaled during decode (aspect ratio kept), which is sharper and far
+/// cheaper than scaling a full-size image at paint time.
+Future<ui.Image> decodeImage(Uint8List bytes, {int? maxWidth}) async {
+  if (maxWidth != null) {
+    final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+    final descriptor = await ui.ImageDescriptor.encoded(buffer);
+    final w = descriptor.width;
+    final codec = await descriptor.instantiateCodec(targetWidth: w > maxWidth ? maxWidth : null);
+    final frame = await codec.getNextFrame();
+    codec.dispose();
+    descriptor.dispose();
+    buffer.dispose();
+    return frame.image;
+  }
   final codec = await ui.instantiateImageCodec(bytes);
   final frame = await codec.getNextFrame();
   codec.dispose();

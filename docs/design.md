@@ -26,7 +26,7 @@ Everything below is enforced in code by `tools/blender/iso_kit.py`.
 | Windows | Procedural grid (1.7 m pitch, 3 m floors). About 40% light up at night. |
 | Night | Floodlights on the landmark, 4 street lamps, warm window glow |
 | Local details | 1–3 per city, for example Dhaka's rickshaws and rooftop water tanks, London's red buses and chimney pots |
-| Output | 720×900 WebP with transparency, 4 keys (dawn, day, dusk, night), ≤ 80 KB each |
+| Output | 1440×1800 WebP with transparency (2x; the app decodes at screen width), 4 keys (dawn, day, dusk, night), ≤ 400 KB each |
 | Forbidden | Logos, trademarks, readable brand signage, people's faces, flags as the main subject |
 
 **Shared palette** (sRGB): marble `#F2EFE8` · stone `#E2DCD0` · plaza `#CFC3AE` · grass `#6FA857` · soil `#8A5A3C` · road `#4A4C55` · iron `#1E2024` · walls `#EFE9DE #E8D7B8 #EBC0B5 #A9D3CC #F1DFA0 #C9D3E0 #E5E1D6 #D9B79A` · leaves `#3F8A4A #4E9A50 #2F7A45 #5BA65A` · window glow `#FFC878`.

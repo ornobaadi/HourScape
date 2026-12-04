@@ -28,7 +28,7 @@ void main() {
       for (final key in LightKey.values) {
         final f = File(s.pathFor(key));
         expect(f.existsSync(), isTrue, reason: '${f.path} missing');
-        expect(f.lengthSync(), lessThan(100 * 1024), reason: '${f.path} is over the size budget');
+        expect(f.lengthSync(), lessThan(450 * 1024), reason: '${f.path} is over the size budget');
       }
       expect(pubspec.contains('- ${s.basePath}/'), isTrue, reason: 'add "- ${s.basePath}/" to pubspec.yaml assets');
       expect(s.cityIds.where(cityIds.contains), isNotEmpty,

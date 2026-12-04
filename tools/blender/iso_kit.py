@@ -641,6 +641,8 @@ class Kit:
         r.film_transparent = transparent
         c = self.scene.cycles
         c.device, c.samples, c.use_adaptive_sampling, c.max_bounces = "CPU", samples, True, 4
+        c.filter_width = 1.0          # tighter pixel filter: crisp edges (default 1.5 is soft)
+        c.adaptive_threshold = 0.005
         c.use_denoising = True
         try:
             c.denoiser = "OPENIMAGEDENOISE"
@@ -657,7 +659,7 @@ class Kit:
             s.file_format = "PNG"
         s.color_mode = "RGBA" if transparent else "RGB"
         if s.file_format == "WEBP":
-            s.quality = 90
+            s.quality = 94
         return s.file_format
 
     def _world(self, res):

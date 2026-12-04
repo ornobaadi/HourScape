@@ -5,8 +5,8 @@ contact sheet for review (needs Pillow: pip install pillow).
     python tools/blender/check_assets.py assets/scenes/paris --sheet out/paris_sheet.png
 
 Contract (docs/design.md, "Art style guide"):
-  - dawn/day/dusk/night .webp, 720x900, RGBA with a transparent background
-  - <= 80 KB each
+  - dawn/day/dusk/night .webp, 1440x1800, RGBA with a transparent background
+  - <= 400 KB each
   - the art doesn't touch the top or the sides of the frame
 
 The sheet shows each key composited over the app's sky for that key, a black
@@ -20,8 +20,8 @@ import sys
 from PIL import Image, ImageDraw
 
 KEYS = ["dawn", "day", "dusk", "night"]
-SIZE = (720, 900)
-MAX_KB = 80
+SIZE = (1440, 1800)   # 2x: decoded at screen width on device
+MAX_KB = 400
 # sky top/bottom per key, matching lib/engine/scene_look.dart at the key's elevation
 SKY = {
     "dawn": ("#7393CB", "#FDC79C"),
