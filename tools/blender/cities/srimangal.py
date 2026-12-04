@@ -28,14 +28,20 @@ def build(kit):
     kit.diorama(52)
     # two rounded hills of tea, contoured rows on each
     for hx, hy, hr, hh in [(-8.0, 4.0, 17.0, 7.0), (14.0, 12.0, 12.0, 5.0)]:
-        kit.lathe("hill", [(hr, 0), (hr * 0.85, hh * 0.45), (hr * 0.55, hh * 0.85), (0, hh)], soil, 28, (hx, hy, 0))
-        steps = 6
-        for k in range(steps):
-            t = k / steps
-            r = hr * (0.95 - 0.8 * t)
-            z = hh * (0.08 + 0.9 * t) * (1 - 0.15 * t)
-            kit.lathe("tea_row", [(r + 0.6, 0), (r + 0.45, 0.6), (r - 0.4, 0.75), (r - 0.7, 0)],
-                      tea if k % 2 else tea_light, 28, (hx, hy, z))
+        prof = [(hr, 0), (hr * 0.85, hh * 0.45), (hr * 0.55, hh * 0.85), (0, hh)]
+        kit.lathe("hill", prof, tea, 28, (hx, hy, 0))  # the whole hill is tea
+
+        def radius_at(z):
+            for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+                if z0 <= z <= z1:
+                    return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+            return 0.0
+        # clipped rows following the contours: lighter ridges standing proud
+        for k in range(7):
+            z = hh * (0.06 + 0.12 * k)
+            r = radius_at(z) + 0.35
+            kit.lathe("tea_row", [(r + 0.15, 0), (r + 0.1, 0.45), (r - 1.1, 0.55), (r - 1.3, 0)],
+                      tea_light, 28, (hx, hy, z))
     # tall shade trees with open crowns
     for _ in range(12):
         x, y = rnd.uniform(-22, 22), rnd.uniform(-10, 22)

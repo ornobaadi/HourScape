@@ -36,7 +36,7 @@ def build(kit):
         e = kit.empty("wing", (0, 0, 0), (0, 0, rot))
         y = -side / 2 + depth / 2
         gap = k == 2  # the gate faces north (back)
-        kit.box("outer_wall", (0, y - depth / 2 + 0.6, 0), (side, 1.2, 2.6), brick, e, base=True)
+        kit.box("outer_wall", (0, y - depth / 2 + 0.6, 0), (side - 0.4, 1.2, 2.6), brick, e, base=True)
         kit.box("inner_wall", (-side / 4 - 2 if gap else 0, y + depth / 2 - 0.5, 0),
                 (side / 2 - 4 if gap else side - 2 * depth, 1.0, 1.6), brick2, e, base=True)
         if gap:
@@ -46,11 +46,12 @@ def build(kit):
         for c in range(n + 1):
             x = -side / 2 + depth + c * (side - 2 * depth) / n
             kit.box("cell_wall", (x, y, 0), (0.7, depth - 0.6, 2.0 + rnd.uniform(-0.4, 0.3)), brick, e, base=True)
-        kit.box("turf_top", (0, y - depth / 2 + 0.6, 2.6), (side, 1.3, 0.12), turf, e, base=True)
+        kit.box("turf_top", (0, y - depth / 2 + 0.6, 2.6), (side - 0.6, 1.3, 0.12), turf, e, base=True)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            kit.box("corner", (sx * (side / 2 - depth / 2), sy * (side / 2 - depth / 2), 0), (depth, depth, 2.8),
-                    brick, base=True)
+            # a touch larger than the walls: coplanar faces render black
+            kit.box("corner", (sx * (side / 2 - depth / 2), sy * (side / 2 - depth / 2), 0),
+                    (depth + 0.3, depth + 0.3, 2.8), brick, base=True)
     # cruciform central shrine on stepped terraces
     t = kit.empty("Shrine", (0, 0, 0))
     for k, (w, h) in enumerate([(14, 1.2), (11, 1.2), (8, 1.4)]):
