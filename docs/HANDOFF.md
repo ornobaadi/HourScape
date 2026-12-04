@@ -29,7 +29,7 @@ Design rules: `docs/design.md` (§10 wins over any skill). Code map:
 ## 3. How to work here (hard rules)
 
 1. **Nothing heavy on this PC** (8 GB RAM): no `flutter run`, `flutter build`,
-   Gradle, Blender, emulators, or the full `flutter test`. Push and let
+   Gradle, Blender, emulators, or any `flutter test` (not even one file). Push and let
    GitHub Actions do it. Small Python scripts and `python tools/blender/dryrun.py`
    are fine. Don't ask the user to run builds either: give them the APK link.
 2. **The repo is public.** Never commit secrets, keystores, `.env`, `key.properties`,
