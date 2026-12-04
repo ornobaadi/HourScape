@@ -53,7 +53,7 @@ void main() {
     double scale() => tester
         .widget<Transform>(find.descendant(of: find.byType(Pressable), matching: find.byType(Transform)))
         .transform
-        .getMaxScaleOnAxis();
+        .storage[0]; // x scale
 
     final g = await tester.startGesture(tester.getCenter(find.byType(Pressable)));
     await tester.pumpAndSettle();
