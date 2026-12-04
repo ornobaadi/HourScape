@@ -62,14 +62,14 @@ session can do it end to end · ☁️ runs on GitHub Actions.
 - [ ] **P1-01 🤖 Device bug-fix pass.** Fix everything reported from P0-1..P0-4.
   **Done when** each report has a commit or a written "won't fix" reason. **Verify:** CI green; `screens.yml` images for UI fixes.
 
-- [ ] **P1-02 👤🤖 Stable release signing (in-place updates).**
+- [ ] **P1-02 👤🤖 Stable release signing (in-place updates).** 🤖 part done 4 Dec 2026 (`ci.yml` "Upload key" step, `build.gradle.kts` reads `key.properties`, build number = run number, signer SHA-256 printed). **Waiting on the user's keystore secrets.**
   User, on their own machine (JDK `keytool`):
   `keytool -genkey -v -keystore hourscape-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`,
   then GitHub → Settings → Secrets → Actions: `UPLOAD_KEYSTORE_BASE64` (base64 of the file), `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS` (`upload`), `UPLOAD_KEY_PASSWORD`. Keep an offline backup: losing the key blocks updates.
   AI: in `ci.yml`, when the secrets exist, decode the keystore into the runner's temp dir and write `android/key.properties` (already git-ignored, as is `*.jks`); in `android/app/build.gradle.kts` use `key.properties` for a `release` signing config, falling back to debug signing when it's absent (forks, PRs). Set `versionCode` from `github.run_number`.
   **Done when** two consecutive CI APKs install over each other on the phone. **Verify:** `apksigner verify --print-certs` in CI prints the same SHA-256 for two runs.
 
-- [ ] **P1-03 🤖 Release hardening.** Build an AAB in CI as well (`flutter build appbundle --release`, artifact). Confirm R8 keeps the WorkManager callback and `home_widget` receivers (add `proguard-rules.pro` keeps if needed). Show the app version in Settings → About.
+- [ ] **P1-03 🤖 Release hardening.** Done 4 Dec 2026 except the device re-check: CI uploads `hourscape-release-aab` too, `android/app/proguard-rules.pro`, version in Settings → About via `--dart-define=APP_VERSION`. Build an AAB in CI as well (`flutter build appbundle --release`, artifact). Confirm R8 keeps the WorkManager callback and `home_widget` receivers (add `proguard-rules.pro` keeps if needed). Show the app version in Settings → About.
   **Done when** CI uploads both APK and AAB, and the release build's widget still updates (user re-checks P0-2).
 
 - [ ] **P1-04 🤖☁️ Full place catalogue (~25k).** Add a workflow step that downloads GeoNames `cities15000` in Actions and runs `tools/data/build_cities.py --min-pop 15000`, then **merges** the 20 hand-added places and keeps the existing 70 ids stable (scenes are keyed by id). Check the ids scenes claim still exist. Commit the generated `cities.json` (budget ≤ 3 MB).

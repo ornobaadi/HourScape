@@ -45,12 +45,55 @@ jobs:
           flutter-version: 3.47.5
           cache: true
       - run: flutter pub get
-      # Release (AOT-compiled, fast). Signed with the runner's throwaway debug
-      # key until a real upload key exists, so each build has a different
-      # signature: uninstall the previous one before installing.
-      - run: flutter build apk --release --target-platform android-arm64
+      # Release signing (P1-02). With the UPLOAD_KEYSTORE_* secrets set, every
+      # build is signed with the same upload key, so new APKs install over old
+      # ones. Without them (forks, PRs) the debug key is used.
+      - name: Upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "No upload key secrets: signing with the debug key."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+      # Version shown in Settings → About; build number = CI run number, so
+      # every APK is an upgrade of the last.
+      - name: Version
+        run: |
+          NAME=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          echo "BUILD=${{ github.run_number }}" >> "$GITHUB_ENV"
+      - run: >
+          flutter build apk --release --target-platform android-arm64
+          --build-name=$NAME --build-number=$BUILD
+          --dart-define=APP_VERSION="$NAME (build $BUILD)"
+      - run: >
+          flutter build appbundle --release
+          --build-name=$NAME --build-number=$BUILD
+          --dart-define=APP_VERSION="$NAME (build $BUILD)"
+      # Same SHA-256 on every run = in-place updates work.
+      - name: Signer
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -E "SHA-256|DN"
+          ls -l build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: hourscape-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hourscape-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 14

@@ -76,6 +76,12 @@ class SettingsPage extends ConsumerWidget {
           ),
           const ListTile(
             dense: true,
+            title: Text('Version'),
+            // Set by CI: --dart-define=APP_VERSION="0.1.0 (build 42)".
+            subtitle: Text(String.fromEnvironment('APP_VERSION', defaultValue: 'Development build')),
+          ),
+          const ListTile(
+            dense: true,
             title: Text('Place data'),
             subtitle: Text('GeoNames (geonames.org), licensed CC BY 4.0'),
           ),
