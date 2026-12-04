@@ -98,7 +98,19 @@ class SceneCatalog {
     return best;
   }
 
+  /// How well archetype rules [m] fit [c]: 0 = no match, higher = better
+  /// (a country list +4, a climate band +2, each population bound +1).
+  /// `{"anyOf": [rules, ...]}` scores the best of several rule sets.
   static int _score(Map<String, dynamic> m, City c) {
+    final any = m['anyOf'];
+    if (any is List) {
+      var best = 0;
+      for (final r in any) {
+        final s = _score((r as Map).cast<String, dynamic>(), c);
+        if (s > best) best = s;
+      }
+      return best;
+    }
     var score = 1;
     final climates = (m['climate'] as List?)?.cast<String>();
     if (climates != null) {

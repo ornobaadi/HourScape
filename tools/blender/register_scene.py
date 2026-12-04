@@ -41,9 +41,14 @@ def register(cid, src):
         "files": {k: f"{k}.webp" for k in ["night", "dawn", "day", "dusk"]},
         "heightFraction": cfg.get("height_fraction", 0.72),
     }
-    marks = [m for m in cat["landmarks"] if m["id"] != cid]
-    marks.append(entry)
-    cat["landmarks"] = sorted(marks, key=lambda m: m["id"])
+    # Archetypes (P1-07) are matched by rules instead of listing places.
+    section = "archetypes" if cfg.get("archetype") else "landmarks"
+    if section == "archetypes":
+        entry.pop("cities")
+        entry["match"] = cfg["match"]
+    for sec in ("landmarks", "archetypes"):
+        cat[sec] = [m for m in cat.get(sec, []) if m["id"] != cid]
+    cat[section] = sorted(cat[section] + [entry], key=lambda m: m["id"])
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(cat, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -59,7 +64,7 @@ def register(cid, src):
             f.write("\n".join(lines))
     import make_thumbs  # thumbnails + landmark bounds in scenes.json
     make_thumbs.record_bounds({cid: make_thumbs.make(cid)})
-    print(f"registered {cid}: {cfg['title']} -> {', '.join(cfg['places'])}")
+    print(f"registered {cid}: {cfg['title']} -> {', '.join(cfg['places']) or 'archetype'}")
 
 
 def main():
