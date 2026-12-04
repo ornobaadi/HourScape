@@ -5,7 +5,7 @@ the shared kit's primitives and flat palette materials. That means:
 
 - no photographs, scans, photogrammetry, purchased models, textures or
   AI-generated meshes;
-- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila) had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
+- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila), and the Rijksmuseum, had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
 - the layers are rendered on GitHub Actions (`.github/workflows/render.yml`,
   `bpy` 4.x, Cycles CPU);
 - they are checked with `check_assets.py` and installed with `register_scene.py`.
@@ -31,7 +31,7 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | Scene | Landmark | Concern | Status |
 |---|---|---|---|
 | agra | Taj Mahal (1653) | Public domain; ASI rules govern commercial filming at the site, not illustrations | OK |
-| amsterdam | Canal houses (generic) | None: no specific building | OK |
+| amsterdam | Rijksmuseum (1885, Cuypers d. 1921) | Public domain; the museum's name and logo are trademarks (none shown) | OK |
 | athens | Parthenon, Erechtheion | Public domain; Greek law restricts commercial use of images of antiquities | Review |
 | auckland | Sky Tower (1997) | Operator trademarks the tower's image | Review |
 | bangkok | Wat Arun (19th c.) | Public domain; religious site | OK |
