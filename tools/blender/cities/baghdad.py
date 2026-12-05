@@ -45,7 +45,6 @@ def half_dome(kit, name, center, a0, outer, cut, segs=14):
                 faces.append([lo[i], lo[i + 1], hi[i]])
             else:
                 faces.append([lo[i], lo[i + 1], hi[i + 1], hi[i]])
-    faces.append(list(reversed(rings[0])))  # the bottom, a half disc
     kit.mesh(name, verts, faces, outer)
     # the cut face: up one edge of the split, down the other
     pts = [rings[k][0] for k in range(len(rings))] + [rings[k][segs] for k in reversed(range(len(rings) - 1))]
