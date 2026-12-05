@@ -1,6 +1,7 @@
-# Checks every push and pull request, and builds an installable release APK in
-# the cloud (so it never has to be built on a low-spec machine). Download it
-# from the run's "Artifacts" section.
+# Checks every push and pull request. On request (run by hand, or [apk] in the
+# commit message) also builds an installable release APK in the cloud, so it
+# never has to be built on a low-spec machine. Download it from the run's
+# "Artifacts" section.
 name: CI
 
 on:
@@ -34,8 +35,11 @@ jobs:
       # Golden images are rendered on Windows; pixels differ slightly on Linux.
       - run: flutter test --exclude-tags golden
 
+  # The APK takes several minutes, so it is built only on request: run the
+  # workflow by hand (gh workflow run ci.yml) or put [apk] in a commit message.
   apk:
     needs: check
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
