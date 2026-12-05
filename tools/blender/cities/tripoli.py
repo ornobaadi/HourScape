@@ -66,7 +66,7 @@ def build(kit):
             kit.opening("loggia", (cx + x - w / 3 + i * w / 3, y - d / 2 + 0.05, h - 3.6), 1.4, 2.6, 0.12,
                         M.window_glow, pointed=False)
     kit.cyl("castle_flagpole", (cx + 1, 11, 15.0 + 2.5), 0.08, 5.0, M.pole, 6)
-    wash(kit, (cx, cy, 0), 15.0, 17.0, energy=1.0)
+    wash(kit, (cx, cy, 0), 15.0, 17.0, energy=0.55)
     # the fountain and palms on the square
     kit.cyl("fountain", (-8, -11, 0.4), 3.0, 0.8, M.stone, 24)
     kit.cyl("fountain_water", (-8, -11, 0.75), 2.6, 0.12, M.water, 24)
