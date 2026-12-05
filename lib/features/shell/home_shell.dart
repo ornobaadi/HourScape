@@ -13,6 +13,7 @@ import '../clock/clock_page.dart';
 import '../clock/time_ruler.dart';
 import '../common/landmark_thumb.dart';
 import '../settings/settings_page.dart';
+import 'launch_reveal.dart';
 
 /// The app's frame: four tabs behind a floating dock (phones) or a slim rail
 /// (600 dp and wider). Now sits in the middle and is where the app opens;
@@ -52,7 +53,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         _open(HomeShell.now);
       },
     ),
-    HomeShell.now => const ClockPage(),
+    HomeShell.now => const LaunchReveal(child: ClockPage()),
     HomeShell.compare => const ComparePage(),
     _ => const SettingsPage(),
   };
