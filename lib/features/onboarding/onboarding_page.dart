@@ -26,8 +26,18 @@ class OnboardingPage extends ConsumerStatefulWidget {
 
   /// Places people most often keep time with from Bangladesh, then global.
   static const suggestionIds = [
-    'london-gb', 'new-york-us', 'dubai-ae', 'riyadh-sa', 'kolkata-in', 'toronto-ca',
-    'sydney-au', 'kuala-lumpur-my', 'singapore-sg', 'tokyo-jp', 'doha-qa', 'paris-fr',
+    'london-gb',
+    'new-york-us',
+    'dubai-ae',
+    'riyadh-sa',
+    'kolkata-in',
+    'toronto-ca',
+    'sydney-au',
+    'kuala-lumpur-my',
+    'singapore-sg',
+    'tokyo-jp',
+    'doha-qa',
+    'paris-fr',
   ];
 
   @override
@@ -111,9 +121,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           backgroundColor: welcome ? Colors.transparent : null,
           foregroundColor: welcome ? AppColors.onDarkSky : null,
           systemOverlayStyle: welcome ? SystemUiOverlayStyle.light : null,
-          leading: welcome
-              ? null
-              : IconButton(onPressed: _back, icon: const Icon(Icons.arrow_back), tooltip: 'Back'),
+          leading: welcome ? null : IconButton(onPressed: _back, icon: const Icon(Icons.arrow_back), tooltip: 'Back'),
           title: welcome ? null : Text('Step $_step of 3', style: theme.textTheme.bodyMedium),
           actions: [
             TextButton(
@@ -187,11 +195,16 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _day.value = 1;
-    } else if (!_day.isAnimating && _day.value == 0) {
-      _day.forward();
-    }
+    if (MediaQuery.disableAnimationsOf(context)) _day.value = 1;
+  }
+
+  /// The sweep starts only once every light of the scene is in memory, so
+  /// night never flashes to an empty sky while a layer loads.
+  void _startSweep() {
+    if (_day.isAnimating || _day.value > 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_day.isAnimating && _day.value == 0) _day.forward();
+    });
   }
 
   @override
@@ -206,6 +219,8 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
     final city = widget.city;
     final now = (ref.watch(minuteProvider).value ?? DateTime.now()).toUtc();
     final padding = MediaQuery.paddingOf(context);
+    final images = city == null ? null : ref.watch(sceneAllImagesProvider(city));
+    if (city == null || images!.hasValue || images.hasError) _startSweep();
     return ColoredBox(
       color: AppColors.night,
       child: Stack(
@@ -217,10 +232,9 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
               builder: (context, _) {
                 final t = Curves.easeInOutCubic.transform(_day.value);
                 final at = now.subtract(_sweep * (1 - t));
-                final images = ref.watch(sceneImagesProvider(city));
                 return SceneView(
                   frame: computeFrame(utc: at, lat: city.lat, lon: city.lon),
-                  images: images.value,
+                  images: images!.value,
                   seedKey: city.id,
                   reserveBottom: 240 + padding.bottom,
                   loading: !images.hasValue,
@@ -355,9 +369,7 @@ class _HomeStep extends StatelessWidget {
             child: Text('Not right? Search', style: theme.textTheme.titleSmall),
           ),
         ],
-        Expanded(
-          child: PlaceSearch(autofocus: false, markSaved: false, onPick: (c, _) => onPick(c)),
-        ),
+        Expanded(child: PlaceSearch(autofocus: false, markSaved: false, onPick: (c, _) => onPick(c))),
       ],
     );
   }
@@ -421,11 +433,7 @@ class _OthersStep extends StatelessWidget {
             itemCount: places.length + 1,
             itemBuilder: (context, i) => i == places.length
                 ? _PlaceTile.search(onTap: () => _search(context))
-                : _PlaceTile(
-                    city: places[i],
-                    selected: selected.contains(places[i]),
-                    onTap: () => onToggle(places[i]),
-                  ),
+                : _PlaceTile(city: places[i], selected: selected.contains(places[i]), onTap: () => onToggle(places[i])),
           ),
         ),
         Padding(

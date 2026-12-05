@@ -86,9 +86,30 @@ void main() {
     const reserveBottom = 260.0, reserveTop = 230.0;
     for (final l in landmarks) {
       final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
-      final r = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait,
-          reserveBottom: reserveBottom, reserveTop: reserveTop, bounds: b);
+      final r = SceneRenderer.landmarkRect(
+        s,
+        img,
+        0.72,
+        SceneLayout.portrait,
+        reserveBottom: reserveBottom,
+        reserveTop: reserveTop,
+        bounds: b,
+      );
       expect(r.top + b[1] * r.height, greaterThanOrEqualTo(reserveTop - 0.5), reason: '${l['id']}');
+    }
+  });
+
+  test('app: every tile is drawn the same width, centred, inside the screen', () {
+    const s = ui.Size(393, 873);
+    for (final l in landmarks) {
+      final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
+      final r = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait, reserveBottom: 260, bounds: b);
+      final left = r.left + b[0] * r.width, right = r.left + b[2] * r.width;
+      // Only height limits (very tall scenes) may make a tile narrower.
+      expect(right - left, lessThanOrEqualTo(s.width * SceneRenderer.tileWidth + 0.5), reason: '${l['id']}');
+      expect(left, greaterThanOrEqualTo(-0.5), reason: '${l['id']}');
+      expect(right, lessThanOrEqualTo(s.width + 0.5), reason: '${l['id']}');
+      expect((left + right) / 2, closeTo(s.width / 2, 0.5), reason: '${l['id']}');
     }
   });
 
@@ -97,8 +118,15 @@ void main() {
     for (final l in landmarks.take(10)) {
       final b = [for (final v in l['bounds'] as List) (v as num).toDouble()];
       final free = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait, reserveBottom: 260, bounds: b);
-      final kept = SceneRenderer.landmarkRect(s, img, 0.72, SceneLayout.portrait,
-          reserveBottom: 260, reserveTop: 150, bounds: b);
+      final kept = SceneRenderer.landmarkRect(
+        s,
+        img,
+        0.72,
+        SceneLayout.portrait,
+        reserveBottom: 260,
+        reserveTop: 150,
+        bounds: b,
+      );
       if (free.top + b[1] * free.height >= 150) expect(kept, free, reason: '${l['id']}');
     }
   });

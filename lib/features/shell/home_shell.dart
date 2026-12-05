@@ -23,6 +23,10 @@ import 'launch_reveal.dart';
 /// (600 dp and wider). Now comes first and is where the app opens; back
 /// from any other tab returns to it, and back from Now leaves the app.
 class HomeShell extends ConsumerStatefulWidget {
+  /// How far above the system inset a floating bar (snackbar) must sit to
+  /// clear the dock on phones.
+  static const dockClearance = _Dock.height + AppSpace.s + 4 + AppSpace.s;
+
   const HomeShell({super.key});
 
   static const now = 0;
@@ -39,13 +43,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
 
   /// Switching tabs: the new tab slides in from the side of the dock it was
   /// picked on while the old one drifts the other way and fades.
-  late final AnimationController _enter = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 340),
-    value: 1,
-  )..addStatusListener((s) {
-      if (s == AnimationStatus.completed && _prev != null && mounted) setState(() => _prev = null);
-    });
+  late final AnimationController _enter =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 340), value: 1)..addStatusListener((s) {
+        if (s == AnimationStatus.completed && _prev != null && mounted) setState(() => _prev = null);
+      });
   late final _enterCurve = CurvedAnimation(parent: _enter, curve: AppMotion.emphasized);
   int? _prev;
   int _dir = 1;
@@ -89,6 +90,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
     _ => const SettingsPage(),
   };
 
+  /// Built tabs in paint order: the rest by index, then the tab being
+  /// left, then the current tab on top.
+  List<int> _paintOrder() {
+    final rest = _built.where((t) => t != _tab && t != _prev).toList()..sort();
+    return [...rest, if (_prev != null && _prev != _tab) _prev!, _tab];
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= AppBreakpoints.twoPane;
@@ -106,7 +114,12 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
       child: Stack(
         fit: StackFit.expand,
         children: [
-          for (final t in _built.toList()..sort())
+          // The tab being opened paints last, over the one being left, and
+          // every tab keeps the same widget shape at all times: swapping an
+          // Opacity in and out would rebuild the page (the scene reloading
+          // and blinking). The outgoing tab stays fully opaque underneath, so
+          // the switch never shows the bare background between them.
+          for (final t in _paintOrder())
             Offstage(
               key: ValueKey(t),
               offstage: t != _tab && t != _prev,
@@ -119,20 +132,19 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
                     builder: (context, child) {
                       final v = _enterCurve.value;
                       final width = MediaQuery.sizeOf(context).width;
-                      final shift = math.min(40.0, width * 0.08);
-                      if (t == _tab && v < 1) {
-                        return Opacity(
-                          opacity: v.clamp(0.0, 1.0),
-                          child: Transform.translate(offset: Offset(_dir * shift * (1 - v), 0), child: child),
-                        );
+                      final shift = math.min(36.0, width * 0.08);
+                      var opacity = 1.0;
+                      var dx = 0.0;
+                      if (_prev != null && t == _tab) {
+                        opacity = Curves.easeOut.transform(v.clamp(0.0, 1.0));
+                        dx = _dir * shift * (1 - v);
+                      } else if (t == _prev) {
+                        dx = -_dir * shift * 0.35 * v;
                       }
-                      if (t == _prev) {
-                        return Opacity(
-                          opacity: (1 - v * 1.4).clamp(0.0, 1.0),
-                          child: Transform.translate(offset: Offset(-_dir * shift * 0.6 * v, 0), child: child),
-                        );
-                      }
-                      return child!;
+                      return Opacity(
+                        opacity: opacity,
+                        child: Transform.translate(offset: Offset(dx, 0), child: child),
+                      );
                     },
                     child: _page(t),
                   ),
@@ -212,10 +224,7 @@ class _Dock extends StatefulWidget {
 
 class _DockState extends State<_Dock> with SingleTickerProviderStateMixin {
   /// The selected slot as a fractional index; springs between tabs.
-  late final AnimationController _pos = AnimationController.unbounded(
-    vsync: this,
-    value: _slot(widget.tab).toDouble(),
-  );
+  late final AnimationController _pos = AnimationController.unbounded(vsync: this, value: _slot(widget.tab).toDouble());
 
   /// A touch under critical damping: the chip lands with a small settle.
   static const _spring = SpringDescription(mass: 1, stiffness: 380, damping: 31);

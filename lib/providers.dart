@@ -208,6 +208,19 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
     _prefetch([c]);
   }
 
+  /// Adds several places at once, in the order given (the add-place sheet's
+  /// multi-select). Places already saved keep their spot.
+  Future<void> addAll(List<City> cities) async {
+    final current = [...?state.value];
+    final fresh = [
+      for (final c in cities)
+        if (!current.contains(c)) c,
+    ];
+    if (fresh.isEmpty) return;
+    await _set([...current, ...fresh]);
+    _prefetch(fresh);
+  }
+
   /// Downloads the landmark layers of [cities] in the background, so their
   /// scenes work offline later (and on the widget). Failures are retried
   /// whenever the scene is next shown.
@@ -307,6 +320,21 @@ final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city
   } catch (_) {
     final stand = catalog.resolveArchetype(city);
     return stand == null ? null : SceneAssets.instance.load(stand, keys: wanted);
+  }
+});
+
+/// All four lights of [city]'s scene at once, for views that sweep through
+/// the day on their own clock (the onboarding welcome): every layer is ready
+/// before the sweep starts, so night never turns into a blank sky.
+final sceneAllImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city) async {
+  final catalog = await SceneCatalogLoader.load();
+  final asset = catalog.resolve(city);
+  if (asset == null) return null;
+  try {
+    return await SceneAssets.instance.load(asset);
+  } catch (_) {
+    final stand = catalog.resolveArchetype(city);
+    return stand == null ? null : SceneAssets.instance.load(stand);
   }
 });
 

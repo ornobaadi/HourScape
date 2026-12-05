@@ -68,13 +68,17 @@ class SceneRenderer {
     canvas.clipRect(ui.Offset.zero & size);
     paintBack(canvas, size, f, layout: layout);
     paintClouds(canvas, size, f, t, layout: layout);
-    paintFront(canvas, size, f,
-        images: images,
-        seedKey: seedKey,
-        layout: layout,
-        reserveBottom: reserveBottom,
-        reserveTop: reserveTop,
-        exact: exact);
+    paintFront(
+      canvas,
+      size,
+      f,
+      images: images,
+      seedKey: seedKey,
+      layout: layout,
+      reserveBottom: reserveBottom,
+      reserveTop: reserveTop,
+      exact: exact,
+    );
     if (weather) paintWeather(canvas, size, f, t);
     canvas.restore();
   }
@@ -283,8 +287,11 @@ class SceneRenderer {
         : ui.Offset(s.width * 0.82, s.height * 0.28); // clear of the time line
     final disc = ui.Rect.fromCircle(center: c, radius: r);
     // glow
-    canvas.drawCircle(c, r * 2.2,
-        ui.Paint()..shader = ui.Gradient.radial(c, r * 2.2, [_c(_moonCol, 0.18 * vis), _c(_moonCol, 0)]));
+    canvas.drawCircle(
+      c,
+      r * 2.2,
+      ui.Paint()..shader = ui.Gradient.radial(c, r * 2.2, [_c(_moonCol, 0.18 * vis), _c(_moonCol, 0)]),
+    );
     canvas.drawCircle(c, r, ui.Paint()..color = _c(_moonCol, vis));
     // phase shadow: a sky-coloured disc shifted across the moon
     final shift = 2 * r * f.moon.illumination * (f.moon.isWaxing ? -1 : 1);
@@ -308,9 +315,13 @@ class SceneRenderer {
       final h = w * 0.28;
       canvas.drawOval(ui.Rect.fromCenter(center: ui.Offset(x, y), width: w, height: h), paint);
       canvas.drawOval(
-          ui.Rect.fromCenter(center: ui.Offset(x - w * 0.18, y - h * 0.3), width: w * 0.5, height: h * 0.9), paint);
+        ui.Rect.fromCenter(center: ui.Offset(x - w * 0.18, y - h * 0.3), width: w * 0.5, height: h * 0.9),
+        paint,
+      );
       canvas.drawOval(
-          ui.Rect.fromCenter(center: ui.Offset(x + w * 0.15, y - h * 0.35), width: w * 0.45, height: h), paint);
+        ui.Rect.fromCenter(center: ui.Offset(x + w * 0.15, y - h * 0.35), width: w * 0.45, height: h),
+        paint,
+      );
     }
   }
 
@@ -340,11 +351,15 @@ class SceneRenderer {
       final artTop = box.bottom - bh * scale;
       return ui.Rect.fromLTWH(artLeft - bounds[0] * w, artTop - bounds[1] * h, w, h);
     }
-    // Slightly wider than the screen: the renders have transparent margins.
-    var scale = s.width * 1.1 / img.width;
+    // Every diorama tile comes out the same width on screen, whatever margin
+    // its render has: the tile's own outline ([bounds]) spans [tileWidth] of
+    // the screen. Renders without measured bounds keep the old fit.
+    final measured = bounds[2] - bounds[0] < 0.999 || bounds[1] > 0 || bounds[3] < 1;
+    final bw = (bounds[2] - bounds[0]).clamp(0.2, 1.0);
+    var scale = measured ? s.width * tileWidth / (bw * img.width) : s.width * 1.1 / img.width;
     if (img.height * scale > s.height * heightFraction) scale = s.height * heightFraction / img.height;
-    // The bottom ~10% of each render is empty, so let it dip into the reserve.
-    final dip = reserveBottom > 0 ? 0.1 : 0.0;
+    // The empty strip under the tile may dip into the reserve.
+    final dip = reserveBottom > 0 ? (measured ? (1 - bounds[3]).clamp(0.0, 0.2) + 0.015 : 0.1) : 0.0;
     if (reserveTop > 0) {
       // Keep the landmark's top (bounds[1] of the layer) below the clock:
       // bottom - h + bounds[1] * h >= reserveTop, with bottom depending on h.
@@ -354,8 +369,13 @@ class SceneRenderer {
     }
     final w = img.width * scale, h = img.height * scale;
     final bottom = s.height - reserveBottom + h * dip;
-    return ui.Rect.fromLTWH((s.width - w) / 2, bottom - h, w, h);
+    // Centre the tile itself, not the padded render.
+    final left = measured ? s.width / 2 - (bounds[0] + bounds[2]) / 2 * w : (s.width - w) / 2;
+    return ui.Rect.fromLTWH(left, bottom - h, w, h);
   }
+
+  /// How much of the screen's width a landmark's tile spans in the app.
+  static const tileWidth = 0.94;
 
   /// Where the landmark's outline may go in a widget image of size [s]:
   /// inside the area every launcher crop keeps, clear of the text.
@@ -429,9 +449,15 @@ class SceneRenderer {
   }
 
   // -------------------------------------------- procedural fallback skyline
-  static final _walls = ['#EFE9DE', '#E8D7B8', '#EBC0B5', '#A9D3CC', '#F1DFA0', '#C9D3E0', '#D9B79A']
-      .map(Rgb.hex)
-      .toList();
+  static final _walls = [
+    '#EFE9DE',
+    '#E8D7B8',
+    '#EBC0B5',
+    '#A9D3CC',
+    '#F1DFA0',
+    '#C9D3E0',
+    '#D9B79A',
+  ].map(Rgb.hex).toList();
 
   static void _skyline(
     ui.Canvas canvas,
@@ -466,21 +492,23 @@ class SceneRenderer {
         final top = wall.scale(math.min(1.0, light * 1.08));
         final r = ui.Rect.fromLTWH(x, base - h, w, h);
         canvas.drawPath(
-            ui.Path()
-              ..moveTo(r.right, r.bottom)
-              ..lineTo(r.right, r.top)
-              ..lineTo(r.right + d, r.top - d * 0.5)
-              ..lineTo(r.right + d, r.bottom - d * 0.5)
-              ..close(),
-            ui.Paint()..color = _c(side));
+          ui.Path()
+            ..moveTo(r.right, r.bottom)
+            ..lineTo(r.right, r.top)
+            ..lineTo(r.right + d, r.top - d * 0.5)
+            ..lineTo(r.right + d, r.bottom - d * 0.5)
+            ..close(),
+          ui.Paint()..color = _c(side),
+        );
         canvas.drawPath(
-            ui.Path()
-              ..moveTo(r.left, r.top)
-              ..lineTo(r.right, r.top)
-              ..lineTo(r.right + d, r.top - d * 0.5)
-              ..lineTo(r.left + d, r.top - d * 0.5)
-              ..close(),
-            ui.Paint()..color = _c(top));
+          ui.Path()
+            ..moveTo(r.left, r.top)
+            ..lineTo(r.right, r.top)
+            ..lineTo(r.right + d, r.top - d * 0.5)
+            ..lineTo(r.left + d, r.top - d * 0.5)
+            ..close(),
+          ui.Paint()..color = _c(top),
+        );
         canvas.drawRect(r, ui.Paint()..color = _c(front));
         _windows(canvas, r, rnd, night);
         x += w + unit * 0.006;
@@ -507,10 +535,9 @@ class SceneRenderer {
     final col = f.look.skyBottom.lerp(_white, 0.4);
     final rect = ui.Rect.fromLTRB(0, s.height * 0.35, s.width, s.height);
     canvas.drawRect(
-        rect,
-        ui.Paint()
-          ..shader = ui.Gradient.linear(
-              rect.topLeft, rect.bottomLeft, [_c(col, 0), _c(col, 0.75 * f.fx.fog)]));
+      rect,
+      ui.Paint()..shader = ui.Gradient.linear(rect.topLeft, rect.bottomLeft, [_c(col, 0), _c(col, 0.75 * f.fx.fog)]),
+    );
   }
 
   static void _precipitation(ui.Canvas canvas, ui.Size s, SceneFrame f, double t) {

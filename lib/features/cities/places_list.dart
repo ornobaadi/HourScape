@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/time/city_time.dart';
@@ -11,6 +12,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/landmark_thumb.dart';
+import '../shell/home_shell.dart';
 import 'place_search_sheet.dart';
 
 /// Saved places, each row tinted with that place's current sky
@@ -57,11 +59,11 @@ class PlacesList extends ConsumerWidget {
             child: EntranceMotion(
               delay: EntranceMotion.stagger(i),
               child: _DismissiblePlace(
-              city: places[i],
-              index: i,
-              count: places.length,
-              selected: selectedIndex == i,
-              onTap: () => onSelect(i),
+                city: places[i],
+                index: i,
+                count: places.length,
+                selected: selectedIndex == i,
+                onTap: () => onSelect(i),
               ),
             ),
           ),
@@ -97,14 +99,27 @@ class _DismissiblePlace extends ConsumerWidget {
 
   void _remove(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(savedCitiesProvider.notifier);
+    HapticFeedback.mediumImpact();
     notifier.remove(city);
     final messenger = ScaffoldMessenger.of(context);
+    final phone = MediaQuery.sizeOf(context).width < 600;
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
         content: Text('${city.name} removed'),
-        duration: const Duration(seconds: 6),
-        action: SnackBarAction(label: 'Undo', onPressed: () => notifier.insertAt(index, city)),
+        // Five seconds, then it goes on its own even with an action, and it
+        // floats above the dock instead of covering it.
+        duration: const Duration(seconds: 5),
+        persist: false,
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.fromLTRB(AppSpace.l, 0, AppSpace.l, phone ? HomeShell.dockClearance : AppSpace.l),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            HapticFeedback.selectionClick();
+            notifier.insertAt(index, city);
+          },
+        ),
       ),
     );
   }
@@ -115,22 +130,12 @@ class _DismissiblePlace extends ConsumerWidget {
     return Dismissible(
       key: ValueKey('dismiss-${city.id}'),
       direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: AppSpace.l),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.onSurface),
-            const SizedBox(width: AppSpace.s),
-            Text('Remove', style: Theme.of(context).textTheme.labelLarge),
-          ],
-        ),
-      ),
+      background: _RemoveBackground(),
+      // A light tick the moment the swipe goes far enough to remove, and
+      // again if it is pulled back.
+      onUpdate: (d) {
+        if (d.reached != d.previousReached) HapticFeedback.selectionClick();
+      },
       onDismissed: (_) => _remove(context, ref),
       child: Semantics(
         customSemanticsActions: {
@@ -139,7 +144,9 @@ class _DismissiblePlace extends ConsumerWidget {
           if (index < count - 1)
             const CustomSemanticsAction(label: 'Move down'): () => notifier.reorder(index, index + 1),
         },
-        child: Pressable(child: PlaceRow(city: city, isHome: index == 0, selected: selected, onTap: onTap)),
+        child: Pressable(
+          child: PlaceRow(city: city, isHome: index == 0, selected: selected, onTap: onTap),
+        ),
       ),
     );
   }
@@ -325,6 +332,33 @@ class _Message extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Behind a row being swiped away: a quiet red wash so it reads as removal,
+/// not an alarm.
+class _RemoveBackground extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final red = scheme.error;
+    return Container(
+      alignment: Alignment.centerRight,
+      padding: const EdgeInsets.only(right: AppSpace.l),
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(red.withValues(alpha: 0.16), scheme.surfaceContainerHigh),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(color: red.withValues(alpha: 0.22)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.delete_outline, color: red),
+          const SizedBox(width: AppSpace.s),
+          Text('Remove', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: red)),
+        ],
       ),
     );
   }

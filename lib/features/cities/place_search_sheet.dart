@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/time/city_time.dart';
@@ -9,34 +10,147 @@ import '../../data/models/city.dart';
 import '../../engine/scene_frame.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../common/landmark_thumb.dart';
 
 /// "Add a place" sheet (design.md §6).
-class PlaceSearchSheet extends ConsumerWidget {
+///
+/// Tap a place to add it and close. Hold a place (or tap "Select") to pick
+/// several, then add them all at once.
+class PlaceSearchSheet extends ConsumerStatefulWidget {
   const PlaceSearchSheet({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.88,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpace.s),
-              child: Text('Add a place', style: Theme.of(context).textTheme.headlineSmall),
-            ),
-            Expanded(
-              child: PlaceSearch(
-                onPick: (c, alreadySaved) {
-                  if (!alreadySaved) ref.read(savedCitiesProvider.notifier).add(c);
-                  Navigator.of(context).pop();
-                },
+  ConsumerState<PlaceSearchSheet> createState() => _PlaceSearchSheetState();
+}
+
+class _PlaceSearchSheetState extends ConsumerState<PlaceSearchSheet> {
+  /// Picked places in the order they were picked; null when not selecting.
+  Map<String, City>? _picked;
+
+  void _toggle(City c) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      final picked = _picked ??= <String, City>{};
+      if (picked.remove(c.id) == null) picked[c.id] = c;
+    });
+  }
+
+  void _startSelecting([City? first]) {
+    HapticFeedback.mediumImpact();
+    setState(() => _picked ??= <String, City>{});
+    if (first != null && !_picked!.containsKey(first.id)) {
+      setState(() => _picked![first.id] = first);
+    }
+  }
+
+  Future<void> _addPicked() async {
+    final picked = _picked?.values.toList() ?? const <City>[];
+    if (picked.isEmpty) return;
+    HapticFeedback.mediumImpact();
+    await ref.read(savedCitiesProvider.notifier).addAll(picked);
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final picked = _picked;
+    final selecting = picked != null;
+    final count = picked?.length ?? 0;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
+    return PopScope(
+      canPop: !selecting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _picked = null);
+      },
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.88,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, AppSpace.s, AppSpace.xs),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: AppMotion.fast,
+                        layoutBuilder: (current, previous) =>
+                            Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+                        child: Text(
+                          !selecting
+                              ? 'Add a place'
+                              : count == 0
+                              ? 'Pick places'
+                              : '$count picked',
+                          key: ValueKey('$selecting$count'),
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: selecting ? () => setState(() => _picked = null) : _startSelecting,
+                      child: Text(selecting ? 'Cancel' : 'Select'),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpace.s),
+                child: AnimatedSwitcher(
+                  duration: AppMotion.fast,
+                  child: Text(
+                    selecting ? 'Tap places to pick or unpick them.' : 'Tip: hold a place to pick several.',
+                    key: ValueKey(selecting),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: PlaceSearch(
+                  selected: picked?.keys.toSet(),
+                  onHold: _startSelecting,
+                  onPick: (c, alreadySaved) {
+                    if (selecting) {
+                      if (!alreadySaved) _toggle(c);
+                      return;
+                    }
+                    if (!alreadySaved) ref.read(savedCitiesProvider.notifier).add(c);
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ),
+              // The add bar slides up once something is picked.
+              AnimatedSize(
+                duration: AppMotion.medium,
+                curve: AppMotion.emphasized,
+                alignment: Alignment.topCenter,
+                child: count == 0
+                    ? const SizedBox(width: double.infinity)
+                    : Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          AppSpace.m,
+                          AppSpace.s,
+                          AppSpace.m,
+                          AppSpace.m + (bottomInset > 0 ? 0 : safeBottom),
+                        ),
+                        child: SizedBox(
+                          width: double.infinity,
+                          height: 52,
+                          child: FilledButton.icon(
+                            onPressed: _addPicked,
+                            icon: const Icon(Icons.add),
+                            label: Text(count == 1 ? 'Add 1 place' : 'Add $count places'),
+                          ),
+                        ),
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -46,10 +160,24 @@ class PlaceSearchSheet extends ConsumerWidget {
 /// Search field plus results: popular places before typing, matches as you
 /// type (debounced). Places already saved are marked "Added".
 class PlaceSearch extends ConsumerStatefulWidget {
-  const PlaceSearch({super.key, required this.onPick, this.autofocus = true, this.markSaved = true});
+  const PlaceSearch({
+    super.key,
+    required this.onPick,
+    this.autofocus = true,
+    this.markSaved = true,
+    this.selected,
+    this.onHold,
+  });
 
   /// Called with the tapped place and whether it is already saved.
   final void Function(City city, bool alreadySaved) onPick;
+
+  /// Ids of the places picked so far; non-null while picking several, which
+  /// shows a check on every row.
+  final Set<String>? selected;
+
+  /// Called when a place not yet saved is held down.
+  final void Function(City city)? onHold;
   final bool autofocus;
   final bool markSaved;
 
@@ -155,7 +283,23 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
                   final added = saved.contains(c.id);
                   final time = clockLabel(t.hour, t.minute, use24h: use24h);
                   final night = computeFrame(utc: now, lat: c.lat, lon: c.lon).look.night > 0.5;
+                  final selecting = widget.selected != null;
+                  final picked = widget.selected?.contains(c.id) ?? false;
+                  final timeText = Text(
+                    use24h ? time : '$time ${amPm(t.hour)}',
+                    style: TextStyle(
+                      fontFamily: AppFonts.display,
+                      fontFeatures: AppFonts.tabular,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  );
                   return ListTile(
+                    selected: picked,
+                    selectedTileColor: theme.colorScheme.primary.withValues(alpha: 0.10),
+                    selectedColor: theme.colorScheme.onSurface,
+                    onLongPress: added || widget.onHold == null ? null : () => widget.onHold!(c),
                     contentPadding: const EdgeInsets.only(left: 12, right: 20),
                     leading: LandmarkThumb(city: c, night: night, size: 48),
                     title: Text(c.name, style: theme.textTheme.titleMedium),
@@ -173,15 +317,15 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
                               Text('Added', style: theme.textTheme.bodySmall),
                             ],
                           )
-                        : Text(
-                            use24h ? time : '$time ${amPm(t.hour)}',
-                            style: TextStyle(
-                              fontFamily: AppFonts.display,
-                              fontFeatures: AppFonts.tabular,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                              color: theme.colorScheme.onSurface,
-                            ),
+                        : !selecting
+                        ? timeText
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              timeText,
+                              const SizedBox(width: AppSpace.m),
+                              _PickMark(on: picked),
+                            ],
                           ),
                     onTap: () => widget.onPick(c, added),
                   );
@@ -191,6 +335,38 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The round check on a row while picking several places.
+class _PickMark extends StatelessWidget {
+  const _PickMark({required this.on});
+
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      checked: on,
+      child: AnimatedContainer(
+        duration: AppMotion.fast,
+        curve: AppMotion.emphasized,
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: on ? scheme.primary : Colors.transparent,
+          border: Border.all(color: on ? scheme.primary : scheme.outline, width: 1.6),
+        ),
+        child: AnimatedScale(
+          scale: on ? 1 : 0,
+          duration: AppMotion.fast,
+          curve: Curves.easeOutBack,
+          child: Icon(Icons.check, size: 16, color: scheme.onPrimary),
+        ),
+      ),
     );
   }
 }
