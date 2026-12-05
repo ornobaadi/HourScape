@@ -103,7 +103,7 @@ void main() {
     }
   });
 
-  test('a picture made for the widget's own shape gets a much bigger landmark', () {
+  test("a picture made for the widget's own shape gets a much bigger landmark", () {
     for (final l in landmarks) {
       final b = ((l['bounds'] as List?) ?? const [0, 0, 1, 1]).map((e) => (e as num).toDouble()).toList();
       for (final (size, layout) in [

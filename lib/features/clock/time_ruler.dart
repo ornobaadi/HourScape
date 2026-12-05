@@ -453,9 +453,9 @@ class _RulerPainter extends CustomPainter {
     // Edge fade.
     final fade = Paint()
       ..blendMode = BlendMode.dstIn
-      ..shader = LinearGradient(
-        colors: const [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
-        stops: const [0, 0.1, 0.9, 1],
+      ..shader = const LinearGradient(
+        colors: [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
+        stops: [0, 0.1, 0.9, 1],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, fade);
     canvas.restore();
