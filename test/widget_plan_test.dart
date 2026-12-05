@@ -61,4 +61,26 @@ void main() {
     expect(WidgetKind.fromClassName('com.x.CityWidgetLargeProvider'), WidgetKind.large);
     expect(WidgetKind.fromClassName('com.x.Other'), isNull);
   });
+
+  test('widget shapes follow the aspect ratio, like the Kotlin provider', () {
+    expect(widgetShape(320, 100), WidgetShape.band);
+    expect(widgetShape(320, 180), WidgetShape.wide);
+    expect(widgetShape(150, 150), WidgetShape.tall);
+    expect(widgetShape(180, 300), WidgetShape.tall);
+  });
+
+  test('a widget with a known size gets a picture of its own shape', () {
+    final p = planWidgets(saved, [
+      InstalledWidget(1, WidgetKind.medium, 'london-gb', InstalledWidget.parseSize('320,200')),
+      InstalledWidget(2, WidgetKind.medium, 'london-gb', InstalledWidget.parseSize('322,201')),
+      const InstalledWidget(3, WidgetKind.small),
+    ])!;
+    final a = p.pictures[1]!;
+    expect(a.shape, WidgetShape.wide);
+    expect((a.width, a.height), (900, 563)); // 1.6:1
+    expect(p.pictures[2], a); // a few dp apart: the same file
+    expect(p.pictures.containsKey(3), isFalse); // size not reported yet
+    expect(InstalledWidget.parseSize('x'), isNull);
+    expect(WidgetPicture.forSize('tokyo-jp', 150, 300).height, 900);
+  });
 }

@@ -175,8 +175,9 @@ class _EntranceMotionState extends State<EntranceMotion> with SingleTickerProvid
 /// Text whose changed characters roll: the old character slides up and out
 /// while the new one rises in, like the digits of iOS's clock and timers.
 /// Unchanged characters stay still. Meant for tabular figures, so every
-/// character keeps its width. With [animate] false (or reduced motion) it is
-/// a plain [Text].
+/// character keeps its width; strings of different lengths are lined up on
+/// the right ("9:45" to "10:00"). With [animate] false (or reduced motion)
+/// it is a plain [Text].
 class RollingText extends StatefulWidget {
   const RollingText(
     this.text, {
@@ -185,6 +186,7 @@ class RollingText extends StatefulWidget {
     this.animate = true,
     this.duration = const Duration(milliseconds: 380),
     this.textScaler,
+    this.order,
   });
 
   final String text;
@@ -192,6 +194,11 @@ class RollingText extends StatefulWidget {
   final bool animate;
   final Duration duration;
   final TextScaler? textScaler;
+
+  /// Where this value sits in time (e.g. its epoch milliseconds). When it
+  /// goes down, the digits roll the other way, so dragging back in time
+  /// reads as going back. Null: always roll up.
+  final int? order;
 
   @override
   State<RollingText> createState() => _RollingTextState();
@@ -201,17 +208,23 @@ class _RollingTextState extends State<RollingText> with SingleTickerProviderStat
   late final AnimationController _c = AnimationController(vsync: this, duration: widget.duration, value: 1);
   late final Animation<double> _t = CurvedAnimation(parent: _c, curve: AppMotion.emphasized);
   String _from = '';
+  bool _down = false;
 
   @override
   void didUpdateWidget(RollingText old) {
     super.didUpdateWidget(old);
     if (old.text == widget.text) return;
     final reduced = AppMotion.reduced(context);
-    if (!widget.animate || reduced || old.text.length != widget.text.length) {
+    if (!widget.animate || reduced) {
       _c.value = 1;
       return;
     }
-    _from = old.text;
+    // Pad on the left so both strings have the new one's length; a missing
+    // character rolls in from nothing.
+    final n = widget.text.length;
+    _from = old.text.length >= n ? old.text.substring(old.text.length - n) : old.text.padLeft(n, '\u0000');
+    _down = old.order != null && widget.order != null && widget.order! < old.order!;
+    _c.duration = widget.duration;
     _c.forward(from: 0);
   }
 
@@ -233,7 +246,7 @@ class _RollingTextState extends State<RollingText> with SingleTickerProviderStat
       builder: (context, _) {
         if (_c.isCompleted || _from.length != widget.text.length) return full;
         final t = _t.value;
-        final size = (widget.style.fontSize ?? 14) * 0.55;
+        final size = (widget.style.fontSize ?? 14) * 0.55 * (_down ? -1 : 1);
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -257,10 +270,11 @@ class _RollingTextState extends State<RollingText> with SingleTickerProviderStat
                             child: Stack(
                               children: [
                                 Opacity(opacity: 0, child: _glyph(widget.text[i])),
-                                Transform.translate(
-                                  offset: Offset(0, -t * size),
-                                  child: Opacity(opacity: (1 - t * 1.6).clamp(0.0, 1.0), child: _glyph(_from[i])),
-                                ),
+                                if (_from[i] != '\u0000')
+                                  Transform.translate(
+                                    offset: Offset(0, -t * size),
+                                    child: Opacity(opacity: (1 - t * 1.6).clamp(0.0, 1.0), child: _glyph(_from[i])),
+                                  ),
                                 Transform.translate(
                                   offset: Offset(0, (1 - t) * size),
                                   child: Opacity(opacity: t.clamp(0.0, 1.0), child: _glyph(widget.text[i])),

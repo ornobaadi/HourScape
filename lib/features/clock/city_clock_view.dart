@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/solar/moon.dart';
 import '../../core/solar/solar.dart';
 import '../../core/time/city_time.dart';
 import '../../core/time/time_format.dart';
@@ -15,6 +16,7 @@ import '../../engine/scene_view.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
+import '../../theme/sky_dot.dart';
 import '../common/weather_icon.dart';
 import 'place_details_sheet.dart';
 import 'time_ruler.dart';
@@ -665,13 +667,14 @@ class _TimeLine extends ConsumerWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.topLeft,
-                // Digits roll as the minute turns; still while dragging
-                // through time, where they change too fast to follow.
-                child: RollingText(
-                  clockLabel(t.hour, t.minute, use24h: use24h),
+                // Digits roll as the minute turns, and quickly (forwards or
+                // backwards) while dragging through time.
+                child: _SkyClock(
+                  label: clockLabel(t.hour, t.minute, use24h: use24h),
                   style: big,
-                  animate: travel == null,
-                  textScaler: TextScaler.noScaling,
+                  order: now.millisecondsSinceEpoch ~/ 60000,
+                  fast: travel != null,
+                  day: solarPosition(now, city.lat, city.lon).elevation > -4,
                 ),
               ),
             ),
@@ -704,6 +707,93 @@ class _TimeLine extends ConsumerWidget {
             ?travel,
           ].join(' · '),
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, color: colors.fg2, shadows: colors.shadow),
+        ),
+      ],
+    );
+  }
+}
+
+/// "4:18" with HourScape's mark in it: the colon's top dot is the sky dot,
+/// lamplight while the sun is up there, moonlight after dark.
+class _SkyClock extends StatelessWidget {
+  const _SkyClock({
+    required this.label,
+    required this.style,
+    required this.order,
+    required this.fast,
+    required this.day,
+  });
+
+  final String label;
+  final TextStyle style;
+  final int order;
+  final bool fast;
+  final bool day;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = label.indexOf(':');
+    final duration = Duration(milliseconds: fast ? 200 : 380);
+    Widget part(String s) =>
+        RollingText(s, style: style, order: order, duration: duration, textScaler: TextScaler.noScaling);
+    if (i < 0) return part(label);
+
+    // Split the colon between its dots: they sit about 0.47 and 0.05 of the
+    // font size above the baseline, so 0.27 is safely between them.
+    final size = style.fontSize ?? 14;
+    final tp = TextPainter(
+      text: TextSpan(text: ':', style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: TextScaler.noScaling,
+    )..layout();
+    final split = ((tp.computeDistanceToActualBaseline(TextBaseline.alphabetic) - size * 0.27) / tp.height).clamp(
+      0.0,
+      1.0,
+    );
+    tp.dispose();
+    final tint = SkyDot.tint(day: day);
+    final fg = style.color ?? Colors.white;
+
+    // The whole string sizes the clock and is what TalkBack reads; the
+    // parts are drawn over it.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Opacity(opacity: 0, child: Text(label, style: style, textScaler: TextScaler.noScaling, maxLines: 1)),
+        Positioned(
+          left: 0,
+          top: 0,
+          child: ExcludeSemantics(
+            child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          part(label.substring(0, i)),
+          Stack(
+            children: [
+              // The shadow alone, then the dots, tinted.
+              Text(':', style: style.copyWith(color: Colors.transparent), textScaler: TextScaler.noScaling),
+              TweenAnimationBuilder<Color?>(
+                tween: ColorTween(end: tint),
+                duration: const Duration(milliseconds: 400),
+                builder: (_, c, child) => ShaderMask(
+                  blendMode: BlendMode.srcIn,
+                  shaderCallback: (r) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [c ?? tint, c ?? tint, fg, fg],
+                    stops: [0, split, split, 1],
+                  ).createShader(r),
+                  child: child,
+                ),
+                child: Text(':', style: style.copyWith(shadows: const []), textScaler: TextScaler.noScaling),
+              ),
+            ],
+          ),
+          part(label.substring(i + 1)),
+        ],
+            ),
+          ),
         ),
       ],
     );
@@ -854,6 +944,7 @@ class _Placard extends StatelessWidget {
           callbacks: scrubber,
           timeText: _hm(nowUtc),
           placeName: city.name,
+          moonPhase: moonPhase(nowUtc),
         ),
         ExcludeSemantics(
           child: AnimatedSize(
@@ -917,8 +1008,10 @@ class _DayScrubber extends StatelessWidget {
     required this.callbacks,
     required this.timeText,
     required this.placeName,
+    required this.moonPhase,
   });
 
+  final MoonPhase moonPhase;
   final double? rise;
   final double? set;
   final double now;
@@ -966,6 +1059,7 @@ class _DayScrubber extends StatelessWidget {
                     fg: colors.fg,
                     ring: colors.light ? Colors.black.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.5),
                     grow: grow,
+                    moon: moonPhase,
                   ),
                 ),
               ),
@@ -977,7 +1071,8 @@ class _DayScrubber extends StatelessWidget {
   }
 }
 
-/// Local day as a track, daylight in lamplight, a dot for now.
+/// Local day as a track, daylight in lamplight, and the sky dot for now:
+/// the sun while it is up, the moon in its phase after dark.
 class _DayBarPainter extends CustomPainter {
   _DayBarPainter({
     required this.rise,
@@ -986,8 +1081,18 @@ class _DayBarPainter extends CustomPainter {
     required this.allDay,
     required this.fg,
     required this.ring,
+    required this.moon,
     this.grow = 0,
   });
+
+  final MoonPhase moon;
+
+  bool get _day {
+    if (allDay) return true;
+    final a = rise, b = set;
+    if (a == null || b == null) return false;
+    return a < b ? now >= a && now <= b : now >= a || now <= b;
+  }
 
   final double? rise;
   final double? set;
@@ -1022,8 +1127,7 @@ class _DayBarPainter extends CustomPainter {
     if (grow > 0) {
       canvas.drawCircle(Offset(x, cy), 22 * grow, Paint()..color = fg.withValues(alpha: 0.14 * grow));
     }
-    canvas.drawCircle(Offset(x, cy), 9.5 + 3 * grow, Paint()..color = ring);
-    canvas.drawCircle(Offset(x, cy), 7 + 3 * grow, Paint()..color = fg);
+    SkyDot.paint(canvas, Offset(x, cy), 8 + 3 * grow, day: _day, moon: moon, ring: ring);
   }
 
   @override
@@ -1034,7 +1138,8 @@ class _DayBarPainter extends CustomPainter {
       old.fg != fg ||
       old.ring != ring ||
       old.allDay != allDay ||
-      old.grow != grow;
+      old.grow != grow ||
+      old.moon.age != moon.age;
 }
 
 /// Reports its child's size after layout (used to keep the diorama above the

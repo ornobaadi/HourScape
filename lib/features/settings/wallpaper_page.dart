@@ -14,7 +14,8 @@ import '../../widgets_sync/widget_sync.dart';
 
 /// Live wallpaper (P3-02): pick a place, preview it, and open Android's
 /// wallpaper preview to set it. The picture refreshes with the widgets
-/// (about every 30 minutes and when HourScape opens).
+/// (about every 30 minutes and when HourScape opens); rain, snow and
+/// lightning are animated by SceneWallpaperService.
 class WallpaperPage extends ConsumerStatefulWidget {
   const WallpaperPage({super.key});
 
@@ -90,8 +91,9 @@ class _WallpaperPageState extends ConsumerState<WallpaperPage> {
         padding: EdgeInsets.fromLTRB(AppSpace.m, AppSpace.s, AppSpace.m, MediaQuery.paddingOf(context).bottom + AppSpace.l),
         children: [
           Text(
-            'Your home screen shows a place under its real sky: day, dusk and night as they happen there, '
-            'with its weather. The picture refreshes about every 30 minutes.',
+            'Your home screen shows a place under its real sky: day, dusk and night as they happen there. '
+            'Rain and snow fall live, as in the app; the sky and light update about every 30 minutes. '
+            'In battery saver it stays still.',
             style: theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: AppSpace.m),

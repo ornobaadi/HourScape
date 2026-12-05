@@ -89,6 +89,20 @@ if "SceneWallpaperService" not in s:
 """
     i = s.rindex("</application>")
     s = s[:i].rstrip(" ") + svc + "    " + s[i:]
+# home_widget background work: a resized widget asks Dart for a picture of
+# its new shape (CityWidgetProvider.onAppWidgetOptionsChanged).
+if "HomeWidgetBackgroundReceiver" not in s:
+    rec = """        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetBackgroundReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="es.antonborri.home_widget.action.BACKGROUND" />
+            </intent-filter>
+        </receiver>
+"""
+    i = s.rindex("</application>")
+    s = s[:i].rstrip(" ") + rec + "    " + s[i:]
+
 feature = '<uses-feature android:name="android.software.live_wallpaper" android:required="false" />'
 if "android.software.live_wallpaper" not in s:
     s = s.replace("<application", feature + "\n    <application", 1)

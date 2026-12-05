@@ -34,6 +34,15 @@ void widgetCallbackDispatcher() {
   });
 }
 
+/// Runs when a widget is resized (the provider sends a home_widget
+/// background intent) to render pictures for its new shape. Must be
+/// top-level.
+@pragma('vm:entry-point')
+Future<void> widgetResizeCallback(Uri? uri) async {
+  tzdata.initializeTimeZones();
+  await WidgetSync.updateAll();
+}
+
 /// Pushes the current scenes into the Android home-screen widgets.
 ///
 /// The time itself is a native TextClock inside each widget, so it ticks every
@@ -49,6 +58,9 @@ void widgetCallbackDispatcher() {
 /// - `large_cities`: comma-separated place ids for the 4×4 widget (P2-05).
 /// - `w_<placeId>_<field>`: name, tz, subtitle, spoken, light, band_light,
 ///   scene (4×2), scene_small (2×2), band (one 4×4 row).
+/// - `wsize_<widgetId>`: its size in dp, "w,h" (written by the provider);
+///   `wimg_<widgetId>` / `wimg_shape_<widgetId>`: a picture made for that
+///   shape, with a much bigger landmark than the crop-safe fallbacks.
 class WidgetSync {
   WidgetSync._();
 
@@ -64,6 +76,7 @@ class WidgetSync {
   static Future<void> init() async {
     if (!Platform.isAndroid) return;
     await Workmanager().initialize(widgetCallbackDispatcher);
+    await HomeWidget.registerInteractivityCallback(widgetResizeCallback);
     await Workmanager().registerPeriodicTask(_task, _task, frequency: const Duration(minutes: 30));
   }
 
@@ -98,7 +111,14 @@ class WidgetSync {
       for (final w in await HomeWidget.getInstalledWidgets()) {
         final id = w.androidWidgetId, kind = WidgetKind.fromClassName(w.androidClassName);
         if (id == null || kind == null) continue;
-        out.add(InstalledWidget(id, kind, await HomeWidget.getWidgetData<String>(choiceKey(id))));
+        out.add(
+          InstalledWidget(
+            id,
+            kind,
+            await HomeWidget.getWidgetData<String>(choiceKey(id)),
+            InstalledWidget.parseSize(await HomeWidget.getWidgetData<String>('wsize_$id')),
+          ),
+        );
       }
       return out;
     } catch (e) {
@@ -121,6 +141,7 @@ class WidgetSync {
       for (final MapEntry(key: id, value: kinds) in plan.renders.entries) {
         await _renderPlace(byId[id]!, kinds, catalog, settings, dir, now);
       }
+      await _renderPictures(plan.pictures, byId, catalog, dir, now);
       for (final MapEntry(key: widgetId, value: city) in plan.cityFor.entries) {
         await HomeWidget.saveWidgetData<String>('wc_$widgetId', city);
       }
@@ -132,6 +153,47 @@ class WidgetSync {
       await _wallpaper(saved, catalog, dir, now);
     } catch (e, st) {
       debugPrint('WidgetSync failed: $e\n$st');
+    }
+  }
+
+  /// One picture per widget shape in use (`wimg_<id>`, with its shape in
+  /// `wimg_shape_<id>` so the provider only uses it while the widget still
+  /// has that shape).
+  static Future<void> _renderPictures(
+    Map<int, WidgetPicture> pictures,
+    Map<String, City> byId,
+    SceneCatalog catalog,
+    Directory dir,
+    DateTime now,
+  ) async {
+    final paths = <WidgetPicture, String>{};
+    final scenes = <String, ({SceneFrame frame, SceneImages? images, WeatherNow? wx})>{};
+    for (final pic in pictures.values.toSet()) {
+      final city = byId[pic.place];
+      if (city == null) continue;
+      final scene = scenes[city.id] ??= await _scene(city, catalog, now);
+      final png = await renderScenePng(
+        scene.frame,
+        images: scene.images,
+        seedKey: city.id,
+        width: pic.width,
+        height: pic.height,
+        layout: switch (pic.shape) {
+          WidgetShape.band => SceneLayout.band,
+          WidgetShape.tall => SceneLayout.square,
+          WidgetShape.wide => SceneLayout.widget,
+        },
+        exact: true,
+      );
+      final file = File('${dir.path}/widget_${pic.name}.png');
+      await file.writeAsBytes(png, flush: true);
+      paths[pic] = file.path;
+    }
+    for (final MapEntry(key: id, value: pic) in pictures.entries) {
+      final path = paths[pic];
+      if (path == null) continue;
+      await HomeWidget.saveWidgetData<String>('wimg_$id', path);
+      await HomeWidget.saveWidgetData<String>('wimg_shape_$id', pic.shape.name);
     }
   }
 
@@ -163,6 +225,13 @@ class WidgetSync {
       // Room for the lock-screen clock above and the dock below.
       reserveTop: h * 0.3,
       reserveBottom: h * 0.12,
+      // The wallpaper service animates rain, snow and lightning itself.
+      weather: false,
+    );
+    final fx = scene.frame.fx;
+    await HomeWidget.saveWidgetData<String>(
+      'wallpaper_fx',
+      '${fx.rain.toStringAsFixed(2)},${fx.snow.toStringAsFixed(2)},${fx.thunder ? 1 : 0}',
     );
     final file = File('${dir.path}/wallpaper.png');
     await file.writeAsBytes(png, flush: true);

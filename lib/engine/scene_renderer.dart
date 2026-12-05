@@ -55,6 +55,8 @@ class SceneRenderer {
     SceneLayout layout = SceneLayout.portrait,
     double reserveBottom = 0,
     double reserveTop = 0,
+    bool exact = false,
+    bool weather = true,
   }) {
     // Clouds and particles start off-canvas; never let them spill out (e.g.
     // over the places pane next to the scene on tablets).
@@ -63,8 +65,13 @@ class SceneRenderer {
     paintBack(canvas, size, f, layout: layout);
     paintClouds(canvas, size, f, t, layout: layout);
     paintFront(canvas, size, f,
-        images: images, seedKey: seedKey, layout: layout, reserveBottom: reserveBottom, reserveTop: reserveTop);
-    paintWeather(canvas, size, f, t);
+        images: images,
+        seedKey: seedKey,
+        layout: layout,
+        reserveBottom: reserveBottom,
+        reserveTop: reserveTop,
+        exact: exact);
+    if (weather) paintWeather(canvas, size, f, t);
     canvas.restore();
   }
 
@@ -102,9 +109,10 @@ class SceneRenderer {
     SceneLayout layout = SceneLayout.portrait,
     double reserveBottom = 0,
     double reserveTop = 0,
+    bool exact = false,
   }) {
     if (images != null && images.layers.isNotEmpty) {
-      _landmark(canvas, size, f, images, layout, reserveBottom, reserveTop);
+      _landmark(canvas, size, f, images, layout, reserveBottom, reserveTop, exact);
     } else {
       _skyline(canvas, size, f, seedKey, layout, reserveBottom);
     }
@@ -206,13 +214,14 @@ class SceneRenderer {
     double reserveBottom = 0,
     double reserveTop = 0,
     List<double> bounds = const [0, 0, 1, 1],
+    bool exact = false,
   }) {
     if (layout != SceneLayout.portrait) {
       // Widgets: fit the landmark's own outline into a box that survives the
       // launcher's centre-crop. The image is drawn at widgetAspect; launchers
       // show it anywhere from about 1.4:1 to 2.2:1 (4×2) or 0.85:1 to 1.2:1
       // (2×2), so stay inside what every crop keeps.
-      final box = widgetArtBox(s, layout);
+      final box = widgetArtBox(s, layout, exact: exact);
       final bw = (bounds[2] - bounds[0]) * img.width, bh = (bounds[3] - bounds[1]) * img.height;
       final scale = math.min(box.width / bw, box.height / bh);
       final w = img.width * scale, h = img.height * scale;
@@ -241,7 +250,20 @@ class SceneRenderer {
 
   /// Where the landmark's outline may go in a widget image of size [s]:
   /// inside the area every launcher crop keeps, clear of the text.
-  static ui.Rect widgetArtBox(ui.Size s, SceneLayout layout) {
+  /// [exact]: the image was made for the widget's own shape, so only a thin
+  /// margin is lost to the crop and the landmark can be much bigger.
+  static ui.Rect widgetArtBox(ui.Size s, SceneLayout layout, {bool exact = false}) {
+    if (exact) {
+      final w = s.width, h = s.height;
+      return switch (layout) {
+        // Time, place and weather in the top ~40%.
+        SceneLayout.square => ui.Rect.fromLTRB(w * 0.06, h * 0.40, w * 0.94, h * 0.96),
+        // Text centred in the left 40%.
+        SceneLayout.band => ui.Rect.fromLTRB(w * 0.40, h * 0.06, w * 0.97, h * 0.96),
+        // Text in the top-left corner; the landmark takes the right side.
+        _ => ui.Rect.fromLTRB(w * 0.40, h * 0.08, w * 0.97, h * 0.96),
+      };
+    }
     if (layout == SceneLayout.square) {
       // Visible width at 0.85:1, visible height at 1.2:1.
       final visW = math.min(s.width, s.height * 0.85), visH = math.min(s.height, s.width / 1.2);
@@ -269,6 +291,7 @@ class SceneRenderer {
     SceneLayout layout,
     double reserveBottom,
     double reserveTop,
+    bool exact,
   ) {
     final entries = f.weights.entries.where((e) => e.value > 0.001 && imgs.layers.containsKey(e.key)).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
@@ -282,6 +305,7 @@ class SceneRenderer {
       reserveBottom: reserveBottom,
       reserveTop: reserveTop,
       bounds: imgs.bounds,
+      exact: exact,
     );
     final tint = _white.lerp(Rgb.hex('#A3ABB6'), f.fx.overcast * 0.45);
     for (var i = 0; i < entries.length; i++) {
@@ -411,7 +435,9 @@ class SceneRenderer {
 }
 
 /// Off-screen render to PNG bytes (home-screen widgets and the live
-/// wallpaper; reserves apply to the portrait layout only).
+/// wallpaper; reserves apply to the portrait layout only). [weather] false
+/// leaves out rain, snow and lightning, for the live wallpaper, which
+/// animates them itself.
 Future<Uint8List> renderScenePng(
   SceneFrame frame, {
   SceneImages? images,
@@ -421,6 +447,8 @@ Future<Uint8List> renderScenePng(
   SceneLayout layout = SceneLayout.widget,
   double reserveTop = 0,
   double reserveBottom = 0,
+  bool exact = false,
+  bool weather = true,
 }) async {
   final rec = ui.PictureRecorder();
   final canvas = ui.Canvas(rec);
@@ -434,6 +462,8 @@ Future<Uint8List> renderScenePng(
     layout: layout,
     reserveTop: reserveTop,
     reserveBottom: reserveBottom,
+    exact: exact,
+    weather: weather,
   );
   final img = await rec.endRecording().toImage(width, height);
   final data = await img.toByteData(format: ui.ImageByteFormat.png);

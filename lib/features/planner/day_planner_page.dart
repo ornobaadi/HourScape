@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/solar/moon.dart';
+import '../../core/solar/solar.dart';
+import '../../core/time/call_window.dart';
 import '../../core/time/day_plan.dart';
 import '../../core/time/time_format.dart';
 import '../../data/calendar/device_calendar.dart';
 import '../../data/models/city.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
+import '../../theme/sky_dot.dart';
+import '../reminders/reminder_sheet.dart';
 
 /// Day planner (P3-04): your day hour by hour next to [city]'s clock, the
 /// hours when you're both awake lit in mint, and your calendar's events in
 /// place (read-only; the calendar is only read after the user allows it).
+/// It opens on the current hour (or the first shared one on other days);
+/// tapping an hour offers a reminder at that time there, or copies it.
 class DayPlannerPage extends ConsumerStatefulWidget {
   const DayPlannerPage({super.key, required this.city});
 
@@ -24,6 +33,8 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
   late DateTime _day = DateUtils.dateOnly(DateTime.now());
   bool? _access;
   List<CalendarEvent> _events = const [];
+  final _target = GlobalKey();
+  bool _scrolled = false;
 
   static const _mint = Color(0xFF7FD8BE);
 
@@ -65,8 +76,80 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
   }
 
   void _shift(int days) {
-    setState(() => _day = DateTime(_day.year, _day.month, _day.day + days));
+    setState(() {
+      _day = DateTime(_day.year, _day.month, _day.day + days);
+      _scrolled = false;
+    });
     _load();
+  }
+
+  /// Brings the current hour (or the first shared one) into view, once per
+  /// day shown.
+  void _scrollToTarget() {
+    if (_scrolled) return;
+    _scrolled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _target.currentContext;
+      if (c == null || !c.mounted) return;
+      Scrollable.ensureVisible(
+        c,
+        alignment: 0.3,
+        duration: AppMotion.of(context, const Duration(milliseconds: 420)),
+        curve: AppMotion.emphasized,
+      );
+    });
+  }
+
+  void _openHour(PlanHour h, String here, String there) {
+    final city = widget.city;
+    showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      sheetAnimationStyle: AppMotion.sheet,
+      builder: (sheet) {
+        final theme = Theme.of(sheet);
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.m, AppSpace.s, AppSpace.m, AppSpace.m),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('$here your time', style: theme.textTheme.titleLarge),
+              const SizedBox(height: AppSpace.xs),
+              Text(
+                '$there in ${city.name}${h.bothAwake ? ' · you\'re both awake' : ''}',
+                style: theme.textTheme.bodyLarge,
+              ),
+              const SizedBox(height: AppSpace.m),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.alarm_add_outlined),
+                title: Text('Remind me at $there in ${city.name}'),
+                onTap: () {
+                  Navigator.of(sheet).pop();
+                  final draft = draftReminder(city, DateTime.now().toUtc());
+                  showReminderSheet(context, draft.copyWith(hour: h.there.hour, minute: h.there.minute));
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.copy_outlined),
+                title: const Text('Copy the two times'),
+                subtitle: const Text('To paste into a message or invite'),
+                onTap: () {
+                  final loc = MaterialLocalizations.of(context);
+                  Clipboard.setData(
+                    ClipboardData(text: '${loc.formatMediumDate(h.here)}: $here my time = $there in ${city.name}'),
+                  );
+                  Navigator.of(sheet).pop();
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied')));
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -84,17 +167,19 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
 
     final allDay = [
       for (final e in _events)
-        if (e.allDay &&
-            e.startUtc.year == _day.year &&
-            e.startUtc.month == _day.month &&
-            e.startUtc.day == _day.day)
-          e,
+        if (e.allDay && e.startUtc.year == _day.year && e.startUtc.month == _day.month && e.startUtc.day == _day.day) e,
     ];
     final awake = hours.where((h) => h.bothAwake).toList();
     final summary = awake.isEmpty
-        ? 'No hours today when you\'re both awake.'
-        : 'Both awake ${hm(awake.first.here)} to ${hm(awake.last.here.add(const Duration(hours: 1)))} your time '
+        ? 'No hours on this day when you\'re both awake.'
+        : 'Best hours: ${hm(awake.first.here)} to ${hm(awake.last.here.add(const Duration(hours: 1)))} your time '
               '(${awake.length} h).';
+    final moon = moonPhase(hours.isEmpty ? nowUtc : hours[hours.length ~/ 2].utc);
+    bool dayThere(PlanHour h) =>
+        solarPosition(h.utc.add(const Duration(minutes: 30)), widget.city.lat, widget.city.lon).elevation > -4;
+    bool isNowIn(PlanHour h) => !nowUtc.isBefore(h.utc) && nowUtc.isBefore(h.utc.add(const Duration(hours: 1)));
+    final target = hours.where(isNowIn).firstOrNull ?? awake.firstOrNull;
+    _scrollToTarget();
 
     return Scaffold(
       appBar: AppBar(
@@ -106,11 +191,23 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
         ],
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(AppSpace.m, AppSpace.s, AppSpace.m, MediaQuery.paddingOf(context).bottom + AppSpace.l),
+        padding: EdgeInsets.fromLTRB(
+          AppSpace.m,
+          AppSpace.s,
+          AppSpace.m,
+          MediaQuery.paddingOf(context).bottom + AppSpace.l,
+        ),
         children: [
           Text(loc.formatFullDate(_day), style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpace.xs),
-          Text(summary, style: theme.textTheme.bodyMedium),
+          Text(summary, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: AppSpace.s),
+          Text(
+            'Each row is one hour of your day, with the time in ${widget.city.name} on the right. '
+            'Green rows are when you\'re both awake ($awakeFrom:00 to $awakeUntil:00), the easiest '
+            'hours for a call. The dot shows the sun or moon there. Tap an hour to set a reminder or copy it.',
+            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
           if (_access == false) ...[
             const SizedBox(height: AppSpace.m),
             Card(
@@ -120,7 +217,9 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
                   children: [
                     const Icon(Icons.event_outlined),
                     const SizedBox(width: AppSpace.m),
-                    const Expanded(child: Text('Show your calendar\'s events here. HourScape only reads them, on this phone.')),
+                    const Expanded(
+                      child: Text('Show your calendar\'s events here. HourScape only reads them, on this phone.'),
+                    ),
                     TextButton(onPressed: _allow, child: const Text('Allow')),
                   ],
                 ),
@@ -134,18 +233,23 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
           const SizedBox(height: AppSpace.m),
           Row(
             children: [
-              SizedBox(width: 76, child: Text('You', style: theme.textTheme.labelLarge)),
+              SizedBox(width: 76, child: Text('Your time', style: theme.textTheme.labelLarge)),
               const Expanded(child: SizedBox()),
-              Text(widget.city.name, style: theme.textTheme.labelLarge),
+              Text('In ${widget.city.name}', style: theme.textTheme.labelLarge),
+              const SizedBox(width: 52),
             ],
           ),
           const SizedBox(height: AppSpace.xs),
           for (final h in hours)
             _HourRow(
+              key: identical(h, target) ? _target : null,
+              onTap: () => _openHour(h, hm(h.here), hm(h.there)),
+              day: dayThere(h),
+              moon: moon,
               hour: h,
               hereLabel: hm(h.here),
               thereLabel: hm(h.there),
-              isNow: !nowUtc.isBefore(h.utc) && nowUtc.isBefore(h.utc.add(const Duration(hours: 1))),
+              isNow: isNowIn(h),
               // Each event once, in the hour it starts (or the first hour if
               // it began the day before).
               events: [
@@ -166,6 +270,10 @@ class _DayPlannerPageState extends ConsumerState<DayPlannerPage> {
 
 class _HourRow extends StatelessWidget {
   const _HourRow({
+    super.key,
+    required this.onTap,
+    required this.day,
+    required this.moon,
     required this.hour,
     required this.hereLabel,
     required this.thereLabel,
@@ -175,6 +283,11 @@ class _HourRow extends StatelessWidget {
     required this.mint,
   });
 
+  final VoidCallback onTap;
+
+  /// The sky there: sun or moon.
+  final bool day;
+  final MoonPhase moon;
   final PlanHour hour;
   final String hereLabel;
   final String thereLabel;
@@ -199,37 +312,46 @@ class _HourRow extends StatelessWidget {
       color: asleep ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.onSurface,
     );
     return Semantics(
-      label: '$hereLabel your time, $thereLabel$shift there'
+      label:
+          '$hereLabel your time, $thereLabel$shift there'
           '${hour.bothAwake ? ', both awake' : ''}'
           '${events.isEmpty ? '' : ', ${events.map((e) => e.title).join(', ')}'}',
       excludeSemantics: true,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 2),
-        constraints: const BoxConstraints(minHeight: 48),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.s, vertical: 6),
-        decoration: BoxDecoration(
-          color: hour.bothAwake ? mint.withValues(alpha: 0.14) : null,
-          borderRadius: BorderRadius.circular(8),
-          border: isNow ? Border.all(color: AppColors.accent, width: 1.5) : null,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(width: 68, child: Text(hereLabel, style: num)),
-            Expanded(
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                children: [for (final e in events) _EventChip(event: e, label: eventLabel(e))],
+      button: true,
+      onTap: onTap,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 2),
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.s, vertical: 6),
+          decoration: BoxDecoration(
+            color: hour.bothAwake ? mint.withValues(alpha: 0.14) : null,
+            borderRadius: BorderRadius.circular(8),
+            border: isNow ? Border.all(color: AppColors.accent, width: 1.5) : null,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(width: 68, child: Text(hereLabel, style: num)),
+              Expanded(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [for (final e in events) _EventChip(event: e, label: eventLabel(e))],
+                ),
               ),
-            ),
-            const SizedBox(width: AppSpace.s),
-            Text(thereLabel, style: num),
-            SizedBox(
-              width: 52,
-              child: Text(shift, textAlign: TextAlign.end, style: theme.textTheme.labelSmall),
-            ),
-          ],
+              const SizedBox(width: AppSpace.s),
+              SkyDotView(size: 12, day: day, moon: moon),
+              const SizedBox(width: AppSpace.s),
+              Text(thereLabel, style: num),
+              SizedBox(
+                width: 52,
+                child: Text(shift, textAlign: TextAlign.end, style: theme.textTheme.labelSmall),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -102,4 +102,29 @@ void main() {
       if (free.top + b[1] * free.height >= 150) expect(kept, free, reason: '${l['id']}');
     }
   });
+
+  test('a picture made for the widget's own shape gets a much bigger landmark', () {
+    for (final l in landmarks) {
+      final b = ((l['bounds'] as List?) ?? const [0, 0, 1, 1]).map((e) => (e as num).toDouble()).toList();
+      for (final (size, layout) in [
+        (const ui.Size(900, 563), SceneLayout.widget),
+        (const ui.Size(900, 900), SceneLayout.square),
+        (const ui.Size(900, 281), SceneLayout.band),
+      ]) {
+        final r = SceneRenderer.landmarkRect(size, img, 0.72, layout, bounds: b, exact: true);
+        final art = ui.Rect.fromLTRB(
+          r.left + b[0] * r.width,
+          r.top + b[1] * r.height,
+          r.left + b[2] * r.width,
+          r.top + b[3] * r.height,
+        );
+        final safe = outline(size, layout, b);
+        expect(art.width * art.height, greaterThan(safe.width * safe.height * 1.2), reason: '${l['id']} $layout');
+        // Still on the picture, clear of the text side.
+        final box = SceneRenderer.widgetArtBox(size, layout, exact: true);
+        expect(art.left, greaterThanOrEqualTo(box.left - 0.5), reason: '${l['id']} $layout');
+        expect(art.bottom, lessThanOrEqualTo(size.height + 0.5), reason: '${l['id']} $layout');
+      }
+    }
+  });
 }

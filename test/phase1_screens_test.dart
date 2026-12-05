@@ -27,13 +27,14 @@ void main() {
       // London and New York are all awake.
       expect(find.text('Good time to call London and New York · 1h 30m left'), findsOneWidget);
 
-      // The track runs from 24 h back to 72 h ahead: 1/8 along is 12 h ago.
+      // The strip shows 24 h with now in the middle: a quarter along is
+      // 6 h ago, and tapping glides there.
       final box = tester.getRect(_rulerTrack);
-      await tester.tapAt(Offset(box.left + box.width * 0.125, box.top + 30));
+      await tester.tapAt(Offset(box.left + box.width * 0.25, box.top + 30));
       await tester.pumpAndSettle();
-      expect(find.text('08:30'), findsNWidgets(2)); // the big clock and Dhaka's ruler row
-      expect(find.text('12 h ago'), findsOneWidget);
-      expect(find.text('Good time to call London and New York in 10h 30m (19:00 in Dhaka)'), findsOneWidget);
+      expect(find.text('14:30'), findsNWidgets(2)); // the big clock and Dhaka's ruler row
+      expect(find.text('6 h ago'), findsOneWidget);
+      expect(find.text('Good time to call London and New York in 4h 30m (19:00 in Dhaka)'), findsOneWidget);
 
       await tester.tap(find.text('Now'));
       await tester.pumpAndSettle();
