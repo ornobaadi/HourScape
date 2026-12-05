@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
 import '../reminders/reminder_sheet.dart';
+import '../share/share_sky.dart';
 
 Future<void> showPlaceDetails(BuildContext context, City city) => showModalBottomSheet<void>(
       context: context,
@@ -75,7 +76,16 @@ class PlaceDetailsSheet extends ConsumerWidget {
         controller: controller,
         padding: EdgeInsets.fromLTRB(AppSpace.l, 0, AppSpace.l, MediaQuery.paddingOf(context).bottom + AppSpace.l),
         children: [
-          Text(city.name, style: theme.textTheme.headlineMedium),
+          Row(
+            children: [
+              Expanded(child: Text(city.name, style: theme.textTheme.headlineMedium)),
+              IconButton(
+                onPressed: () => shareSky(context, ref, city),
+                icon: const Icon(Icons.ios_share),
+                tooltip: 'Share this sky',
+              ),
+            ],
+          ),
           const SizedBox(height: AppSpace.xs),
           Text(
             '${[city.admin, city.country].whereType<String>().join(', ')} · ${utcLabel(local.timeZoneOffset)}',

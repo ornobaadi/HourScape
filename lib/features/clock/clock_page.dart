@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models/city.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets_sync/widget_sync.dart';
 import '../cities/places_list.dart';
 import '../lab/scene_lab_page.dart';
+import '../share/share_sky.dart';
 import 'city_clock_view.dart';
 
 /// Home. Below 600 dp: one full-screen scene per place, swipe between them.
@@ -55,9 +57,10 @@ class _ClockPageState extends ConsumerState<ClockPage> {
     }
   }
 
-  /// Long-press on a place: the Scene lab in debug builds only.
-  VoidCallback? get _longPress =>
-      kDebugMode ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SceneLabPage())) : null;
+  /// Long-press on a place shares its sky; debug builds open the Scene lab.
+  VoidCallback _longPress(City city) => kDebugMode
+      ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SceneLabPage()))
+      : () => shareSky(context, ref, city);
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +93,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                     city: cities[_index],
                     index: _index,
                     count: cities.length,
-                    onLongPress: _longPress,
+                    onLongPress: _longPress(cities[_index]),
                     onNext: _index < cities.length - 1 ? () => _goTo(_index + 1) : null,
                     onPrevious: _index > 0 ? () => _goTo(_index - 1) : null,
                   ),
@@ -115,7 +118,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                   city: cities[i],
                   index: i,
                   count: cities.length,
-                  onLongPress: _longPress,
+                  onLongPress: _longPress(cities[i]),
                   onNext: i < cities.length - 1 ? () => _goTo(i + 1) : null,
                   onPrevious: i > 0 ? () => _goTo(i - 1) : null,
                   pager: pages,
