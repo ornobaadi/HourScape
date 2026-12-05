@@ -2,10 +2,32 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v3/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v3/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v4/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v4/assets/scenes"
   ],
   "landmarks": [
+    {
+      "id": "abu_dhabi",
+      "title": "Sheikh Zayed Grand Mosque",
+      "path": "abu_dhabi",
+      "cities": [
+        "abu-dhabi-ae"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.1933,
+        0.9299,
+        0.8239
+      ]
+    },
     {
       "id": "agra",
       "title": "Taj Mahal",
@@ -249,6 +271,28 @@
       "bundled": false
     },
     {
+      "id": "brussels",
+      "title": "Atomium",
+      "path": "brussels",
+      "cities": [
+        "brussels-be"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.2789,
+        0.9299,
+        0.8661
+      ]
+    },
+    {
       "id": "budapest",
       "title": "Hungarian Parliament",
       "path": "budapest",
@@ -338,6 +382,28 @@
       "bundled": false
     },
     {
+      "id": "casablanca",
+      "title": "Hassan II Mosque",
+      "path": "casablanca",
+      "cities": [
+        "casablanca-ma"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.1994,
+        0.9049,
+        0.845
+      ]
+    },
+    {
       "id": "chattogram",
       "title": "Chattogram Court Building",
       "path": "chattogram",
@@ -356,6 +422,28 @@
         0.4122,
         0.9389,
         0.865
+      ]
+    },
+    {
+      "id": "chennai",
+      "title": "Kapaleeshwarar Temple",
+      "path": "chennai",
+      "cities": [
+        "chennai-in"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.325,
+        0.9479,
+        0.8378
       ]
     },
     {
@@ -401,6 +489,28 @@
         0.9189
       ],
       "bundled": false
+    },
+    {
+      "id": "copenhagen",
+      "title": "Nyhavn",
+      "path": "copenhagen",
+      "cities": [
+        "copenhagen-dk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2478,
+        0.9785,
+        0.8228
+      ]
     },
     {
       "id": "coxs_bazar",
@@ -465,6 +575,28 @@
         0.2922,
         0.9389,
         0.8739
+      ]
+    },
+    {
+      "id": "dinajpur",
+      "title": "Kantajew Temple",
+      "path": "dinajpur",
+      "cities": [
+        "dinajpur-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3372,
+        1.0,
+        0.8656
       ]
     },
     {
@@ -687,6 +819,29 @@
       ]
     },
     {
+      "id": "islamabad",
+      "title": "Faisal Mosque",
+      "path": "islamabad",
+      "cities": [
+        "islamabad-pk",
+        "rawalpindi-pk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0257,
+        0.2306,
+        0.9208,
+        0.8339
+      ]
+    },
+    {
       "id": "istanbul",
       "title": "Hagia Sophia",
       "path": "istanbul",
@@ -861,6 +1016,28 @@
         0.9028
       ],
       "bundled": false
+    },
+    {
+      "id": "kuwait_city",
+      "title": "Kuwait Towers",
+      "path": "kuwait_city",
+      "cities": [
+        "kuwait-city-kw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.2306,
+        0.9049,
+        0.8694
+      ]
     },
     {
       "id": "kyoto",
@@ -1126,6 +1303,50 @@
       "bundled": false
     },
     {
+      "id": "milan",
+      "title": "Milan Cathedral",
+      "path": "milan",
+      "cities": [
+        "milan-it"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2344,
+        0.9389,
+        0.865
+      ]
+    },
+    {
+      "id": "montreal",
+      "title": "Biosphère",
+      "path": "montreal",
+      "cities": [
+        "montreal-ca"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.315,
+        0.9576,
+        0.8628
+      ]
+    },
+    {
       "id": "moscow",
       "title": "St Basil's Cathedral",
       "path": "moscow",
@@ -1170,6 +1391,28 @@
       "bundled": false
     },
     {
+      "id": "munich",
+      "title": "Frauenkirche",
+      "path": "munich",
+      "cities": [
+        "munich-de"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.2933,
+        0.9299,
+        0.8578
+      ]
+    },
+    {
       "id": "mymensingh",
       "title": "Shashi Lodge",
       "path": "mymensingh",
@@ -1212,6 +1455,28 @@
         0.8939
       ],
       "bundled": false
+    },
+    {
+      "id": "narayanganj",
+      "title": "Chashara Square",
+      "path": "narayanganj",
+      "cities": [
+        "narayanganj-bd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3044,
+        0.9576,
+        0.8628
+      ]
     },
     {
       "id": "new_delhi",

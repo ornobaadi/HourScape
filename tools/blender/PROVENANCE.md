@@ -5,7 +5,7 @@ the shared kit's primitives and flat palette materials. That means:
 
 - no photographs, scans, photogrammetry, purchased models, textures or
   AI-generated meshes;
-- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila), and the Rijksmuseum, had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
+- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila), the Rijksmuseum, and the twelve added on 5 Dec 2026 (Narayanganj's from the owner's own photos) had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
 - the layers are rendered on GitHub Actions (`.github/workflows/render.yml`,
   `bpy` 4.x, Cycles CPU);
 - they are checked with `check_assets.py` and installed with `register_scene.py`.
@@ -105,6 +105,18 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | coxs_bazar | Cox's Bazar sea beach | Natural site | OK |
 | srimangal | Srimangal tea gardens | Generic landscape | OK |
 | rangpur | Tajhat Palace (early 20th c.) | Public domain (built ~1917) | OK |
+| narayanganj | Chashara roundabout monument (late 20th c.) | Modern public monument; sculptor's copyright may still run in Bangladesh (life + 60); shapes checked against the owner's photos | Review |
+| dinajpur | Kantajew Temple (1704-1752) | Public domain; protected heritage site | OK |
+| islamabad | Faisal Mosque (1986, Vedat Dalokay d. 1991) | Architect's copyright may run in Pakistan (life + 50) | Review |
+| abu_dhabi | Sheikh Zayed Grand Mosque (2007) | Recent; the mosque centre publishes rules for commercial imagery | Review |
+| casablanca | Hassan II Mosque (1993, Michel Pinseau d. 1999) | Recent; architect's copyright likely still runs | Review |
+| milan | Milan Cathedral (1386-1965) | Public domain; the Veneranda Fabbrica licenses commercial images | Review |
+| brussels | Atomium (1958, André Waterkeyn d. 2005) | The Atomium's image is protected and licensed by asbl Atomium / SABAM | Review |
+| munich | Frauenkirche (1488) | Public domain | OK |
+| chennai | Kapaleeshwarar Temple (gopuram 1906) | Public domain; religious site | OK |
+| copenhagen | Nyhavn (17th-18th c. houses) | Public domain; generic ships | OK |
+| montreal | Biosphère (1967, Buckminster Fuller d. 1983) | Fuller's estate may hold rights in the design | Review |
+| kuwait_city | Kuwait Towers (1979, Malene Bjørn d. 2011) | Recent; architect's copyright likely runs | Review |
 | mymensingh | Shashi Lodge (1905-11) | Public domain | OK |
 | cumilla | Shalban Vihara (7th-8th c.) | Public domain archaeological site | OK |
 | rajshahi | Varendra Research Museum courtyard (1910) | Public domain | OK |
