@@ -17,7 +17,10 @@ class SceneCatalogLoader {
 
   static Future<SceneCatalog> load() async {
     if (_cached != null) return _cached!;
-    final raw = await rootBundle.loadString('assets/catalog/scenes.json');
+    // load + decode here rather than loadString: past 50 KB loadString decodes
+    // on a background isolate, which a widget test's fake clock never finishes.
+    final bytes = await rootBundle.load('assets/catalog/scenes.json');
+    final raw = utf8.decode(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
     return _cached = SceneCatalog.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
 }
