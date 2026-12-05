@@ -67,7 +67,7 @@ def build(kit):
     kit.cyl("platform", (0, 2.0, 0.6), 13.5, 1.2, kit.mat("shaheed_platform", "#E5DED0"), 40)
     kit.cyl("platform_step", (0, 2.0, 0.2), 14.5, 0.4, M.stone, 40)
     # a causeway from the shore
-    kit.box("causeway", (0, -10.0, 0), (4.0, 9.0, 1.2), M.stone, base=True)
+    kit.box("causeway", (0, -11.0, 0), (4.0, 7.0, 1.1), M.stone, base=True)
 
     # the two halves, pulled apart and offset
     half_dome(kit, "ShaheedWest", (-1.8, 4.6, 1.2), math.pi / 2, turquoise, inner)
