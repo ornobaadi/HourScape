@@ -58,7 +58,7 @@ def build(kit):
             for r in range(4):
                 kit.box("tower_window", (tx, ty - 2.22, z0 + 1.8 + r * 3.2), (0.9, 0.12, 1.6), M.window_glow,
                         base=True)
-    wash(kit, (cx, cy, z0), 18.0, 14.0, energy=1.1)
+    wash(kit, (cx, cy, z0), 18.0, 14.0, energy=0.4)
     for x, y, z in ((-22, -6, 4.0), (-21, 2, 4.0), (22, -6, 4.0), (21, 2, 4.0), (-17, 14, 8.0), (17, 14, 8.0),
                     (-23, 12, 4.0), (23, 12, 4.0)):   # trees on the hill terraces
         kit.cyl("trunk", (x, y, z + 1.0), 0.22, 2.0, M.trunk, 6)
