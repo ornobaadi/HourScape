@@ -35,7 +35,7 @@ def build(kit):
     # the mosque enclosure: courtyard with arcades, prayer hall at the back
     kit.box("mosque_wall", (2, 2, 0), (26, 20, 4.0), lime, base=True)
     kit.box("courtyard", (2, -1, 4.0), (22, 12, 0.05), kit.mat("zaytuna_marble", "#F4F1EA", 0.5), base=True)
-    for x in range(-8, 13, 2):
+    for x in range(-6, 13, 2):
         kit.opening("arcade", (x, -8.05, 0.3), 1.2, 3.0, 0.2, M.window_glow, pointed=False)
     kit.box("prayer_hall", (2, 9.0, 0), (26, 8, 6.0), lime, base=True)
     kit.cyl("hall_drum", (2, 9.0, 6.0 + 0.8), 2.4, 1.6, lime, 16)
@@ -45,7 +45,7 @@ def build(kit):
         a = 2 * math.pi * k / 16
         kit.beam("dome_rib", (2 + 2.4 * math.cos(a), 9 + 2.4 * math.sin(a), 7.6), (2, 9, 10.0), 0.12, ochre)
     # the minaret, at the courtyard's corner
-    mx, my = -9.0, -6.0
+    mx, my = -9.0, -6.4
     kit.box("minaret", (mx, my, 0), (4.0, 4.0, 18.0), ochre, base=True)
     for z in (3.0, 7.5, 12.0):   # the pale patterned panels
         kit.box("minaret_panel", (mx, my - 2.05, z), (2.8, 0.12, 3.2), lime, base=True)
