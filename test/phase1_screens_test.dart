@@ -124,8 +124,7 @@ void main() {
   group('onboarding', () {
     testWidgets('confirm the guessed home, add a place, skip the widget, land on the clock', (tester) async {
       await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
-      expect(find.text('Every place,
-under its real sky.'), findsOneWidget);
+      expect(find.text('Every place,\nunder its real sky.'), findsOneWidget);
       await tester.tap(find.text('Start'));
       await tester.pumpAndSettle();
 
@@ -146,7 +145,7 @@ under its real sky.'), findsOneWidget);
       await tester.tap(find.text('Later'));
       await tester.pumpAndSettle();
 
-      expect(find.text('You're set.'), findsOneWidget);
+      expect(find.text("You're set."), findsOneWidget);
       await tester.tap(find.text('Open HourScape'));
       await tester.pumpAndSettle();
 
