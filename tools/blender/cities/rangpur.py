@@ -73,4 +73,6 @@ def build(kit):
     for x, y in [(-22, -16), (22, -16), (-22, 0), (22, 0), (-20, 18), (20, 18), (-10, 21), (10, 21)]:
         kit.palm(x, y, rnd.uniform(0.85, 1.0))
     lamps(kit, ((-6, -16), (6, -16)), height=4.0)
-    wash(kit, (0, 8, 0), 16, 20, energy=1.1)
+    # A white palace takes light easily: a soft wash, not a stadium (it was
+    # blinding at night at 1.1).
+    wash(kit, (0, 8, 0), 16, 20, energy=0.3)
