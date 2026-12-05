@@ -35,7 +35,7 @@ def build(kit):
     cx, cy = 0.0, 7.0
     kit.box("steps", (cx, cy - 9.2, 0.06), (22, 2.4, 1.0), trim, base=True)
     kit.box("nave", (cx, cy + 3, 0.06), (16, 22, 13.0), ochre, base=True)
-    kit.gable("nave_roof", (cx, cy + 3, 13.06), 16.4, 22.4, 3.0, dome_mat, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (cx, cy + 3, 13.06), 22.4, 16.4, 3.0, dome_mat, rot=(0, 0, math.pi / 2))
     kit.box("front", (cx, cy - 7.4, 0.06), (14, 1.6, 15.0), ochre, base=True)
     for i in range(4):
         kit.cyl("front_column", (cx - 4.5 + i * 3.0, cy - 8.5, 1.06 + 4.5), 0.45, 9.0, trim, 12)

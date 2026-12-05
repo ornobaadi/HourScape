@@ -38,7 +38,7 @@ def build(kit):
 
     cx, cy, z0 = 1.0, 6.0, 2.0
     kit.box("nave", (cx, cy, z0), (9, 24, 12), sand, base=True)
-    kit.gable("nave_roof", (cx, cy, z0 + 12), 9.4, 24.4, 3.6, roof, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (cx, cy, z0 + 12), 24.4, 9.4, 3.6, roof, rot=(0, 0, math.pi / 2))
     kit.box("transept", (cx, cy, z0), (24, 9, 11.9), sand, base=True)
     kit.gable("transept_roof", (cx, cy, z0 + 11.9), 24.4, 9.4, 3.6, roof)
     for sx in (-1, 1):   # corner chapels

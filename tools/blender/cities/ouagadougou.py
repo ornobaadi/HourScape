@@ -36,7 +36,7 @@ def build(kit):
     cx, cy = 0.0, 7.0
     # the nave and the front gable
     kit.box("nave", (cx, cy + 3, 0.04), (12, 24, 11.0), brick, base=True)
-    kit.gable("nave_roof", (cx, cy + 3, 11.04), 12.6, 24.4, 4.5, roof, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (cx, cy + 3, 11.04), 24.4, 12.6, 4.5, roof, rot=(0, 0, math.pi / 2))
     kit.box("aisle", (cx, cy + 4, 0.04), (18, 20, 6.5), brick, base=True)
     kit.box("front", (cx, cy - 8.6, 0.04), (12, 1.6, 12.0), brick, base=True)
     kit.prism("front_gable", [(-6.0, 0), (6.0, 0), (0, 4.6)], 1.6, brick, loc=(cx, cy - 7.8, 12.04),

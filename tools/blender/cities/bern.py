@@ -66,7 +66,7 @@ def build(kit):
             x = sx * 9.5
             h = kit.rnd.uniform(9.5, 12.0)
             kit.box("house", (x, y + d / 2, 0), (7.0, d - 0.3, h), sand, base=True)
-            kit.gable("house_roof", (x, y + d / 2, h), 7.6, d - 0.1, 3.0, tile, rot=(0, 0, math.pi / 2))
+            kit.gable("house_roof", (x, y + d / 2, h), d - 0.1, 7.6, 3.0, tile, rot=(0, 0, math.pi / 2))
             kit.box("arcade_shadow", (x - sx * 3.45, y + d / 2, 0.0), (0.2, d - 1.2, 3.6), M.dark, base=True)
             for z in (5.2, 8.0):
                 kit.box("house_window", (x - sx * 3.52, y + d / 2, z), (0.12, d * 0.55, 1.2), M.window_glow, base=True)

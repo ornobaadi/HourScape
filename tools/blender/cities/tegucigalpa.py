@@ -35,7 +35,7 @@ def build(kit):
 
     cx, cy = 0.0, 8.0
     kit.box("nave", (cx, cy + 2, 0.0), (12, 22, 10.0), white, base=True)
-    kit.gable("nave_roof", (cx, cy + 2, 10.0), 12.4, 22.4, 2.4, dome_tile, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (cx, cy + 2, 10.0), 22.4, 12.4, 2.4, dome_tile, rot=(0, 0, math.pi / 2))
     kit.box("front", (cx, cy - 8.4, 0.0), (13, 1.6, 13.0), white, base=True)
     kit.box("front_carving", (cx, cy - 9.25, 1.0), (6.5, 0.2, 11.0), carve, base=True)
     kit.opening("main_door", (cx, cy - 9.33, 0.0), 2.6, 4.8, 0.12, M.dark, pointed=False)
