@@ -42,6 +42,18 @@ void main() {
       ('medellin-co', 'bogota'),
       ('siem-reap-kh', 'phnom_penh'),
       ('valparaiso-cl', 'santiago'),
+      ('huambo-ao', 'luanda'),
+      ('abidjan-ci', 'yamoussoukro'),
+      ('almaty-kz', 'astana'),
+      ('guayaquil-ec', 'quito'),
+      ('aleppo-sy', 'damascus'),
+      ('gulu-ug', 'kampala'),
+      ('santiago-de-cuba-cu', 'havana'),
+      ('touba-sn', 'dakar'),
+      ('cluj-napoca-ro', 'bucharest'),
+      ('homyel-by', 'minsk'),
+      ('sfax-tn', 'tunis'),
+      ('maracaibo-ve', 'caracas'),
     ]) {
       final p = places[place];
       if (p == null || catalog.ownLandmark(p) != null) continue;

@@ -20,7 +20,7 @@ Design rules: `docs/design.md` (§10 wins over any skill). Code map:
 |---|---|
 | App code | Phase 0 and Phase 1 features written (clock, places, search, details, settings, onboarding, time travel, ruler, widgets, Scene Lab, tablet two-pane). Phase 2 (4 Dec 2026): per-widget place, 4×4 widget, good time to call. **Never run on a real phone by an AI session**; the user tests release APKs. |
 | Tests | ~70 tests in CI (`flutter test --exclude-tags golden`); goldens are renderer-only and local. |
-| Scenes | 112 landmark scenes (63 of them stand in for their whole country) + 6 generic archetypes (every place gets one). Only 10 landmarks + the archetypes ship in the APK; the rest download on demand (§5b). Rights flags in `tools/blender/PROVENANCE.md`. |
+| Scenes | 124 landmark scenes (75 of them stand in for their whole country) + 6 generic archetypes (every place gets one). Only 10 landmarks + the archetypes ship in the APK; the rest download on demand (§5b). Rights flags in `tools/blender/PROVENANCE.md`. |
 | Fonts | Gabarito (clock Regular, names, titles; chosen 5 Dec 2026) + Manrope (text), static weights in `assets/fonts/` (OFL); the widget uses the same via `platform/android/res/font/`. Chosen 4 Dec 2026 after the user rejected Newsreader (wanted sans). |
 | Build | CI builds a **release** APK (arm64) on every push; signed with the runner's throwaway debug key, so each build needs an uninstall first (fix: Phase 1 task P1-02). |
 | Catalogue | 31,788 places (GeoNames 15k+, compact v2 JSON, 2 MB). Rebuild: `python tools/data/fetch_geonames.py` then `python tools/data/build_cities.py --min-pop 15000 --merge assets/catalog/cities.json --out assets/catalog/cities.json`. |

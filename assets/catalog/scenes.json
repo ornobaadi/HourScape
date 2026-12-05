@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v5/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v5/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v6/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v6/assets/scenes"
   ],
   "landmarks": [
     {
@@ -164,6 +164,29 @@
         0.865
       ],
       "bundled": false
+    },
+    {
+      "id": "astana",
+      "title": "Bayterek",
+      "path": "astana",
+      "cities": [
+        "astana-kz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KZ",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.3272,
+        0.9049,
+        0.8611
+      ]
     },
     {
       "id": "athens",
@@ -416,6 +439,29 @@
       ]
     },
     {
+      "id": "bucharest",
+      "title": "Palace of the Parliament",
+      "path": "bucharest",
+      "cities": [
+        "bucharest-ro"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "RO",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3144,
+        0.9264,
+        0.8022
+      ]
+    },
+    {
       "id": "budapest",
       "title": "Hungarian Parliament",
       "path": "budapest",
@@ -507,6 +553,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "caracas",
+      "title": "El Ávila and Hotel Humboldt",
+      "path": "caracas",
+      "cities": [
+        "caracas-ve"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "VE",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.2944,
+        0.9264,
+        0.8522
+      ]
     },
     {
       "id": "casablanca",
@@ -686,6 +755,52 @@
       ]
     },
     {
+      "id": "dakar",
+      "title": "African Renaissance Monument",
+      "path": "dakar",
+      "cities": [
+        "dakar-sn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SN",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.3433,
+        0.9049,
+        0.845
+      ]
+    },
+    {
+      "id": "damascus",
+      "title": "Umayyad Mosque",
+      "path": "damascus",
+      "cities": [
+        "damascus-sy"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SY",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3128,
+        0.9264,
+        0.8106
+      ]
+    },
+    {
       "id": "dhaka",
       "title": "Central Shaheed Minar",
       "path": "dhaka",
@@ -860,6 +975,29 @@
         0.335,
         1.0,
         0.8378
+      ]
+    },
+    {
+      "id": "havana",
+      "title": "El Morro",
+      "path": "havana",
+      "cities": [
+        "havana-cu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CU",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3544,
+        0.9444,
+        0.8144
       ]
     },
     {
@@ -1064,6 +1202,29 @@
         0.3572,
         0.9264,
         0.8106
+      ]
+    },
+    {
+      "id": "kampala",
+      "title": "Kasubi Tombs",
+      "path": "kampala",
+      "cities": [
+        "kampala-ug"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "UG",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3511,
+        0.9632,
+        0.81
       ]
     },
     {
@@ -1405,6 +1566,29 @@
       "bundled": false
     },
     {
+      "id": "luanda",
+      "title": "Agostinho Neto Memorial",
+      "path": "luanda",
+      "cities": [
+        "luanda-ao"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AO",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.2761,
+        0.9049,
+        0.8611
+      ]
+    },
+    {
       "id": "madrid",
       "title": "Puerta de Alcalá",
       "path": "madrid",
@@ -1538,6 +1722,29 @@
         0.2344,
         0.9389,
         0.865
+      ]
+    },
+    {
+      "id": "minsk",
+      "title": "National Library of Belarus",
+      "path": "minsk",
+      "cities": [
+        "minsk-by"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BY",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3278,
+        0.9264,
+        0.8356
       ]
     },
     {
@@ -1853,6 +2060,29 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "quito",
+      "title": "Basílica del Voto Nacional",
+      "path": "quito",
+      "cities": [
+        "quito-ec"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "EC",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3656,
+        0.9264,
+        0.8522
+      ]
     },
     {
       "id": "rajshahi",
@@ -2373,6 +2603,29 @@
       ]
     },
     {
+      "id": "tunis",
+      "title": "Al-Zaytuna Mosque",
+      "path": "tunis",
+      "cities": [
+        "tunis-tn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TN",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3922,
+        0.9444,
+        0.8322
+      ]
+    },
+    {
       "id": "vancouver",
       "title": "Canada Place",
       "path": "vancouver",
@@ -2527,6 +2780,29 @@
         0.3244,
         0.9299,
         0.8494
+      ]
+    },
+    {
+      "id": "yamoussoukro",
+      "title": "Basilica of Our Lady of Peace",
+      "path": "yamoussoukro",
+      "cities": [
+        "yamoussoukro-ci"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CI",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.36,
+        0.9264,
+        0.8272
       ]
     }
   ],

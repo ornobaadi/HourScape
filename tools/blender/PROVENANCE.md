@@ -143,6 +143,18 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | bogota | Monserrate sanctuary (17th c., rebuilt 1920s) and La Candelaria | Public domain | OK |
 | phnom_penh | Independence Monument (1958, Vann Molyvann d. 2017) | Architect's copyright still runs | Review |
 | santiago | Cerro San Cristóbal, Virgin statue (1908) | Public domain | OK |
+| luanda | Mausoleum of António Agostinho Neto (1982–2012) | Recent work, designers' copyright still runs | Review |
+| yamoussoukro | Basilica of Our Lady of Peace (1989, Pierre Fakhoury) | Architect living | Review |
+| astana | Bayterek (2002, Akmurza Rustembekov) | Architect's copyright still runs | Review |
+| quito | Basílica del Voto Nacional (1892–1988, Emilio Tarlier) | Public domain | OK |
+| damascus | Umayyad Mosque (715) | Public domain | OK |
+| kampala | Kasubi Tombs, Muzibu Azaala Mpanga (1882; rebuilt after 2010) | Traditional architecture, public domain; a royal burial site, shown with care | OK |
+| havana | Morro Castle (1589) and lighthouse (1845) | Public domain | OK |
+| dakar | African Renaissance Monument (2010, Pierre Goudiaby, Ousmane Sow d. 2016) | Artists' copyright still runs | Review |
+| bucharest | Palace of the Parliament (1984–1997, Anca Petrescu d. 2013) | Architect's copyright still runs | Review |
+| minsk | National Library of Belarus (2006, Viktor Kramarenko, Mikhail Vinogradov) | Architects' copyright still runs | Review |
+| tunis | Al-Zaytuna Mosque (9th c., minaret 1894) | Public domain | OK |
+| caracas | El Ávila; Hotel Humboldt (1956, Tomás Sanabria d. 2008) | Hotel architect's copyright still runs | Review |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |
