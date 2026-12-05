@@ -155,6 +155,18 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | minsk | National Library of Belarus (2006, Viktor Kramarenko, Mikhail Vinogradov) | Architects' copyright still runs | Review |
 | tunis | Al-Zaytuna Mosque (9th c., minaret 1894) | Public domain | OK |
 | caracas | El Ávila; Hotel Humboldt (1956, Tomás Sanabria d. 2008) | Hotel architect's copyright still runs | Review |
+| khartoum | Corinthia Hotel (2008) at Al-Mogran | Recent building, architect's copyright runs | Review |
+| maputo | CFM railway station (1916) | Public domain | OK |
+| lusaka | National Assembly of Zambia (1967) | Architect's copyright may still run | Review |
+| yaounde | Reunification Monument (1974, Armand Salomon; sculpture Gédéon Mpando) | Artists' copyright still runs | Review |
+| bamako | BCEAO Tower (1990s) | Recent building, architect's copyright runs | Review |
+| guatemala_city | National Palace of Culture (1943, Rafael Pérez de León) | Architect's copyright may still run | Review |
+| santo_domingo | Alcázar de Colón (1510–1514) | Public domain | OK |
+| sanaa | Old City of Sana'a, Bab al-Yemen | Public domain (traditional architecture) | OK |
+| antananarivo | Rova, Manjakamiadana (1867–1873, James Cameron; restored) | Public domain | OK |
+| baku | Maiden Tower (12th c.); Flame Towers (2012, HOK) in the background | Tower public domain; Flame Towers still in copyright | Review |
+| amman | Temple of Hercules, Amman Citadel (2nd c.) | Public domain | OK |
+| helsinki | Helsinki Cathedral (1852, Carl Ludvig Engel) | Public domain | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |

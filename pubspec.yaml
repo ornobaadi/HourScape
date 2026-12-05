@@ -275,6 +275,30 @@ flutter:
     - assets/scenes/tunis/thumb_night.webp
     - assets/scenes/yamoussoukro/thumb_day.webp
     - assets/scenes/yamoussoukro/thumb_night.webp
+    - assets/scenes/amman/thumb_day.webp
+    - assets/scenes/amman/thumb_night.webp
+    - assets/scenes/antananarivo/thumb_day.webp
+    - assets/scenes/antananarivo/thumb_night.webp
+    - assets/scenes/baku/thumb_day.webp
+    - assets/scenes/baku/thumb_night.webp
+    - assets/scenes/bamako/thumb_day.webp
+    - assets/scenes/bamako/thumb_night.webp
+    - assets/scenes/guatemala_city/thumb_day.webp
+    - assets/scenes/guatemala_city/thumb_night.webp
+    - assets/scenes/helsinki/thumb_day.webp
+    - assets/scenes/helsinki/thumb_night.webp
+    - assets/scenes/khartoum/thumb_day.webp
+    - assets/scenes/khartoum/thumb_night.webp
+    - assets/scenes/lusaka/thumb_day.webp
+    - assets/scenes/lusaka/thumb_night.webp
+    - assets/scenes/maputo/thumb_day.webp
+    - assets/scenes/maputo/thumb_night.webp
+    - assets/scenes/sanaa/thumb_day.webp
+    - assets/scenes/sanaa/thumb_night.webp
+    - assets/scenes/santo_domingo/thumb_day.webp
+    - assets/scenes/santo_domingo/thumb_night.webp
+    - assets/scenes/yaounde/thumb_day.webp
+    - assets/scenes/yaounde/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts with fontTools (Gabarito at wght 400-700).

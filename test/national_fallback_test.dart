@@ -54,6 +54,18 @@ void main() {
       ('homyel-by', 'minsk'),
       ('sfax-tn', 'tunis'),
       ('maracaibo-ve', 'caracas'),
+      ('omdurman-sd', 'khartoum'),
+      ('beira-mz', 'maputo'),
+      ('kitwe-zm', 'lusaka'),
+      ('douala-cm', 'yaounde'),
+      ('sikasso-ml', 'bamako'),
+      ('quetzaltenango-gt', 'guatemala_city'),
+      ('santiago-de-los-caballeros-do', 'santo_domingo'),
+      ('aden-ye', 'sanaa'),
+      ('toamasina-mg', 'antananarivo'),
+      ('ganja-az', 'baku'),
+      ('zarqa-jo', 'amman'),
+      ('espoo-fi', 'helsinki'),
     ]) {
       final p = places[place];
       if (p == null || catalog.ownLandmark(p) != null) continue;

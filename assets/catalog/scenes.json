@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v6/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v6/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v7/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v7/assets/scenes"
   ],
   "landmarks": [
     {
@@ -143,6 +143,29 @@
       ]
     },
     {
+      "id": "amman",
+      "title": "Temple of Hercules",
+      "path": "amman",
+      "cities": [
+        "amman-jo"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "JO",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3461,
+        0.9444,
+        0.8233
+      ]
+    },
+    {
       "id": "amsterdam",
       "title": "Rijksmuseum",
       "path": "amsterdam",
@@ -164,6 +187,29 @@
         0.865
       ],
       "bundled": false
+    },
+    {
+      "id": "antananarivo",
+      "title": "Rova of Antananarivo",
+      "path": "antananarivo",
+      "cities": [
+        "antananarivo-mg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MG",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3294,
+        0.9264,
+        0.8272
+      ]
     },
     {
       "id": "astana",
@@ -255,6 +301,52 @@
         0.3661,
         0.9444,
         0.8061
+      ]
+    },
+    {
+      "id": "baku",
+      "title": "Maiden Tower",
+      "path": "baku",
+      "cities": [
+        "baku-az"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AZ",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.2406,
+        0.9264,
+        0.8439
+      ]
+    },
+    {
+      "id": "bamako",
+      "title": "BCEAO Tower",
+      "path": "bamako",
+      "cities": [
+        "bamako-ml"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ML",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3222,
+        0.9264,
+        0.8439
       ]
     },
     {
@@ -955,6 +1047,29 @@
       ]
     },
     {
+      "id": "guatemala_city",
+      "title": "National Palace",
+      "path": "guatemala_city",
+      "cities": [
+        "guatemala-city-gt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GT",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.34,
+        0.9264,
+        0.8106
+      ]
+    },
+    {
       "id": "hanoi",
       "title": "One Pillar Pagoda",
       "path": "hanoi",
@@ -998,6 +1113,29 @@
         0.3544,
         0.9444,
         0.8144
+      ]
+    },
+    {
+      "id": "helsinki",
+      "title": "Helsinki Cathedral",
+      "path": "helsinki",
+      "cities": [
+        "helsinki-fi"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "FI",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3278,
+        0.9264,
+        0.8272
       ]
     },
     {
@@ -1271,6 +1409,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "khartoum",
+      "title": "Corinthia Hotel",
+      "path": "khartoum",
+      "cities": [
+        "khartoum-sd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SD",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3378,
+        0.9264,
+        0.8439
+      ]
     },
     {
       "id": "khulna",
@@ -1589,6 +1750,29 @@
       ]
     },
     {
+      "id": "lusaka",
+      "title": "National Assembly",
+      "path": "lusaka",
+      "cities": [
+        "lusaka-zm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ZM",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3661,
+        0.9444,
+        0.8061
+      ]
+    },
+    {
       "id": "madrid",
       "title": "Puerta de Alcalá",
       "path": "madrid",
@@ -1633,6 +1817,29 @@
         0.8639
       ],
       "bundled": false
+    },
+    {
+      "id": "maputo",
+      "title": "CFM Railway Station",
+      "path": "maputo",
+      "cities": [
+        "maputo-mz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MZ",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3833,
+        0.9444,
+        0.8233
+      ]
     },
     {
       "id": "marrakesh",
@@ -2244,6 +2451,29 @@
       "bundled": false
     },
     {
+      "id": "sanaa",
+      "title": "Old City of Sana'a",
+      "path": "sanaa",
+      "cities": [
+        "sanaa-ye"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "YE",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3294,
+        0.9444,
+        0.8233
+      ]
+    },
+    {
       "id": "santiago",
       "title": "Cerro San Cristóbal",
       "path": "santiago",
@@ -2264,6 +2494,29 @@
         0.3678,
         0.9264,
         0.8439
+      ]
+    },
+    {
+      "id": "santo_domingo",
+      "title": "Alcázar de Colón",
+      "path": "santo_domingo",
+      "cities": [
+        "santo-domingo-do"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "DO",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.35,
+        0.9632,
+        0.81
       ]
     },
     {
@@ -2803,6 +3056,29 @@
         0.36,
         0.9264,
         0.8272
+      ]
+    },
+    {
+      "id": "yaounde",
+      "title": "Reunification Monument",
+      "path": "yaounde",
+      "cities": [
+        "yaounde-cm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CM",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3506,
+        0.9444,
+        0.8233
       ]
     }
   ],
