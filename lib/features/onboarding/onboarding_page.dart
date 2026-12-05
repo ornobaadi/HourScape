@@ -40,6 +40,20 @@ class OnboardingPage extends ConsumerStatefulWidget {
     'paris-fr',
   ];
 
+  /// The welcome scene is always Paris: its layers ship inside the app, so
+  /// the first thing anyone sees needs no download, and no wait for the
+  /// place catalogue or the time-zone guess (which used to swap the scene
+  /// mid-sweep).
+  static const welcomeCity = City(
+    id: 'paris-fr',
+    name: 'Paris',
+    country: 'France',
+    countryCode: 'FR',
+    lat: 48.85341,
+    lon: 2.3488,
+    timezone: 'Europe/Paris',
+  );
+
   @override
   ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
 }
@@ -138,7 +152,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           child: switch (_step) {
             0 => _WelcomeStep(
               key: const ValueKey(0),
-              city: guess ?? _suggestions.firstOrNull,
+              city: OnboardingPage.welcomeCity,
               onStart: () => setState(() => _step = 1),
             ),
             1 => SafeArea(

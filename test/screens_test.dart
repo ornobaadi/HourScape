@@ -105,7 +105,7 @@ void main() {
       expect(find.text('London'), findsOneWidget);
     });
 
-    testWidgets('search filters as you type and marks saved places', (tester) async {
+    testWidgets('search filters as you type and leaves saved places out', (tester) async {
       await pumpApp(tester, const PlacesPage());
 
       await tester.tap(find.text('Add place'));
@@ -116,10 +116,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
       expect(find.text('Popular places'), findsNothing);
-      // London, England (saved) and London, Ontario.
-      expect(find.widgetWithText(ListTile, 'London'), findsNWidgets(2));
+      // London, England is saved already, so only London, Ontario is offered.
+      expect(find.widgetWithText(ListTile, 'London'), findsOneWidget);
       expect(find.widgetWithText(ListTile, 'Ontario, Canada'), findsOneWidget);
-      expect(find.text('Added'), findsOneWidget);
+      expect(find.text('Added'), findsNothing);
     });
   });
 

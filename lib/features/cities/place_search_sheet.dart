@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/time/city_time.dart';
 import '../../core/time/time_format.dart';
 import '../../data/models/city.dart';
+import '../../engine/scene_assets.dart';
 import '../../engine/scene_frame.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
@@ -189,7 +190,20 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
   final _controller = TextEditingController();
   Timer? _debounce;
   String _query = '';
-  late Future<List<City>> _results = ref.read(cityRepositoryProvider).search('');
+  late Future<List<City>> _results = _search('');
+
+  /// Matches for [q], places with their own landmark scene first (the order
+  /// within each group is the search's own).
+  Future<List<City>> _search(String q) async {
+    final found = await ref.read(cityRepositoryProvider).search(q);
+    try {
+      final catalog = await SceneCatalogLoader.load();
+      bool landmark(City c) => catalog.resolve(c)?.cityIds.contains(c.id) ?? false;
+      return [...found.where(landmark), ...found.where((c) => !landmark(c))];
+    } catch (_) {
+      return found;
+    }
+  }
 
   void _onChanged(String q) {
     _debounce?.cancel();
@@ -197,7 +211,7 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
       if (!mounted) return;
       setState(() {
         _query = q.trim();
-        _results = ref.read(cityRepositoryProvider).search(_query);
+        _results = _search(_query);
       });
     });
   }
@@ -254,12 +268,15 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
               if (snap.connectionState != ConnectionState.done && !snap.hasData) {
                 return const Center(child: CircularProgressIndicator());
               }
-              final list = snap.data ?? const <City>[];
+              // Places already saved are left out of the add list.
+              final list = [...?snap.data?.where((c) => !saved.contains(c.id))];
               if (list.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(AppSpace.l),
                   child: Text(
-                    'No places match "$_query". Try the city name in English, or the country.',
+                    _query.isEmpty
+                        ? 'All the popular places are already yours. Search for any other.'
+                        : 'No new places match "$_query". Try the city name in English, or the country.',
                     style: theme.textTheme.bodyMedium,
                   ),
                 );

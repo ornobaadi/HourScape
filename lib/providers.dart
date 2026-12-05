@@ -204,14 +204,14 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   }
 
   Future<void> add(City c) async {
-    await _set([...?state.value?.where((x) => x != c), c]);
+    await _set([...(await _current()).where((x) => x != c), c]);
     _prefetch([c]);
   }
 
   /// Adds several places at once, in the order given (the add-place sheet's
   /// multi-select). Places already saved keep their spot.
   Future<void> addAll(List<City> cities) async {
-    final current = [...?state.value];
+    final current = [...await _current()];
     final fresh = [
       for (final c in cities)
         if (!current.contains(c)) c,
@@ -235,7 +235,7 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
         .catchError((Object _) {});
   }
 
-  Future<void> remove(City c) => _set([...?state.value?.where((x) => x != c)]);
+  Future<void> remove(City c) async => _set([...(await _current()).where((x) => x != c)]);
 
   /// Replaces the whole list (onboarding).
   Future<void> replaceAll(List<City> list) async {
@@ -247,19 +247,35 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
 
   /// Puts [c] back at [index] (Undo after removing a place).
   Future<void> insertAt(int index, City c) async {
-    final list = [...?state.value?.where((x) => x != c)];
+    final list = [...(await _current()).where((x) => x != c)];
     list.insert(index.clamp(0, list.length), c);
     await _set(list);
   }
 
   /// [to] is the final index after removal (ReorderableListView.onReorderItem).
   Future<void> reorder(int from, int to) async {
-    final list = [...?state.value];
+    final list = [...await _current()];
     list.insert(to, list.removeAt(from));
     await _set(list);
   }
 
+  /// The saved list, once the first load has finished.
+  Future<List<City>> _current() async {
+    try {
+      return await future;
+    } catch (_) {
+      return state.value ?? const <City>[];
+    }
+  }
+
   Future<void> _set(List<City> list) async {
+    // Let the first load finish before writing: otherwise a slow first read
+    // of the saved list (the default places) lands after this write and
+    // replaces it, which is how onboarding's picks turned into
+    // Dhaka, London and New York.
+    try {
+      await future;
+    } catch (_) {}
     state = AsyncData(list);
     await _repo.saveOrder(list);
     // The widgets' default place and the large widget's four follow the list.
