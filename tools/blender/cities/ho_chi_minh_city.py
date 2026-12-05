@@ -31,7 +31,7 @@ def build(kit):
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
     c = kit.empty("Cathedral", (0, 8.0, 0))
     kit.box("nave", (0, 6, 0), (12, 22, 14), brick, c, base=True)
-    kit.gable("nave_roof", (0, 6, 14), 12.6, 22.6, 5.0, slate, c, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (0, 6, 14), 22.6, 12.6, 5.0, slate, c, rot=(0, 0, math.pi / 2))
     kit.box("front", (0, -5, 0), (13, 2.4, 17), brick, c, base=True)
     kit.mesh("front_gable", [(-6.5, -6.2, 17), (6.5, -6.2, 17), (0, -6.2, 21), (-6.5, -3.8, 17), (6.5, -3.8, 17),
                              (0, -3.8, 21)], [[0, 1, 2], [5, 4, 3], [0, 3, 4, 1], [1, 4, 5, 2], [2, 5, 3, 0]], brick, c)

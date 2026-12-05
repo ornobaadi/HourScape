@@ -47,7 +47,7 @@ def church(kit, x, y, brick, dark, tiles, copper):
     W, L, H = 15.0, 22.0, 11.0
     ny = 2.0  # nave starts behind the towers' front
     kit.box("nave", (0, ny + L / 2, 0), (W, L, H), brick, e, base=True)
-    kit.gable("roof", (0, ny + L / 2, H), W + 0.8, L + 0.4, 12.5, tiles, e, rot=(0, 0, math.pi / 2))
+    kit.gable("roof", (0, ny + L / 2, H), L + 0.4, W + 0.8, 12.5, tiles, e, rot=(0, 0, math.pi / 2))
     for k in range(7):  # tall narrow windows along the visible flank
         kit.opening("flank_window", (W / 2 - 0.25, ny + 2.5 + k * 3.0, 2.5), 1.0, 6.8, 0.32, kit.M.dark, e,
                     rot=(0, 0, math.pi / 2))

@@ -52,7 +52,7 @@ def duomo(kit, x, y, marble, shade):
     # nave and aisles behind the facade, low pitched roofs
     kit.box("nave", (0, L / 2, 0), (W, L, 10.0), marble, e, base=True)
     kit.box("clerestory", (0, L / 2, 10.0), (9.0, L, 3.0), marble, e, base=True)
-    kit.gable("nave_roof", (0, L / 2, 13.0), 9.4, L, 1.6, shade, e, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (0, L / 2, 13.0), L, 9.4, 1.6, shade, e, rot=(0, 0, math.pi / 2))
     for k in range(9):  # tall windows on the visible flank
         kit.opening("flank_window", (W / 2 - 0.25, 2.5 + k * 2.4, 2.5), 1.1, 6.0, 0.32, kit.M.dark, e,
                     rot=(0, 0, math.pi / 2))

@@ -49,7 +49,7 @@ def build(kit):
         kit.box("upper", (0, 0, h * 0.4), (w, d, h * 0.6), timber, e, base=True)
         kit.box("balcony", (0, -d / 2 - 0.5, h * 0.45), (w * 0.9, 1.0, 0.25), timber_dark, e, base=True)
         kit.box("balcony_rail", (0, -d / 2 - 0.95, h * 0.62), (w * 0.9, 0.12, 0.7), timber_dark, e, base=True)
-        kit.gable("roof", (0, 0, h), w + 1.6, d + 1.6, w * 0.32, kit.M.roof, e, rot=(0, 0, math.pi / 2))
+        kit.gable("roof", (0, 0, h), d + 1.6, w + 1.6, w * 0.32, kit.M.roof, e, rot=(0, 0, math.pi / 2))
         for k in (-1, 1):
             kit.opening("win", (k * w * 0.22, -d / 2, h * 0.65), 1.0, 1.2, 0.2, kit.M.window_glow, e)
         return e
@@ -62,7 +62,7 @@ def build(kit):
     ch = kit.empty("Chapel", (0, 12.0, 0))
     white = kit.mat("chapel_white", "#F5F2EA", 0.7)
     kit.box("nave", (0, 0, 0), (6, 10, 7), white, ch, base=True)
-    kit.gable("nave_roof", (0, 0, 7), 6.6, 10.6, 3.2, kit.M.roof, ch, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (0, 0, 7), 10.6, 6.6, 3.2, kit.M.roof, ch, rot=(0, 0, math.pi / 2))
     kit.box("tower", (0, -5.5, 0), (3.2, 3.2, 14), white, ch, base=True)
     face = kit.mat("chapel_clock", "#F7F1DF", 0.4, "#FFE2A6", 2.0, night=True)
     kit.cyl("clock", (0, -7.15, 11.5), 0.9, 0.15, face, 20, ch, (math.pi / 2, 0, 0))

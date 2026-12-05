@@ -107,6 +107,7 @@ class Kit:
         random.seed(seed)
         self.rnd = random
         self.night_emitters, self.night_values, self.night_lights = [], [], []
+        self.crowns, self.lamp_spots, self.flood_spots, self.foliage = [], [], [], []   # see _tame_lamps
         self._mat_cache = {}
         M = self.M = type("Palette", (), {})()
         M.marble = self.mat("marble", "#F2EFE8", 0.6)
@@ -232,6 +233,8 @@ class Kit:
             me.materials.append(material)
         ob = bpy.data.objects.new(name, me)
         self.coll.objects.link(ob)
+        if material is not None and material in getattr(self.M, "leaves", ()):
+            self.foliage.append(ob)
         ob.location, ob.rotation_euler = loc, rot
         if parent:
             ob.parent = parent
@@ -497,6 +500,7 @@ class Kit:
         h = 6.5 * s
         top = Vector((x + lean * h, y, h))
         self.beam("palm_trunk", (x, y, 0), top, 0.32 * s, self.M.trunk)
+        self.crowns.append((Vector(tuple(top)), 2.4 * s))
         frond = self.M.leaves[2]
         for i in range(7):
             a = 2 * math.pi * i / 7 + 0.3
@@ -508,6 +512,7 @@ class Kit:
     def conifer(self, x, y, s=1.0):
         self.cyl("trunk", (x, y, 0.6 * s), 0.18 * s, 1.2 * s, self.M.trunk, segs=6)
         self.cyl("cone", (x, y, 1.2 * s + 2.2 * s), 1.4 * s, 4.4 * s, self.M.leaves[2], segs=8, r2=0.0)
+        self.crowns.append((Vector((x, y, 2.6 * s)), 1.3 * s))
 
     def vehicle(self, x, y, yaw, colour, kind="car", top=None, roof=None, z=0.0):
         """car | taxi | bus | doubledecker | tram | van. Faces +X before yaw."""
@@ -544,7 +549,9 @@ class Kit:
     # --------------------------------------------------------- set dressing
     def diorama(self, size=52.0, thickness=3.0):
         M = self.M
-        self.box("dirt", (0, 0, -0.2 - thickness), (size, size, thickness), M.dirt, base=True)
+        # the soil skirt never takes floodlight: low floods outside the tile
+        # otherwise paint orange half-discs on its sides (see _tame_lamps)
+        self.foliage.append(self.box("dirt", (0, 0, -0.2 - thickness), (size, size, thickness), M.dirt, base=True))
         self.box("grass", (0, 0, -0.2), (size, size, 0.2), M.grass, base=True)
 
     def road(self, y, width, length, dash_every=5.0):
@@ -600,8 +607,9 @@ class Kit:
     def tree(self, x, y, s=1.0):
         h = 2.2 * s
         self.cyl("trunk", (x, y, h / 2), 0.22 * s, h, self.M.trunk, segs=6)
-        self.ico("leaves", (x, y, h + 1.2 * s), self.rnd.uniform(1.6, 2.2) * s,
-                 self.rnd.choice(self.M.leaves), squash=1.1)
+        r = self.rnd.uniform(1.6, 2.2) * s
+        self.ico("leaves", (x, y, h + 1.2 * s), r, self.rnd.choice(self.M.leaves), squash=1.1)
+        self.crowns.append((Vector((x, y, h + 1.2 * s)), r * 1.1))
 
     def lamp(self, x, y, height=5.0, energy=500.0):
         self.cyl("pole", (x, y, height / 2), 0.1, height, self.M.pole, segs=8)
@@ -612,6 +620,30 @@ class Kit:
         lo.location = (x, y, height - 0.2)
         self.coll.objects.link(lo)
         self.night_lights.append((ld, energy))
+        self.lamp_spots.append((ld, Vector(lo.location)))
+
+    def _tame_lamps(self):
+        """Lights near tree crowns burn the leaves bright green at night.
+        Street lamps touching a crown are dimmed by how deep they sit;
+        floodlights don't light foliage at all."""
+        dim = {}
+        for ld, p in self.lamp_spots:
+            gap = min(((p - c).length - r for c, r in self.crowns), default=99.0)
+            if gap < 1.0:
+                dim[id(ld)] = max(0.12, ((max(gap, -1.0) + 1.0) / 2.0) ** 2)
+        self.night_lights = [(ld, base * dim.get(id(ld), 1.0)) for ld, base in self.night_lights]
+        # Floodlights skip foliage and the soil skirt (Cycles light linking):
+        # a beam aimed at a landmark otherwise blows out every tree crown it
+        # passes on the way.
+        if self.flood_spots and self.foliage:
+            rx = bpy.data.collections.new("no_foliage")
+            for ob in self.foliage:
+                rx.objects.link(ob)
+            for item in rx.collection_objects:
+                item.light_linking.link_state = "EXCLUDE"
+            for lo, _ in self.flood_spots:
+                lo.light_linking.receiver_collection = rx
+        self.lamp_spots, self.flood_spots = [], []
 
     def floodlight(self, pos, target, energy=14000.0, cone_deg=55):
         ld = bpy.data.lights.new("flood", "SPOT")
@@ -621,6 +653,7 @@ class Kit:
         lo.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
         self.coll.objects.link(lo)
         self.night_lights.append((ld, energy))
+        self.flood_spots.append((lo, Vector(target)))
 
     # ------------------------------------------------ world, lights, camera
     def setup(self, ortho_scale, target, res=(960, 1200), samples=32, transparent=False):
@@ -740,6 +773,8 @@ class Kit:
             n.outputs[0].default_value = night
         for b, base in self.night_emitters:
             b.inputs["Emission Strength"].default_value = base * night
+        if self.lamp_spots or self.flood_spots:
+            self._tame_lamps()
         for ld, base in self.night_lights:
             ld.energy = base * night
 

@@ -51,7 +51,7 @@ def build(kit):
     # white wooden church behind
     ch = kit.empty("Church", (8, 17.0, 0))
     kit.box("nave", (0, 0, 0), (7, 11, 7), trim, ch, base=True)
-    kit.gable("nave_roof", (0, 0, 7), 7.6, 11.6, 4.0, M.dark, ch, rot=(0, 0, math.pi / 2))
+    kit.gable("nave_roof", (0, 0, 7), 11.6, 7.6, 4.0, M.dark, ch, rot=(0, 0, math.pi / 2))
     kit.box("tower", (0, -6.5, 0), (3.4, 3.4, 13), trim, ch, base=True)
     kit.prism("spire", [(-1.9, -8.4), (1.9, -8.4), (1.9, -4.6), (-1.9, -4.6)], 8, M.dark, z=13, parent=ch,
               top_scale=0.05)

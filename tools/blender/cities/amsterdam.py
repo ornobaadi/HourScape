@@ -130,7 +130,7 @@ def museum(kit, x, y, brick, dk, stone, slate, glass, gold):
         kit.box("statue", (-3.6 + k * 1.8, cf + 0.3, 14.1), (0.45, 0.45, 1.3), stone, e, base=True)
     kit.box("centre_parapet", (0, cf + 0.3, 14.1), (C, 0.5, 0.7), stone, e, base=True)
     # slate roof with a ridge running back, a gabled dormer front and a lantern
-    kit.gable("centre_roof", (0, 0.6, 14.1), C - 0.2, D - 1.2, 5.0, slate, e, rot=(0, 0, math.pi / 2))
+    kit.gable("centre_roof", (0, 0.6, 14.1), D - 1.2, C - 0.2, 5.0, slate, e, rot=(0, 0, math.pi / 2))
     kit.box("centre_skylight", (0, front + 3.0, 15.9), (4.2, 0.12, 1.6), kit.mat("rijks_skylight", "#7FA6B4", 0.2), e,
             rot=(math.radians(-40), 0, 0), base=True)
     for k in (-1, 0, 1):
