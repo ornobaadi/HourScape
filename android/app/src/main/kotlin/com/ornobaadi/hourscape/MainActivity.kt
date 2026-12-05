@@ -10,6 +10,7 @@ import android.provider.CalendarContract
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.util.TimeZone
 
 /**
  * The Flutter activity plus two small channels (sources in platform/android;
@@ -19,6 +20,8 @@ import io.flutter.plugin.common.MethodChannel
  *   planner. Asks for READ_CALENDAR only when the user taps "Allow".
  * - `hourscape/wallpaper` (P3-02): opens the system preview for the live
  *   wallpaper and says whether it is the current one.
+ * - `hourscape/device`: the phone's IANA time zone, so onboarding can
+ *   suggest home without asking for location.
  */
 class MainActivity : FlutterActivity() {
     private var pendingPermission: MethodChannel.Result? = null
@@ -52,6 +55,13 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                 }
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(messenger, "hourscape/device").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "timeZone" -> result.success(TimeZone.getDefault().id)
                 else -> result.notImplemented()
             }
         }

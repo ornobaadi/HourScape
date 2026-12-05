@@ -124,6 +124,9 @@ void main() {
   group('onboarding', () {
     testWidgets('pick home, add a place, skip the widget, land on the clock', (tester) async {
       await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
+      expect(find.text('Every place,\nunder its real sky.'), findsOneWidget);
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
       expect(find.text('Where\'s home?'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'lond');
@@ -133,8 +136,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Who else do you keep time with?'), findsOneWidget);
-      expect(find.widgetWithText(FilterChip, 'London'), findsNothing); // home isn't offered again
-      await tester.tap(find.widgetWithText(FilterChip, 'Dubai'));
+      expect(find.text('London'), findsNothing); // home isn't offered again
+      await tester.tap(find.text('Dubai'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue with 2 places'));
       await tester.pumpAndSettle();
@@ -149,6 +152,8 @@ void main() {
 
     testWidgets('back goes to the previous step', (tester) async {
       await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'dhaka');
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
@@ -159,6 +164,15 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.text('Where\'s home?'), findsOneWidget);
+    });
+
+    testWidgets('skip on the welcome saves a home: the clock is never empty', (tester) async {
+      await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+      expect(find.text('Every place,\nunder its real sky.'), findsNothing);
+      expect(find.byTooltip('Now'), findsOneWidget);
+      expect(find.text('Add place'), findsNothing); // not the empty places list
     });
   });
 }

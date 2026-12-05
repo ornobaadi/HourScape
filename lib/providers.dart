@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/calendar/festivals.dart';
@@ -6,6 +7,7 @@ import 'core/solar/solar.dart';
 import 'core/time/call_window.dart';
 import 'core/time/city_time.dart';
 import 'data/cities/city_repository.dart';
+import 'data/cities/home_guess.dart';
 import 'data/models/city.dart';
 import 'data/models/reminder.dart';
 import 'data/models/settings.dart';
@@ -154,6 +156,30 @@ final sceneLabProvider = NotifierProvider<SceneLabNotifier, SceneLab>(SceneLabNo
 
 // ------------------------------------------------------------------ cities
 final cityRepositoryProvider = Provider<CityRepository>((ref) => CityRepository());
+
+/// The phone's IANA time zone (Android), or null off Android or on failure.
+final deviceTimeZoneProvider = FutureProvider<String?>((ref) async {
+  try {
+    return await const MethodChannel('hourscape/device').invokeMethod<String>('timeZone');
+  } catch (_) {
+    return null;
+  }
+});
+
+/// First guess at home for onboarding: the biggest place in the phone's time
+/// zone, else in its UTC offset. No location permission involved.
+final suggestedHomeProvider = FutureProvider<City?>((ref) async {
+  final all = await ref.watch(cityRepositoryProvider).all();
+  final zone = await ref.watch(deviceTimeZoneProvider.future);
+  final now = DateTime.now().toUtc();
+  return guessHome(all, timeZone: zone) ??
+      // The offset scan converts every place's time: the big ones are enough.
+      guessHome(
+        all.take(3000),
+        offset: DateTime.now().timeZoneOffset,
+        offsetOf: (c) => cityTime(c, now).timeZoneOffset,
+      );
+});
 
 class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   CityRepository get _repo => ref.read(cityRepositoryProvider);
