@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v7/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v7/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v8/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v8/assets/scenes"
   ],
   "landmarks": [
     {
@@ -212,6 +212,29 @@
       ]
     },
     {
+      "id": "ashgabat",
+      "title": "Independence Monument",
+      "path": "ashgabat",
+      "cities": [
+        "ashgabat-tm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TM",
+      "bundled": false,
+      "bounds": [
+        0.059,
+        0.2706,
+        0.9201,
+        0.8572
+      ]
+    },
+    {
       "id": "astana",
       "title": "Bayterek",
       "path": "astana",
@@ -232,6 +255,29 @@
         0.3272,
         0.9049,
         0.8611
+      ]
+    },
+    {
+      "id": "asuncion",
+      "title": "National Pantheon of the Heroes",
+      "path": "asuncion",
+      "cities": [
+        "asuncion-py"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PY",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3128,
+        0.9854,
+        0.8389
       ]
     },
     {
@@ -440,6 +486,52 @@
       "bundled": false
     },
     {
+      "id": "beirut",
+      "title": "Pigeon Rocks",
+      "path": "beirut",
+      "cities": [
+        "beirut-lb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LB",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.1056,
+        0.9556,
+        0.8089
+      ]
+    },
+    {
+      "id": "belgrade",
+      "title": "Church of Saint Sava",
+      "path": "belgrade",
+      "cities": [
+        "belgrade-rs"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "RS",
+      "bundled": false,
+      "bounds": [
+        0.0417,
+        0.2978,
+        0.9368,
+        0.83
+      ]
+    },
+    {
       "id": "bengaluru",
       "title": "Vidhana Soudha",
       "path": "bengaluru",
@@ -485,6 +577,52 @@
       "bundled": false
     },
     {
+      "id": "bern",
+      "title": "Zytglogge",
+      "path": "bern",
+      "cities": [
+        "bern-ch"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CH",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.2333,
+        0.9556,
+        0.8439
+      ]
+    },
+    {
+      "id": "bishkek",
+      "title": "Ala-Too Square",
+      "path": "bishkek",
+      "cities": [
+        "bishkek-kg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KG",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3228,
+        0.9556,
+        0.8178
+      ]
+    },
+    {
       "id": "bogota",
       "title": "Monserrate",
       "path": "bogota",
@@ -505,6 +643,29 @@
         0.3317,
         0.9264,
         0.8439
+      ]
+    },
+    {
+      "id": "bratislava",
+      "title": "Bratislava Castle",
+      "path": "bratislava",
+      "cities": [
+        "bratislava-sk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SK",
+      "bundled": false,
+      "bounds": [
+        0.0285,
+        0.2844,
+        0.9236,
+        0.8311
       ]
     },
     {
@@ -757,6 +918,29 @@
       "bundled": false
     },
     {
+      "id": "chisinau",
+      "title": "Triumphal Arch",
+      "path": "chisinau",
+      "cities": [
+        "chisinau-md"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MD",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.3506,
+        0.9458,
+        0.82
+      ]
+    },
+    {
       "id": "colombo",
       "title": "Lotus Tower",
       "path": "colombo",
@@ -981,6 +1165,52 @@
       ]
     },
     {
+      "id": "dublin",
+      "title": "Ha'penny Bridge",
+      "path": "dublin",
+      "cities": [
+        "dublin-ie"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "IE",
+      "bundled": false,
+      "bounds": [
+        0.0021,
+        0.2772,
+        0.975,
+        0.7956
+      ]
+    },
+    {
+      "id": "dushanbe",
+      "title": "Ismoil Somoni Monument",
+      "path": "dushanbe",
+      "cities": [
+        "dushanbe-tj"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TJ",
+      "bundled": false,
+      "bounds": [
+        0.0125,
+        0.3289,
+        0.9653,
+        0.8333
+      ]
+    },
+    {
       "id": "edinburgh",
       "title": "Edinburgh Castle",
       "path": "edinburgh",
@@ -1089,6 +1319,29 @@
         0.0,
         0.335,
         1.0,
+        0.8378
+      ]
+    },
+    {
+      "id": "harare",
+      "title": "National Heroes' Acre",
+      "path": "harare",
+      "cities": [
+        "harare-zw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ZW",
+      "bundled": false,
+      "bounds": [
+        0.0187,
+        0.2217,
+        0.9326,
         0.8378
       ]
     },
@@ -1457,6 +1710,29 @@
       ]
     },
     {
+      "id": "kigali",
+      "title": "Kigali Convention Centre",
+      "path": "kigali",
+      "cities": [
+        "kigali-rw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "RW",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3122,
+        0.9556,
+        0.8267
+      ]
+    },
+    {
       "id": "kinshasa",
       "title": "Limete Tower",
       "path": "kinshasa",
@@ -1683,6 +1959,29 @@
       "bundled": false
     },
     {
+      "id": "ljubljana",
+      "title": "Triple Bridge",
+      "path": "ljubljana",
+      "cities": [
+        "ljubljana-si"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SI",
+      "bundled": false,
+      "bounds": [
+        0.009,
+        0.3106,
+        0.9417,
+        0.8189
+      ]
+    },
+    {
       "id": "london",
       "title": "Elizabeth Tower",
       "path": "london",
@@ -1794,6 +2093,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "managua",
+      "title": "Old Cathedral of Managua",
+      "path": "managua",
+      "cities": [
+        "managua-ni"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "NI",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.3289,
+        0.9458,
+        0.8283
+      ]
     },
     {
       "id": "manila",
@@ -1955,6 +2277,52 @@
       ]
     },
     {
+      "id": "mogadishu",
+      "title": "Mosque of Islamic Solidarity",
+      "path": "mogadishu",
+      "cities": [
+        "mogadishu-so"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SO",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.3039,
+        0.9458,
+        0.82
+      ]
+    },
+    {
+      "id": "montevideo",
+      "title": "Palacio Salvo",
+      "path": "montevideo",
+      "cities": [
+        "montevideo-uy"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "UY",
+      "bundled": false,
+      "bounds": [
+        0.0549,
+        0.2128,
+        0.9,
+        0.875
+      ]
+    },
+    {
       "id": "montreal",
       "title": "Biosphère",
       "path": "montreal",
@@ -2044,6 +2412,29 @@
       ]
     },
     {
+      "id": "muscat",
+      "title": "Sultan Qaboos Grand Mosque",
+      "path": "muscat",
+      "cities": [
+        "muscat-om"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "OM",
+      "bundled": false,
+      "bounds": [
+        0.0521,
+        0.19,
+        0.9479,
+        0.8244
+      ]
+    },
+    {
       "id": "mymensingh",
       "title": "Shashi Lodge",
       "path": "mymensingh",
@@ -2111,6 +2502,29 @@
       ]
     },
     {
+      "id": "ndjamena",
+      "title": "Grand Mosque",
+      "path": "ndjamena",
+      "cities": [
+        "n-djamena-td"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TD",
+      "bundled": false,
+      "bounds": [
+        0.0417,
+        0.3122,
+        0.9368,
+        0.83
+      ]
+    },
+    {
       "id": "new_delhi",
       "title": "India Gate",
       "path": "new_delhi",
@@ -2157,6 +2571,29 @@
       ]
     },
     {
+      "id": "niamey",
+      "title": "Grand Mosque",
+      "path": "niamey",
+      "cities": [
+        "niamey-ne"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "NE",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3733,
+        0.9556,
+        0.8267
+      ]
+    },
+    {
       "id": "osaka",
       "title": "Osaka Castle",
       "path": "osaka",
@@ -2177,6 +2614,52 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "oslo",
+      "title": "Oslo Opera House",
+      "path": "oslo",
+      "cities": [
+        "oslo-no"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "NO",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.1367,
+        0.9458,
+        0.7944
+      ]
+    },
+    {
+      "id": "ouagadougou",
+      "title": "Cathedral of the Immaculate Conception",
+      "path": "ouagadougou",
+      "cities": [
+        "ouagadougou-bf"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BF",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3489,
+        0.9556,
+        0.8267
+      ]
     },
     {
       "id": "paris",
@@ -2244,6 +2727,29 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "port_au_prince",
+      "title": "Le Marron Inconnu",
+      "path": "port_au_prince",
+      "cities": [
+        "port-au-prince-ht"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "HT",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2689,
+        1.0,
+        0.8333
+      ]
     },
     {
       "id": "prague",
@@ -2358,6 +2864,29 @@
         0.8917
       ],
       "bundled": false
+    },
+    {
+      "id": "riga",
+      "title": "House of the Blackheads",
+      "path": "riga",
+      "cities": [
+        "riga-lv"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LV",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.2022,
+        0.9556,
+        0.8439
+      ]
     },
     {
       "id": "rio_de_janeiro",
@@ -2542,6 +3071,29 @@
       "bundled": false
     },
     {
+      "id": "sarajevo",
+      "title": "Sebilj",
+      "path": "sarajevo",
+      "cities": [
+        "sarajevo-ba"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BA",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2822,
+        1.0,
+        0.8256
+      ]
+    },
+    {
       "id": "seattle",
       "title": "Space Needle",
       "path": "seattle",
@@ -2630,6 +3182,52 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "skopje",
+      "title": "Warrior on a Horse",
+      "path": "skopje",
+      "cities": [
+        "skopje-mk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MK",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3228,
+        0.9556,
+        0.835
+      ]
+    },
+    {
+      "id": "sofia",
+      "title": "Alexander Nevsky Cathedral",
+      "path": "sofia",
+      "cities": [
+        "sofia-bg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BG",
+      "bundled": false,
+      "bounds": [
+        0.0417,
+        0.3506,
+        0.9368,
+        0.83
+      ]
     },
     {
       "id": "srimangal",
@@ -2766,6 +3364,29 @@
       ]
     },
     {
+      "id": "tallinn",
+      "title": "Tallinn Town Hall",
+      "path": "tallinn",
+      "cities": [
+        "tallinn-ee"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "EE",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.2317,
+        0.9458,
+        0.8367
+      ]
+    },
+    {
       "id": "tashkent",
       "title": "Amir Timur Square",
       "path": "tashkent",
@@ -2789,6 +3410,52 @@
       ]
     },
     {
+      "id": "tbilisi",
+      "title": "Holy Trinity Cathedral",
+      "path": "tbilisi",
+      "cities": [
+        "tbilisi-ge"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GE",
+      "bundled": false,
+      "bounds": [
+        0.0417,
+        0.2822,
+        0.9368,
+        0.855
+      ]
+    },
+    {
+      "id": "tegucigalpa",
+      "title": "Tegucigalpa Cathedral",
+      "path": "tegucigalpa",
+      "cities": [
+        "tegucigalpa-hn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "HN",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3333,
+        0.9556,
+        0.8178
+      ]
+    },
+    {
       "id": "tehran",
       "title": "Azadi Tower",
       "path": "tehran",
@@ -2809,6 +3476,29 @@
         0.2617,
         0.9389,
         0.865
+      ]
+    },
+    {
+      "id": "tirana",
+      "title": "Skanderbeg Square",
+      "path": "tirana",
+      "cities": [
+        "tirana-al"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AL",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.2478,
+        0.9556,
+        0.8267
       ]
     },
     {
@@ -2856,6 +3546,29 @@
       ]
     },
     {
+      "id": "tripoli",
+      "title": "Red Castle",
+      "path": "tripoli",
+      "cities": [
+        "tripoli-ly"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LY",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.3444,
+        0.9458,
+        0.7944
+      ]
+    },
+    {
       "id": "tunis",
       "title": "Al-Zaytuna Mosque",
       "path": "tunis",
@@ -2876,6 +3589,29 @@
         0.3922,
         0.9444,
         0.8322
+      ]
+    },
+    {
+      "id": "ulaanbaatar",
+      "title": "Government Palace",
+      "path": "ulaanbaatar",
+      "cities": [
+        "ulan-bator-mn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MN",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.2961,
+        0.9458,
+        0.8028
       ]
     },
     {
@@ -2944,6 +3680,52 @@
         0.8917
       ],
       "bundled": false
+    },
+    {
+      "id": "vientiane",
+      "title": "Patuxai",
+      "path": "vientiane",
+      "cities": [
+        "vientiane-la"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LA",
+      "bundled": false,
+      "bounds": [
+        0.0229,
+        0.3017,
+        0.9556,
+        0.8439
+      ]
+    },
+    {
+      "id": "vilnius",
+      "title": "Vilnius Cathedral",
+      "path": "vilnius",
+      "cities": [
+        "vilnius-lt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LT",
+      "bundled": false,
+      "bounds": [
+        0.0326,
+        0.3533,
+        0.9458,
+        0.82
+      ]
     },
     {
       "id": "warsaw",
@@ -3079,6 +3861,52 @@
         0.3506,
         0.9444,
         0.8233
+      ]
+    },
+    {
+      "id": "yerevan",
+      "title": "The Cascade",
+      "path": "yerevan",
+      "cities": [
+        "yerevan-am"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AM",
+      "bundled": false,
+      "bounds": [
+        0.0187,
+        0.1944,
+        0.9326,
+        0.8122
+      ]
+    },
+    {
+      "id": "zagreb",
+      "title": "St Mark's Church",
+      "path": "zagreb",
+      "cities": [
+        "zagreb-hr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "HR",
+      "bundled": false,
+      "bounds": [
+        0.0021,
+        0.3072,
+        0.975,
+        0.8222
       ]
     }
   ],

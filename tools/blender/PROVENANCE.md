@@ -5,7 +5,7 @@ the shared kit's primitives and flat palette materials. That means:
 
 - no photographs, scans, photogrammetry, purchased models, textures or
   AI-generated meshes;
-- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila), the Rijksmuseum, and the twelve added on 5 Dec 2026 (Narayanganj's from the owner's own photos) had their shapes and colours checked against Wikipedia photos, not their dimensions; the other scenes were modelled from memory of published figures and say so in their docstrings;
+- proportions for Paris, New York, London, Berlin, Mumbai, Tokyo and Sydney were checked against published figures, cited in their docstrings; the twelve scenes added last (Sylhet, Chattogram, Bengaluru, Colombo, Riyadh, Doha, Lagos, Nairobi, Johannesburg, Vancouver, São Paulo, Manila), the Rijksmuseum, and the twelve added on 5 Dec 2026 (Narayanganj's from the owner's own photos) had their shapes and colours checked against Wikipedia photos, not their dimensions; of the 36 capitals added on 6 Dec 2026, those whose docstrings cite Wikipedia were checked against its article summary (and, for about half, its lead photo), the rest were drawn from memory of published photos and say so; the other scenes were modelled from memory of published figures and say so in their docstrings;
 - the layers are rendered on GitHub Actions (`.github/workflows/render.yml`,
   `bpy` 4.x, Cycles CPU);
 - they are checked with `check_assets.py` and installed with `register_scene.py`.
@@ -167,6 +167,42 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | baku | Maiden Tower (12th c.); Flame Towers (2012, HOK) in the background | Tower public domain; Flame Towers still in copyright | Review |
 | amman | Temple of Hercules, Amman Citadel (2nd c.) | Public domain | OK |
 | helsinki | Helsinki Cathedral (1852, Carl Ludvig Engel) | Public domain | OK |
+| vientiane | Patuxai (1957–68, Tham Sayasithsena) | Architect's copyright may still run | Review |
+| oslo | Oslo Opera House (2008, Snøhetta); Barcode towers behind | Recent building, architect's copyright runs; Norway allows buildings in public view | Review |
+| bern | Zytglogge (13th c.) | Public domain | OK |
+| sofia | St Alexander Nevsky Cathedral (1882–1912, Alexander Pomerantsev) | Public domain; religious site | OK |
+| zagreb | St Mark's Church (13th c.; roof tiles 1880) | Public domain; religious site | OK |
+| dublin | Ha'penny Bridge (1816) | Public domain | OK |
+| belgrade | Church of Saint Sava (1935–2004, Aleksandar Deroko, Bogdan Nestorović) | Copyright likely expired (life + 70); religious site | OK |
+| tbilisi | Holy Trinity Cathedral (1995–2004, Archil Mindiashvili) | Recent building, architect's copyright runs | Review |
+| yerevan | The Cascade (1971–80, Jim Torosyan) | Architect's copyright still runs | Review |
+| beirut | Raouché Pigeon Rocks (natural) | Natural landform, no copyright | OK |
+| muscat | Sultan Qaboos Grand Mosque (2001, Quad Design) | Recent building, architect's copyright runs; religious site | Review |
+| tripoli | Red Castle, Assaraya al-Hamra (7th c. onward) | Public domain | OK |
+| ulaanbaatar | Government Palace (1951; Chinggis Khan monument 2006) | Statues' and architects' copyright may still run | Review |
+| dushanbe | Ismoil Somoni Monument (1999) | Artists' copyright still runs | Review |
+| harare | National Heroes' Acre (1982, built with North Korean designers) | Artists' copyright still runs; a burial ground, shown with care | Review |
+| kigali | Kigali Convention Centre (2016, Roswag & Jankowski) | Recent building, architect's copyright runs | Review |
+| niamey | Grand Mosque of Niamey (1970s) | Architect's copyright may still run; religious site | Review |
+| ndjamena | N'Djamena Grand Mosque (1974–78) | Architect's copyright may still run; religious site | Review |
+| ouagadougou | Cathedral of the Immaculate Conception (1936) | Copyright likely expired (life + 70); religious site | OK |
+| mogadishu | Mosque of Islamic Solidarity (1987) | Architect's copyright may still run; religious site | Review |
+| port_au_prince | Le Marron Inconnu (1967, Albert Mangonès) | Artists' copyright still runs | Review |
+| tegucigalpa | Cathedral of St Michael the Archangel (1782) | Public domain; religious site | OK |
+| asuncion | National Pantheon of the Heroes (1863–1936) | Public domain | OK |
+| managua | Old Cathedral of Managua (1928–38) | Copyright likely expired (life + 70); religious site | OK |
+| vilnius | Vilnius Cathedral (1783–1801, Laurynas Gucevičius) and bell tower | Public domain; religious site | OK |
+| riga | House of the Blackheads (1334; rebuilt 1995–99) | Historic design, faithful modern rebuild | OK |
+| tallinn | Tallinn Town Hall (1404) | Public domain | OK |
+| bratislava | Bratislava Castle (rebuilt 1957–68 on the 18th-c. form) | Historic design, public domain | OK |
+| ljubljana | Franciscan Church (1660) and Triple Bridge (1842; side bridges 1932, Jože Plečnik) | Plečnik died 1957: public domain | OK |
+| tirana | Et'hem Bey Mosque (1793–1821), Clock Tower (1822), Skanderbeg statue (1968, Odhise Paskali) | Buildings public domain; statue's copyright may still run | Review |
+| skopje | Warrior on a Horse (2011, Valentina Stefanovska) and Stone Bridge (15th c.) | Statue's copyright still runs | Review |
+| chisinau | Triumphal Arch (1840) and Nativity Cathedral (1836, Abram Melnikov) | Public domain; religious site | OK |
+| sarajevo | Sebilj (1891, Alexander Wittek) | Public domain | OK |
+| bishkek | Ala-Too Square: State Historical Museum (1984), Manas monument (2011) | Statue's and architects' copyright still runs | Review |
+| ashgabat | Independence Monument (2001) | Recent work, designers' copyright still runs | Review |
+| montevideo | Palacio Salvo (1928, Mario Palanti) | Copyright likely expired (life + 70) | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |

@@ -1,15 +1,17 @@
 # HourScape landmark scenes
 
-136 landmark scenes in 87 countries, plus 6 generic archetypes for countries without one.
+172 landmark scenes in 123 countries, plus 6 generic archetypes for countries without one.
 
 ★ = the national scene: every place in that country without its own landmark shows it.
 
 | Country | Place | Monument |
 |---|---|---|
 | Afghanistan | Kabul ★ | Darul Aman Palace |
+| Albania | Tirana ★ | Skanderbeg Square |
 | Algeria | Algiers ★ | Maqam Echahid |
 | Angola | Luanda ★ | Agostinho Neto Memorial |
 | Argentina | Buenos Aires ★ | Obelisco |
+| Armenia | Yerevan ★ | The Cascade |
 | Australia | Sydney ★ | Sydney Opera House |
 |  | Melbourne | Flinders Street Station |
 | Austria | Vienna ★ | St. Stephen's Cathedral |
@@ -29,13 +31,17 @@
 |  | Sylhet | Ali Amjad's Clock |
 | Belarus | Minsk ★ | National Library of Belarus |
 | Belgium | Brussels ★ | Atomium |
+| Bosnia and Herzegovina | Sarajevo ★ | Sebilj |
 | Brazil | Rio de Janeiro ★ | Christ the Redeemer |
 |  | São Paulo | MASP |
+| Bulgaria | Sofia ★ | Alexander Nevsky Cathedral |
+| Burkina Faso | Ouagadougou ★ | Cathedral of the Immaculate Conception |
 | Cambodia | Phnom Penh ★ | Independence Monument |
 | Cameroon | Yaoundé ★ | Reunification Monument |
 | Canada | Toronto ★ | CN Tower |
 |  | Montréal | Biosphère |
 |  | Vancouver | Canada Place |
+| Chad | N'Djamena ★ | Grand Mosque |
 | Chile | Santiago ★ | Cerro San Cristóbal |
 | China | Beijing ★ | Temple of Heaven |
 |  | Guangzhou | Canton Tower |
@@ -43,6 +49,7 @@
 |  | Wuhan | Yellow Crane Tower |
 |  | Xi’an | Bell Tower of Xi'an |
 | Colombia | Bogotá ★ | Monserrate |
+| Croatia | Zagreb ★ | St Mark's Church |
 | Cuba | Havana ★ | El Morro |
 | Czechia | Prague ★ | Týn Church and Old Town Square |
 | Democratic Republic of the Congo | Kinshasa ★ | Limete Tower |
@@ -51,14 +58,18 @@
 | Ecuador | Quito ★ | Basílica del Voto Nacional |
 | Egypt | Cairo, Giza ★ | Pyramids of Giza |
 |  | Alexandria | Citadel of Qaitbay |
+| Estonia | Tallinn ★ | Tallinn Town Hall |
 | Ethiopia | Addis Ababa ★ | Lion of Judah |
 | Finland | Helsinki ★ | Helsinki Cathedral |
 | France | Paris ★ | Eiffel Tower |
+| Georgia | Tbilisi ★ | Holy Trinity Cathedral |
 | Germany | Berlin ★ | Brandenburg Gate |
 |  | Munich | Frauenkirche |
 | Ghana | Accra ★ | Black Star Gate |
 | Greece | Athens ★ | Parthenon |
 | Guatemala | Guatemala City ★ | National Palace |
+| Haiti | Port-au-Prince ★ | Le Marron Inconnu |
+| Honduras | Tegucigalpa ★ | Tegucigalpa Cathedral |
 | Hong Kong | Hong Kong ★ | Clock Tower and Victoria Harbour |
 | Hungary | Budapest ★ | Hungarian Parliament |
 | Iceland | Reykjavík ★ | Hallgrímskirkja |
@@ -72,6 +83,7 @@
 | Indonesia | Jakarta ★ | Monas |
 | Iran | Tehran ★ | Azadi Tower |
 | Iraq | Baghdad ★ | Al-Shaheed Monument |
+| Ireland | Dublin ★ | Ha'penny Bridge |
 | Italy | Rome ★ | Colosseum |
 |  | Florence | Florence Cathedral |
 |  | Milan | Milan Cathedral |
@@ -85,19 +97,33 @@
 | Kazakhstan | Astana ★ | Bayterek |
 | Kenya | Nairobi ★ | Kenyatta International Convention Centre |
 | Kuwait | Kuwait City ★ | Kuwait Towers |
+| Kyrgyzstan | Bishkek ★ | Ala-Too Square |
+| Laos | Vientiane ★ | Patuxai |
+| Latvia | Riga ★ | House of the Blackheads |
+| Lebanon | Beirut ★ | Pigeon Rocks |
+| Libya | Tripoli ★ | Red Castle |
+| Lithuania | Vilnius ★ | Vilnius Cathedral |
 | Madagascar | Antananarivo ★ | Rova of Antananarivo |
 | Malaysia | Kuala Lumpur ★ | Petronas Twin Towers |
 | Mali | Bamako ★ | BCEAO Tower |
 | Mexico | Mexico City ★ | Angel of Independence |
+| Moldova | Chisinau ★ | Triumphal Arch |
+| Mongolia | Ulan Bator ★ | Government Palace |
 | Morocco | Marrakesh ★ | Koutoubia Mosque |
 |  | Casablanca | Hassan II Mosque |
 | Mozambique | Maputo ★ | CFM Railway Station |
 | Nepal | Kathmandu ★ | Boudhanath Stupa |
 | New Zealand | Auckland ★ | Sky Tower |
+| Nicaragua | Managua ★ | Old Cathedral of Managua |
+| Niger | Niamey ★ | Grand Mosque |
 | Nigeria | Lagos ★ | National Arts Theatre |
+| North Macedonia | Skopje ★ | Warrior on a Horse |
+| Norway | Oslo ★ | Oslo Opera House |
+| Oman | Muscat ★ | Sultan Qaboos Grand Mosque |
 | Pakistan | Islamabad, Rawalpindi ★ | Faisal Mosque |
 |  | Karachi | Mazar-e-Quaid |
 |  | Lahore | Badshahi Mosque |
+| Paraguay | Asunción ★ | National Pantheon of the Heroes |
 | Peru | Lima ★ | Cathedral of Lima |
 | Philippines | Manila ★ | Rizal Monument |
 | Poland | Warsaw ★ | Palace of Culture and Science |
@@ -106,9 +132,14 @@
 | Romania | Bucharest ★ | Palace of the Parliament |
 | Russia | Moscow ★ | St Basil's Cathedral |
 |  | Saint Petersburg | Church of the Savior on Spilled Blood |
+| Rwanda | Kigali ★ | Kigali Convention Centre |
 | Saudi Arabia | Riyadh ★ | Kingdom Centre |
 | Senegal | Dakar ★ | African Renaissance Monument |
+| Serbia | Belgrade ★ | Church of Saint Sava |
 | Singapore | Singapore ★ | Marina Bay Sands |
+| Slovakia | Bratislava ★ | Bratislava Castle |
+| Slovenia | Ljubljana ★ | Triple Bridge |
+| Somalia | Mogadishu ★ | Mosque of Islamic Solidarity |
 | South Africa | Cape Town ★ | Table Mountain |
 |  | Johannesburg | Ponte City |
 | South Korea | Seoul ★ | N Seoul Tower |
@@ -117,12 +148,15 @@
 | Sri Lanka | Colombo ★ | Lotus Tower |
 | Sudan | Khartoum ★ | Corinthia Hotel |
 | Sweden | Stockholm ★ | Stockholm City Hall |
+| Switzerland | Bern ★ | Zytglogge |
 | Syria | Damascus ★ | Umayyad Mosque |
 | Taiwan | Taipei ★ | Taipei 101 |
+| Tajikistan | Dushanbe ★ | Ismoil Somoni Monument |
 | Thailand | Bangkok ★ | Wat Arun |
 | The Netherlands | Amsterdam ★ | Rijksmuseum |
 | Tunisia | Tunis ★ | Al-Zaytuna Mosque |
 | Turkey | Istanbul ★ | Hagia Sophia |
+| Turkmenistan | Ashgabat ★ | Independence Monument |
 | Uganda | Kampala ★ | Kasubi Tombs |
 | Ukraine | Kyiv ★ | Saint Sophia Cathedral |
 | United Arab Emirates | Abu Dhabi ★ | Sheikh Zayed Grand Mosque |
@@ -136,9 +170,11 @@
 |  | New York, Manhattan | Empire State Building |
 |  | San Francisco | Golden Gate Bridge |
 |  | Seattle | Space Needle |
+| Uruguay | Montevideo ★ | Palacio Salvo |
 | Uzbekistan | Tashkent ★ | Amir Timur Square |
 | Venezuela | Caracas ★ | El Ávila and Hotel Humboldt |
 | Vietnam | Hanoi ★ | One Pillar Pagoda |
 |  | Ho Chi Minh City | Notre-Dame Cathedral Basilica |
 | Yemen | Sanaa ★ | Old City of Sana'a |
 | Zambia | Lusaka ★ | National Assembly |
+| Zimbabwe | Harare ★ | National Heroes' Acre |
