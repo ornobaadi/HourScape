@@ -20,8 +20,9 @@ CITY = {
     "target": (0.0, 0, 9),
 }
 
-TOP = 12.0     # plateau height; the deck runs level with it
-SPRING = 1.0   # the great arch springs just above the valley floor
+TOP = 13.1     # plateau height; the deck runs level with it
+SPRING = 0.5   # the great arch springs just above the valley floor
+V = 11.0       # half-width of the valley
 
 
 def raised_lamp(kit, x, y, z):
@@ -46,36 +47,39 @@ def build(kit):
 
     # the two plateaus with cliff faces, the green valley between them
     for sx in (-1, 1):
-        kit.box("plateau", (sx * 17.5, 0, 0), (17.0, 52, TOP), cliff, base=True)
-        kit.box("plateau_top", (sx * 17.5, 0, TOP), (17.0, 52, 0.12), M.grass, base=True)
-        kit.box("boulevard", (sx * 17.5, 0, TOP + 0.12), (17.0, 6.4, 0.06), M.road, base=True)
-    kit.box("stream", (1.5, 0, 0), (2.4, 52, 0.08), M.water, base=True)
-    kit.box("valley_path", (-5.5, 0, 0), (1.4, 52, 0.06), M.plaza, base=True)
-    for x, y in ((-7.0, -19), (6.0, -12), (-7.0, 10), (6.0, 16), (-6.5, 22)):
+        kit.box("plateau", (sx * (V + 7.5), 0, 0), (15.0, 52, TOP), cliff, base=True)
+        kit.box("plateau_top", (sx * (V + 7.5), 0, TOP), (15.0, 52, 0.12), M.grass, base=True)
+        kit.box("boulevard", (sx * (V + 7.5), 0, TOP + 0.12), (15.0, 6.4, 0.06), M.road, base=True)
+    kit.box("stream", (2.5, 0, 0), (2.4, 52, 0.08), M.water, base=True)
+    kit.box("valley_path", (-6.5, 0, 0), (1.4, 52, 0.06), M.plaza, base=True)
+    for x, y in ((-8.5, -19), (7.0, -12), (-8.5, 10), (7.0, 16), (-8.0, 22)):
         kit.tree(x, y, rnd.uniform(0.75, 0.9))
 
-    # the great arch, the open spandrels over its haunches, deck and balustrade
-    kit.arch("great_arch", (0, 0, SPRING), 17.0, 1.8, 6.4, stone)
+    # the great arch (radius 10, ring 1.8), the open spandrels over its haunches,
+    # the deck and balustrade; spandrel bottoms sit inside the arch ring
+    kit.arch("great_arch", (0, 0, SPRING), 2 * (V - 1.0), 1.8, 6.4, stone)
     for sx in (-1, 1):
-        kit.box("abutment", (sx * 9.3, 0, 0), (1.4, 6.4, TOP), stone_dk, base=True)
-        kit.box("spandrel_in", (sx * 5.0, 0, 9.0), (2.4, 6.0, 2.3), stone, base=True)
-        kit.box("spandrel_out", (sx * 7.4, 0, 7.0), (2.4, 6.0, 4.3), stone, base=True)
-        kit.opening("spandrel_arch", (sx * 7.4, 3.1, 8.0), 1.4, 2.4, 6.2, M.dark, pointed=False)
-    kit.box("crown_infill", (0, 0, 10.0), (7.6, 6.0, 1.3), stone, base=True)
-    kit.box("deck", (0, 0, 11.3), (20.0, 7.2, 0.86), stone_dk, base=True)
-    kit.box("deck_road", (0, 0, 12.16), (20.0, 4.6, 0.06), M.road, base=True)
+        kit.box("abutment", (sx * (V - 0.3), 0, 0), (1.4, 6.4, TOP), stone_dk, base=True)
+        kit.box("spandrel_a", (sx * 5.75, 0, 9.6), (2.5, 6.0, 12.3 - 9.6), stone, base=True)
+        kit.box("spandrel_b", (sx * 7.8, 0, 7.8), (1.6, 6.0, 12.3 - 7.8), stone, base=True)
+        kit.box("spandrel_c", (sx * 9.3, 0, 6.0), (1.4, 6.0, 12.3 - 6.0), stone, base=True)
+        kit.opening("spandrel_arch", (sx * 7.8, 3.1, 8.6), 1.1, 2.6, 6.2, M.dark, pointed=False)
+        kit.opening("spandrel_arch", (sx * 9.3, 3.1, 7.0), 1.0, 2.4, 6.2, M.dark, pointed=False)
+    kit.box("crown_infill", (0, 0, 10.8), (9.0, 6.0, 12.3 - 10.8), stone, base=True)
+    kit.box("deck", (0, 0, 12.3), (2 * V + 2.0, 7.2, 0.86), stone_dk, base=True)
+    kit.box("deck_road", (0, 0, 13.16), (2 * V + 2.0, 4.6, 0.06), M.road, base=True)
     for sy in (-1, 1):
-        kit.box("balustrade", (0, sy * 3.3, 12.16), (19.0, 0.5, 1.0), stone, base=True)
+        kit.box("balustrade", (0, sy * 3.3, 13.16), (2 * V + 1.0, 0.5, 1.0), stone, base=True)
     for sx in (-1, 1):   # the stone pylons at the bridge heads
         for sy in (-1, 1):
-            kit.box("bridge_pylon", (sx * 9.6, sy * 3.4, 12.16), (1.3, 1.1, 2.6), stone_dk, base=True)
-        raised_lamp(kit, sx * 13.0, -4.2, TOP + 0.12)
-    kit.vehicle(-4.0, -1.0, 0, "#E7E2D6", z=12.22)
-    kit.vehicle(5.0, 1.0, math.pi, "#2B2D33", z=12.22)
-    kit.vehicle(-17.0, -1.4, 0, "#C9302C", "bus", z=TOP + 0.18)
+            kit.box("bridge_pylon", (sx * (V + 0.6), sy * 3.4, 13.16), (1.3, 1.1, 2.6), stone_dk, base=True)
+        raised_lamp(kit, sx * (V + 3.5), -4.2, TOP + 0.12)
+    kit.vehicle(-4.0, -1.0, 0, "#E7E2D6", z=13.22)
+    kit.vehicle(5.0, 1.0, math.pi, "#2B2D33", z=13.22)
+    kit.vehicle(-19.0, -1.4, 0, "#C9302C", "bus", z=TOP + 0.18)
 
     # the State Savings Bank by the left bridge head: towered, slate-roofed
-    bx, by = -17.0, 11.0
+    bx, by = -18.5, 11.0
     kit.box("savings_bank", (bx, by, TOP), (9.0, 6.0, 7.0), bank, base=True)
     kit.prism("bank_roof", [(-4.5, -3), (4.5, -3), (4.5, 3), (-4.5, 3)], 2.6, slate, loc=(bx, by, TOP + 7.0),
               top_scale=0.5)
@@ -86,7 +90,7 @@ def build(kit):
                 base=True)
 
     # the old town on the right cliff: the cathedral and its three black spires
-    cx, cy = 17.5, 15.0
+    cx, cy = 18.5, 15.0
     kit.box("cathedral", (cx, cy, TOP), (6.0, 12.0, 8.0), wall, base=True)
     kit.gable("cathedral_roof", (cx, cy, TOP + 8.0), 12.4, 6.4, 3.0, slate, rot=(0, 0, math.pi / 2))
     for (sx, sy, h) in ((0, -7.0, 15.0), (-2.0, 7.0, 11.0), (2.0, 7.0, 11.0)):
@@ -100,13 +104,13 @@ def build(kit):
     # houses along the cliff tops toward the front
     for sx in (-1, 1):
         for k, y in enumerate((-20.5, -13.5, -7.0)):
-            x = sx * (18.0 + (k % 2) * 1.5)
+            x = sx * (18.5 + (k % 2) * 1.0)
             h = rnd.uniform(5.5, 7.5)
             kit.box("house", (x, y, TOP), (7.0, 5.2, h), rnd.choice(M.buildings), base=True)
             kit.prism("house_roof", [(-3.5, -2.6), (3.5, -2.6), (3.5, 2.6), (-3.5, 2.6)], 1.8, slate,
                       loc=(x, y, TOP + h), top_scale=0.7)
-    for x, y in ((-11.5, 20.0), (-11.5, -16.0), (11.5, -16.0), (11.5, 6.0), (23.0, 23.0)):
+    for x, y in ((-12.8, 20.0), (-12.8, -16.0), (12.8, -16.0), (12.8, 6.0), (23.5, 23.0)):
         raised_tree(kit, x, y, TOP + 0.12)
 
-    kit.lamp(-4.0, -15.0, height=4.5)
-    kit.lamp(-4.0, 14.0, height=4.5)
+    kit.lamp(-5.0, -15.0, height=4.5)
+    kit.lamp(-5.0, 14.0, height=4.5)

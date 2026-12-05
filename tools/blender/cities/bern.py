@@ -57,7 +57,7 @@ def build(kit):
     kit.box("bell_turret", (tx, ty, 34.1), (1.6, 1.6, 2.2), kit.mat("turret_wood", "#6E4A2E", 0.8), base=True)
     kit.cyl("turret_cap", (tx, ty, 36.3 + 1.0), 1.4, 2.0, tile, 4, r2=0.0, rot=(0, 0, math.pi / 4))
     kit.ico("turret_ball", (tx, ty, 38.5), 0.35, M.gold)
-    wash(kit, (tx, ty, 0), 36.0, 6.0, energy=0.9)
+    wash(kit, (tx, ty, 0), 36.0, 6.0, energy=0.55)
 
     # arcaded houses down both sides of the street
     for sx in (-1, 1):

@@ -630,8 +630,8 @@ class Kit:
         dim = {}
         for ld, p in self.lamp_spots:
             gap = min(((p - c).length - r for c, r in self.crowns), default=99.0)
-            if gap < 1.0:
-                dim[id(ld)] = max(0.12, ((max(gap, -1.0) + 1.0) / 2.0) ** 2)
+            if gap < 1.8:
+                dim[id(ld)] = max(0.12, ((max(gap, -1.0) + 1.0) / 2.8) ** 2)
         self.night_lights = [(ld, base * dim.get(id(ld), 1.0)) for ld, base in self.night_lights]
         # Floodlights skip foliage, grass and the soil skirt (Cycles light
         # linking): a beam aimed at a landmark otherwise blows out every tree

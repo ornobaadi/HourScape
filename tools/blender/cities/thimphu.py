@@ -9,7 +9,7 @@ corner towers; the green valley and wooded hills of the Wang Chu around it.
 Shortened to fit the tile. 1 unit = 1.5 m."""
 import math
 
-from cities._common import eave_roof, lamps, traffic
+from cities._common import eave_roof, lamps, traffic, wash
 
 CITY = {
     "id": "thimphu",
@@ -63,10 +63,10 @@ def build(kit):
         z = 2.2 + r * 2.4
         for k in range(9):
             x = cx - 11.0 + k * 2.75
-            kit.box("dzong_window", (x, cy - D / 2 - 0.02, z), (1.0, 0.2, 1.1), wood, base=True)
+            kit.box("dzong_window", (x, cy - D / 2 - 0.02, z), (1.0, 0.2, 1.1), wood if r == 0 else M.window_glow, base=True)
         for k in range(3):
             y = cy - 2.6 + k * 2.6
-            kit.box("dzong_window", (cx + W / 2 + 0.02, y, z), (0.2, 1.0, 1.1), wood, base=True)
+            kit.box("dzong_window", (cx + W / 2 + 0.02, y, z), (0.2, 1.0, 1.1), wood if r == 0 else M.window_glow, base=True)
     kit.opening("dzong_gate", (cx, cy - D / 2 + 0.05, 0.08), 2.4, 3.4, 0.3, M.dark, pointed=False)
 
     # the utse: the central tower, two tiers of roof and a gilded crown
@@ -88,5 +88,6 @@ def build(kit):
                 base=True)
     for (x, y) in ((-22, -6), (22, -6), (-22, 9), (22, 10)):
         kit.conifer(x, y, rnd.uniform(0.9, 1.1))
-    lamps(kit, ((-5, -16.5), (5, -16.5)))
+    wash(kit, (0.0, 3.0, 0.0), 14.0, 15.0, energy=0.3)
+    lamps(kit, ((-5, -16.5), (5, -16.5), (-14, -10), (14, -10)))
     traffic(kit, [(-15, 0, "#E7E2D6"), (2, 1, "#C9302C"), (16, 0, "#2E5E9E")])

@@ -39,18 +39,17 @@ def build(kit):
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
 
-    # galleries: pale boxes and glass under the canopies
+    # the museum, built at 1 : 1 and scaled up a quarter to hold its own on the tile
+    e = kit.empty("biomuseo", (0, -1.5, 0), scale=1.25)
     for (x, y, w, d, h) in ((-6.0, 3.0, 12.0, 10.0, 6.0), (5.0, 2.0, 10.0, 12.0, 7.0), (-1.0, 9.0, 14.0, 6.0, 8.0),
                             (5.0, -4.0, 6.0, 5.0, 4.5)):
-        kit.box("gallery", (x, y, 0), (w, d, h), concrete, base=True)
-    kit.box("gallery_glass", (-6.0, -2.05, 0.4), (10.0, 0.2, 4.0), M.window_glow, base=True)
-    kit.box("gallery_glass", (10.05, 2.0, 0.4), (0.2, 9.0, 4.6), M.window_glow, base=True)
-    # columns holding up the canopies
-    for (x, y, z, *_r) in CANOPIES:
-        kit.cyl("canopy_post", (x, y, z / 2), 0.25, z, concrete, 8)
-    # the folded canopies
-    for (x, y, z, w, d, tx, ty, yaw, col) in CANOPIES:
-        kit.box("canopy", (x, y, z), (w, d, 0.35), kit.mat(f"canopy_{col}", col, 0.4), rot=(tx, ty, yaw))
+        kit.box("gallery", (x, y, 0), (w, d, h), concrete, e, base=True)
+    kit.box("gallery_glass", (-6.0, -2.05, 0.4), (10.0, 0.2, 4.0), M.window_glow, e, base=True)
+    kit.box("gallery_glass", (10.05, 2.0, 0.4), (0.2, 9.0, 4.6), M.window_glow, e, base=True)
+    for (x, y, z, *_r) in CANOPIES:   # columns holding up the canopies
+        kit.cyl("canopy_post", (x, y, z / 2), 0.25, z, concrete, 8, e)
+    for (x, y, z, w, d, tx, ty, yaw, col) in CANOPIES:   # the folded canopies
+        kit.box("canopy", (x, y, z), (w, d, 0.35), kit.mat(f"canopy_{col}", col, 0.4), e, rot=(tx, ty, yaw))
 
     # the causeway palms and the skyline across the bay
     for x in (-22, -17, -12, 13, 18, 23):
@@ -58,8 +57,8 @@ def build(kit):
     for x in (-21, 20):
         kit.palm(x, 5.0, 0.95)
     sky = [kit.mat(f"tower_glass{i}", c, 0.2) for i, c in enumerate(("#6E8EA8", "#8AA6BA", "#5B7790"))]
-    for k, x in enumerate(range(-23, 25, 4)):
-        h = 10.0 + (k * 7) % 13
+    for k, x in enumerate(range(-23, 25, 5)):
+        h = 6.0 + (k * 5) % 9
         kit.box("skyline", (x, 24.2, 0), (3.4, 3.0, h), sky[k % 3], base=True)
     wash(kit, (0, 3.0, 0), 12.0, 12.0, energy=0.35)
     lamps(kit, ((-8, -16.5), (8, -16.5), (-18, -6.5), (18, -6.5)))

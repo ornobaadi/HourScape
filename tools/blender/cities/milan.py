@@ -33,7 +33,7 @@ def build(kit):
     side_blocks(kit, roof="hip", y0=-16.0, y1=20.0, h=(9.0, 11.0), roof_h=1.6, roof_mat=M.terracotta)
 
     duomo(kit, 0.0, 3.0, marble, shade)
-    wash(kit, (0.0, 3.0, 0.0), 16.0, 12.0, energy=0.35)
+    wash(kit, (0.0, 3.0, 0.0), 16.0, 5.0, energy=0.35)   # floods inside the side blocks, not behind them
     kit.box("statue_plinth", (0, -11, 0), (2.4, 4.0, 2.2), shade, base=True)  # Vittorio Emanuele II
     kit.box("statue", (0, -11, 2.2), (0.9, 2.4, 2.0), kit.mat("bronze", "#4D5A4E", 0.5), base=True)
     lamps(kit, ((-14, -16.5), (14, -16.5), (-14, -2), (14, -2)))

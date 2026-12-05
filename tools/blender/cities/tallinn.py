@@ -54,7 +54,7 @@ def build(kit):
     kit.cyl("spire_needle", (tx, ty, 27.0 + 3.5), 0.9, 7.0, spire, 8, r2=0.05, rot=(0, 0, math.pi / 8))
     kit.cyl("old_thomas", (tx, ty, 34.6), 0.08, 1.2, M.iron, 6)
     kit.box("old_thomas_flag", (tx + 0.3, ty, 34.8), (0.6, 0.08, 0.4), M.dark)
-    wash(kit, (hx, hy, 0), 22.0, 14.0, energy=1.0)
+    wash(kit, (hx, hy, 0), 22.0, 9.0, energy=0.6)
     # pastel gabled houses round the square
     cols = ["#E9C46A", "#D98C7A", "#A8C3B0", "#E6DCC6", "#B7C9DD", "#F1E3B6"]
     for sx in (-1, 1):

@@ -69,4 +69,4 @@ def build(kit):
     for x, y in [(-23, -23), (23, -22), (-23, 22), (23, 23), (0, 24), (-24, 0), (24, 2)]:
         kit.tree(x, y, rnd.uniform(1.0, 1.3))
     lamps(kit, ((-6, -20), (6, -20)), height=3.5)
-    wash(kit, (0, 0, 0), 6, 12, energy=0.6)
+    wash(kit, (0, 0, 0), 6, 4, energy=0.5)   # floods inside the cells ring, not grazing the outer wall

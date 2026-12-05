@@ -35,7 +35,7 @@ def build(kit):
     trim = kit.mat("theatre_trim", "#C4BBA7", 0.85)
     roof = kit.mat("theatre_roof", "#4E5C57", 0.6)
     bronze = kit.mat("statue_bronze", "#C8C3B6", 0.6)
-    black = kit.mat("chequer_black", "#2D2E31", 0.8)
+    black = kit.mat("chequer_grey", "#A29C92", 0.8)
     kit.diorama(52)
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
@@ -85,6 +85,6 @@ def build(kit):
             kit.building(sx * 22.5, y, 6.0, 7.0, h, rooftop_tank=0.3, stair_room=0.2)
     for (x, y) in ((-16, -3), (16, -3), (-15, 20), (15, 20)):
         kit.tree(x, y, 0.9)
-    wash(kit, (0, fy, 0.06), 15.0, 13.0, energy=0.4)
+    wash(kit, (0, fy, 0.06), 15.0, 7.0, energy=0.4)
     lamps(kit, ((-13, -14.5), (13, -14.5), (-7, -14.5), (7, -14.5)))
     traffic(kit, [(-15, 0, "#E8C547"), (-2, 1, "#C9302C"), (12, 0, "#F2F0EA"), (21, 1, "#2B2D33")])
