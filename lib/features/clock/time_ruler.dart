@@ -249,17 +249,19 @@ class _TimeRulerState extends ConsumerState<TimeRuler> with SingleTickerProvider
                   decreasedValue: travelLabel(TimeTravelNotifier.snapOffset(travel.offset - TimeTravelNotifier.step)),
                   onIncrease: () => _step(1),
                   onDecrease: () => _step(-1),
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      final w = box.maxWidth;
+                  // Width is read at touch time: a LayoutBuilder here would break the
+                  // intrinsic sizing SliverFillRemaining does on the placard.
+                  child: Builder(
+                    builder: (context) {
+                      double w() => (context.size?.width ?? 1).clamp(1.0, double.infinity);
                       return GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onHorizontalDragStart: _dragStart,
-                        onHorizontalDragUpdate: (d) => _dragUpdate(d, w),
-                        onHorizontalDragEnd: (d) => _dragEnd(d, w),
-                        onTapUp: (d) => _tap(d, w),
+                        onHorizontalDragUpdate: (d) => _dragUpdate(d, w()),
+                        onHorizontalDragEnd: (d) => _dragEnd(d, w()),
+                        onTapUp: (d) => _tap(d, w()),
                         child: CustomPaint(
-                          size: Size(w, trackH),
+                          size: Size(double.infinity, trackH),
                           painter: _RulerPainter(
                             bands: bands,
                             marks: marks,
