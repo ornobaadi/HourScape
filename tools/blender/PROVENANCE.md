@@ -131,6 +131,18 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | wuhan | Yellow Crane Tower (rebuilt 1985) | Traditional design, modern rebuild | OK |
 | alexandria | Citadel of Qaitbay (1477) | Public domain | OK |
 | arch_coastal_town | Generic harbour town (archetype, invented) | Original design, imitates no real place | OK |
+| accra | Black Star Gate, Black Star Square (1961) | Designer not clearly recorded; Ghana copyright life + 70 | Review |
+| baghdad | Al-Shaheed Monument (1983, Saman Kamal, Ismail Fatah Al Turk d. 2004) | Artists' copyright still runs | Review |
+| kabul | Darul Aman Palace (1920s) | Public domain | OK |
+| kinshasa | Limete Tower (1974, Olivier-Clément Cacoub d. 2008) | Architect's copyright still runs | Review |
+| tashkent | Amir Timur statue (1993), Tashkent Chimes (1947), Hotel Uzbekistan (1974) | Statue and hotel still in copyright | Review |
+| addis_ababa | Lion of Judah monument (1930, Georges Gardet d. 1939), La Gare (1929) | Public domain | OK |
+| algiers | Maqam Echahid (1982, Bashir Yellès d. 2022, Marian Konieczny d. 2017) | Artists' copyright still runs | Review |
+| kyiv | Saint Sophia Cathedral and bell tower (11th–18th c.) | Public domain | OK |
+| warsaw | Palace of Culture and Science (1955, Lev Rudnev d. 1956) | Poland life + 70: public domain from 1 Jan 2027 | Review |
+| bogota | Monserrate sanctuary (17th c., rebuilt 1920s) and La Candelaria | Public domain | OK |
+| phnom_penh | Independence Monument (1958, Vann Molyvann d. 2017) | Architect's copyright still runs | Review |
+| santiago | Cerro San Cristóbal, Virgin statue (1908) | Public domain | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |

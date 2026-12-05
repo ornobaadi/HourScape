@@ -28,6 +28,27 @@ void main() {
     expect(catalog.resolve(places['houston-us']!)!.id, 'washington');
   });
 
+  test('capital scenes stand in for the rest of their country', () {
+    for (final (place, scene) in [
+      ('kumasi-gh', 'accra'),
+      ('basrah-iq', 'baghdad'),
+      ('kandahar-af', 'kabul'),
+      ('lubumbashi-cd', 'kinshasa'),
+      ('samarkand-uz', 'tashkent'),
+      ('dire-dawa-et', 'addis_ababa'),
+      ('oran-dz', 'algiers'),
+      ('lviv-ua', 'kyiv'),
+      ('krakow-pl', 'warsaw'),
+      ('medellin-co', 'bogota'),
+      ('siem-reap-kh', 'phnom_penh'),
+      ('valparaiso-cl', 'santiago'),
+    ]) {
+      final p = places[place];
+      if (p == null || catalog.ownLandmark(p) != null) continue;
+      expect(catalog.resolve(p)!.id, scene, reason: place);
+    }
+  });
+
   test('a country without a national scene still gets an archetype', () {
     final oslo = places['oslo-no']!;
     if (catalog.nationalLandmark(oslo) == null) {

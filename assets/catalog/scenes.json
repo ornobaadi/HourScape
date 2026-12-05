@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v4/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v4/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v5/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v5/assets/scenes"
   ],
   "landmarks": [
     {
@@ -27,6 +27,52 @@
         0.1933,
         0.9299,
         0.8239
+      ]
+    },
+    {
+      "id": "accra",
+      "title": "Black Star Gate",
+      "path": "accra",
+      "cities": [
+        "accra-gh"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GH",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3467,
+        0.9444,
+        0.8233
+      ]
+    },
+    {
+      "id": "addis_ababa",
+      "title": "Lion of Judah",
+      "path": "addis_ababa",
+      "cities": [
+        "addis-ababa-et"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ET",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.365,
+        0.9444,
+        0.8061
       ]
     },
     {
@@ -71,6 +117,29 @@
         0.3583,
         0.9479,
         0.8111
+      ]
+    },
+    {
+      "id": "algiers",
+      "title": "Maqam Echahid",
+      "path": "algiers",
+      "cities": [
+        "algiers-dz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "DZ",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.2744,
+        0.9049,
+        0.8611
       ]
     },
     {
@@ -141,6 +210,29 @@
         0.9022
       ],
       "bundled": false
+    },
+    {
+      "id": "baghdad",
+      "title": "Al-Shaheed Monument",
+      "path": "baghdad",
+      "cities": [
+        "baghdad-iq"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "IQ",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3661,
+        0.9444,
+        0.8061
+      ]
     },
     {
       "id": "bangkok",
@@ -276,6 +368,29 @@
         0.8761
       ],
       "bundled": false
+    },
+    {
+      "id": "bogota",
+      "title": "Monserrate",
+      "path": "bogota",
+      "cities": [
+        "bogota-co"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CO",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3317,
+        0.9264,
+        0.8439
+      ]
     },
     {
       "id": "brussels",
@@ -929,6 +1044,29 @@
       "bundled": false
     },
     {
+      "id": "kabul",
+      "title": "Darul Aman Palace",
+      "path": "kabul",
+      "cities": [
+        "kabul-af"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AF",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3572,
+        0.9264,
+        0.8106
+      ]
+    },
+    {
       "id": "karachi",
       "title": "Mazar-e-Quaid",
       "path": "karachi",
@@ -997,6 +1135,29 @@
       ]
     },
     {
+      "id": "kinshasa",
+      "title": "Limete Tower",
+      "path": "kinshasa",
+      "cities": [
+        "kinshasa-cd"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CD",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.2611,
+        0.9049,
+        0.8694
+      ]
+    },
+    {
       "id": "kolkata",
       "title": "Victoria Memorial",
       "path": "kolkata",
@@ -1061,6 +1222,29 @@
         0.2306,
         0.9049,
         0.8694
+      ]
+    },
+    {
+      "id": "kyiv",
+      "title": "Saint Sophia Cathedral",
+      "path": "kyiv",
+      "cities": [
+        "kyiv-ua"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "UA",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3756,
+        0.9444,
+        0.8322
       ]
     },
     {
@@ -1603,6 +1787,29 @@
       ]
     },
     {
+      "id": "phnom_penh",
+      "title": "Independence Monument",
+      "path": "phnom_penh",
+      "cities": [
+        "phnom-penh-kh"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KH",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.385,
+        0.9444,
+        0.8406
+      ]
+    },
+    {
       "id": "pisa",
       "title": "Leaning Tower of Pisa",
       "path": "pisa",
@@ -1805,6 +2012,29 @@
         0.8917
       ],
       "bundled": false
+    },
+    {
+      "id": "santiago",
+      "title": "Cerro San Cristóbal",
+      "path": "santiago",
+      "cities": [
+        "santiago-cl"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CL",
+      "bundled": false,
+      "bounds": [
+        0.0312,
+        0.3678,
+        0.9264,
+        0.8439
+      ]
     },
     {
       "id": "sao_paulo",
@@ -2053,6 +2283,29 @@
       ]
     },
     {
+      "id": "tashkent",
+      "title": "Amir Timur Square",
+      "path": "tashkent",
+      "cities": [
+        "tashkent-uz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "UZ",
+      "bundled": false,
+      "bounds": [
+        0.0118,
+        0.3167,
+        0.9444,
+        0.8144
+      ]
+    },
+    {
       "id": "tehran",
       "title": "Azadi Tower",
       "path": "tehran",
@@ -2185,6 +2438,29 @@
         0.8917
       ],
       "bundled": false
+    },
+    {
+      "id": "warsaw",
+      "title": "Palace of Culture and Science",
+      "path": "warsaw",
+      "cities": [
+        "warsaw-pl"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PL",
+      "bundled": false,
+      "bounds": [
+        0.0437,
+        0.1861,
+        0.9049,
+        0.8694
+      ]
     },
     {
       "id": "washington",
