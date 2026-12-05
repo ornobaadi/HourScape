@@ -66,6 +66,13 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
   /// Height of the placard, so the diorama sits above it.
   double _placardHeight = 220;
 
+  /// Whether [_placardHeight] has been measured yet, and for which screen.
+  /// After the first measurement it only grows (until the screen size
+  /// changes): the moon line coming and going at dusk, the weather line
+  /// arriving, or the ruler swapping in while you drag would otherwise move
+  /// and resize the landmark, which must stay put day and night.
+  Size? _placardMeasuredFor;
+
   /// Where the time line's date ends, from the top of the screen.
   double _timeBottom = 0;
 
@@ -298,173 +305,182 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             ),
           // Text colours cross-fade when the sky flips between light and dark
           // (dawn and dusk, or while dragging through time).
-          _pinnedUi(_SkyTween(
-            light: top.light,
-            builder: (topColors) => _SkyTween(
-              light: bottom.light,
-              builder: (bottomColors) => SafeArea(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final margin = AppSpace.margin(box.maxWidth);
-                    return Column(
-                      children: [
-                        // Places, Compare and Settings live in the dock; the top
-                        // only says where you are among your places.
-                        // In the pager the dots live above the pages (they
-                        // slide between places); in two panes they're here.
-                        SizedBox(
-                          height: 48,
-                          child: widget.pager != null
-                              ? null
-                              : Center(
-                                  child: PagePills(
-                                    page: widget.index.toDouble(),
-                                    count: widget.count,
-                                    color: topColors.fg,
+          _pinnedUi(
+            _SkyTween(
+              light: top.light,
+              builder: (topColors) => _SkyTween(
+                light: bottom.light,
+                builder: (bottomColors) => SafeArea(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final margin = AppSpace.margin(box.maxWidth);
+                      return Column(
+                        children: [
+                          // Places, Compare and Settings live in the dock; the top
+                          // only says where you are among your places.
+                          // In the pager the dots live above the pages (they
+                          // slide between places); in two panes they're here.
+                          SizedBox(
+                            height: 48,
+                            child: widget.pager != null
+                                ? null
+                                : Center(
+                                    child: PagePills(
+                                      page: widget.index.toDouble(),
+                                      count: widget.count,
+                                      color: topColors.fg,
+                                    ),
                                   ),
-                                ),
-                        ),
-                        Expanded(
-                          child: CustomScrollView(
-                            slivers: [
-                              SliverFillRemaining(
-                                hasScrollBody: false,
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    margin + AppSpace.s,
-                                    AppSpace.s,
-                                    margin + AppSpace.s,
-                                    AppSpace.l,
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      // TalkBack reads the whole place as one sentence here.
-                                      Semantics(
-                                        container: true,
-                                        label: sentence,
-                                        excludeSemantics: true,
-                                        customSemanticsActions: {
-                                          if (widget.onNext != null)
-                                            const CustomSemanticsAction(label: 'Next place'): widget.onNext!,
-                                          if (widget.onPrevious != null)
-                                            const CustomSemanticsAction(label: 'Previous place'): widget.onPrevious!,
-                                        },
-                                        child: _BottomReporter(
-                                          onBottom: (y) {
-                                            if ((y - _timeBottom).abs() > 1) setState(() => _timeBottom = y);
+                          ),
+                          Expanded(
+                            child: CustomScrollView(
+                              slivers: [
+                                SliverFillRemaining(
+                                  hasScrollBody: false,
+                                  child: Padding(
+                                    padding: EdgeInsets.fromLTRB(
+                                      margin + AppSpace.s,
+                                      AppSpace.s,
+                                      margin + AppSpace.s,
+                                      AppSpace.l,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        // TalkBack reads the whole place as one sentence here.
+                                        Semantics(
+                                          container: true,
+                                          label: sentence,
+                                          excludeSemantics: true,
+                                          customSemanticsActions: {
+                                            if (widget.onNext != null)
+                                              const CustomSemanticsAction(label: 'Next place'): widget.onNext!,
+                                            if (widget.onPrevious != null)
+                                              const CustomSemanticsAction(label: 'Previous place'): widget.onPrevious!,
                                           },
-                                          child: _TimeLine(
-                                            city: city,
-                                            width: box.maxWidth,
-                                            colors: topColors,
-                                            use24h: use24h,
-                                            travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
-                                          ),
-                                        ),
-                                      ),
-                                      // Back to now: appears as soon as you leave the present.
-                                      AnimatedSize(
-                                        duration: const Duration(milliseconds: 240),
-                                        curve: Curves.easeOutCubic,
-                                        alignment: Alignment.topLeft,
-                                        child: AnimatedSwitcher(
-                                          duration: const Duration(milliseconds: 200),
-                                          child: travel.offset == Duration.zero || _dragging
-                                              ? const SizedBox(width: double.infinity)
-                                              : Padding(
-                                                  padding: const EdgeInsets.only(top: AppSpace.m),
-                                                  child: Pressable(
-                                                    child: _NowPill(colors: topColors, onTap: _backToNow),
-                                                  ),
-                                                ),
-                                        ),
-                                      ),
-                                      const Spacer(),
-                                      _SizeReporter(
-                                        onSize: (s) {
-                                          if ((s.height - _placardHeight).abs() > 1) {
-                                            setState(() => _placardHeight = s.height);
-                                          }
-                                        },
-                                        // The ruler and the placard cross-fade and slide.
-                                        child: AnimatedSwitcher(
-                                          duration: _still ? Duration.zero : const Duration(milliseconds: 260),
-                                          switchInCurve: Curves.easeOutCubic,
-                                          switchOutCurve: Curves.easeInCubic,
-                                          layoutBuilder: (current, previous) => Stack(
-                                            alignment: Alignment.bottomCenter,
-                                            children: [...previous, ?current],
-                                          ),
-                                          transitionBuilder: (child, anim) => FadeTransition(
-                                            opacity: anim,
-                                            child: SlideTransition(
-                                              position: Tween(
-                                                begin: const Offset(0, 0.06),
-                                                end: Offset.zero,
-                                              ).animate(anim),
-                                              child: child,
+                                          child: _BottomReporter(
+                                            onBottom: (y) {
+                                              if ((y - _timeBottom).abs() > 1) setState(() => _timeBottom = y);
+                                            },
+                                            child: _TimeLine(
+                                              city: city,
+                                              width: box.maxWidth,
+                                              colors: topColors,
+                                              use24h: use24h,
+                                              travel: travel.offset == Duration.zero
+                                                  ? null
+                                                  : travelLabel(travel.offset),
                                             ),
                                           ),
-                                          child: Semantics(
-                                            key: const ValueKey('placard'),
-                                            button: true,
-                                            label: 'Sun, moon and hourly weather for ${city.name}',
-                                            // Not excludeSemantics: the day bar inside is a
-                                            // slider TalkBack users can adjust (P1-06).
-                                            explicitChildNodes: true,
-                                            child: GestureDetector(
-                                              behavior: HitTestBehavior.opaque,
-                                              onTap: () => showPlaceDetails(context, city),
-                                              onLongPress: widget.onLongPress,
-                                              child: _Placard(
-                                                city: city,
-                                                landmark: bespoke ? (images?.landmark ?? '') : null,
-                                                arrived: widget.active,
-                                                colors: bottomColors,
-                                                offsetText: _offsetText(offset, myOffset),
-                                                weather: moment,
-                                                unit: unit,
-                                                forcedWeather: lab.weather,
-                                                moon: frame.look.night > 0.3 ? frame.moon.name : null,
-                                                sun: sun,
-                                                midnightUtc: midnight,
-                                                nowUtc: now,
-                                                use24h: use24h,
-                                                isLab: isLab,
-                                                scrubber: _ScrubCallbacks(
-                                                  active: _dragging,
-                                                  showHint: !hintSeen && travel.offset == Duration.zero,
-                                                  onStart: _scrubStart,
-                                                  onDelta: _scrubBy,
-                                                  onEnd: _scrubEnd,
-                                                  // Lands on the quarter hour nearest the tap.
-                                                  onTapAt: (from, to) => _glideTo(
-                                                    _offsetMinutes +
-                                                        (to * 1440 / 15).round() * 15 -
-                                                        (from * 1440).floorToDouble(),
+                                        ),
+                                        // Back to now: appears as soon as you leave the present.
+                                        AnimatedSize(
+                                          duration: const Duration(milliseconds: 240),
+                                          curve: Curves.easeOutCubic,
+                                          alignment: Alignment.topLeft,
+                                          child: AnimatedSwitcher(
+                                            duration: const Duration(milliseconds: 200),
+                                            child: travel.offset == Duration.zero || _dragging
+                                                ? const SizedBox(width: double.infinity)
+                                                : Padding(
+                                                    padding: const EdgeInsets.only(top: AppSpace.m),
+                                                    child: Pressable(
+                                                      child: _NowPill(colors: topColors, onTap: _backToNow),
+                                                    ),
                                                   ),
-                                                  onStep: (hours) => _glideTo(_offsetMinutes + hours * 60),
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        _SizeReporter(
+                                          onSize: (s) {
+                                            final screen = MediaQuery.sizeOf(context);
+                                            final fresh = _placardMeasuredFor != screen;
+                                            if (fresh || s.height > _placardHeight + 1) {
+                                              setState(() {
+                                                _placardMeasuredFor = screen;
+                                                _placardHeight = s.height;
+                                              });
+                                            }
+                                          },
+                                          // The ruler and the placard cross-fade and slide.
+                                          child: AnimatedSwitcher(
+                                            duration: _still ? Duration.zero : const Duration(milliseconds: 260),
+                                            switchInCurve: Curves.easeOutCubic,
+                                            switchOutCurve: Curves.easeInCubic,
+                                            layoutBuilder: (current, previous) => Stack(
+                                              alignment: Alignment.bottomCenter,
+                                              children: [...previous, ?current],
+                                            ),
+                                            transitionBuilder: (child, anim) => FadeTransition(
+                                              opacity: anim,
+                                              child: SlideTransition(
+                                                position: Tween(
+                                                  begin: const Offset(0, 0.06),
+                                                  end: Offset.zero,
+                                                ).animate(anim),
+                                                child: child,
+                                              ),
+                                            ),
+                                            child: Semantics(
+                                              key: const ValueKey('placard'),
+                                              button: true,
+                                              label: 'Sun, moon and hourly weather for ${city.name}',
+                                              // Not excludeSemantics: the day bar inside is a
+                                              // slider TalkBack users can adjust (P1-06).
+                                              explicitChildNodes: true,
+                                              child: GestureDetector(
+                                                behavior: HitTestBehavior.opaque,
+                                                onTap: () => showPlaceDetails(context, city),
+                                                onLongPress: widget.onLongPress,
+                                                child: _Placard(
+                                                  city: city,
+                                                  landmark: bespoke ? (images?.landmark ?? '') : null,
+                                                  arrived: widget.active,
+                                                  colors: bottomColors,
+                                                  offsetText: _offsetText(offset, myOffset),
+                                                  weather: moment,
+                                                  unit: unit,
+                                                  forcedWeather: lab.weather,
+                                                  moon: frame.look.night > 0.3 ? frame.moon.name : null,
+                                                  sun: sun,
+                                                  midnightUtc: midnight,
+                                                  nowUtc: now,
+                                                  use24h: use24h,
+                                                  isLab: isLab,
+                                                  scrubber: _ScrubCallbacks(
+                                                    active: _dragging,
+                                                    showHint: !hintSeen && travel.offset == Duration.zero,
+                                                    onStart: _scrubStart,
+                                                    onDelta: _scrubBy,
+                                                    onEnd: _scrubEnd,
+                                                    // Lands on the quarter hour nearest the tap.
+                                                    onTapAt: (from, to) => _glideTo(
+                                                      _offsetMinutes +
+                                                          (to * 1440 / 15).round() * 15 -
+                                                          (from * 1440).floorToDouble(),
+                                                    ),
+                                                    onStep: (hours) => _glideTo(_offsetMinutes + hours * 60),
+                                                  ),
                                                 ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    );
-                  },
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
-          )),
+          ),
         ],
       ),
     );
@@ -921,7 +937,11 @@ class _Placard extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: AppSpace.m),
-              Wrap(
+              // Always one line tall, so the placard (and the landmark above
+              // it) keeps its size whether or not there is weather or a moon.
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 24),
+                child: Wrap(
                 spacing: 18,
                 runSpacing: AppSpace.s,
                 children: [
@@ -943,6 +963,7 @@ class _Placard extends StatelessWidget {
                   if (moon != null) _IconText(icon: Icons.dark_mode_outlined, text: moon!, style: detail),
                   if (isLab) _IconText(icon: Icons.tune_rounded, text: 'Scene lab', style: detail),
                 ],
+              ),
               ),
               const SizedBox(height: AppSpace.m),
               Row(
