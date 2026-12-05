@@ -175,8 +175,9 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
 
   /// The landmark moves at 65% of the page's speed, shrinking and dimming a
   /// little as it leaves.
+  // Each wrapper builds the same widgets whatever [d] is: swapping the tree
+  // would rebuild the page's state and drop a gesture in progress.
   Widget _parallax(Widget landmark) => _swipe(landmark, (d, w, child) {
-    if (d == 0) return child;
     final a = d.abs();
     return FractionalTranslation(
       translation: Offset(d * 0.35, a * 0.03),
@@ -190,9 +191,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
   /// The sky holds still on screen; the incoming page's sky fades in over
   /// the outgoing one (pages later in the list paint on top).
   Widget _pinnedSky(Widget sky) => _swipe(sky, (d, w, child) {
-    if (d == 0) return child;
-    if (d.abs() >= 1) return const SizedBox.shrink();
-    final opacity = d >= 0 ? 1.0 : Curves.easeInOut.transform(1 + d);
+    final opacity = d.abs() >= 1 ? 0.0 : (d >= 0 ? 1.0 : Curves.easeInOut.transform(1 + d));
     return Transform.translate(
       offset: Offset(d * w, 0),
       child: Opacity(opacity: opacity, child: child),
@@ -202,7 +201,6 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
   /// Words stay in place and dissolve: the outgoing set fades out early, the
   /// incoming set in late, with a small drift in the swipe's direction.
   Widget _pinnedUi(Widget ui) => _swipe(ui, (d, w, child) {
-    if (d == 0) return child;
     final v = 1 - d.abs();
     final opacity = Curves.easeOut.transform(((v - 0.4) / 0.6).clamp(0.0, 1.0));
     return IgnorePointer(
