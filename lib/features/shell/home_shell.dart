@@ -271,7 +271,6 @@ class _Rail extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final sky = _focusSky(ref);
     return NavigationRail(
-      backgroundColor: AppColors.surface,
       selectedIndex: tab,
       onDestinationSelected: onOpen,
       labelType: NavigationRailLabelType.all,
