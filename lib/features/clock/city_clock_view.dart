@@ -19,7 +19,6 @@ import '../../theme/motion.dart';
 import '../../theme/sky_dot.dart';
 import '../common/weather_icon.dart';
 import 'place_details_sheet.dart';
-import 'time_ruler.dart';
 
 /// One place, full screen: the living scene with one big time line at the
 /// top and a placard at the bottom (design.md §6, "Clock (home)").
@@ -31,8 +30,7 @@ class CityClockView extends ConsumerStatefulWidget {
     required this.city,
     required this.index,
     required this.count,
-    required this.onOpenLab,
-    this.onOpenPlaces,
+    this.onLongPress,
     this.onNext,
     this.onPrevious,
     this.pager,
@@ -48,10 +46,8 @@ class CityClockView extends ConsumerStatefulWidget {
   final int index;
   final int count;
 
-  final VoidCallback onOpenLab;
-
-  /// Null hides the Places button (the two-pane layout shows the list already).
-  final VoidCallback? onOpenPlaces;
+  /// Long-press on the placard (sharing the scene).
+  final VoidCallback? onLongPress;
 
   /// Semantic actions, so swiping is never the only way between places.
   final VoidCallback? onNext;
@@ -131,7 +127,11 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     }
     _travel.value = from;
     final ms = (320 + (minutes - from).abs() / 5).clamp(320, 900).round();
-    _travel.animateTo(minutes, duration: Duration(milliseconds: ms), curve: Curves.easeInOutCubic);
+    _travel.animateTo(
+      minutes,
+      duration: Duration(milliseconds: ms),
+      curve: Curves.easeInOutCubic,
+    );
   }
 
   void _backToNow() {
@@ -174,7 +174,6 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     final lab = ref.watch(sceneLabProvider);
     final travel = ref.watch(timeTravelProvider);
     final unit = ref.watch(settingsProvider).tempUnit;
-    final places = ref.watch(savedCitiesProvider).value ?? [city];
     final use24h = MediaQuery.alwaysUse24HourFormatOf(context);
     final padding = MediaQuery.paddingOf(context);
 
@@ -221,8 +220,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             wrapLandmark: _parallax,
           ),
           if (top.scrim > 0) _Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim),
-          if (bottom.scrim > 0)
-            _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),
+          if (bottom.scrim > 0) _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),
           // Text colours cross-fade when the sky flips between light and dark
           // (dawn and dusk, or while dragging through time).
           _SkyTween(
@@ -230,151 +228,156 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             builder: (topColors) => _SkyTween(
               light: bottom.light,
               builder: (bottomColors) => SafeArea(
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final margin = AppSpace.margin(box.maxWidth);
-                return Column(
-                  children: [
-                    _TopBar(
-                      color: topColors.fg,
-                      index: widget.index,
-                      count: widget.count,
-                      onOpenPlaces: widget.onOpenPlaces,
-                      travelOpen: travel.open,
-                      onTimeTravel: () {
-                        final n = ref.read(timeTravelProvider.notifier);
-                        travel.open ? n.close() : n.open();
-                      },
-                    ),
-                    Expanded(
-                      child: CustomScrollView(
-                          slivers: [
-                            SliverFillRemaining(
-                              hasScrollBody: false,
-                              child: Padding(
-                                padding: EdgeInsets.fromLTRB(margin + AppSpace.s, AppSpace.s, margin + AppSpace.s, AppSpace.l),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // TalkBack reads the whole place as one sentence here.
-                                    Semantics(
-                                      container: true,
-                                      label: sentence,
-                                      excludeSemantics: true,
-                                      customSemanticsActions: {
-                                        if (widget.onNext != null)
-                                          const CustomSemanticsAction(label: 'Next place'): widget.onNext!,
-                                        if (widget.onPrevious != null)
-                                          const CustomSemanticsAction(label: 'Previous place'): widget.onPrevious!,
-                                      },
-                                      child: _BottomReporter(
-                                        onBottom: (y) {
-                                          if ((y - _timeBottom).abs() > 1) setState(() => _timeBottom = y);
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final margin = AppSpace.margin(box.maxWidth);
+                    return Column(
+                      children: [
+                        // Places, Compare and Settings live in the dock; the top
+                        // only says where you are among your places.
+                        SizedBox(
+                          height: 48,
+                          child: Center(
+                            child: _PageDots(index: widget.index, count: widget.count, color: topColors.fg),
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomScrollView(
+                            slivers: [
+                              SliverFillRemaining(
+                                hasScrollBody: false,
+                                child: Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    margin + AppSpace.s,
+                                    AppSpace.s,
+                                    margin + AppSpace.s,
+                                    AppSpace.l,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      // TalkBack reads the whole place as one sentence here.
+                                      Semantics(
+                                        container: true,
+                                        label: sentence,
+                                        excludeSemantics: true,
+                                        customSemanticsActions: {
+                                          if (widget.onNext != null)
+                                            const CustomSemanticsAction(label: 'Next place'): widget.onNext!,
+                                          if (widget.onPrevious != null)
+                                            const CustomSemanticsAction(label: 'Previous place'): widget.onPrevious!,
                                         },
-                                        child: _TimeLine(
-                                          city: city,
-                                          width: box.maxWidth,
-                                          colors: topColors,
-                                          use24h: use24h,
-                                          travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
-                                        ),
-                                      ),
-                                    ),
-                                    // Back to now: appears as soon as you leave the present.
-                                    AnimatedSize(
-                                      duration: const Duration(milliseconds: 240),
-                                      curve: Curves.easeOutCubic,
-                                      alignment: Alignment.topLeft,
-                                      child: AnimatedSwitcher(
-                                        duration: const Duration(milliseconds: 200),
-                                        child: travel.offset == Duration.zero || _dragging
-                                            ? const SizedBox(width: double.infinity)
-                                            : Padding(
-                                                padding: const EdgeInsets.only(top: AppSpace.m),
-                                                child: Pressable(child: _NowPill(colors: topColors, onTap: _backToNow)),
-                                              ),
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    _SizeReporter(
-                                      onSize: (s) {
-                                        if ((s.height - _placardHeight).abs() > 1) {
-                                          setState(() => _placardHeight = s.height);
-                                        }
-                                      },
-                                      // The ruler and the placard cross-fade and slide.
-                                      child: AnimatedSwitcher(
-                                        duration: _still ? Duration.zero : const Duration(milliseconds: 260),
-                                        switchInCurve: Curves.easeOutCubic,
-                                        switchOutCurve: Curves.easeInCubic,
-                                        layoutBuilder: (current, previous) => Stack(
-                                          alignment: Alignment.bottomCenter,
-                                          children: [...previous, ?current],
-                                        ),
-                                        transitionBuilder: (child, anim) => FadeTransition(
-                                          opacity: anim,
-                                          child: SlideTransition(
-                                            position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(anim),
-                                            child: child,
+                                        child: _BottomReporter(
+                                          onBottom: (y) {
+                                            if ((y - _timeBottom).abs() > 1) setState(() => _timeBottom = y);
+                                          },
+                                          child: _TimeLine(
+                                            city: city,
+                                            width: box.maxWidth,
+                                            colors: topColors,
+                                            use24h: use24h,
+                                            travel: travel.offset == Duration.zero ? null : travelLabel(travel.offset),
                                           ),
                                         ),
-                                        child: travel.open
-                                          ? TimeRuler(key: const ValueKey('ruler'), places: places, focus: city)
-                                          : Semantics(
-                                              key: const ValueKey('placard'),
-                                              button: true,
-                                              label: 'Sun, moon and hourly weather for ${city.name}',
-                                              // Not excludeSemantics: the day bar inside is a
-                                              // slider TalkBack users can adjust (P1-06).
-                                              explicitChildNodes: true,
-                                              child: GestureDetector(
-                                                behavior: HitTestBehavior.opaque,
-                                                onTap: () => showPlaceDetails(context, city),
-                                                // The Scene Lab hides behind a long-press (and in
-                                                // Settings in debug builds).
-                                                onLongPress: widget.onOpenLab,
-                                                child: _Placard(
-                                                  city: city,
-                                                  colors: bottomColors,
-                                                  offsetText: _offsetText(offset, myOffset),
-                                                  weather: moment,
-                                                  unit: unit,
-                                                  forcedWeather: lab.weather,
-                                                  moon: frame.look.night > 0.3 ? frame.moon.name : null,
-                                                  sun: sun,
-                                                  midnightUtc: midnight,
-                                                  nowUtc: now,
-                                                  use24h: use24h,
-                                                  isLab: isLab,
-                                                  scrubber: _ScrubCallbacks(
-                                                    active: _dragging,
-                                                    showHint: !hintSeen && travel.offset == Duration.zero,
-                                                    onStart: _scrubStart,
-                                                    onDelta: _scrubBy,
-                                                    onEnd: _scrubEnd,
-                                                    // Lands on the quarter hour nearest the tap.
-                                                    onTapAt: (from, to) => _glideTo(
-                                                      _offsetMinutes + (to * 1440 / 15).round() * 15 - (from * 1440).floorToDouble(),
-                                                    ),
-                                                    onStep: (hours) => _glideTo(_offsetMinutes + hours * 60),
+                                      ),
+                                      // Back to now: appears as soon as you leave the present.
+                                      AnimatedSize(
+                                        duration: const Duration(milliseconds: 240),
+                                        curve: Curves.easeOutCubic,
+                                        alignment: Alignment.topLeft,
+                                        child: AnimatedSwitcher(
+                                          duration: const Duration(milliseconds: 200),
+                                          child: travel.offset == Duration.zero || _dragging
+                                              ? const SizedBox(width: double.infinity)
+                                              : Padding(
+                                                  padding: const EdgeInsets.only(top: AppSpace.m),
+                                                  child: Pressable(
+                                                    child: _NowPill(colors: topColors, onTap: _backToNow),
                                                   ),
+                                                ),
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      _SizeReporter(
+                                        onSize: (s) {
+                                          if ((s.height - _placardHeight).abs() > 1) {
+                                            setState(() => _placardHeight = s.height);
+                                          }
+                                        },
+                                        // The ruler and the placard cross-fade and slide.
+                                        child: AnimatedSwitcher(
+                                          duration: _still ? Duration.zero : const Duration(milliseconds: 260),
+                                          switchInCurve: Curves.easeOutCubic,
+                                          switchOutCurve: Curves.easeInCubic,
+                                          layoutBuilder: (current, previous) => Stack(
+                                            alignment: Alignment.bottomCenter,
+                                            children: [...previous, ?current],
+                                          ),
+                                          transitionBuilder: (child, anim) => FadeTransition(
+                                            opacity: anim,
+                                            child: SlideTransition(
+                                              position: Tween(
+                                                begin: const Offset(0, 0.06),
+                                                end: Offset.zero,
+                                              ).animate(anim),
+                                              child: child,
+                                            ),
+                                          ),
+                                          child: Semantics(
+                                            key: const ValueKey('placard'),
+                                            button: true,
+                                            label: 'Sun, moon and hourly weather for ${city.name}',
+                                            // Not excludeSemantics: the day bar inside is a
+                                            // slider TalkBack users can adjust (P1-06).
+                                            explicitChildNodes: true,
+                                            child: GestureDetector(
+                                              behavior: HitTestBehavior.opaque,
+                                              onTap: () => showPlaceDetails(context, city),
+                                              onLongPress: widget.onLongPress,
+                                              child: _Placard(
+                                                city: city,
+                                                colors: bottomColors,
+                                                offsetText: _offsetText(offset, myOffset),
+                                                weather: moment,
+                                                unit: unit,
+                                                forcedWeather: lab.weather,
+                                                moon: frame.look.night > 0.3 ? frame.moon.name : null,
+                                                sun: sun,
+                                                midnightUtc: midnight,
+                                                nowUtc: now,
+                                                use24h: use24h,
+                                                isLab: isLab,
+                                                scrubber: _ScrubCallbacks(
+                                                  active: _dragging,
+                                                  showHint: !hintSeen && travel.offset == Duration.zero,
+                                                  onStart: _scrubStart,
+                                                  onDelta: _scrubBy,
+                                                  onEnd: _scrubEnd,
+                                                  // Lands on the quarter hour nearest the tap.
+                                                  onTapAt: (from, to) => _glideTo(
+                                                    _offsetMinutes +
+                                                        (to * 1440 / 15).round() * 15 -
+                                                        (from * 1440).floorToDouble(),
+                                                  ),
+                                                  onStep: (hours) => _glideTo(_offsetMinutes + hours * 60),
                                                 ),
                                               ),
                                             ),
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
+                      ],
+                    );
+                  },
+                ),
+              ),
             ),
           ),
         ],
@@ -398,11 +401,11 @@ class _SkyColors {
   const _SkyColors(this.fg, this.fg2, this.light, this.t);
 
   factory _SkyColors.at(double t) => _SkyColors(
-        Color.lerp(AppColors.onLightSky, AppColors.onDarkSky, t)!,
-        Color.lerp(AppColors.onLightSky2, AppColors.onDarkSky2, t)!,
-        t >= 0.5,
-        t,
-      );
+    Color.lerp(AppColors.onLightSky, AppColors.onDarkSky, t)!,
+    Color.lerp(AppColors.onLightSky2, AppColors.onDarkSky2, t)!,
+    t >= 0.5,
+    t,
+  );
 
   List<Shadow> get shadow => [Shadow(color: Colors.black.withValues(alpha: 0.15 * t), blurRadius: 12)];
 }
@@ -450,7 +453,10 @@ class _NowPill extends StatelessWidget {
               children: [
                 Icon(Icons.restore_rounded, size: 20, color: colors.fg),
                 const SizedBox(width: AppSpace.s),
-                Text('Back to now', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.fg)),
+                Text(
+                  'Back to now',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.fg),
+                ),
               ],
             ),
           ),
@@ -512,64 +518,15 @@ class _Scrim extends StatelessWidget {
               gradient: LinearGradient(
                 begin: top ? Alignment.topCenter : Alignment.bottomCenter,
                 end: top ? Alignment.bottomCenter : Alignment.topCenter,
-                colors: [c.withValues(alpha: opacity), c.withValues(alpha: 0)],
+                colors: [
+                  c.withValues(alpha: opacity),
+                  c.withValues(alpha: 0),
+                ],
                 stops: const [0.55, 1],
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({
-    required this.color,
-    required this.index,
-    required this.count,
-    required this.travelOpen,
-    required this.onTimeTravel,
-    this.onOpenPlaces,
-  });
-
-  final Color color;
-  final int index;
-  final int count;
-  final bool travelOpen;
-  final VoidCallback onTimeTravel;
-  final VoidCallback? onOpenPlaces;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.xs, vertical: AppSpace.xs),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 48,
-            child: onOpenPlaces == null
-                ? null
-                : IconButton(
-                    onPressed: onOpenPlaces,
-                    icon: Icon(Icons.grid_view_rounded, color: color),
-                    tooltip: 'Places',
-                  ),
-          ),
-          Expanded(child: Center(child: _PageDots(index: index, count: count, color: color))),
-          SizedBox(
-            width: 48,
-            child: IconButton(
-              onPressed: onTimeTravel,
-              isSelected: travelOpen,
-              style: IconButton.styleFrom(
-                backgroundColor: travelOpen ? AppColors.accent : null,
-              ),
-              icon: Icon(Icons.history_rounded, color: travelOpen ? AppColors.ink : color),
-              tooltip: 'Time travel', // on/off state comes from isSelected
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -625,13 +582,7 @@ class _PageDots extends StatelessWidget {
 
 /// The big time line. Rebuilds every second, on its own.
 class _TimeLine extends ConsumerWidget {
-  const _TimeLine({
-    required this.city,
-    required this.width,
-    required this.colors,
-    required this.use24h,
-    this.travel,
-  });
+  const _TimeLine({required this.city, required this.width, required this.colors, required this.use24h, this.travel});
 
   final City city;
   final double width;
@@ -714,10 +665,7 @@ class _TimeLine extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpace.s),
         Text(
-          [
-            '${weekdayNames[t.weekday - 1]}, ${t.day} ${monthNames[t.month - 1]}',
-            ?travel,
-          ].join(' · '),
+          ['${weekdayNames[t.weekday - 1]}, ${t.day} ${monthNames[t.month - 1]}', ?travel].join(' · '),
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, color: colors.fg2, shadows: colors.shadow),
         ),
       ],
@@ -771,39 +719,50 @@ class _SkyClock extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Opacity(opacity: 0, child: Text(label, style: style, textScaler: TextScaler.noScaling, maxLines: 1)),
+        Opacity(
+          opacity: 0,
+          child: Text(label, style: style, textScaler: TextScaler.noScaling, maxLines: 1),
+        ),
         Positioned(
           left: 0,
           top: 0,
           child: ExcludeSemantics(
             child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          part(label.substring(0, i)),
-          Stack(
-            children: [
-              // The shadow alone, then the dots, tinted.
-              Text(':', style: style.copyWith(color: Colors.transparent), textScaler: TextScaler.noScaling),
-              TweenAnimationBuilder<Color?>(
-                tween: ColorTween(end: tint),
-                duration: const Duration(milliseconds: 400),
-                builder: (_, c, child) => ShaderMask(
-                  blendMode: BlendMode.srcIn,
-                  shaderCallback: (r) => LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [c ?? tint, c ?? tint, fg, fg],
-                    stops: [0, split, split, 1],
-                  ).createShader(r),
-                  child: child,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                part(label.substring(0, i)),
+                Stack(
+                  children: [
+                    // The shadow alone, then the dots, tinted.
+                    Text(
+                      ':',
+                      style: style.copyWith(color: Colors.transparent),
+                      textScaler: TextScaler.noScaling,
+                    ),
+                    TweenAnimationBuilder<Color?>(
+                      tween: ColorTween(end: tint),
+                      duration: const Duration(milliseconds: 400),
+                      builder: (_, c, child) => ShaderMask(
+                        blendMode: BlendMode.srcIn,
+                        shaderCallback: (r) => LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [c ?? tint, c ?? tint, fg, fg],
+                          stops: [0, split, split, 1],
+                        ).createShader(r),
+                        child: child,
+                      ),
+                      child: Text(
+                        ':',
+                        style: style.copyWith(shadows: const []),
+                        textScaler: TextScaler.noScaling,
+                      ),
+                    ),
+                  ],
                 ),
-                child: Text(':', style: style.copyWith(shadows: const []), textScaler: TextScaler.noScaling),
-              ),
-            ],
-          ),
-          part(label.substring(i + 1)),
-        ],
+                part(label.substring(i + 1)),
+              ],
             ),
           ),
         ),
@@ -881,69 +840,71 @@ class _Placard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-        Text(
-          city.name,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: AppFonts.display,
-            fontSize: 40,
-            height: 1.1,
-            fontWeight: FontWeight.w500,
-            letterSpacing: -0.5,
-            color: colors.fg,
-            shadows: colors.shadow,
-          ),
-        ),
-        const SizedBox(height: AppSpace.xs),
-        Text('${city.country} · $offsetText', style: muted),
-        // P3-03: the place's holiday, matching the decorations in the scene.
-        if (festivalFor(city, nowUtc) case final fest?) ...[
-          const SizedBox(height: AppSpace.xs),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.celebration_outlined, size: 16, color: colors.fg, shadows: colors.shadow),
-              const SizedBox(width: 6),
-              Flexible(child: Text('${fest.greeting} · ${fest.title}', style: detail)),
-            ],
-          ),
-        ],
-        const SizedBox(height: AppSpace.m),
-        Wrap(
-          spacing: 18,
-          runSpacing: AppSpace.s,
-          children: [
-            if (weather != null || forcedWeather != null)
-              // Cross-fades as the weather changes while dragging.
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                layoutBuilder: (current, previous) => Stack(
-                  alignment: Alignment.centerLeft,
-                  children: [...previous, ?current],
-                ),
-                child: _IconText(
-                  key: ValueKey('${condition!.name}$night'),
-                  icon: weatherIcon(condition, night: night),
-                  text: weather != null && forcedWeather == null
-                      ? '${formatTemp(weather!.temperatureC, unit)} ${condition.label}'
-                      : condition.label,
-                  style: detail,
+              Text(
+                city.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppFonts.display,
+                  fontSize: 40,
+                  height: 1.1,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.5,
+                  color: colors.fg,
+                  shadows: colors.shadow,
                 ),
               ),
-            if (moon != null) _IconText(icon: Icons.dark_mode_outlined, text: moon!, style: detail),
-            if (isLab) _IconText(icon: Icons.tune_rounded, text: 'Scene lab', style: detail),
-          ],
-        ),
-        const SizedBox(height: AppSpace.m),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(child: Text(riseText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular))),
-            if (setText.isNotEmpty)
-              Flexible(child: Text(setText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular))),
-          ],
-        ),
+              const SizedBox(height: AppSpace.xs),
+              Text('${city.country} · $offsetText', style: muted),
+              // P3-03: the place's holiday, matching the decorations in the scene.
+              if (festivalFor(city, nowUtc) case final fest?) ...[
+                const SizedBox(height: AppSpace.xs),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.celebration_outlined, size: 16, color: colors.fg, shadows: colors.shadow),
+                    const SizedBox(width: 6),
+                    Flexible(child: Text('${fest.greeting} · ${fest.title}', style: detail)),
+                  ],
+                ),
+              ],
+              const SizedBox(height: AppSpace.m),
+              Wrap(
+                spacing: 18,
+                runSpacing: AppSpace.s,
+                children: [
+                  if (weather != null || forcedWeather != null)
+                    // Cross-fades as the weather changes while dragging.
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 180),
+                      layoutBuilder: (current, previous) =>
+                          Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+                      child: _IconText(
+                        key: ValueKey('${condition!.name}$night'),
+                        icon: weatherIcon(condition, night: night),
+                        text: weather != null && forcedWeather == null
+                            ? '${formatTemp(weather!.temperatureC, unit)} ${condition.label}'
+                            : condition.label,
+                        style: detail,
+                      ),
+                    ),
+                  if (moon != null) _IconText(icon: Icons.dark_mode_outlined, text: moon!, style: detail),
+                  if (isLab) _IconText(icon: Icons.tune_rounded, text: 'Scene lab', style: detail),
+                ],
+              ),
+              const SizedBox(height: AppSpace.m),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Text(riseText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular)),
+                  ),
+                  if (setText.isNotEmpty)
+                    Flexible(
+                      child: Text(setText, style: muted.copyWith(fontSize: 13, fontFeatures: AppFonts.tabular)),
+                    ),
+                ],
+              ),
             ],
           ),
         ),
@@ -960,26 +921,26 @@ class _Placard extends StatelessWidget {
         ),
         ExcludeSemantics(
           child: AnimatedSize(
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOutCubic,
-          alignment: Alignment.topLeft,
-          child: scrubber.showHint
-              ? Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Row(
-                    children: [
-                      Icon(Icons.swipe_rounded, size: 16, color: colors.fg2),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          'Drag the dot to see other hours and the forecast',
-                          style: muted.copyWith(fontSize: 13),
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topLeft,
+            child: scrubber.showHint
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Row(
+                      children: [
+                        Icon(Icons.swipe_rounded, size: 16, color: colors.fg2),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            'Drag the dot to see other hours and the forecast',
+                            style: muted.copyWith(fontSize: 13),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
+                      ],
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
           ),
         ),
       ],

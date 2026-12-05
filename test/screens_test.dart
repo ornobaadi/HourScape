@@ -18,7 +18,6 @@ void main() {
       expect(find.text('Thursday, 3 December'), findsOneWidget);
       expect(find.text('Dhaka'), findsOneWidget);
       expect(find.text('19° Clear'), findsOneWidget);
-      expect(find.byTooltip('Places'), findsOneWidget);
     });
 
     testWidgets('12-hour clock shows 8:30 and PM', (tester) async {

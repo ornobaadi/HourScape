@@ -63,7 +63,9 @@ void main() {
           layers[id] = SceneImages(
             map,
             heightFraction: (l['heightFraction'] as num?)?.toDouble() ?? 0.72,
-            bounds: [for (final v in (l['bounds'] as List?) ?? const [0, 0, 1, 1]) (v as num).toDouble()],
+            bounds: [
+              for (final v in (l['bounds'] as List?) ?? const [0, 0, 1, 1]) (v as num).toDouble(),
+            ],
           );
         }
       }
@@ -116,19 +118,19 @@ void main() {
     await shot('01_clock_dhaka_night');
 
     // Drag the sun back through the evening.
-    final bar = tester.getRect(find.byWidgetPredicate(
-      (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_DayBarPainter',
-    ));
+    final bar = tester.getRect(
+      find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_DayBarPainter'),
+    );
     await tester.timedDragFrom(bar.center, Offset(-bar.width * 0.4, 0), const Duration(seconds: 2));
     await tester.pumpAndSettle();
     await shot('02_clock_dhaka_scrubbed');
 
     await tester.tap(find.text('Back to now'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Time travel'));
+    await tester.tap(find.byTooltip('Compare'));
     await tester.pumpAndSettle();
     await shot('03_time_ruler');
-    await tester.tap(find.byTooltip('Close time travel'));
+    await tester.tap(find.byTooltip('Now'));
     await tester.pumpAndSettle();
 
     await tester.fling(find.byType(PageView), const Offset(-600, 0), 2000);
@@ -188,15 +190,18 @@ void main() {
     City cityOf(String id) => catalog.firstWhere((c) => c.id == id);
 
     await tester.runAsync(() async {
-      Future<ui.Image> png(Uint8List bytes) async => (await ui.instantiateImageCodec(bytes)).getNextFrame().then((f) => f.image);
+      Future<ui.Image> png(Uint8List bytes) async =>
+          (await ui.instantiateImageCodec(bytes)).getNextFrame().then((f) => f.image);
 
       void text(ui.Canvas c, String s, double x, double y, double size, String family, FontWeight w, double alpha) {
         final pb = ui.ParagraphBuilder(ui.ParagraphStyle(fontFamily: family, fontSize: size, fontWeight: w))
-          ..pushStyle(ui.TextStyle(
-            color: ui.Color.fromRGBO(255, 255, 255, alpha),
-            shadows: const [ui.Shadow(color: ui.Color(0x59000000), offset: ui.Offset(0, 1), blurRadius: 6)],
-            letterSpacing: family == 'Outfit' && size > 30 ? -size * 0.02 : 0,
-          ))
+          ..pushStyle(
+            ui.TextStyle(
+              color: ui.Color.fromRGBO(255, 255, 255, alpha),
+              shadows: const [ui.Shadow(color: ui.Color(0x59000000), offset: ui.Offset(0, 1), blurRadius: 6)],
+              letterSpacing: family == 'Outfit' && size > 30 ? -size * 0.02 : 0,
+            ),
+          )
           ..addText(s);
         final p = pb.build()..layout(const ui.ParagraphConstraints(width: 2000));
         c.drawParagraph(p, ui.Offset(x, y));
@@ -215,10 +220,26 @@ void main() {
         final city = cityOf(entry.key);
         for (final utc in [night, DateTime.utc(2026, 12, 3, 8, 0)]) {
           final frame = computeFrame(utc: utc, lat: city.lat, lon: city.lon);
-          final wide = await png(await renderScenePng(frame,
-              images: layers[entry.key], seedKey: entry.key, width: 840, height: 480, layout: SceneLayout.widget));
-          final square = await png(await renderScenePng(frame,
-              images: layers[entry.key], seedKey: entry.key, width: 420, height: 420, layout: SceneLayout.square));
+          final wide = await png(
+            await renderScenePng(
+              frame,
+              images: layers[entry.key],
+              seedKey: entry.key,
+              width: 840,
+              height: 480,
+              layout: SceneLayout.widget,
+            ),
+          );
+          final square = await png(
+            await renderScenePng(
+              frame,
+              images: layers[entry.key],
+              seedKey: entry.key,
+              width: 420,
+              height: 420,
+              layout: SceneLayout.square,
+            ),
+          );
           var x = 20.0;
           final y = 20 + row * (cellH + 20);
           for (final (aspect, kind) in shapes) {
@@ -238,7 +259,16 @@ void main() {
             final pad = (kind == 'w' ? 18 : 14) * d;
             final big = (kind == 'w' ? 40 : 30) * d;
             text(c, time, x + pad, y + pad, big, 'Outfit', FontWeight.w300, 1);
-            text(c, entry.value.$1, x + pad, y + pad + big * 1.05, (kind == 'w' ? 16 : 13) * d, 'Outfit', FontWeight.w500, 1);
+            text(
+              c,
+              entry.value.$1,
+              x + pad,
+              y + pad + big * 1.05,
+              (kind == 'w' ? 16 : 13) * d,
+              'Outfit',
+              FontWeight.w500,
+              1,
+            );
             if (kind == 'w') {
               text(c, '18° Clear', x + pad, y + pad + big * 1.05 + 22 * d, 13 * d, 'Manrope', FontWeight.w500, 0.85);
             }
@@ -267,26 +297,32 @@ void main() {
   // longer than 2:1. Written as out/store_*.png.
   testWidgets('store screenshots', (tester) async {
     const store = Size(1080, 1920);
-    await pumpAt(tester, DateTime.utc(2026, 12, 3, 14, 30, 42),
-        saved: ['dhaka-bd', 'paris-fr', 'london-gb', 'tokyo-jp'], size: store,
-        settings: const AppSettings(clockFormat: ClockFormat.h12, onboarded: true, scrubHintSeen: true));
+    await pumpAt(
+      tester,
+      DateTime.utc(2026, 12, 3, 14, 30, 42),
+      saved: ['dhaka-bd', 'paris-fr', 'london-gb', 'tokyo-jp'],
+      size: store,
+      settings: const AppSettings(clockFormat: ClockFormat.h12, onboarded: true, scrubHintSeen: true),
+    );
     await shot('store_1_dhaka_night', tester);
     await tester.fling(find.byType(PageView), const Offset(-600, 0), 2000);
     await tester.pumpAndSettle();
     await shot('store_2_paris_afternoon', tester);
-    await tester.tap(find.byTooltip('Time travel'));
+    await tester.tap(find.byTooltip('Compare'));
     await tester.pumpAndSettle();
     await shot('store_3_time_ruler', tester);
-    await tester.tap(find.byTooltip('Close time travel'));
-    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Places'));
     await tester.pumpAndSettle();
     await shot('store_4_places', tester);
   });
 
   testWidgets('onboarding', (tester) async {
-    await pumpAt(tester, DateTime.utc(2026, 12, 3, 11, 0),
-        saved: const [], settings: const AppSettings(clockFormat: ClockFormat.h24));
+    await pumpAt(
+      tester,
+      DateTime.utc(2026, 12, 3, 11, 0),
+      saved: const [],
+      settings: const AppSettings(clockFormat: ClockFormat.h24),
+    );
     await shot('13_onboarding');
   });
 }

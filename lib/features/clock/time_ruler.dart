@@ -24,13 +24,16 @@ import '../../theme/sky_dot.dart';
 /// Drag or fling the strip; tap a spot to glide there.
 /// It sits on a fixed dark panel, so it reads the same over any sky.
 class TimeRuler extends ConsumerStatefulWidget {
-  const TimeRuler({super.key, required this.places, required this.focus});
+  const TimeRuler({super.key, required this.places, required this.focus, this.maxRows = 5, this.closable = true});
 
   /// Saved places; at most [maxRows] are shown, [focus] always among them.
   final List<City> places;
   final City focus;
+  final int maxRows;
 
-  static const maxRows = 5;
+  /// Shows the close button (the ruler over the clock); the Compare tab has
+  /// none.
+  final bool closable;
 
   /// How much time the strip shows at once.
   static const view = Duration(hours: 24);
@@ -49,7 +52,7 @@ class _TimeRulerState extends ConsumerState<TimeRuler> with SingleTickerProvider
   static final _maxPos = TimeTravelNotifier.future.inMinutes.toDouble();
 
   List<City> get _rows {
-    final rest = widget.places.where((c) => c != widget.focus).take(TimeRuler.maxRows - 1);
+    final rest = widget.places.where((c) => c != widget.focus).take(widget.maxRows - 1);
     return [widget.focus, ...rest];
   }
 
@@ -196,11 +199,12 @@ class _TimeRulerState extends ConsumerState<TimeRuler> with SingleTickerProvider
                   style: TextButton.styleFrom(foregroundColor: AppColors.accent),
                   child: const Text('Now'),
                 ),
-              IconButton(
-                onPressed: _notifier.close,
-                icon: const Icon(Icons.close, color: fg),
-                tooltip: 'Close time travel',
-              ),
+              if (widget.closable)
+                IconButton(
+                  onPressed: _notifier.close,
+                  icon: const Icon(Icons.close, color: fg),
+                  tooltip: 'Close time travel',
+                ),
             ],
           ),
           const SizedBox(height: AppSpace.s),
@@ -331,7 +335,7 @@ class _TimeRulerState extends ConsumerState<TimeRuler> with SingleTickerProvider
                 ],
               ),
             ),
-          if (widget.places.length > TimeRuler.maxRows)
+          if (widget.places.length > widget.maxRows)
             Padding(
               padding: const EdgeInsets.only(top: AppSpace.xs),
               child: Text(

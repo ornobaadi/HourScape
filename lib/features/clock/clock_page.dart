@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,9 +7,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets_sync/widget_sync.dart';
 import '../cities/places_list.dart';
-import '../cities/places_page.dart';
 import '../lab/scene_lab_page.dart';
-import '../settings/settings_page.dart';
 import 'city_clock_view.dart';
 
 /// Home. Below 600 dp: one full-screen scene per place, swipe between them.
@@ -23,7 +22,7 @@ class ClockPage extends ConsumerStatefulWidget {
 
 class _ClockPageState extends ConsumerState<ClockPage> {
   PageController? _pages;
-  int _index = 0;
+  late int _index = ref.read(focusIndexProvider);
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -42,6 +41,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
 
   void _goTo(int i) {
     setState(() => _index = i);
+    ref.read(focusIndexProvider.notifier).set(i);
     final pages = _pages;
     if (pages != null && pages.hasClients) {
       MediaQuery.disableAnimationsOf(context)
@@ -50,22 +50,19 @@ class _ClockPageState extends ConsumerState<ClockPage> {
     }
   }
 
-  Future<void> _openPlaces() async {
-    final i = await Navigator.of(context).push<int>(MaterialPageRoute(builder: (_) => const PlacesPage()));
-    if (!mounted) return;
-    if (i != null) {
-      setState(() => _index = i);
-      if (_pages?.hasClients ?? false) _pages!.jumpToPage(i);
-    }
-    WidgetSync.updateAll(); // the first place may have changed
-  }
-
-  void _openLab() =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SceneLabPage()));
+  /// Long-press on a place: the Scene lab in debug builds only.
+  VoidCallback? get _longPress =>
+      kDebugMode ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SceneLabPage())) : null;
 
   @override
   Widget build(BuildContext context) {
     final saved = ref.watch(savedCitiesProvider);
+    // Another tab (Places, Compare) picked a place: show it.
+    ref.listen(focusIndexProvider, (_, i) {
+      if (i == _index) return;
+      setState(() => _index = i);
+      if (_pages?.hasClients ?? false) _pages!.jumpToPage(i);
+    });
     return Scaffold(
       body: saved.when(
         // Plain night while the saved list loads (a few ms): no spinner flash.
@@ -88,12 +85,12 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                     city: cities[_index],
                     index: _index,
                     count: cities.length,
-                    onOpenLab: _openLab,
+                    onLongPress: _longPress,
                     onNext: _index < cities.length - 1 ? () => _goTo(_index + 1) : null,
                     onPrevious: _index > 0 ? () => _goTo(_index - 1) : null,
                   ),
                   paneWidth: (box.maxWidth * 0.4).clamp(320.0, 480.0),
-                  onSelect: (i) => setState(() => _index = i),
+                  onSelect: _goTo,
                 );
               }
 
@@ -105,6 +102,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                 itemCount: cities.length,
                 onPageChanged: (i) {
                   _index = i;
+                  ref.read(focusIndexProvider.notifier).set(i);
                   HapticFeedback.selectionClick(); // a soft detent as each place settles
                 },
                 itemBuilder: (_, i) => CityClockView(
@@ -112,8 +110,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                   city: cities[i],
                   index: i,
                   count: cities.length,
-                  onOpenPlaces: _openPlaces,
-                  onOpenLab: _openLab,
+                  onLongPress: _longPress,
                   onNext: i < cities.length - 1 ? () => _goTo(i + 1) : null,
                   onPrevious: i > 0 ? () => _goTo(i - 1) : null,
                   pager: pages,
@@ -164,13 +161,6 @@ class _TwoPane extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(child: Text('Places', style: theme.textTheme.headlineSmall)),
-                        IconButton(
-                          onPressed: () =>
-                              Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsPage())),
-                          icon: const Icon(Icons.settings_outlined),
-                          tooltip: 'Settings',
-                        ),
-                        const SizedBox(width: AppSpace.xs),
                         FilledButton.icon(
                           onPressed: () => showAddPlaceSheet(context),
                           icon: const Icon(Icons.add),

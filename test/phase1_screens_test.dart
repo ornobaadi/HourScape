@@ -5,21 +5,19 @@ import 'package:hourscape/features/clock/time_ruler.dart';
 
 import 'helpers.dart';
 
-Finder get _rulerTrack => find.byWidgetPredicate(
-      (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_RulerPainter',
-    );
+Finder get _rulerTrack =>
+    find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_RulerPainter');
 
-Finder get _dayBar => find.byWidgetPredicate(
-      (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_DayBarPainter',
-    );
+Finder get _dayBar =>
+    find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_DayBarPainter');
 
 void main() {
   group('time travel', () {
-    testWidgets('opens, scrubs back 12 hours, returns to now, closes', (tester) async {
+    testWidgets('Compare scrubs back 6 hours, returns to now', (tester) async {
       await pumpHourScape(tester);
       expect(find.text('20:30'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Time travel'));
+      await tester.tap(find.byTooltip('Compare'));
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsOneWidget);
       expect(find.text('Now · drag to see other hours'), findsOneWidget);
@@ -32,16 +30,16 @@ void main() {
       final box = tester.getRect(_rulerTrack);
       await tester.tapAt(Offset(box.left + box.width * 0.25, box.top + 30));
       await tester.pumpAndSettle();
-      expect(find.text('14:30'), findsNWidgets(2)); // the big clock and Dhaka's ruler row
+      expect(find.text('14:30'), findsOneWidget); // Dhaka's ruler row (the clock is on the Now tab)
       expect(find.text('6 h ago'), findsOneWidget);
       expect(find.text('Good time to call London and New York in 4h 30m (19:00 in Dhaka)'), findsOneWidget);
 
-      await tester.tap(find.text('Now'));
+      await tester.tap(find.descendant(of: find.byType(TimeRuler), matching: find.text('Now')));
       await tester.pumpAndSettle();
-      expect(find.text('20:30'), findsNWidgets(2)); // ruler still open
+      expect(find.text('20:30'), findsOneWidget);
       expect(find.text('Now · drag to see other hours'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Close time travel'));
+      await tester.tap(find.byTooltip('Now'));
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsNothing);
       expect(find.text('20:30'), findsOneWidget);
@@ -89,7 +87,10 @@ void main() {
       expect(find.text('Next hours'), findsOneWidget);
       expect(find.text('Sunrise'), findsOneWidget);
       expect(find.text('Daylight'), findsOneWidget);
-      expect(find.text('Now'), findsOneWidget); // first hourly tile
+      expect(
+        find.descendant(of: find.byType(DraggableScrollableSheet), matching: find.text('Now')),
+        findsOneWidget,
+      ); // first hourly tile
       await tester.scrollUntilVisible(
         find.text('Weather data by Open-Meteo.com'),
         200,
@@ -103,17 +104,15 @@ void main() {
     testWidgets('12-hour clock and Fahrenheit apply everywhere', (tester) async {
       await pumpHourScape(tester);
 
-      await tester.tap(find.byTooltip('Places'));
-      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('12-hour'));
       await tester.tap(find.text('°F'));
       await tester.pumpAndSettle();
 
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await tester.pageBack();
+      // Back from a tab returns to Now.
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+      await nav.maybePop();
       await tester.pumpAndSettle();
 
       expect(find.text('8:30'), findsOneWidget);

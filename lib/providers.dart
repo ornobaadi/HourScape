@@ -112,6 +112,18 @@ class TimeTravelNotifier extends Notifier<TimeTravel> {
 
 final timeTravelProvider = NotifierProvider<TimeTravelNotifier, TimeTravel>(TimeTravelNotifier.new);
 
+/// The place in focus on the home tabs (its index among the saved places):
+/// the clock's page, the one Compare centres on, the one the dock's sky dot
+/// follows.
+class FocusIndexNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void set(int i) => state = i < 0 ? 0 : i;
+}
+
+final focusIndexProvider = NotifierProvider<FocusIndexNotifier, int>(FocusIndexNotifier.new);
+
 /// Total shift from the real time: time ruler plus Scene Lab.
 final timeOffsetProvider = Provider<Duration>(
   (ref) => ref.watch(timeTravelProvider).offset + ref.watch(sceneLabProvider).offset,
@@ -162,19 +174,23 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   /// scenes work offline later (and on the widget). Failures are retried
   /// whenever the scene is next shown.
   void _prefetch(List<City> cities) {
-    SceneCatalogLoader.load().then((catalog) async {
-      for (final c in cities) {
-        final a = catalog.resolve(c);
-        if (a != null && a.isRemote) await SceneAssets.instance.prefetch(a);
-      }
-    }).catchError((Object _) {});
+    SceneCatalogLoader.load()
+        .then((catalog) async {
+          for (final c in cities) {
+            final a = catalog.resolve(c);
+            if (a != null && a.isRemote) await SceneAssets.instance.prefetch(a);
+          }
+        })
+        .catchError((Object _) {});
   }
 
   Future<void> remove(City c) => _set([...?state.value?.where((x) => x != c)]);
 
   /// Replaces the whole list (onboarding).
   Future<void> replaceAll(List<City> list) async {
-    await _set([...{...list}]);
+    await _set([
+      ...{...list},
+    ]);
     _prefetch(list);
   }
 
@@ -200,8 +216,7 @@ class SavedCitiesNotifier extends AsyncNotifier<List<City>> {
   }
 }
 
-final savedCitiesProvider =
-    AsyncNotifierProvider<SavedCitiesNotifier, List<City>>(SavedCitiesNotifier.new);
+final savedCitiesProvider = AsyncNotifierProvider<SavedCitiesNotifier, List<City>>(SavedCitiesNotifier.new);
 
 // ----------------------------------------------------------------- weather
 final weatherRepositoryProvider = Provider<WeatherRepository>((ref) => WeatherRepository());
@@ -238,9 +253,9 @@ final sceneImagesProvider = FutureProvider.family<SceneImages?, City>((ref, city
   final travelling = ref.watch(timeTravelProvider.select((t) => t.offset != Duration.zero || t.open));
   final keys = travelling
       ? LightKey.values.map((k) => k.name).join(',')
-      : ref.watch(sceneFrameProvider(city).select(
-          (f) => (f.weights.keys.map((k) => k.name).toList()..sort()).join(','),
-        ));
+      : ref.watch(
+          sceneFrameProvider(city).select((f) => (f.weights.keys.map((k) => k.name).toList()..sort()).join(',')),
+        );
   final catalog = await SceneCatalogLoader.load();
   final asset = catalog.resolve(city);
   if (asset == null) return null;
@@ -270,17 +285,9 @@ final sceneFrameProvider = Provider.family<SceneFrame, City>((ref, city) {
   final offset = ref.watch(timeOffsetProvider);
   final lab = ref.watch(sceneLabProvider);
   final moment = ref.watch(weatherMomentProvider(city));
-  final fx = lab.weather != null
-      ? WeatherFx.fromCondition(lab.weather!)
-      : (moment?.fx ?? WeatherFx.none);
+  final fx = lab.weather != null ? WeatherFx.fromCondition(lab.weather!) : (moment?.fx ?? WeatherFx.none);
   final utc = minute.toUtc().add(offset);
-  return computeFrame(
-    utc: utc,
-    lat: city.lat,
-    lon: city.lon,
-    fx: fx,
-    festival: lab.festival ?? festivalFor(city, utc),
-  );
+  return computeFrame(utc: utc, lat: city.lat, lon: city.lon, fx: fx, festival: lab.festival ?? festivalFor(city, utc));
 });
 
 /// Sunrise, solar noon and sunset for the local day starting at
@@ -324,10 +331,7 @@ final daylightBandsProvider = Provider.family<List<DaySegment>, City>((ref, city
   final days = <({DateTime midnightUtc, SunEvents events})>[];
   var midnight = cityMidnightUtc(city, w.start);
   while (midnight.isBefore(w.end)) {
-    days.add((
-      midnightUtc: midnight,
-      events: ref.watch(sunEventsProvider((city: city, midnightUtc: midnight))),
-    ));
+    days.add((midnightUtc: midnight, events: ref.watch(sunEventsProvider((city: city, midnightUtc: midnight)))));
     // +25 h always lands on the next local day, even across DST changes.
     midnight = cityMidnightUtc(city, midnight.add(const Duration(hours: 25)));
   }
@@ -353,11 +357,11 @@ class RemindersNotifier extends AsyncNotifier<List<Reminder>> {
     return _sorted(list);
   }
 
-  static List<Reminder> _sorted(List<Reminder> l) =>
-      [...l]..sort((a, b) {
-        final c = a.cityName.compareTo(b.cityName);
-        return c != 0 ? c : (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute);
-      });
+  static List<Reminder> _sorted(List<Reminder> l) => [...l]
+    ..sort((a, b) {
+      final c = a.cityName.compareTo(b.cityName);
+      return c != 0 ? c : (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute);
+    });
 
   Future<void> _set(List<Reminder> list) async {
     state = AsyncData(_sorted(list));
