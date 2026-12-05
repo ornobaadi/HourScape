@@ -113,7 +113,9 @@ class SceneAssets {
 
   Future<File> _cacheFile(SceneAsset asset, LightKey key) async {
     final dir = await getApplicationSupportDirectory();
-    return File('${dir.path}/scenes/${asset.id}/${asset.files[key]}');
+    // A re-rendered scene (rev 2+) caches beside the old copy, so it downloads again.
+    final rev = asset.rev > 1 ? 'r${asset.rev}/' : '';
+    return File('${dir.path}/scenes/${asset.id}/$rev${asset.files[key]}');
   }
 
   /// Tries the main host, then each mirror. Writes to a temp file first so

@@ -27,6 +27,10 @@ class SceneAsset {
   /// rather than the padded render.
   final List<double> bounds;
 
+  /// Bumped when a downloadable scene is re-rendered, so phones fetch the
+  /// new layers instead of keeping their cached copy.
+  final int rev;
+
   const SceneAsset({
     required this.id,
     required this.title,
@@ -38,6 +42,7 @@ class SceneAsset {
     this.match = const {},
     this.heightFraction = 0.72,
     this.bounds = const [0, 0, 1, 1],
+    this.rev = 1,
   }) : localPath = localPath ?? basePath;
 
   bool get isRemote => basePath.startsWith('http');
@@ -66,6 +71,7 @@ class SceneAsset {
       match: ((j['match'] as Map?) ?? const {}).cast<String, dynamic>(),
       heightFraction: (j['heightFraction'] as num?)?.toDouble() ?? 0.72,
       bounds: _bounds(j['bounds']),
+      rev: (j['rev'] as num?)?.toInt() ?? 1,
     );
   }
 

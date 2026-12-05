@@ -52,6 +52,9 @@ def register(cid, src, remote=None):
     remote = remote and section == "landmarks"
     if remote:
         entry["bundled"] = False
+        # Re-rendered: phones that cached the old layers fetch these.
+        if prev:
+            entry["rev"] = prev.get("rev", 1) + 1
     if section == "archetypes":
         entry.pop("cities")
         entry["match"] = cfg["match"]

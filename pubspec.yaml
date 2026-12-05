@@ -172,8 +172,6 @@ flutter:
     - assets/scenes/barishal/thumb_night.webp
     - assets/scenes/coxs_bazar/thumb_day.webp
     - assets/scenes/coxs_bazar/thumb_night.webp
-    - assets/scenes/rangpur/thumb_day.webp
-    - assets/scenes/rangpur/thumb_night.webp
     - assets/scenes/mymensingh/thumb_day.webp
     - assets/scenes/mymensingh/thumb_night.webp
     - assets/scenes/rajshahi/thumb_day.webp
@@ -203,6 +201,8 @@ flutter:
     - assets/scenes/srimangal/thumb_night.webp
     - assets/scenes/cumilla/thumb_day.webp
     - assets/scenes/cumilla/thumb_night.webp
+    - assets/scenes/rangpur/thumb_day.webp
+    - assets/scenes/rangpur/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts: Newsreader at opsz 72, Inter at opsz 14.

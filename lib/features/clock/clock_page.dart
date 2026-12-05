@@ -105,7 +105,6 @@ class _ClockPageState extends ConsumerState<ClockPage> {
               }
 
               final pages = _pages ??= PageController(initialPage: _index);
-              final light = textOn(ref.watch(sceneFrameProvider(cities[_index])).look.skyAt(0.15)).light;
               final pager = PageView.builder(
                 controller: pages,
                 // Keep the neighbours built so a swipe never waits on a layout.
@@ -140,22 +139,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                     right: 0,
                     height: 48,
                     child: IgnorePointer(
-                      child: Center(
-                        child: AnimatedBuilder(
-                          animation: pages,
-                          builder: (context, _) => TweenAnimationBuilder<Color?>(
-                            tween: ColorTween(end: light ? AppColors.onDarkSky : AppColors.onLightSky),
-                            duration: const Duration(milliseconds: 420),
-                            builder: (context, color, _) => PagePills(
-                              page: pages.hasClients && pages.position.hasContentDimensions
-                                  ? (pages.page ?? _index.toDouble())
-                                  : _index.toDouble(),
-                              count: cities.length,
-                              color: color ?? AppColors.onDarkSky,
-                            ),
-                          ),
-                        ),
-                      ),
+                      child: Center(child: _Pills(pages: pages, city: cities[_index], index: _index, count: cities.length)),
                     ),
                   ),
                 ],
@@ -222,6 +206,36 @@ class _TwoPane extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The pill row over the pager. Its own widget, so the sky colour it reads
+/// (which changes while dragging through time) rebuilds only the dots.
+class _Pills extends ConsumerWidget {
+  const _Pills({required this.pages, required this.city, required this.index, required this.count});
+
+  final PageController pages;
+  final City city;
+  final int index;
+  final int count;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final light = ref.watch(sceneFrameProvider(city).select((f) => textOn(f.look.skyAt(0.15)).light));
+    return AnimatedBuilder(
+      animation: pages,
+      builder: (context, _) => TweenAnimationBuilder<Color?>(
+        tween: ColorTween(end: light ? AppColors.onDarkSky : AppColors.onLightSky),
+        duration: const Duration(milliseconds: 420),
+        builder: (context, color, _) => PagePills(
+          page: pages.hasClients && pages.position.hasContentDimensions
+              ? (pages.page ?? index.toDouble())
+              : index.toDouble(),
+          count: count,
+          color: color ?? AppColors.onDarkSky,
+        ),
+      ),
     );
   }
 }

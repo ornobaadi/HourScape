@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v2/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v2/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v3/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v3/assets/scenes"
   ],
   "landmarks": [
     {
@@ -1387,7 +1387,8 @@
         0.3561,
         0.9681,
         0.8528
-      ]
+      ],
+      "rev": 2
     },
     {
       "id": "reykjavik",
