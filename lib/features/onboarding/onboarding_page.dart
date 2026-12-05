@@ -1578,11 +1578,14 @@ class _ReadyStepState extends ConsumerState<_ReadyStep> with SingleTickerProvide
                         opacity: clock,
                         child: Transform.scale(
                           scale: 0.9 + 0.1 * clock,
-                          child: _ReadyClock(
-                            hour: local.hour,
-                            minute: local.minute,
-                            use24h: use24h,
-                            dot: dot,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: _ReadyClock(
+                              hour: local.hour,
+                              minute: local.minute,
+                              use24h: use24h,
+                              dot: dot,
+                            ),
                           ),
                         ),
                       ),
