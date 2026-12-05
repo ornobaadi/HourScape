@@ -76,7 +76,7 @@ def build(kit):
 
     # arcaded colonial blocks of the old town
     kit.set_walls(["#EFE6D2", "#E5D3B3", "#F2EEE4", "#D9C2A0"])
-    for (x, y, w, d, h) in ((-19.0, -10.0, 10, 7, 8.0), (19.0, -10.0, 10, 7, 9.0), (-20.0, 20.0, 9, 8, 9.0),
+    for (x, y, w, d, h) in ((-20.0, -11.0, 8, 6, 5.5), (20.0, -11.0, 8, 6, 6.0), (-20.0, 20.0, 9, 8, 9.0),
                             (-8.0, 21.0, 10, 7, 8.0), (9.0, 21.0, 10, 7, 10.0), (20.5, 12.0, 8, 10, 8.0)):
         kit.building(x, y, w, d, h, rooftop_tank=0.2, stair_room=0.2)
         for k in range(int(w / 2.4)):

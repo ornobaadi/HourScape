@@ -73,7 +73,9 @@ def build(kit):
         kit.opening("pavilion_window", (px, fy - 0.95, 3.0), 1.6, 5.0, 0.2, M.window_glow, pointed=False)
 
     # the railed lawn with palms and a fountain
-    kit.box("lawn_rail", (0, -6.0, 0.06), (36.0, 0.12, 1.1), M.iron, base=True)
+    kit.box("lawn_rail", (0, -6.0, 0.86), (36.0, 0.08, 0.08), white, base=True)
+    for k in range(19):   # a light railing: posts and a white top rail
+        kit.box("rail_post", (-18.0 + k * 2.0, -6.0, 0.06), (0.1, 0.1, 0.84), M.iron, base=True)
     kit.cyl("fountain", (0, -2.5, 0.4), 2.2, 0.7, white, 20)
     kit.cyl("fountain_water", (0, -2.5, 0.76), 1.9, 0.04, M.water, 20)
     for x in (-16, -10, 10, 16):

@@ -65,8 +65,8 @@ def build(kit):
     kit.cyl("victoria_crown", (0, vy, 6.6), 0.3, 0.3, bronze, 8)
 
     # the double rows of royal palms down the Place d'Armes
-    for k in range(5):
-        y = -15.0 + k * 4.0
+    for k in range(4):   # stop short of Queen Victoria so she stays in view
+        y = -15.0 + k * 3.6
         for x in (-8.5, -5.5, 5.5, 8.5):
             kit.palm(x, y, 1.2 + rnd.uniform(0.0, 0.1), lean=0.02)
     kit.set_walls(["#E6DCC9", "#D3CBBF", "#E9D7B9", "#CBD3CE"])

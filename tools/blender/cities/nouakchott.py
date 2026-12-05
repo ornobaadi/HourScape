@@ -35,15 +35,15 @@ def minaret(kit, x, y, white, green):
 
 def build(kit):
     M, rnd = kit.M, kit.rnd
-    cream = kit.mat("mosque_cream", "#EDE3CC", 0.8)
-    white = kit.mat("mosque_white", "#F6F4EE", 0.6)
+    cream = kit.mat("mosque_cream", "#E2D2B2", 0.8)
+    white = kit.mat("mosque_white", "#E8E2D6", 0.7)
     green = kit.mat("mosque_green", "#3B8A5E", 0.55)
     sand = kit.mat("sahel_sand", "#E3CC9C", 0.95)
     kit.diorama(52)
     kit.box("sand_ground", (0, 0, 0), (52, 52, 0.03), sand, base=True)
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
-    kit.box("forecourt", (0, -6.0, 0.05), (28.0, 14.0, 0.06), kit.mat("forecourt", "#E8E1D2", 0.9), base=True)
+    kit.box("forecourt", (0, -6.0, 0.05), (28.0, 14.0, 0.06), kit.mat("forecourt", "#D6C9AE", 0.9), base=True)
 
     fy = 1.0
     W, D = 22.0, 18.0

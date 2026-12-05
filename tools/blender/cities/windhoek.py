@@ -62,8 +62,9 @@ def build(kit):
     kit.cyl("spire_cross", (cx, ty, z0 + 25.4), 0.08, 1.2, M.gold, 6)
     kit.cyl("clock", (cx, ty - 1.84, z0 + 10.8), 0.95, 0.12, kit.mat("clock_face", "#F4EFE2", 0.4), 20,
             rot=(math.pi / 2, 0, 0))
-    kit.opening("tower_door", (cx, ty - 1.75, z0), 1.8, 3.2, 0.2, M.window_glow, pointed=False)
-    kit.box("steps", (cx, ty - 3.0, 0.0), (5.0, 3.0, z0), trim, base=True)
+    kit.opening("tower_door", (cx, ty - 1.75, z0), 1.2, 2.4, 0.2, M.window_glow, pointed=False)
+    kit.box("steps", (cx, ty - 2.6, 0.0), (5.0, 2.2, z0 + 0.1), trim, base=True)
+    kit.box("steps", (cx, ty - 4.1, 0.0), (5.0, 1.0, z0 - 0.35), trim, base=True)
 
     for k in range(12):   # trees round the island rim, clear of the front steps
         a = 2 * math.pi * (k + 0.5) / 12
