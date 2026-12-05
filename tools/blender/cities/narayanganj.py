@@ -52,9 +52,9 @@ def build(kit):
 
     # the city around the crossing: concrete blocks, billboards
     for x, y, w, d, h in [(-20, -12, 9, 7, 9), (-21, 6, 8, 9, 13), (20, -12, 9, 7, 11), (21, 6, 8, 9, 16),
-                          (-8, 14, 9, 6, 10), (8, 14.5, 8, 6, 14)]:
+                          (-15, 15, 8, 6, 10), (16, 15.5, 7, 6, 12)]:
         kit.building(x, y, w, d, h, rooftop_tank=0.8, stair_room=0.6)
-    for x, y, col in [(-20, -8.3, "#C8322A"), (20, -8.3, "#2F6FA8"), (-8, 10.8, "#E2B23A")]:
+    for x, y, col in [(-20, -8.3, "#C8322A"), (20, -8.3, "#2F6FA8"), (-15, 11.8, "#E2B23A")]:
         kit.box("billboard", (x, y, 5.0), (6.0, 0.2, 2.4), kit.mat(f"billboard_{col}", col, 0.6), base=True)
     # the Shitalakshya river port behind
     river = kit.mat("shitalakshya", "#5F807A", 0.12)

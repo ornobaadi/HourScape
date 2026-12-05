@@ -65,7 +65,7 @@ def build(kit):
     kit.diorama(52)
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
-    kit.box("esplanade", (0, -8, 0), (14, 20, 0.06), M.plaza, base=True)
+    kit.box("esplanade", (0, -12.5, 0), (14, 11, 0.06), M.plaza, base=True)
     kit.box("plaza", (0, 2, 0), (26, 18, 0.06), M.plaza, base=True)
 
     cx, cy = 0.0, 3.0

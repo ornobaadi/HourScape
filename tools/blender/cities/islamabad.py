@@ -67,16 +67,11 @@ def tent(kit, x, y, z, concrete, trim):
         faces.append([4 + i, 8 + i, 12])                   # roof, left of the gable
         faces.append([8 + i, 4 + j, 12])                   # roof, right of the gable
     kit.mesh("FaisalHall", verts, faces, concrete, loc=(x, y, z))
-    # glazed triangles in the two gables the camera sees, and ribs on the folds
-    glow = kit.M.window_glow
+    # low doors in the two gables the camera sees
     for (mx, my), (nx, ny) in [((0, -a), (0, -1)), ((a, 0), (1, 0))]:
         px, py = x + mx + nx * 0.06, y + my + ny * 0.06
-        tx, ty = -ny, nx
-        tri = [(px - tx * 4.2, py - ty * 4.2, z + h0 + 0.4), (px + tx * 4.2, py + ty * 4.2, z + h0 + 0.4),
-               (px, py, z + h1 - 2.4)]
-        kit.mesh("gable_glass", tri, [[0, 1, 2]], glow)
         kit.box("door", (px - nx * 0.1, py - ny * 0.1, z), (3.0 if nx == 0 else 0.3, 0.3 if nx == 0 else 3.0, 2.0),
-                kit.M.dark, base=True)
+                kit.M.window_glow, base=True)
     for (cx, cy) in corners:
         kit.beam("fold_rib", (x + cx, y + cy, z + h0), (x, y, z + h2), 0.35, trim)
     for (mx, my) in mids:
