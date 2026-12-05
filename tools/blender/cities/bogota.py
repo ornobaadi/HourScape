@@ -6,7 +6,7 @@ straight above the old town; on its summit the white sanctuary of the
 Fallen Lord (17th century, rebuilt), a church with two short towers; a
 cable car climbs the face; at the foot, colonial houses with white walls,
 coloured doors and clay-tile roofs. Mountain compressed for the tile."""
-from cities._common import lamps, traffic
+from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "bogota",
@@ -40,6 +40,7 @@ def build(kit):
     for tx in (-1.4, 1.4):
         kit.box("church_tower", (sx + tx, sy - 1.9, sz), (1.3, 1.3, 5.0), white, base=True)
         kit.cyl("tower_cap", (sx + tx, sy - 1.9, sz + 5.5), 0.8, 1.0, white, 4, r2=0.0)
+    wash(kit, (sx, sy, sz), 8.0, 8.0, energy=0.5)
     kit.opening("church_door", (sx, sy - 1.95, sz + 0.2), 1.0, 1.8, 0.2, M.window_glow)
     # the cable car line down the face
     kit.beam("cable", (sx + 3.5, sy - 3.0, sz + 0.8), (10.0, -4.0, 3.0), 0.08, M.pole)

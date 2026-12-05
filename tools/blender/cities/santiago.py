@@ -31,9 +31,10 @@ def build(kit):
     kit.road(-22.5, 6.0, 52)
     kit.box("footpath", (0, -18.8, 0), (52, 1.4, 0.18), M.stone, base=True)
     # the Andes, far back, with snow on top
-    for x, r in ((-16, 13), (2, 15), (19, 12)):
-        kit.ico("andes", (x, 25.0, -2.0), r, rock, squash=1.15)
-        kit.ico("andes_snow", (x, 25.0, r * 1.15 - 6.2), r * 0.42, snow, squash=0.7)
+    for x, r in ((-15, 7.0), (0, 8.0), (15, 7.0)):
+        top = -1.0 + r * 1.5
+        kit.cyl("andes", (x, 20.0, (top - 1.0) / 2), r, top + 1.0, rock, 7, r2=0.0)
+        kit.cyl("andes_snow", (x, 20.0, top - 1.4), r * 0.32, 2.8, snow, 7, r2=0.0)
     # the hill
     for x, y, z, r, sq, mat in [(0, 8, -5, 18, 0.9, scrub), (-5, 6, 4, 10, 0.9, scrub2), (3, 7, 9, 8, 0.85, scrub)]:
         kit.ico("hill", (x, y, z), r, mat, squash=sq)

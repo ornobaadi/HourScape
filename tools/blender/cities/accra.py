@@ -17,7 +17,7 @@ CITY = {
     "places": ["accra-gh"],
     "lat": 5.5475, "lon": -0.1917, "tz_hours": 0,
     "north_deg": 0.0,
-    "ortho_scale": 90,
+    "ortho_scale": 96,
     "target": (2.0, 0, 11),
 }
 

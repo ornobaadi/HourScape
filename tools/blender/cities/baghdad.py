@@ -49,7 +49,11 @@ def half_dome(kit, name, center, a0, outer, cut, segs=14):
     kit.mesh(name, verts, faces, outer)
     # the cut face: up one edge of the split, down the other
     pts = [rings[k][0] for k in range(len(rings))] + [rings[k][segs] for k in reversed(range(len(rings) - 1))]
-    kit.mesh(name + "_cut", [verts[i] for i in pts], [list(range(len(pts)))], cut)
+    face = [verts[i] for i in pts]
+    kit.mesh(name + "_cut", face, [list(range(len(pts)))], cut)
+    # and the same face wound the other way, a hair apart, so it reads from either side
+    kit.mesh(name + "_cut_back", [(x + 0.03 * math.cos(a0 + math.pi / 2), y + 0.03 * math.sin(a0 + math.pi / 2), z)
+                                  for x, y, z in face], [list(reversed(range(len(pts))))], cut)
 
 
 def build(kit):

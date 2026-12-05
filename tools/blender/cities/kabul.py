@@ -78,8 +78,8 @@ def build(kit):
 
     # bare mountains behind
     rock = kit.mat("kabul_mountain", "#9C8466", 0.95)
-    for x, y, r in [(-17, 22, 10), (0, 25, 12), (18, 22, 10)]:
-        kit.ico("mountain", (x, y, -1.5), r, rock, squash=0.7)
+    for x, y, r in [(-16, 19.5, 6.5), (0, 20.5, 7.5), (16, 19.5, 6.5)]:
+        kit.ico("mountain", (x, y, -1.5), r, rock, squash=0.9)
     for x in (-21, -19, 19, 21):
         for y in (-12, -6):
             kit.conifer(x, y, 0.9)

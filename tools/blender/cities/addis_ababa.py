@@ -15,7 +15,7 @@ CITY = {
     "places": ["addis-ababa-et"],
     "lat": 9.0108, "lon": 38.7539, "tz_hours": 3,
     "north_deg": 0.0,
-    "ortho_scale": 90,
+    "ortho_scale": 96,
     "target": (2.0, 0, 9),
 }
 
