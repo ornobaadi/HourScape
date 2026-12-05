@@ -1,7 +1,7 @@
 """N'Djamena: the Grand Mosque (King Faisal Mosque).
 
 Drawn from general knowledge of published photos, shapes and colours
-only: a large white mosque with a pair of very tall slender minarets
+only: a large mosque of ochre-red brick with a pair of very tall slender white minarets
 flanking the front, each with balconies and a pointed top, a central
 dome over the prayer hall and an arcaded front; a paved forecourt on
 sandy ground with palms and neem trees. 1 unit = 1.5 m."""
@@ -35,6 +35,7 @@ def minaret(kit, x, y, white, trim, gold):
 def build(kit):
     M = kit.M
     white = kit.mat("mosque_white", "#F2F0EA", 0.7)
+    brick = kit.mat("mosque_brick", "#C8875A", 0.85)
     trim = kit.mat("mosque_trim", "#8FA7A0", 0.6)
     sand = kit.mat("sahel_sand", "#D9BC8C", 0.95)
     kit.diorama(52)
@@ -44,13 +45,13 @@ def build(kit):
     kit.box("forecourt", (0, -8.5, 0.04), (34, 13, 0.08), M.plaza, base=True)
 
     cx, cy = 0.0, 8.0
-    kit.box("prayer_hall", (cx, cy, 0.04), (24, 18, 9.0), white, base=True)
+    kit.box("prayer_hall", (cx, cy, 0.04), (24, 18, 9.0), brick, base=True)
     kit.box("hall_parapet", (cx, cy, 9.04), (24.4, 18.4, 0.7), trim, base=True)
-    kit.box("front_arcade", (cx, cy - 10.5, 0.04), (16, 3.2, 6.0), white, base=True)
+    kit.box("front_arcade", (cx, cy - 10.5, 0.04), (16, 3.2, 6.0), brick, base=True)
     for i in range(5):
         kit.opening("arcade_arch", (cx - 6 + i * 3, cy - 12.05, 0.12), 2.0, 4.4, 0.12, M.window_glow)
     kit.box("arcade_parapet", (cx, cy - 10.5, 6.04), (16.3, 3.5, 0.5), trim, base=True)
-    kit.box("dome_base", (cx, cy, 9.7), (10, 10, 1.4), white, base=True)
+    kit.box("dome_base", (cx, cy, 9.7), (10, 10, 1.4), brick, base=True)
     kit.cyl("dome_drum", (cx, cy, 11.1 + 1.2), 4.4, 2.4, white, 24)
     kit.dome("main_dome", (cx, cy, 13.5), 4.6, white, h=5.2, segs=24)
     kit.cyl("dome_finial", (cx, cy, 18.7 + 0.9), 0.12, 1.8, M.gold, 6)

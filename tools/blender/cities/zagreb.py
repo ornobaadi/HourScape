@@ -77,8 +77,8 @@ def build(kit):
     # the apse at the east end
     kit.cyl("apse", (cx + W / 2 + 1.0, cy, 0.06 + 3.5), 3.2, 7.0, wall, 6)
     kit.cyl("apse_roof", (cx + W / 2 + 1.0, cy, 7.06 + 1.5), 3.6, 3.0, base_tile, 6, r2=0.4)
-    # the bell tower at the west end, behind
-    bx, by = cx - W / 2 - 1.2, cy + 2.2
+    # the bell tower behind the east end
+    bx, by = cx + W / 2 - 2.5, cy + D / 2 + 2.0
     kit.box("bell_tower", (bx, by, 0.06), (4.0, 4.0, 15.0), wall, base=True)
     kit.opening("belfry", (bx, by - 1.98, 11.0), 1.2, 2.4, 0.12, M.dark, pointed=False)
     kit.cyl("tower_spire", (bx, by, 15.06 + 3.2), 3.0, 6.4, kit.mat("spire_slate", "#3B4148", 0.6), 4, r2=0.0,

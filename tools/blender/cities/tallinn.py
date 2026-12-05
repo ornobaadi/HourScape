@@ -45,8 +45,8 @@ def build(kit):
     for x in (-8, 0, 8):
         kit.beam("dragon_spout", (hx + x, hy - D / 2 + 0.3, H - 0.6), (hx + x, hy - D / 2 - 1.2, H - 0.3), 0.3,
                  kit.mat("spout_green", "#4C7A5E", 0.5))
-    # the tower at the east end
-    tx, ty = hx + W / 2 - 2.0, hy + 2.0
+    # the tower at the west end
+    tx, ty = hx - W / 2 + 2.0, hy + 2.0
     kit.cyl("tower", (tx, ty, 0.06 + 11.0), 2.2, 22.0, lime, 8, rot=(0, 0, math.pi / 8))
     kit.cyl("tower_gallery", (tx, ty, 22.3), 2.7, 0.6, spire, 8, rot=(0, 0, math.pi / 8))
     kit.cyl("spire_bell", (tx, ty, 22.6 + 1.2), 2.0, 2.4, spire, 8, r2=1.0, rot=(0, 0, math.pi / 8))

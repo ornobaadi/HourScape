@@ -3,7 +3,7 @@
 Reference: Wikipedia (Holy Trinity Cathedral of Tbilisi; 6 Dec 2026)
 and general knowledge of published photos, shapes and colours only: a
 tall Georgian cross-domed cathedral of pale sandstone, steep gabled
-arms stepping up to a very tall many-sided drum with a gilded conical
+arms stepping up to a very tall many-sided drum with a gilded
 dome and gilded cross; low chapels at the corners, a broad stair and
 gardens on Elia hill, and a separate bell tower. 1 unit = 1.5 m."""
 import math
@@ -25,7 +25,7 @@ CITY = {
 def build(kit):
     M = kit.M
     sand = kit.mat("sameba_stone", "#E3D3B2", 0.85)
-    roof = kit.mat("sameba_roof", "#8E8A7E", 0.6)
+    roof = kit.mat("sameba_roof", "#CDB98F", 0.7)
     gold = kit.mat("sameba_gold", "#D8AB3E", 0.3)
     kit.diorama(52)
     kit.road(-22.5, 6.0, 52)
@@ -54,7 +54,8 @@ def build(kit):
         kit.box("drum_window", (cx + math.cos(a) * 3.48, cy + math.sin(a) * 3.48, z0 + 20.0), (0.7, 0.3, 4.0),
                 M.window_glow, rot=(0, 0, a + math.pi / 2), base=True)
     kit.cyl("drum_cornice", (cx, cy, z0 + 28.1), 3.9, 0.3, sand, 12)
-    kit.cyl("gold_cone", (cx, cy, z0 + 28.2 + 2.6), 4.0, 5.2, gold, 12, r2=0.5)
+    kit.dome("gold_dome", (cx, cy, z0 + 28.2), 3.8, gold, h=4.6, segs=16)
+    kit.cyl("dome_neck", (cx, cy, z0 + 32.8 + 0.3), 0.5, 0.6, gold, 8)
     kit.cyl("cross_post", (cx, cy, z0 + 33.4 + 1.6), 0.18, 3.2, gold, 6)
     kit.box("cross_bar", (cx, cy, z0 + 35.6), (1.6, 0.2, 0.2), gold)
     for x in (-2.5, 2.5):
