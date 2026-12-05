@@ -163,10 +163,13 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     return ((pager.page ?? widget.index.toDouble()) - widget.index).clamp(-1.0, 1.0);
   }
 
-  Widget _swipe(Widget child, Widget Function(double d, double width, Widget child) build) {
+  /// [key] keeps each wrapper's identity when siblings come and go (a scrim
+  /// appears at dusk): without it the clock's UI would be remounted mid-drag.
+  Widget _swipe(Widget child, Widget Function(double d, double width, Widget child) build, {Key? key}) {
     final pager = widget.pager;
-    if (pager == null) return child;
+    if (pager == null) return KeyedSubtree(key: key, child: child);
     return AnimatedBuilder(
+      key: key,
       animation: pager,
       child: child,
       builder: (context, child) => build(_d(), MediaQuery.sizeOf(context).width, child!),
@@ -190,7 +193,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
 
   /// The sky holds still on screen; the incoming page's sky fades in over
   /// the outgoing one (pages later in the list paint on top).
-  Widget _pinnedSky(Widget sky) => _swipe(sky, (d, w, child) {
+  Widget _pinnedSky(Widget sky, {Key? key}) => _swipe(key: key, sky, (d, w, child) {
     final opacity = d.abs() >= 1 ? 0.0 : (d >= 0 ? 1.0 : Curves.easeInOut.transform(1 + d));
     return Transform.translate(
       offset: Offset(d * w, 0),
@@ -200,7 +203,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
 
   /// Words stay in place and dissolve: the outgoing set fades out early, the
   /// incoming set in late, with a small drift in the swipe's direction.
-  Widget _pinnedUi(Widget ui) => _swipe(ui, (d, w, child) {
+  Widget _pinnedUi(Widget ui) => _swipe(key: const ValueKey('ui'), ui, (d, w, child) {
     final v = 1 - d.abs();
     final opacity = Curves.easeOut.transform(((v - 0.4) / 0.6).clamp(0.0, 1.0));
     return IgnorePointer(
@@ -270,9 +273,16 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             wrapSky: widget.pager == null ? null : _pinnedSky,
             ambient: widget.active && (ref.watch(ambientMotionProvider).value ?? false),
           ),
-          if (top.scrim > 0) _pinnedSky(_Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim)),
+          if (top.scrim > 0)
+            _pinnedSky(
+              key: const ValueKey('scrim-top'),
+              _Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim),
+            ),
           if (bottom.scrim > 0)
-            _pinnedSky(_Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim)),
+            _pinnedSky(
+              key: const ValueKey('scrim-bottom'),
+              _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),
+            ),
           // Text colours cross-fade when the sky flips between light and dark
           // (dawn and dusk, or while dragging through time).
           _pinnedUi(_SkyTween(
