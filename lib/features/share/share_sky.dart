@@ -102,7 +102,7 @@ Future<List<int>> renderShareCard(
     const TextStyle(
       fontFamily: AppFonts.display,
       fontSize: 48,
-      fontWeight: FontWeight.w300,
+      fontWeight: FontWeight.w400,
       color: AppColors.onDarkSky2,
       fontFeatures: AppFonts.tabular,
     ),

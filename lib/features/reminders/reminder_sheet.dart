@@ -147,7 +147,7 @@ class _ReminderSheetState extends ConsumerState<ReminderSheet> {
                         fontFamily: AppFonts.display,
                         fontFeatures: AppFonts.tabular,
                         fontSize: 56,
-                        fontWeight: FontWeight.w300,
+                        fontWeight: FontWeight.w400,
                         height: 1.05,
                       ),
                     ),

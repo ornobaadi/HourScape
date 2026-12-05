@@ -205,17 +205,17 @@ flutter:
     - assets/scenes/rangpur/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
-  # instances cut from the variable fonts: Newsreader at opsz 72, Inter at opsz 14.
+  # instances cut from the variable fonts with fontTools (Gabarito at wght 400-700).
   fonts:
-    - family: Outfit
+    - family: Gabarito
       fonts:
-        - asset: assets/fonts/Outfit-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Outfit-Regular.ttf
-        - asset: assets/fonts/Outfit-Medium.ttf
+        - asset: assets/fonts/Gabarito-Regular.ttf
+        - asset: assets/fonts/Gabarito-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Outfit-SemiBold.ttf
+        - asset: assets/fonts/Gabarito-SemiBold.ttf
           weight: 600
+        - asset: assets/fonts/Gabarito-Bold.ttf
+          weight: 700
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope-Regular.ttf

@@ -61,15 +61,15 @@ The sky is drawn by code (`lib/engine/scene_renderer.dart`), never baked into th
 
 ## 4. Typography
 
-- **Families (decided, Dec 2026):** **Outfit** (geometric sans) for the clock, place names and screen titles; **Manrope** for everything else. Both Google Fonts, SIL OFL 1.1, static weights cut from the variable fonts and bundled in `assets/fonts/` (offline-first). Both have tabular figures. Replaced Newsreader + Inter at the user's request (they wanted sans, not serif). Never a third family; emphasis is weight within a family.
+- **Families (decided, Dec 2026):** **Gabarito** (geometric sans) for the clock, place names and screen titles; **Manrope** for everything else. Both Google Fonts, SIL OFL 1.1, static weights cut from the variable fonts and bundled in `assets/fonts/` (offline-first). Both have tabular figures. Replaced Newsreader + Inter (Dec 2026, the user wanted sans), then Outfit with Gabarito (5 Dec 2026, picked from a live pairing board). Gabarito has no Light: the clock is Regular. Never a third family; emphasis is weight within a family.
 - Always turn on tabular figures (`FontFeature.tabularFigures()`) for anything that ticks or is compared (clock, offsets, ruler) so digits don't shift.
 - **Scale** (phone):
 
 | Use | Family / size / weight |
 |---|---|
-| Time (HH:MM, one line) | Outfit, 29% of width (72–132), w300, line height 0.95, tracking −3% |
-| Seconds | Outfit 24 / w400, beside the time, top-aligned |
-| Place name | Outfit 40 / w500 |
+| Time (HH:MM, one line) | Gabarito, 29% of width (72–132), w400, line height 0.95, tracking −3% |
+| Seconds | Gabarito 24 / w400, beside the time, top-aligned |
+| Place name | Gabarito 40 / w500 |
 | Date, details | Manrope 15–17 / w500 |
 | Small labels | Manrope 13 / w500 (minimum 12) |
 
@@ -159,7 +159,7 @@ Distilled from `.claude/skills/` (mobile-app-design-standards, ui-taste, fronten
 - Contrast measured against the real sky, not a token: 4.5:1 normal text, 3:1 for text ≥ 24 sp and icons.
 
 **Visual craft**
-- One accent (lamplight), one cool neutral family. No emoji, glow, confetti or decorative gradients; the sky is content, not decoration. One exception, chosen by the owner (Dec 2026): the navigation dock is glass, so the sky shows through it; no other surface is.
+- One accent (lamplight), one cool neutral family. No emoji, glow, confetti or decorative gradients; the sky is content, not decoration. The navigation dock is a solid surface pill (owner's pick, 5 Dec 2026, after glass was tried): the chosen tab opens into a lamplight chip with its name.
 - At most one short dot-separated meta line per screen; no all-caps labels; no "→" on buttons.
 - The diorama is where the boldness goes; everything around it stays quiet.
 

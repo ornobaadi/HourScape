@@ -18,7 +18,11 @@ class SceneImages {
 
   /// The landmark's opaque area in each layer, 0..1 [left, top, right, bottom].
   final List<double> bounds;
-  const SceneImages(this.layers, {this.heightFraction = 0.72, this.bounds = const [0, 0, 1, 1]});
+
+  /// The monument's name when these layers are a bespoke landmark (not a
+  /// generic town, and not the stand-in shown while a landmark downloads).
+  final String? landmark;
+  const SceneImages(this.layers, {this.heightFraction = 0.72, this.bounds = const [0, 0, 1, 1], this.landmark});
 }
 
 /// Where the landmark goes. [portrait]: the app (fitted to width, bottom

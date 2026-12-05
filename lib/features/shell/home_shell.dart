@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,7 +12,6 @@ import '../../data/models/city.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
-import '../../theme/sky_dot.dart';
 import '../cities/places_page.dart';
 import '../clock/clock_page.dart';
 import '../clock/time_ruler.dart';
@@ -37,14 +37,18 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProviderStateMixin {
   int _tab = HomeShell.now;
 
-  /// The opened tab fades in and settles from a hair larger.
+  /// Switching tabs: the new tab slides in from the side of the dock it was
+  /// picked on while the old one drifts the other way and fades.
   late final AnimationController _enter = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(milliseconds: 340),
     value: 1,
-  );
-  late final _enterCurve = CurvedAnimation(parent: _enter, curve: Curves.easeOutCubic);
-  late final _enterScale = Tween<double>(begin: 1.015, end: 1).animate(_enterCurve);
+  )..addStatusListener((s) {
+      if (s == AnimationStatus.completed && _prev != null && mounted) setState(() => _prev = null);
+    });
+  late final _enterCurve = CurvedAnimation(parent: _enter, curve: AppMotion.emphasized);
+  int? _prev;
+  int _dir = 1;
 
   @override
   void dispose() {
@@ -59,11 +63,14 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
   void _open(int tab) {
     if (tab == _tab) return;
     HapticFeedback.selectionClick();
+    final still = MediaQuery.disableAnimationsOf(context);
     setState(() {
+      _dir = tab > _tab ? 1 : -1;
+      _prev = still ? null : _tab;
       _tab = tab;
       _built.add(tab);
     });
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (still) {
       _enter.value = 1;
     } else {
       _enter.forward(from: 0);
@@ -102,13 +109,31 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
           for (final t in _built.toList()..sort())
             Offstage(
               key: ValueKey(t),
-              offstage: t != _tab,
+              offstage: t != _tab && t != _prev,
               child: TickerMode(
                 enabled: t == _tab,
-                child: FadeTransition(
-                  opacity: t == _tab ? _enterCurve : kAlwaysCompleteAnimation,
-                  child: ScaleTransition(
-                    scale: t == _tab ? _enterScale : kAlwaysCompleteAnimation,
+                child: IgnorePointer(
+                  ignoring: t != _tab,
+                  child: AnimatedBuilder(
+                    animation: _enterCurve,
+                    builder: (context, child) {
+                      final v = _enterCurve.value;
+                      final width = MediaQuery.sizeOf(context).width;
+                      final shift = math.min(40.0, width * 0.08);
+                      if (t == _tab && v < 1) {
+                        return Opacity(
+                          opacity: v.clamp(0.0, 1.0),
+                          child: Transform.translate(offset: Offset(_dir * shift * (1 - v), 0), child: child),
+                        );
+                      }
+                      if (t == _prev) {
+                        return Opacity(
+                          opacity: (1 - v * 1.4).clamp(0.0, 1.0),
+                          child: Transform.translate(offset: Offset(-_dir * shift * 0.6 * v, 0), child: child),
+                        );
+                      }
+                      return child!;
+                    },
                     child: _page(t),
                   ),
                 ),
@@ -168,12 +193,12 @@ const _destinations = [
   (HomeShell.settings, Icons.tune_outlined, Icons.tune, 'Settings'),
 ];
 
-/// Floating glass at the bottom: the scene shows through, blurred and
-/// dimmed, so the dock takes the colour of whatever sky is behind it. The
-/// selected tab sits in a drop of brighter glass that flows to the next tab
-/// (its leading edge first, the trailing edge catching up), and wears the
-/// sky dot of the place you're looking at.
-class _Dock extends ConsumerStatefulWidget {
+/// The lamplight pill: a solid capsule that reads over any sky, noon
+/// included. The chosen tab opens into a lamplight chip carrying its name.
+/// One spring drives everything: the chip glides (and stretches with its
+/// speed) to the next tab while that tab widens to make room, its name
+/// unrolls and its icon fills in; the old one folds back to an icon.
+class _Dock extends StatefulWidget {
   const _Dock({required this.tab, required this.onOpen});
 
   static const height = 64.0;
@@ -182,111 +207,111 @@ class _Dock extends ConsumerStatefulWidget {
   final ValueChanged<int> onOpen;
 
   @override
-  ConsumerState<_Dock> createState() => _DockState();
+  State<_Dock> createState() => _DockState();
 }
 
-class _DockState extends ConsumerState<_Dock> with SingleTickerProviderStateMixin {
-  late final AnimationController _flow = AnimationController(
+class _DockState extends State<_Dock> with SingleTickerProviderStateMixin {
+  /// The selected slot as a fractional index; springs between tabs.
+  late final AnimationController _pos = AnimationController.unbounded(
     vsync: this,
-    duration: const Duration(milliseconds: 560),
-    value: 1,
+    value: _slot(widget.tab).toDouble(),
   );
-  late int _from = widget.tab;
+
+  /// A touch under critical damping: the chip lands with a small settle.
+  static const _spring = SpringDescription(mass: 1, stiffness: 380, damping: 31);
+
+  static int _slot(int tab) => _destinations.indexWhere((d) => d.$1 == tab);
 
   @override
   void didUpdateWidget(_Dock old) {
     super.didUpdateWidget(old);
-    if (old.tab != widget.tab) {
-      // Start from wherever the drop is now (a quick second tap mid-flow).
-      _from = old.tab;
-      if (MediaQuery.disableAnimationsOf(context)) {
-        _flow.value = 1;
-      } else {
-        _flow.forward(from: 0);
-      }
+    if (old.tab == widget.tab) return;
+    final to = _slot(widget.tab).toDouble();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pos.value = to;
+    } else {
+      _pos.animateWith(SpringSimulation(_spring, _pos.value, to, _pos.velocity));
     }
   }
 
   @override
   void dispose() {
-    _flow.dispose();
+    _pos.dispose();
     super.dispose();
   }
 
-  int _slot(int tab) => _destinations.indexWhere((d) => d.$1 == tab);
-
   @override
   Widget build(BuildContext context) {
-    final sky = _focusSky(ref);
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2);
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 380),
+      constraints: const BoxConstraints(maxWidth: 400),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(32),
-          boxShadow: const [BoxShadow(color: Color(0x47000000), blurRadius: 28, offset: Offset(0, 10))],
+          color: const Color(0xF712162A),
+          borderRadius: BorderRadius.circular(_Dock.height / 2),
+          border: Border.all(color: AppColors.line),
+          boxShadow: const [BoxShadow(color: Color(0x52000000), blurRadius: 26, offset: Offset(0, 10))],
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-            child: CustomPaint(
-              painter: const _GlassPainter(radius: 32, tint: Color(0x750E1220), rim: 0.34),
-              child: SizedBox(
-                height: _Dock.height,
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final slotW = box.maxWidth / _destinations.length;
-                    return Stack(
-                      children: [
-                        // The drop.
-                        AnimatedBuilder(
-                          animation: _flow,
-                          builder: (context, _) {
-                            final a = _slot(_from), b = _slot(widget.tab);
-                            final t = _flow.value;
-                            final right = b >= a;
-                            // The leading edge rushes ahead, the trailing one follows
-                            // with a little overshoot: the drop stretches, then settles.
-                            final lead = Curves.easeOutCubic.transform((t / 0.7).clamp(0.0, 1.0));
-                            final trail = Curves.easeOutBack.transform(((t - 0.12) / 0.88).clamp(0.0, 1.0));
-                            double edge(int slot, double side) => slot * slotW + (side < 0 ? 6 : slotW - 6);
-                            final l = right
-                                ? ui.lerpDouble(edge(a, -1), edge(b, -1), trail)!
-                                : ui.lerpDouble(edge(a, -1), edge(b, -1), lead)!;
-                            final r = right
-                                ? ui.lerpDouble(edge(a, 1), edge(b, 1), lead)!
-                                : ui.lerpDouble(edge(a, 1), edge(b, 1), trail)!;
-                            final stretch = ((r - l) / (slotW - 12) - 1).clamp(0.0, 2.0);
-                            final h = _Dock.height - 12 - 6 * stretch.clamp(0.0, 1.0);
-                            return Positioned(
-                              left: math.min(l, r - 8),
-                              width: math.max(8, r - l),
-                              top: (_Dock.height - h) / 2,
-                              height: h,
-                              child: CustomPaint(
-                                painter: _GlassPainter(radius: h / 2, tint: const Color(0x2EFFFFFF), rim: 0.5),
-                              ),
-                            );
-                          },
+        child: SizedBox(
+          height: _Dock.height,
+          child: Padding(
+            padding: const EdgeInsets.all(5),
+            child: LayoutBuilder(
+              builder: (context, box) => AnimatedBuilder(
+                animation: _pos,
+                builder: (context, _) {
+                  final p = _pos.value.clamp(0.0, _destinations.length - 1.0);
+                  // How "on" each slot is (1 on its own tab, 0 a tab away),
+                  // and the widths that follow: the chosen slot is ~2.2x.
+                  final on = [for (var i = 0; i < _destinations.length; i++) (1 - (p - i).abs()).clamp(0.0, 1.0)];
+                  final weights = [for (final o in on) 1 + 1.2 * Curves.easeInOut.transform(o)];
+                  final total = weights.fold<double>(0, (a, w) => a + w);
+                  final widths = [for (final w in weights) box.maxWidth * w / total];
+                  final lefts = <double>[0];
+                  for (var i = 0; i < widths.length - 1; i++) {
+                    lefts.add(lefts[i] + widths[i]);
+                  }
+                  final i0 = p.floor().clamp(0, _destinations.length - 1);
+                  final i1 = p.ceil().clamp(0, _destinations.length - 1);
+                  final f = p - i0;
+                  var chipL = ui.lerpDouble(lefts[i0], lefts[i1], f)!;
+                  var chipW = ui.lerpDouble(widths[i0], widths[i1], f)!;
+                  // Stretch along the way, in proportion to the chip's speed.
+                  final stretch = (_pos.velocity.abs() * 6).clamp(0.0, 26.0);
+                  chipL -= _pos.velocity < 0 ? stretch : 0;
+                  chipW += stretch;
+                  final squash = stretch / 26 * 4;
+                  return Stack(
+                    children: [
+                      Positioned(
+                        left: chipL.clamp(0.0, box.maxWidth - 8),
+                        width: math.min(chipW, box.maxWidth - chipL.clamp(0.0, box.maxWidth)),
+                        top: squash / 2,
+                        bottom: squash / 2,
+                        child: const DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.accent,
+                            borderRadius: BorderRadius.all(Radius.circular(AppRadius.pill)),
+                          ),
                         ),
-                        Row(
-                          children: [
-                            for (final (t, icon, selectedIcon, label) in _destinations)
-                              Expanded(
-                                child: _DockButton(
-                                  icon: t == widget.tab ? selectedIcon : icon,
-                                  label: label,
-                                  selected: t == widget.tab,
-                                  sky: sky,
-                                  onTap: () => widget.onOpen(t),
-                                ),
-                              ),
-                          ],
+                      ),
+                      for (var i = 0; i < _destinations.length; i++)
+                        Positioned(
+                          left: lefts[i],
+                          width: widths[i],
+                          top: 0,
+                          bottom: 0,
+                          child: _DockButton(
+                            destination: _destinations[i],
+                            on: on[i],
+                            selected: _destinations[i].$1 == widget.tab,
+                            scaler: scaler,
+                            onTap: () => widget.onOpen(_destinations[i].$1),
+                          ),
                         ),
-                      ],
-                    );
-                  },
-                ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -296,68 +321,29 @@ class _DockState extends ConsumerState<_Dock> with SingleTickerProviderStateMixi
   }
 }
 
-/// A rounded pane of glass: a tint, a sheen on its upper half and a thin
-/// rim that is bright on top and fades down the sides, like light caught on
-/// a curved edge.
-class _GlassPainter extends CustomPainter {
-  const _GlassPainter({required this.radius, required this.tint, required this.rim});
-
-  final double radius;
-  final Color tint;
-  final double rim;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
-    canvas.drawRRect(r, Paint()..color = tint);
-    canvas.save();
-    canvas.clipRRect(r);
-    canvas.drawRect(
-      Offset.zero & Size(size.width, size.height * 0.55),
-      Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, size.height * 0.55), [
-          Colors.white.withValues(alpha: 0.10),
-          Colors.white.withValues(alpha: 0),
-        ]),
-    );
-    canvas.restore();
-    canvas.drawRRect(
-      r.deflate(0.5),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, size.height), [
-          Colors.white.withValues(alpha: rim),
-          Colors.white.withValues(alpha: rim * 0.15),
-          Colors.white.withValues(alpha: rim * 0.35),
-        ], const [0, 0.6, 1]),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_GlassPainter old) => old.radius != radius || old.tint != tint || old.rim != rim;
-}
-
 class _DockButton extends StatelessWidget {
   const _DockButton({
-    required this.icon,
-    required this.label,
+    required this.destination,
+    required this.on,
     required this.selected,
-    required this.sky,
+    required this.scaler,
     required this.onTap,
   });
 
-  final IconData icon;
-  final String label;
+  final (int, IconData, IconData, String) destination;
+
+  /// 0..1: how far the chip has arrived on this tab.
+  final double on;
   final bool selected;
-  final ({bool day, MoonPhase moon}) sky;
+  final TextScaler scaler;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.disableAnimationsOf(context);
-    final dur = reduce ? Duration.zero : const Duration(milliseconds: 240);
-    final color = selected ? Colors.white : Colors.white.withValues(alpha: 0.66);
+    final (_, icon, selectedIcon, label) = destination;
+    final color = Color.lerp(AppColors.muted, AppColors.night, Curves.easeIn.transform(on))!;
+    // The label unrolls once the chip is mostly there.
+    final reveal = Curves.easeOutCubic.transform(((on - 0.35) / 0.65).clamp(0.0, 1.0));
     return Tooltip(
       message: label,
       child: Semantics(
@@ -366,51 +352,47 @@ class _DockButton extends StatelessWidget {
         label: label,
         excludeSemantics: true,
         child: Pressable(
+          scale: 0.92,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: 26,
-                  width: 40,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    alignment: Alignment.center,
-                    children: [
-                      AnimatedScale(
-                        scale: selected ? 1.08 : 1,
-                        duration: dur,
-                        curve: Curves.easeOutBack,
-                        child: Icon(icon, size: 24, color: color),
-                      ),
-                      // The sky dot rides the selected tab's icon.
-                      Positioned(
-                        right: 3,
-                        top: -3,
-                        child: AnimatedScale(
-                          scale: selected ? 1 : 0,
-                          duration: dur,
-                          curve: Curves.easeOutBack,
-                          child: SkyDotView(size: 9, day: sky.day, moon: sky.moon, ring: const Color(0x660E1220)),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Transform.scale(
+                      scale: 1 + 0.06 * on,
+                      child: Icon(on > 0.5 ? selectedIcon : icon, size: 22, color: color),
+                    ),
+                    ClipRect(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: reveal,
+                        child: Opacity(
+                          opacity: reveal,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 7, right: 2),
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              textScaler: scaler,
+                              style: TextStyle(
+                                fontFamily: AppFonts.text,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.1,
+                                color: color,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 3),
-                AnimatedDefaultTextStyle(
-                  duration: dur,
-                  style: TextStyle(
-                    fontFamily: AppFonts.text,
-                    fontSize: 11,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    color: color,
-                  ),
-                  child: Text(label, maxLines: 1, overflow: TextOverflow.clip),
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -428,15 +410,10 @@ class _Rail extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sky = _focusSky(ref);
     return NavigationRail(
       selectedIndex: tab,
       onDestinationSelected: onOpen,
       labelType: NavigationRailLabelType.all,
-      leading: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpace.m),
-        child: SkyDotView(size: 14, day: sky.day, moon: sky.moon),
-      ),
       destinations: [
         for (final (_, icon, selectedIcon, label) in _destinations)
           NavigationRailDestination(

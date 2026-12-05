@@ -180,13 +180,21 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
   /// little as it leaves.
   // Each wrapper builds the same widgets whatever [d] is: swapping the tree
   // would rebuild the page's state and drop a gesture in progress.
+  // It also turns a little on a vertical axis as it goes, like a model on a
+  // turntable, so the swipe has depth.
   Widget _parallax(Widget landmark) => _swipe(landmark, (d, w, child) {
     final a = d.abs();
     return FractionalTranslation(
       translation: Offset(d * 0.35, a * 0.03),
-      child: Transform.scale(
-        scale: 1 - 0.1 * Curves.easeIn.transform(a),
-        child: Opacity(opacity: (1 - 0.6 * a).clamp(0.0, 1.0), child: child),
+      child: Transform(
+        alignment: Alignment.bottomCenter,
+        transform: Matrix4.identity()
+          ..setEntry(3, 2, 0.0011)
+          ..rotateY(-d * 0.42),
+        child: Transform.scale(
+          scale: 1 - 0.1 * Curves.easeIn.transform(a),
+          child: Opacity(opacity: (1 - 0.6 * a).clamp(0.0, 1.0), child: child),
+        ),
       ),
     );
   });
@@ -225,6 +233,11 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     final hintSeen = ref.watch(settingsProvider.select((s) => s.scrubHintSeen));
     final lab = ref.watch(sceneLabProvider);
     final travel = ref.watch(timeTravelProvider);
+    // A landmark's name sits over the place name, but only while its own art
+    // is on screen (not the stand-in town shown while it downloads). The line
+    // is reserved as soon as the catalogue says there is one, so the scene
+    // doesn't shift when the art arrives.
+    final bespoke = ref.watch(sceneAssetProvider(city)).value?.cityIds.isNotEmpty ?? false;
     final unit = ref.watch(settingsProvider).tempUnit;
     final use24h = MediaQuery.alwaysUse24HourFormatOf(context);
     final padding = MediaQuery.paddingOf(context);
@@ -406,6 +419,8 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                               onLongPress: widget.onLongPress,
                                               child: _Placard(
                                                 city: city,
+                                                landmark: bespoke ? (images?.landmark ?? '') : null,
+                                                arrived: widget.active,
                                                 colors: bottomColors,
                                                 offsetText: _offsetText(offset, myOffset),
                                                 weather: moment,
@@ -625,7 +640,7 @@ class _TimeLine extends ConsumerWidget {
     final big = TextStyle(
       fontFamily: AppFonts.display,
       fontFeatures: AppFonts.tabular,
-      fontWeight: FontWeight.w300,
+      fontWeight: FontWeight.w400,
       fontSize: size,
       height: 0.95,
       letterSpacing: -size * 0.03,
@@ -796,6 +811,8 @@ class _SkyClock extends StatelessWidget {
 class _Placard extends StatelessWidget {
   const _Placard({
     required this.city,
+    required this.landmark,
+    required this.arrived,
     required this.colors,
     required this.offsetText,
     required this.weather,
@@ -813,6 +830,14 @@ class _Placard extends StatelessWidget {
   final City city;
   final _SkyColors colors;
   final String offsetText;
+
+  /// The monument's name ('' while its art is still coming); null for places
+  /// without one, which get no line at all.
+  final String? landmark;
+
+  /// True while this is the page on screen: the name writes itself in on
+  /// each arrival.
+  final bool arrived;
 
   /// Weather at the shown moment (live, past or forecast).
   final WeatherMoment? weather;
@@ -862,18 +887,23 @@ class _Placard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                city.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: AppFonts.display,
-                  fontSize: 40,
-                  height: 1.1,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: -0.5,
-                  color: colors.fg,
-                  shadows: colors.shadow,
+              if (landmark case final name?)
+                _LandmarkCaption(key: ValueKey('$name$arrived'), name: name, colors: colors),
+              _Arrive(
+                play: arrived,
+                child: Text(
+                  city.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppFonts.display,
+                    fontSize: 40,
+                    height: 1.1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                    color: colors.fg,
+                    shadows: colors.shadow,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.xs),
@@ -966,6 +996,117 @@ class _Placard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Writes its child in from the left (a soft-edged wipe with a small lift)
+/// each time [play] turns on: the place name on arriving at a page.
+class _Arrive extends StatefulWidget {
+  const _Arrive({required this.play, required this.child});
+
+  final bool play;
+  final Widget child;
+
+  @override
+  State<_Arrive> createState() => _ArriveState();
+}
+
+class _ArriveState extends State<_Arrive> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+    value: 1,
+  );
+
+  @override
+  void didUpdateWidget(_Arrive old) {
+    super.didUpdateWidget(old);
+    if (widget.play && !old.play && !AppMotion.reduced(context)) _c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    child: widget.child,
+    builder: (context, child) {
+      final v = Curves.easeOutCubic.transform(_c.value);
+      // Same shape whatever v is, so the text below never remounts.
+      final edge = v * 1.3;
+      return ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => LinearGradient(
+          colors: const [Colors.white, Colors.white, Color(0x00FFFFFF)],
+          stops: [0, (edge - 0.3).clamp(0.0, 1.0), edge.clamp(0.0, 1.0)],
+        ).createShader(r),
+        child: Transform.translate(offset: Offset(0, 5 * (1 - v)), child: child),
+      );
+    },
+  );
+}
+
+/// The monument's name, quiet, over the place name: a short rule draws
+/// itself, then the words fade up beside it, like a museum caption.
+class _LandmarkCaption extends StatelessWidget {
+  const _LandmarkCaption({super.key, required this.name, required this.colors});
+
+  final String name;
+  final _SkyColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = TextStyle(
+      fontSize: 13,
+      height: 1.2,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0.3,
+      color: colors.fg2,
+      shadows: colors.shadow,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      // Holds its height while empty so nothing moves when the name appears.
+      child: SizedBox(
+        height: 16 * MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3).scale(1),
+        child: name.isEmpty
+            ? null
+            : TweenAnimationBuilder<double>(
+                key: ValueKey(name),
+                tween: Tween(begin: 0, end: 1),
+                duration: AppMotion.of(context, const Duration(milliseconds: 900)),
+                builder: (context, t, _) {
+                  final rule = Curves.easeOutCubic.transform((t / 0.55).clamp(0.0, 1.0));
+                  final words = Curves.easeOutCubic.transform(((t - 0.3) / 0.7).clamp(0.0, 1.0));
+                  return Row(
+                    children: [
+                      Container(width: 16 * rule, height: 1.2, color: colors.fg2.withValues(alpha: 0.8)),
+                      SizedBox(width: 8 * rule),
+                      Flexible(
+                        child: Opacity(
+                          opacity: words,
+                          child: Transform.translate(
+                            offset: Offset(6 * (1 - words), 0),
+                            child: Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+                              style: style,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+      ),
     );
   }
 }

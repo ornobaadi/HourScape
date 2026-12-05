@@ -66,6 +66,7 @@ void main() {
             bounds: [
               for (final v in (l['bounds'] as List?) ?? const [0, 0, 1, 1]) (v as num).toDouble(),
             ],
+            landmark: l['title'] as String?,
           );
         }
       }
@@ -199,7 +200,7 @@ void main() {
             ui.TextStyle(
               color: ui.Color.fromRGBO(255, 255, 255, alpha),
               shadows: const [ui.Shadow(color: ui.Color(0x59000000), offset: ui.Offset(0, 1), blurRadius: 6)],
-              letterSpacing: family == 'Outfit' && size > 30 ? -size * 0.02 : 0,
+              letterSpacing: family == 'Gabarito' && size > 30 ? -size * 0.02 : 0,
             ),
           )
           ..addText(s);
@@ -258,14 +259,14 @@ void main() {
             final time = '${local.hour}:${local.minute.toString().padLeft(2, '0')}';
             final pad = (kind == 'w' ? 18 : 14) * d;
             final big = (kind == 'w' ? 40 : 30) * d;
-            text(c, time, x + pad, y + pad, big, 'Outfit', FontWeight.w300, 1);
+            text(c, time, x + pad, y + pad, big, 'Gabarito', FontWeight.w400, 1);
             text(
               c,
               entry.value.$1,
               x + pad,
               y + pad + big * 1.05,
               (kind == 'w' ? 16 : 13) * d,
-              'Outfit',
+              'Gabarito',
               FontWeight.w500,
               1,
             );

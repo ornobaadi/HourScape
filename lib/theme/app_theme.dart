@@ -58,9 +58,10 @@ abstract final class AppBreakpoints {
 }
 
 abstract final class AppFonts {
-  /// The clock, place names and screen titles: Outfit (Google Fonts, OFL), a
-  /// geometric sans; Light for the big clock, Medium/SemiBold for names.
-  static const display = 'Outfit';
+  /// The clock, place names and screen titles: Gabarito (Google Fonts, OFL),
+  /// a friendly geometric sans; Regular for the big clock (it has no Light),
+  /// Medium/SemiBold for names.
+  static const display = 'Gabarito';
 
   /// Everything else: Manrope (Google Fonts, OFL), an open, readable sans.
   static const text = 'Manrope';

@@ -47,7 +47,12 @@ class SceneAssets {
     for (final key in wanted) {
       layers[key] = await _layer(asset, key);
     }
-    return SceneImages(layers, heightFraction: asset.heightFraction, bounds: asset.bounds);
+    return SceneImages(
+      layers,
+      heightFraction: asset.heightFraction,
+      bounds: asset.bounds,
+      landmark: asset.cityIds.isNotEmpty && asset.title.isNotEmpty ? asset.title : null,
+    );
   }
 
   void evict(String id) => _cache.removeWhere((k, _) => k.startsWith('$id/'));
