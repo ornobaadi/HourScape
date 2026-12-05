@@ -58,10 +58,10 @@ def build(kit):
     for x in range(-3, 4, 3):
         kit.opening("cathedral_window", (cx + x, cy - 4.55, 6.5), 1.0, 3.0, 0.15, M.window_glow, pointed=False)
     # the drum, its colonnade, the great dome
-    kit.cyl("drum", (cx, cy, 12.0 + 3.0), 4.2, 6.0, white, 24)
+    kit.cyl("drum", (cx, cy, 11.8 + 3.1), 4.2, 6.2, white, 24)
     for k in range(16):
         a = 2 * math.pi * k / 16
-        kit.cyl("drum_column", (cx + 4.6 * math.cos(a), cy + 4.6 * math.sin(a), 12.0 + 3.0), 0.25, 6.0, white, 8)
+        kit.cyl("drum_column", (cx + 4.6 * math.cos(a), cy + 4.6 * math.sin(a), 11.8 + 3.1), 0.25, 6.2, white, 8)
     kit.cyl("drum_entab", (cx, cy, 18.2), 5.0, 0.5, white, 24)
     kit.dome("great_dome", (cx, cy, 18.4), 4.8, green, h=6.0)
     kit.cyl("lantern", (cx, cy, 25.2), 0.8, 1.6, white, 12)
@@ -70,7 +70,7 @@ def build(kit):
     for sx in (-1, 1):   # the four small corner domes
         for sy in (-1, 1):
             x, y = cx + sx * 6.0, cy + sy * 6.0
-            kit.cyl("corner_drum", (x, y, 12.0 + 1.2), 1.4, 2.4, white, 16)
+            kit.cyl("corner_drum", (x, y, 11.8 + 1.3), 1.4, 2.6, white, 16)
             kit.dome("corner_dome", (x, y, 14.4), 1.5, green, h=2.0)
     for x in range(-4, 5, 2):   # apostles on the front pediment line
         kit.cyl("apostle", (cx + x, cy - 8.9, 13.6 + 0.6), 0.22, 1.2, zinc, 6)
