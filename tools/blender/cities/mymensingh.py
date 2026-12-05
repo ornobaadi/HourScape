@@ -71,4 +71,4 @@ def build(kit):
     for x in (-8, 8):
         kit.palm(x, -19, 0.85)
     lamps(kit, ((-5, -18), (5, -18)), height=4.0)
-    wash(kit, (0, 8, 0), 13, 17, energy=1.1)
+    wash(kit, (0, 8, 0), 13, 17, energy=0.6)

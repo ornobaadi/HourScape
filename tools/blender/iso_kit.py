@@ -233,8 +233,9 @@ class Kit:
             me.materials.append(material)
         ob = bpy.data.objects.new(name, me)
         self.coll.objects.link(ob)
-        if material is not None and material in getattr(self.M, "leaves", ()):
-            self.foliage.append(ob)
+        if material is not None and (material in getattr(self.M, "leaves", ())
+                                     or material is getattr(self.M, "grass", None)):
+            self.foliage.append(ob)   # floodlights skip it; see _tame_lamps
         ob.location, ob.rotation_euler = loc, rot
         if parent:
             ob.parent = parent
@@ -632,9 +633,9 @@ class Kit:
             if gap < 1.0:
                 dim[id(ld)] = max(0.12, ((max(gap, -1.0) + 1.0) / 2.0) ** 2)
         self.night_lights = [(ld, base * dim.get(id(ld), 1.0)) for ld, base in self.night_lights]
-        # Floodlights skip foliage and the soil skirt (Cycles light linking):
-        # a beam aimed at a landmark otherwise blows out every tree crown it
-        # passes on the way.
+        # Floodlights skip foliage, grass and the soil skirt (Cycles light
+        # linking): a beam aimed at a landmark otherwise blows out every tree
+        # crown it passes and leaves neon-green pools on the lawns.
         if self.flood_spots and self.foliage:
             rx = bpy.data.collections.new("no_foliage")
             for ob in self.foliage:

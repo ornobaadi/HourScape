@@ -74,4 +74,4 @@ def build(kit):
     for x, y in [(-12, -20), (12, -21), (16, -12), (-16, -12)]:
         kit.tree(x, y, rnd.uniform(0.9, 1.1))
     lamps(kit, ((-6, -20), (6, -20)), height=3.5)
-    wash(kit, (0, 4, 0), 6, 18, energy=1.2)
+    wash(kit, (0, 4, 0), 6, 18, energy=0.7)
