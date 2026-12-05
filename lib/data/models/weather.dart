@@ -219,3 +219,16 @@ class WeatherFx {
     }
   }
 }
+
+/// The lowest and highest hourly temperature in the 24 hours from
+/// [midnightUtc] (a place's local midnight), or null if no hours fall in it.
+({double low, double high})? dayRange(List<HourlyWeather> hourly, DateTime midnightUtc) {
+  final end = midnightUtc.add(const Duration(hours: 24));
+  double? low, high;
+  for (final h in hourly) {
+    if (h.timeUtc.isBefore(midnightUtc) || !h.timeUtc.isBefore(end)) continue;
+    low = low == null || h.temperatureC < low ? h.temperatureC : low;
+    high = high == null || h.temperatureC > high ? h.temperatureC : high;
+  }
+  return low == null ? null : (low: low, high: high!);
+}

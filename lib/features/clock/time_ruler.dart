@@ -176,11 +176,11 @@ class _TimeRulerState extends ConsumerState<TimeRuler> with SingleTickerProvider
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'All places',
+                      'Compare',
                       style: TextStyle(fontFamily: AppFonts.text, fontSize: 18, fontWeight: FontWeight.w600, color: fg),
                     ),
                     Text(
-                      label == 'Now' ? 'Compare your places across the days' : label,
+                      label == 'Now' ? 'Now · drag to see other hours' : label,
                       style: const TextStyle(fontSize: 13, color: muted),
                     ),
                   ],

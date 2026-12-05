@@ -6,11 +6,11 @@ import '../../core/time/city_time.dart';
 import '../../core/time/time_format.dart';
 import '../../data/models/city.dart';
 import '../../data/models/settings.dart';
+import '../../data/models/weather.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/weather_icon.dart';
-import '../planner/day_planner_page.dart';
 import '../reminders/reminder_sheet.dart';
 
 Future<void> showPlaceDetails(BuildContext context, City city) => showModalBottomSheet<void>(
@@ -58,7 +58,8 @@ class PlaceDetailsSheet extends ConsumerWidget {
       (Icons.timelapse, 'Daylight', sun.dayLength != null ? dur(sun.dayLength!) : (polarUp == true ? '24 h' : '0 h')),
       (Icons.light_mode_outlined, 'Solar noon', hm(sun.solarNoon)),
       (Icons.dark_mode_outlined, 'Moon', '${frame.moon.name}, ${(frame.moon.illumination * 100).round()}% lit'),
-      if (wx != null) (Icons.air, 'Wind', '${wx.windKph.round()} km/h'),
+      if (wx != null) (Icons.air, 'Wind', formatWind(wx.windKph, unit)),
+      if (wx != null) (Icons.water_drop_outlined, 'Rain, last hour', formatPrecip(wx.precipitationMm, unit)),
     ];
 
     // The app clock (not DateTime.now) so tests, and any clock override, drive the forecast too.
@@ -94,6 +95,13 @@ class PlaceDetailsSheet extends ConsumerWidget {
                 Expanded(child: Text(wx.condition.label, style: theme.textTheme.titleMedium)),
               ],
             ),
+            if (dayRange(wx.hourly, midnight) case final r?) ...[
+              const SizedBox(height: AppSpace.xs),
+              Text(
+                'High ${formatTemp(r.high, unit)} · Low ${formatTemp(r.low, unit)}',
+                style: theme.textTheme.bodyMedium?.copyWith(fontFeatures: AppFonts.tabular),
+              ),
+            ],
           ],
           const SizedBox(height: AppSpace.m),
           Wrap(
@@ -105,13 +113,7 @@ class PlaceDetailsSheet extends ConsumerWidget {
                 icon: const Icon(Icons.alarm_add),
                 label: Text('Remind me in ${city.name} time'),
               ),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => DayPlannerPage(city: city)),
-                ),
-                icon: const Icon(Icons.view_day_outlined),
-                label: const Text('Plan a day'),
-              ),
+
             ],
           ),
           const SizedBox(height: AppSpace.l),

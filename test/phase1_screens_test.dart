@@ -22,7 +22,7 @@ void main() {
       await tester.tap(find.byTooltip('Time travel'));
       await tester.pumpAndSettle();
       expect(find.byType(TimeRuler), findsOneWidget);
-      expect(find.text('Compare your places across the days'), findsOneWidget);
+      expect(find.text('Now · drag to see other hours'), findsOneWidget);
       // P2-07: 14:30 UTC is inside the 13:00-16:00 UTC window when Dhaka,
       // London and New York are all awake.
       expect(find.text('Good time to call London and New York · 1h 30m left'), findsOneWidget);
@@ -39,7 +39,7 @@ void main() {
       await tester.tap(find.text('Now'));
       await tester.pumpAndSettle();
       expect(find.text('20:30'), findsNWidgets(2)); // ruler still open
-      expect(find.text('Compare your places across the days'), findsOneWidget);
+      expect(find.text('Now · drag to see other hours'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Close time travel'));
       await tester.pumpAndSettle();

@@ -88,3 +88,14 @@ String spokenTemp(double celsius, TempUnit unit) {
   final v = unit == TempUnit.celsius ? celsius : celsius * 9 / 5 + 32;
   return '${v.round()} degrees';
 }
+
+/// Wind in the unit that goes with the temperature: "12 km/h", or "7 mph"
+/// with °F.
+String formatWind(double kph, TempUnit unit) =>
+    unit == TempUnit.fahrenheit ? '${(kph / 1.609344).round()} mph' : '${kph.round()} km/h';
+
+/// Rain or snow in the last hour: "None", "0.4 mm", or "0.02 in" with °F.
+String formatPrecip(double mm, TempUnit unit) {
+  if (mm < 0.05) return 'None';
+  return unit == TempUnit.fahrenheit ? '${(mm / 25.4).toStringAsFixed(2)} in' : '${mm.toStringAsFixed(1)} mm';
+}

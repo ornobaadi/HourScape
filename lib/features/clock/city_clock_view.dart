@@ -585,7 +585,19 @@ class _PageDots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (count < 2) return const SizedBox.shrink();
-    final shown = count.clamp(0, 9);
+    // Past 7 places the dots stop telling you anything: count instead.
+    if (count > 7) {
+      return Semantics(
+        label: 'Place ${index + 1} of $count',
+        child: ExcludeSemantics(
+          child: Text(
+            '${index + 1} / $count',
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color, fontFeatures: AppFonts.tabular),
+          ),
+        ),
+      );
+    }
+    final shown = count;
     return Semantics(
       label: 'Place ${index + 1} of $count',
       child: ExcludeSemantics(
