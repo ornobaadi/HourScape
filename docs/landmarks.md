@@ -1,6 +1,6 @@
 # HourScape landmark scenes
 
-172 landmark scenes in 123 countries, plus 6 generic archetypes for countries without one.
+196 landmark scenes in 147 countries, plus 6 generic archetypes for countries without one.
 
 ★ = the national scene: every place in that country without its own landmark shows it.
 
@@ -16,6 +16,7 @@
 |  | Melbourne | Flinders Street Station |
 | Austria | Vienna ★ | St. Stephen's Cathedral |
 | Azerbaijan | Baku ★ | Maiden Tower |
+| Bahrain | Manama ★ | Bahrain World Trade Center |
 | Bangladesh | Dhaka ★ | Central Shaheed Minar |
 |  | Barishal | Barishal Launch Terminal |
 |  | Chattogram | Chattogram Court Building |
@@ -31,9 +32,13 @@
 |  | Sylhet | Ali Amjad's Clock |
 | Belarus | Minsk ★ | National Library of Belarus |
 | Belgium | Brussels ★ | Atomium |
+| Benin | Porto-Novo ★ | Great Mosque of Porto-Novo |
+| Bhutan | Thimphu ★ | Tashichho Dzong |
 | Bosnia and Herzegovina | Sarajevo ★ | Sebilj |
+| Botswana | Gaborone ★ | Three Dikgosi Monument |
 | Brazil | Rio de Janeiro ★ | Christ the Redeemer |
 |  | São Paulo | MASP |
+| Brunei | Bandar Seri Begawan ★ | Omar Ali Saifuddien Mosque |
 | Bulgaria | Sofia ★ | Alexander Nevsky Cathedral |
 | Burkina Faso | Ouagadougou ★ | Cathedral of the Immaculate Conception |
 | Cambodia | Phnom Penh ★ | Independence Monument |
@@ -49,15 +54,20 @@
 |  | Wuhan | Yellow Crane Tower |
 |  | Xi’an | Bell Tower of Xi'an |
 | Colombia | Bogotá ★ | Monserrate |
+| Costa Rica | San José ★ | National Theatre of Costa Rica |
 | Croatia | Zagreb ★ | St Mark's Church |
 | Cuba | Havana ★ | El Morro |
+| Cyprus | Nicosia ★ | Selimiye Mosque |
 | Czechia | Prague ★ | Týn Church and Old Town Square |
 | Democratic Republic of the Congo | Kinshasa ★ | Limete Tower |
 | Denmark | Copenhagen ★ | Nyhavn |
+| Djibouti | Djibouti ★ | Hamoudi Mosque |
 | Dominican Republic | Santo Domingo ★ | Alcázar de Colón |
 | Ecuador | Quito ★ | Basílica del Voto Nacional |
 | Egypt | Cairo, Giza ★ | Pyramids of Giza |
 |  | Alexandria | Citadel of Qaitbay |
+| El Salvador | San Salvador ★ | Divine Saviour of the World |
+| Eritrea | Asmara ★ | Fiat Tagliero Building |
 | Estonia | Tallinn ★ | Tallinn Town Hall |
 | Ethiopia | Addis Ababa ★ | Lion of Judah |
 | Finland | Helsinki ★ | Helsinki Cathedral |
@@ -68,6 +78,7 @@
 | Ghana | Accra ★ | Black Star Gate |
 | Greece | Athens ★ | Parthenon |
 | Guatemala | Guatemala City ★ | National Palace |
+| Guyana | Georgetown ★ | St. George's Cathedral |
 | Haiti | Port-au-Prince ★ | Le Marron Inconnu |
 | Honduras | Tegucigalpa ★ | Tegucigalpa Cathedral |
 | Hong Kong | Hong Kong ★ | Clock Tower and Victoria Harbour |
@@ -90,12 +101,14 @@
 |  | Pisa | Leaning Tower of Pisa |
 |  | Venice | St Mark's Campanile |
 | Ivory Coast | Yamoussoukro ★ | Basilica of Our Lady of Peace |
+| Jamaica | Kingston ★ | Devon House |
 | Japan | Tokyo ★ | Tokyo Tower |
 |  | Kyoto | Kinkaku-ji |
 |  | Osaka | Osaka Castle |
 | Jordan | Amman ★ | Temple of Hercules |
 | Kazakhstan | Astana ★ | Bayterek |
 | Kenya | Nairobi ★ | Kenyatta International Convention Centre |
+| Kosovo | Pristina ★ | National Library of Kosovo |
 | Kuwait | Kuwait City ★ | Kuwait Towers |
 | Kyrgyzstan | Bishkek ★ | Ala-Too Square |
 | Laos | Vientiane ★ | Patuxai |
@@ -103,15 +116,22 @@
 | Lebanon | Beirut ★ | Pigeon Rocks |
 | Libya | Tripoli ★ | Red Castle |
 | Lithuania | Vilnius ★ | Vilnius Cathedral |
+| Luxembourg | Luxembourg ★ | Adolphe Bridge |
 | Madagascar | Antananarivo ★ | Rova of Antananarivo |
 | Malaysia | Kuala Lumpur ★ | Petronas Twin Towers |
+| Maldives | Male ★ | Islamic Centre |
 | Mali | Bamako ★ | BCEAO Tower |
+| Mauritania | Nouakchott ★ | Saudi Mosque |
+| Mauritius | Port Louis ★ | Government House |
 | Mexico | Mexico City ★ | Angel of Independence |
 | Moldova | Chisinau ★ | Triumphal Arch |
+| Monaco | Monaco ★ | Monte Carlo Casino |
 | Mongolia | Ulan Bator ★ | Government Palace |
+| Montenegro | Podgorica ★ | Millennium Bridge |
 | Morocco | Marrakesh ★ | Koutoubia Mosque |
 |  | Casablanca | Hassan II Mosque |
 | Mozambique | Maputo ★ | CFM Railway Station |
+| Namibia | Windhoek ★ | Christuskirche |
 | Nepal | Kathmandu ★ | Boudhanath Stupa |
 | New Zealand | Auckland ★ | Sky Tower |
 | Nicaragua | Managua ★ | Old Cathedral of Managua |
@@ -123,6 +143,7 @@
 | Pakistan | Islamabad, Rawalpindi ★ | Faisal Mosque |
 |  | Karachi | Mazar-e-Quaid |
 |  | Lahore | Badshahi Mosque |
+| Panama | Panama City ★ | Biomuseo |
 | Paraguay | Asunción ★ | National Pantheon of the Heroes |
 | Peru | Lima ★ | Cathedral of Lima |
 | Philippines | Manila ★ | Rizal Monument |
@@ -147,6 +168,7 @@
 |  | Barcelona | Sagrada Família |
 | Sri Lanka | Colombo ★ | Lotus Tower |
 | Sudan | Khartoum ★ | Corinthia Hotel |
+| Suriname | Paramaribo ★ | Saints Peter and Paul Cathedral |
 | Sweden | Stockholm ★ | Stockholm City Hall |
 | Switzerland | Bern ★ | Zytglogge |
 | Syria | Damascus ★ | Umayyad Mosque |
@@ -154,6 +176,8 @@
 | Tajikistan | Dushanbe ★ | Ismoil Somoni Monument |
 | Thailand | Bangkok ★ | Wat Arun |
 | The Netherlands | Amsterdam ★ | Rijksmuseum |
+| Togo | Lomé ★ | Independence Monument |
+| Trinidad and Tobago | Port of Spain ★ | The Red House |
 | Tunisia | Tunis ★ | Al-Zaytuna Mosque |
 | Turkey | Istanbul ★ | Hagia Sophia |
 | Turkmenistan | Ashgabat ★ | Independence Monument |

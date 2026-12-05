@@ -58,13 +58,6 @@ flutter:
     - assets/scenes/seoul/thumb_night.webp
     - assets/scenes/shanghai/thumb_day.webp
     - assets/scenes/shanghai/thumb_night.webp
-    - assets/scenes/kuala_lumpur/thumb_day.webp
-    - assets/scenes/kuala_lumpur/thumb_night.webp
-    - assets/scenes/singapore/thumb_day.webp
-    - assets/scenes/singapore/thumb_night.webp
-    - assets/scenes/amsterdam/thumb_day.webp
-    - assets/scenes/amsterdam/thumb_night.webp
-    - assets/scenes/kolkata/
     - assets/scenes/moscow/thumb_day.webp
     - assets/scenes/moscow/thumb_night.webp
     - assets/scenes/cairo/thumb_day.webp
@@ -83,8 +76,6 @@ flutter:
     - assets/scenes/hong_kong/thumb_night.webp
     - assets/scenes/los_angeles/thumb_day.webp
     - assets/scenes/los_angeles/thumb_night.webp
-    - assets/scenes/honolulu/thumb_day.webp
-    - assets/scenes/honolulu/thumb_night.webp
     - assets/scenes/kathmandu/thumb_day.webp
     - assets/scenes/kathmandu/thumb_night.webp
     - assets/scenes/stockholm/thumb_day.webp
@@ -125,57 +116,29 @@ flutter:
     - assets/scenes/venice/thumb_night.webp
     - assets/scenes/vienna/thumb_day.webp
     - assets/scenes/vienna/thumb_night.webp
-    - assets/scenes/washington/thumb_day.webp
-    - assets/scenes/washington/thumb_night.webp
     - assets/scenes/agra/thumb_day.webp
     - assets/scenes/agra/thumb_night.webp
-    - assets/scenes/athens/thumb_day.webp
-    - assets/scenes/athens/thumb_night.webp
-    - assets/scenes/barcelona/thumb_day.webp
-    - assets/scenes/barcelona/thumb_night.webp
     - assets/scenes/cape_town/thumb_day.webp
     - assets/scenes/cape_town/thumb_night.webp
     - assets/scenes/karachi/thumb_day.webp
     - assets/scenes/karachi/thumb_night.webp
-    - assets/scenes/kyoto/thumb_day.webp
-    - assets/scenes/kyoto/thumb_night.webp
-    - assets/scenes/bengaluru/thumb_day.webp
-    - assets/scenes/bengaluru/thumb_night.webp
     - assets/scenes/chattogram/
-    - assets/scenes/colombo/thumb_day.webp
-    - assets/scenes/colombo/thumb_night.webp
     - assets/scenes/doha/thumb_day.webp
     - assets/scenes/doha/thumb_night.webp
     - assets/scenes/johannesburg/thumb_day.webp
     - assets/scenes/johannesburg/thumb_night.webp
-    - assets/scenes/lagos/thumb_day.webp
-    - assets/scenes/lagos/thumb_night.webp
     - assets/scenes/nairobi/thumb_day.webp
     - assets/scenes/nairobi/thumb_night.webp
-    - assets/scenes/riyadh/thumb_day.webp
-    - assets/scenes/riyadh/thumb_night.webp
     - assets/scenes/manila/thumb_day.webp
     - assets/scenes/manila/thumb_night.webp
-    - assets/scenes/sao_paulo/thumb_day.webp
-    - assets/scenes/sao_paulo/thumb_night.webp
     - assets/scenes/sylhet/
     - assets/scenes/vancouver/thumb_day.webp
     - assets/scenes/vancouver/thumb_night.webp
-    - assets/scenes/arch_coastal_town/
     - assets/scenes/arch_desert_town/
-    - assets/scenes/arch_mountain_town/
-    - assets/scenes/arch_nordic_town/
-    - assets/scenes/arch_tropical_city/
-    - assets/scenes/khulna/thumb_day.webp
-    - assets/scenes/khulna/thumb_night.webp
     - assets/scenes/barishal/thumb_day.webp
     - assets/scenes/barishal/thumb_night.webp
     - assets/scenes/coxs_bazar/thumb_day.webp
     - assets/scenes/coxs_bazar/thumb_night.webp
-    - assets/scenes/mymensingh/thumb_day.webp
-    - assets/scenes/mymensingh/thumb_night.webp
-    - assets/scenes/rajshahi/thumb_day.webp
-    - assets/scenes/rajshahi/thumb_night.webp
     - assets/scenes/arch_old_town/
     - assets/scenes/alexandria/thumb_day.webp
     - assets/scenes/alexandria/thumb_night.webp
@@ -183,8 +146,6 @@ flutter:
     - assets/scenes/guangzhou/thumb_night.webp
     - assets/scenes/hanoi/thumb_day.webp
     - assets/scenes/hanoi/thumb_night.webp
-    - assets/scenes/ho_chi_minh_city/thumb_day.webp
-    - assets/scenes/ho_chi_minh_city/thumb_night.webp
     - assets/scenes/hyderabad/thumb_day.webp
     - assets/scenes/hyderabad/thumb_night.webp
     - assets/scenes/lima/thumb_day.webp
@@ -199,72 +160,40 @@ flutter:
     - assets/scenes/xian/thumb_night.webp
     - assets/scenes/srimangal/thumb_day.webp
     - assets/scenes/srimangal/thumb_night.webp
-    - assets/scenes/cumilla/thumb_day.webp
-    - assets/scenes/cumilla/thumb_night.webp
     - assets/scenes/rangpur/thumb_day.webp
     - assets/scenes/rangpur/thumb_night.webp
-    - assets/scenes/abu_dhabi/thumb_day.webp
-    - assets/scenes/abu_dhabi/thumb_night.webp
     - assets/scenes/casablanca/thumb_day.webp
     - assets/scenes/casablanca/thumb_night.webp
     - assets/scenes/chennai/thumb_day.webp
     - assets/scenes/chennai/thumb_night.webp
     - assets/scenes/copenhagen/thumb_day.webp
     - assets/scenes/copenhagen/thumb_night.webp
-    - assets/scenes/dinajpur/thumb_day.webp
-    - assets/scenes/dinajpur/thumb_night.webp
-    - assets/scenes/kuwait_city/thumb_day.webp
-    - assets/scenes/kuwait_city/thumb_night.webp
-    - assets/scenes/milan/thumb_day.webp
-    - assets/scenes/milan/thumb_night.webp
     - assets/scenes/montreal/thumb_day.webp
     - assets/scenes/montreal/thumb_night.webp
-    - assets/scenes/munich/thumb_day.webp
-    - assets/scenes/munich/thumb_night.webp
-    - assets/scenes/narayanganj/thumb_day.webp
-    - assets/scenes/narayanganj/thumb_night.webp
     - assets/scenes/brussels/thumb_day.webp
     - assets/scenes/brussels/thumb_night.webp
     - assets/scenes/islamabad/thumb_day.webp
     - assets/scenes/islamabad/thumb_night.webp
-    - assets/scenes/accra/thumb_day.webp
-    - assets/scenes/accra/thumb_night.webp
     - assets/scenes/addis_ababa/thumb_day.webp
     - assets/scenes/addis_ababa/thumb_night.webp
     - assets/scenes/algiers/thumb_day.webp
     - assets/scenes/algiers/thumb_night.webp
-    - assets/scenes/baghdad/thumb_day.webp
-    - assets/scenes/baghdad/thumb_night.webp
-    - assets/scenes/bogota/thumb_day.webp
-    - assets/scenes/bogota/thumb_night.webp
     - assets/scenes/kabul/thumb_day.webp
     - assets/scenes/kabul/thumb_night.webp
     - assets/scenes/kinshasa/thumb_day.webp
     - assets/scenes/kinshasa/thumb_night.webp
-    - assets/scenes/kyiv/thumb_day.webp
-    - assets/scenes/kyiv/thumb_night.webp
     - assets/scenes/phnom_penh/thumb_day.webp
     - assets/scenes/phnom_penh/thumb_night.webp
-    - assets/scenes/santiago/thumb_day.webp
-    - assets/scenes/santiago/thumb_night.webp
-    - assets/scenes/tashkent/thumb_day.webp
-    - assets/scenes/tashkent/thumb_night.webp
     - assets/scenes/warsaw/thumb_day.webp
     - assets/scenes/warsaw/thumb_night.webp
     - assets/scenes/astana/thumb_day.webp
     - assets/scenes/astana/thumb_night.webp
     - assets/scenes/bucharest/thumb_day.webp
     - assets/scenes/bucharest/thumb_night.webp
-    - assets/scenes/caracas/thumb_day.webp
-    - assets/scenes/caracas/thumb_night.webp
-    - assets/scenes/dakar/thumb_day.webp
-    - assets/scenes/dakar/thumb_night.webp
     - assets/scenes/damascus/thumb_day.webp
     - assets/scenes/damascus/thumb_night.webp
     - assets/scenes/havana/thumb_day.webp
     - assets/scenes/havana/thumb_night.webp
-    - assets/scenes/kampala/thumb_day.webp
-    - assets/scenes/kampala/thumb_night.webp
     - assets/scenes/luanda/thumb_day.webp
     - assets/scenes/luanda/thumb_night.webp
     - assets/scenes/minsk/thumb_day.webp
@@ -287,10 +216,6 @@ flutter:
     - assets/scenes/guatemala_city/thumb_night.webp
     - assets/scenes/helsinki/thumb_day.webp
     - assets/scenes/helsinki/thumb_night.webp
-    - assets/scenes/khartoum/thumb_day.webp
-    - assets/scenes/khartoum/thumb_night.webp
-    - assets/scenes/lusaka/thumb_day.webp
-    - assets/scenes/lusaka/thumb_night.webp
     - assets/scenes/maputo/thumb_day.webp
     - assets/scenes/maputo/thumb_night.webp
     - assets/scenes/sanaa/thumb_day.webp
@@ -301,26 +226,18 @@ flutter:
     - assets/scenes/yaounde/thumb_night.webp
     - assets/scenes/ashgabat/thumb_day.webp
     - assets/scenes/ashgabat/thumb_night.webp
-    - assets/scenes/asuncion/thumb_day.webp
-    - assets/scenes/asuncion/thumb_night.webp
     - assets/scenes/beirut/thumb_day.webp
     - assets/scenes/beirut/thumb_night.webp
     - assets/scenes/belgrade/thumb_day.webp
     - assets/scenes/belgrade/thumb_night.webp
-    - assets/scenes/bern/thumb_day.webp
-    - assets/scenes/bern/thumb_night.webp
     - assets/scenes/bishkek/thumb_day.webp
     - assets/scenes/bishkek/thumb_night.webp
     - assets/scenes/chisinau/thumb_day.webp
     - assets/scenes/chisinau/thumb_night.webp
     - assets/scenes/dublin/thumb_day.webp
     - assets/scenes/dublin/thumb_night.webp
-    - assets/scenes/dushanbe/thumb_day.webp
-    - assets/scenes/dushanbe/thumb_night.webp
     - assets/scenes/harare/thumb_day.webp
     - assets/scenes/harare/thumb_night.webp
-    - assets/scenes/kigali/thumb_day.webp
-    - assets/scenes/kigali/thumb_night.webp
     - assets/scenes/ljubljana/thumb_day.webp
     - assets/scenes/ljubljana/thumb_night.webp
     - assets/scenes/managua/thumb_day.webp
@@ -331,10 +248,6 @@ flutter:
     - assets/scenes/montevideo/thumb_night.webp
     - assets/scenes/muscat/thumb_day.webp
     - assets/scenes/muscat/thumb_night.webp
-    - assets/scenes/ndjamena/thumb_day.webp
-    - assets/scenes/ndjamena/thumb_night.webp
-    - assets/scenes/niamey/thumb_day.webp
-    - assets/scenes/niamey/thumb_night.webp
     - assets/scenes/oslo/thumb_day.webp
     - assets/scenes/oslo/thumb_night.webp
     - assets/scenes/ouagadougou/thumb_day.webp
@@ -349,8 +262,6 @@ flutter:
     - assets/scenes/skopje/thumb_night.webp
     - assets/scenes/sofia/thumb_day.webp
     - assets/scenes/sofia/thumb_night.webp
-    - assets/scenes/tallinn/thumb_day.webp
-    - assets/scenes/tallinn/thumb_night.webp
     - assets/scenes/tbilisi/thumb_day.webp
     - assets/scenes/tbilisi/thumb_night.webp
     - assets/scenes/tegucigalpa/thumb_day.webp
@@ -371,6 +282,143 @@ flutter:
     - assets/scenes/zagreb/thumb_night.webp
     - assets/scenes/bratislava/thumb_day.webp
     - assets/scenes/bratislava/thumb_night.webp
+    - assets/scenes/abu_dhabi/thumb_day.webp
+    - assets/scenes/abu_dhabi/thumb_night.webp
+    - assets/scenes/accra/thumb_day.webp
+    - assets/scenes/accra/thumb_night.webp
+    - assets/scenes/amsterdam/thumb_day.webp
+    - assets/scenes/amsterdam/thumb_night.webp
+    - assets/scenes/arch_coastal_town/
+    - assets/scenes/arch_mountain_town/
+    - assets/scenes/arch_nordic_town/
+    - assets/scenes/arch_tropical_city/
+    - assets/scenes/asmara/thumb_day.webp
+    - assets/scenes/asmara/thumb_night.webp
+    - assets/scenes/asuncion/thumb_day.webp
+    - assets/scenes/asuncion/thumb_night.webp
+    - assets/scenes/athens/thumb_day.webp
+    - assets/scenes/athens/thumb_night.webp
+    - assets/scenes/baghdad/thumb_day.webp
+    - assets/scenes/baghdad/thumb_night.webp
+    - assets/scenes/bandar_seri_begawan/thumb_day.webp
+    - assets/scenes/bandar_seri_begawan/thumb_night.webp
+    - assets/scenes/barcelona/thumb_day.webp
+    - assets/scenes/barcelona/thumb_night.webp
+    - assets/scenes/bengaluru/thumb_day.webp
+    - assets/scenes/bengaluru/thumb_night.webp
+    - assets/scenes/bern/thumb_day.webp
+    - assets/scenes/bern/thumb_night.webp
+    - assets/scenes/bogota/thumb_day.webp
+    - assets/scenes/bogota/thumb_night.webp
+    - assets/scenes/caracas/thumb_day.webp
+    - assets/scenes/caracas/thumb_night.webp
+    - assets/scenes/colombo/thumb_day.webp
+    - assets/scenes/colombo/thumb_night.webp
+    - assets/scenes/cumilla/thumb_day.webp
+    - assets/scenes/cumilla/thumb_night.webp
+    - assets/scenes/dakar/thumb_day.webp
+    - assets/scenes/dakar/thumb_night.webp
+    - assets/scenes/dinajpur/thumb_day.webp
+    - assets/scenes/dinajpur/thumb_night.webp
+    - assets/scenes/djibouti/thumb_day.webp
+    - assets/scenes/djibouti/thumb_night.webp
+    - assets/scenes/dushanbe/thumb_day.webp
+    - assets/scenes/dushanbe/thumb_night.webp
+    - assets/scenes/gaborone/thumb_day.webp
+    - assets/scenes/gaborone/thumb_night.webp
+    - assets/scenes/georgetown/thumb_day.webp
+    - assets/scenes/georgetown/thumb_night.webp
+    - assets/scenes/ho_chi_minh_city/thumb_day.webp
+    - assets/scenes/ho_chi_minh_city/thumb_night.webp
+    - assets/scenes/honolulu/thumb_day.webp
+    - assets/scenes/honolulu/thumb_night.webp
+    - assets/scenes/kampala/thumb_day.webp
+    - assets/scenes/kampala/thumb_night.webp
+    - assets/scenes/khartoum/thumb_day.webp
+    - assets/scenes/khartoum/thumb_night.webp
+    - assets/scenes/khulna/thumb_day.webp
+    - assets/scenes/khulna/thumb_night.webp
+    - assets/scenes/kigali/thumb_day.webp
+    - assets/scenes/kigali/thumb_night.webp
+    - assets/scenes/kingston/thumb_day.webp
+    - assets/scenes/kingston/thumb_night.webp
+    - assets/scenes/kolkata/
+    - assets/scenes/kuala_lumpur/thumb_day.webp
+    - assets/scenes/kuala_lumpur/thumb_night.webp
+    - assets/scenes/kuwait_city/thumb_day.webp
+    - assets/scenes/kuwait_city/thumb_night.webp
+    - assets/scenes/kyiv/thumb_day.webp
+    - assets/scenes/kyiv/thumb_night.webp
+    - assets/scenes/kyoto/thumb_day.webp
+    - assets/scenes/kyoto/thumb_night.webp
+    - assets/scenes/lagos/thumb_day.webp
+    - assets/scenes/lagos/thumb_night.webp
+    - assets/scenes/lome/thumb_day.webp
+    - assets/scenes/lome/thumb_night.webp
+    - assets/scenes/lusaka/thumb_day.webp
+    - assets/scenes/lusaka/thumb_night.webp
+    - assets/scenes/luxembourg/thumb_day.webp
+    - assets/scenes/luxembourg/thumb_night.webp
+    - assets/scenes/male/thumb_day.webp
+    - assets/scenes/male/thumb_night.webp
+    - assets/scenes/manama/thumb_day.webp
+    - assets/scenes/manama/thumb_night.webp
+    - assets/scenes/milan/thumb_day.webp
+    - assets/scenes/milan/thumb_night.webp
+    - assets/scenes/monaco/thumb_day.webp
+    - assets/scenes/monaco/thumb_night.webp
+    - assets/scenes/munich/thumb_day.webp
+    - assets/scenes/munich/thumb_night.webp
+    - assets/scenes/mymensingh/thumb_day.webp
+    - assets/scenes/mymensingh/thumb_night.webp
+    - assets/scenes/narayanganj/thumb_day.webp
+    - assets/scenes/narayanganj/thumb_night.webp
+    - assets/scenes/ndjamena/thumb_day.webp
+    - assets/scenes/ndjamena/thumb_night.webp
+    - assets/scenes/niamey/thumb_day.webp
+    - assets/scenes/niamey/thumb_night.webp
+    - assets/scenes/nicosia/thumb_day.webp
+    - assets/scenes/nicosia/thumb_night.webp
+    - assets/scenes/nouakchott/thumb_day.webp
+    - assets/scenes/nouakchott/thumb_night.webp
+    - assets/scenes/panama_city/thumb_day.webp
+    - assets/scenes/panama_city/thumb_night.webp
+    - assets/scenes/paramaribo/thumb_day.webp
+    - assets/scenes/paramaribo/thumb_night.webp
+    - assets/scenes/podgorica/thumb_day.webp
+    - assets/scenes/podgorica/thumb_night.webp
+    - assets/scenes/port_louis/thumb_day.webp
+    - assets/scenes/port_louis/thumb_night.webp
+    - assets/scenes/port_of_spain/thumb_day.webp
+    - assets/scenes/port_of_spain/thumb_night.webp
+    - assets/scenes/porto_novo/thumb_day.webp
+    - assets/scenes/porto_novo/thumb_night.webp
+    - assets/scenes/pristina/thumb_day.webp
+    - assets/scenes/pristina/thumb_night.webp
+    - assets/scenes/rajshahi/thumb_day.webp
+    - assets/scenes/rajshahi/thumb_night.webp
+    - assets/scenes/riyadh/thumb_day.webp
+    - assets/scenes/riyadh/thumb_night.webp
+    - assets/scenes/san_jose/thumb_day.webp
+    - assets/scenes/san_jose/thumb_night.webp
+    - assets/scenes/san_salvador/thumb_day.webp
+    - assets/scenes/san_salvador/thumb_night.webp
+    - assets/scenes/santiago/thumb_day.webp
+    - assets/scenes/santiago/thumb_night.webp
+    - assets/scenes/sao_paulo/thumb_day.webp
+    - assets/scenes/sao_paulo/thumb_night.webp
+    - assets/scenes/singapore/thumb_day.webp
+    - assets/scenes/singapore/thumb_night.webp
+    - assets/scenes/tallinn/thumb_day.webp
+    - assets/scenes/tallinn/thumb_night.webp
+    - assets/scenes/tashkent/thumb_day.webp
+    - assets/scenes/tashkent/thumb_night.webp
+    - assets/scenes/thimphu/thumb_day.webp
+    - assets/scenes/thimphu/thumb_night.webp
+    - assets/scenes/washington/thumb_day.webp
+    - assets/scenes/washington/thumb_night.webp
+    - assets/scenes/windhoek/thumb_day.webp
+    - assets/scenes/windhoek/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts with fontTools (Gabarito at wght 400-700).

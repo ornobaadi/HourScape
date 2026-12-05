@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v8/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v8/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v9/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v9/assets/scenes"
   ],
   "landmarks": [
     {
@@ -13,7 +13,6 @@
       "cities": [
         "abu-dhabi-ae"
       ],
-      "nationalOf": "AE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -21,7 +20,9 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "AE",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.016,
         0.1933,
@@ -45,6 +46,7 @@
       "heightFraction": 0.72,
       "nationalOf": "GH",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0118,
         0.3467,
@@ -172,7 +174,6 @@
       "cities": [
         "amsterdam-nl"
       ],
-      "nationalOf": "NL",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -180,13 +181,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "NL",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.3372,
         0.9389,
         0.865
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "antananarivo",
@@ -235,6 +238,29 @@
       ]
     },
     {
+      "id": "asmara",
+      "title": "Fiat Tagliero Building",
+      "path": "asmara",
+      "cities": [
+        "asmara-er"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ER",
+      "bundled": false,
+      "bounds": [
+        0.0097,
+        0.3039,
+        0.9625,
+        0.8111
+      ]
+    },
+    {
       "id": "astana",
       "title": "Bayterek",
       "path": "astana",
@@ -273,6 +299,7 @@
       "heightFraction": 0.72,
       "nationalOf": "PY",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3128,
@@ -287,7 +314,6 @@
       "cities": [
         "athens-gr"
       ],
-      "nationalOf": "GR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -295,13 +321,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "GR",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.4428,
         0.9389,
         0.8828
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "auckland",
@@ -342,6 +370,7 @@
       "heightFraction": 0.72,
       "nationalOf": "IQ",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0118,
         0.3661,
@@ -396,6 +425,29 @@
       ]
     },
     {
+      "id": "bandar_seri_begawan",
+      "title": "Omar Ali Saifuddien Mosque",
+      "path": "bandar_seri_begawan",
+      "cities": [
+        "bandar-seri-begawan-bn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BN",
+      "bundled": false,
+      "bounds": [
+        0.0021,
+        0.2522,
+        0.9347,
+        0.8322
+      ]
+    },
+    {
       "id": "bangkok",
       "title": "Wat Arun",
       "path": "bangkok",
@@ -432,13 +484,14 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0312,
         0.2106,
         0.9264,
         0.9022
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "barishal",
@@ -545,13 +598,14 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.3944,
         0.9389,
         0.8567
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "berlin",
@@ -592,6 +646,7 @@
       "heightFraction": 0.72,
       "nationalOf": "CH",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0229,
         0.2333,
@@ -638,6 +693,7 @@
       "heightFraction": 0.72,
       "nationalOf": "CO",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0312,
         0.3317,
@@ -823,6 +879,7 @@
       "heightFraction": 0.72,
       "nationalOf": "VE",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0312,
         0.2944,
@@ -947,7 +1004,6 @@
       "cities": [
         "colombo-lk"
       ],
-      "nationalOf": "LK",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -955,13 +1011,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "LK",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0493,
         0.2278,
         0.9097,
         0.9189
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "copenhagen",
@@ -1023,6 +1081,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3083,
@@ -1046,6 +1105,7 @@
       "heightFraction": 0.72,
       "nationalOf": "SN",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0437,
         0.3433,
@@ -1113,11 +1173,35 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3372,
         1.0,
         0.8656
+      ]
+    },
+    {
+      "id": "djibouti",
+      "title": "Hamoudi Mosque",
+      "path": "djibouti",
+      "cities": [
+        "djibouti-dj"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "DJ",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2933,
+        0.9653,
+        0.8317
       ]
     },
     {
@@ -1203,6 +1287,7 @@
       "heightFraction": 0.72,
       "nationalOf": "TJ",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0125,
         0.3289,
@@ -1253,6 +1338,52 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "gaborone",
+      "title": "Three Dikgosi Monument",
+      "path": "gaborone",
+      "cities": [
+        "gaborone-bw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BW",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2294,
+        0.9826,
+        0.825
+      ]
+    },
+    {
+      "id": "georgetown",
+      "title": "St. George's Cathedral",
+      "path": "georgetown",
+      "cities": [
+        "georgetown-gy"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GY",
+      "bundled": false,
+      "bounds": [
+        0.0257,
+        0.3183,
+        0.9215,
+        0.8517
+      ]
     },
     {
       "id": "guangzhou",
@@ -1406,6 +1537,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0257,
         0.2428,
@@ -1450,13 +1582,14 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.3556,
         0.9389,
         0.8828
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "hyderabad",
@@ -1611,6 +1744,7 @@
       "heightFraction": 0.72,
       "nationalOf": "UG",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3511,
@@ -1679,6 +1813,7 @@
       "heightFraction": 0.72,
       "nationalOf": "SD",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0312,
         0.3378,
@@ -1702,6 +1837,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.345,
@@ -1725,11 +1861,35 @@
       "heightFraction": 0.72,
       "nationalOf": "RW",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0229,
         0.3122,
         0.9556,
         0.8267
+      ]
+    },
+    {
+      "id": "kingston",
+      "title": "Devon House",
+      "path": "kingston",
+      "cities": [
+        "kingston-jm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "JM",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2894,
+        0.9757,
+        0.83
       ]
     },
     {
@@ -1783,7 +1943,6 @@
       "cities": [
         "kuala-lumpur-my"
       ],
-      "nationalOf": "MY",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1791,13 +1950,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "MY",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0493,
         0.1344,
         0.9097,
         0.9028
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "kuwait_city",
@@ -1806,7 +1967,6 @@
       "cities": [
         "kuwait-city-kw"
       ],
-      "nationalOf": "KW",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1814,7 +1974,9 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "KW",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0437,
         0.2306,
@@ -1838,6 +2000,7 @@
       "heightFraction": 0.72,
       "nationalOf": "UA",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0118,
         0.3756,
@@ -1859,13 +2022,14 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.415,
         0.9389,
         0.8828
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "lagos",
@@ -1874,7 +2038,6 @@
       "cities": [
         "lagos-ng"
       ],
-      "nationalOf": "NG",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1882,13 +2045,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "NG",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.4061,
         0.9479,
         0.855
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "lahore",
@@ -1982,6 +2147,29 @@
       ]
     },
     {
+      "id": "lome",
+      "title": "Independence Monument",
+      "path": "lome",
+      "cities": [
+        "lome-tg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TG",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3478,
+        0.9556,
+        0.8428
+      ]
+    },
+    {
       "id": "london",
       "title": "Elizabeth Tower",
       "path": "london",
@@ -2064,11 +2252,35 @@
       "heightFraction": 0.72,
       "nationalOf": "ZM",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0118,
         0.3661,
         0.9444,
         0.8061
+      ]
+    },
+    {
+      "id": "luxembourg",
+      "title": "Adolphe Bridge",
+      "path": "luxembourg",
+      "cities": [
+        "luxembourg-lu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LU",
+      "bundled": false,
+      "bounds": [
+        0.034,
+        0.2239,
+        0.9667,
+        0.8122
       ]
     },
     {
@@ -2095,6 +2307,29 @@
       "bundled": false
     },
     {
+      "id": "male",
+      "title": "Islamic Centre",
+      "path": "male",
+      "cities": [
+        "male-mv"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MV",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2628,
+        0.9389,
+        0.8489
+      ]
+    },
+    {
       "id": "managua",
       "title": "Old Cathedral of Managua",
       "path": "managua",
@@ -2115,6 +2350,29 @@
         0.3289,
         0.9458,
         0.8283
+      ]
+    },
+    {
+      "id": "manama",
+      "title": "Bahrain World Trade Center",
+      "path": "manama",
+      "cities": [
+        "manama-bh"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BH",
+      "bundled": false,
+      "bounds": [
+        0.0444,
+        0.2828,
+        0.9049,
+        0.8783
       ]
     },
     {
@@ -2246,6 +2504,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.2344,
@@ -2297,6 +2556,29 @@
         0.3039,
         0.9458,
         0.82
+      ]
+    },
+    {
+      "id": "monaco",
+      "title": "Monte Carlo Casino",
+      "path": "monaco",
+      "cities": [
+        "monaco-mc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MC",
+      "bundled": false,
+      "bounds": [
+        0.0236,
+        0.3511,
+        0.9764,
+        0.8189
       ]
     },
     {
@@ -2404,6 +2686,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.016,
         0.2933,
@@ -2449,6 +2732,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3672,
@@ -2494,6 +2778,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.3044,
@@ -2517,6 +2802,7 @@
       "heightFraction": 0.72,
       "nationalOf": "TD",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0417,
         0.3122,
@@ -2586,11 +2872,58 @@
       "heightFraction": 0.72,
       "nationalOf": "NE",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0229,
         0.3733,
         0.9556,
         0.8267
+      ]
+    },
+    {
+      "id": "nicosia",
+      "title": "Selimiye Mosque",
+      "path": "nicosia",
+      "cities": [
+        "nicosia-cy"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CY",
+      "bundled": false,
+      "bounds": [
+        0.0201,
+        0.3322,
+        0.9528,
+        0.8394
+      ]
+    },
+    {
+      "id": "nouakchott",
+      "title": "Saudi Mosque",
+      "path": "nouakchott",
+      "cities": [
+        "nouakchott-mr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MR",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.3367,
+        0.9458,
+        0.8439
       ]
     },
     {
@@ -2662,6 +2995,52 @@
       ]
     },
     {
+      "id": "panama_city",
+      "title": "Biomuseo",
+      "path": "panama_city",
+      "cities": [
+        "panama-city-pa"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PA",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.2989,
+        0.9556,
+        0.825
+      ]
+    },
+    {
+      "id": "paramaribo",
+      "title": "Saints Peter and Paul Cathedral",
+      "path": "paramaribo",
+      "cities": [
+        "paramaribo-sr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SR",
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.3683,
+        0.9299,
+        0.8506
+      ]
+    },
+    {
       "id": "paris",
       "title": "Eiffel Tower",
       "path": "paris",
@@ -2729,6 +3108,29 @@
       "bundled": false
     },
     {
+      "id": "podgorica",
+      "title": "Millennium Bridge",
+      "path": "podgorica",
+      "cities": [
+        "podgorica-me"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ME",
+      "bundled": false,
+      "bounds": [
+        0.0431,
+        0.33,
+        0.9569,
+        0.8228
+      ]
+    },
+    {
       "id": "port_au_prince",
       "title": "Le Marron Inconnu",
       "path": "port_au_prince",
@@ -2749,6 +3151,75 @@
         0.2689,
         1.0,
         0.8333
+      ]
+    },
+    {
+      "id": "port_louis",
+      "title": "Government House",
+      "path": "port_louis",
+      "cities": [
+        "port-louis-mu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MU",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.2917,
+        0.9458,
+        0.8178
+      ]
+    },
+    {
+      "id": "port_of_spain",
+      "title": "The Red House",
+      "path": "port_of_spain",
+      "cities": [
+        "port-of-spain-tt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TT",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.2978,
+        0.9458,
+        0.8178
+      ]
+    },
+    {
+      "id": "porto_novo",
+      "title": "Great Mosque of Porto-Novo",
+      "path": "porto_novo",
+      "cities": [
+        "porto-novo-bj"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BJ",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3489,
+        0.9653,
+        0.8411
       ]
     },
     {
@@ -2773,6 +3244,29 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "pristina",
+      "title": "National Library of Kosovo",
+      "path": "pristina",
+      "cities": [
+        "pristina-xk"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "XK",
+      "bundled": false,
+      "bounds": [
+        0.0097,
+        0.3617,
+        0.9625,
+        0.8111
+      ]
     },
     {
       "id": "quito",
@@ -2812,6 +3306,7 @@
       },
       "heightFraction": 0.72,
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0,
         0.2839,
@@ -2918,7 +3413,6 @@
       "cities": [
         "riyadh-sa"
       ],
-      "nationalOf": "SA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2926,13 +3420,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "SA",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0493,
         0.2072,
         0.9097,
         0.9106
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "rome",
@@ -2980,6 +3476,52 @@
       "bundled": false
     },
     {
+      "id": "san_jose",
+      "title": "National Theatre of Costa Rica",
+      "path": "san_jose",
+      "cities": [
+        "san-jose-san-jose-cr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CR",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3056,
+        0.9722,
+        0.8267
+      ]
+    },
+    {
+      "id": "san_salvador",
+      "title": "Divine Saviour of the World",
+      "path": "san_salvador",
+      "cities": [
+        "san-salvador-sv"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SV",
+      "bundled": false,
+      "bounds": [
+        0.0368,
+        0.3506,
+        0.95,
+        0.8444
+      ]
+    },
+    {
       "id": "sanaa",
       "title": "Old City of Sana'a",
       "path": "sanaa",
@@ -3018,6 +3560,7 @@
       "heightFraction": 0.72,
       "nationalOf": "CL",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0312,
         0.3678,
@@ -3062,13 +3605,14 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.3006,
         0.9389,
         0.8739
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "sarajevo",
@@ -3167,7 +3711,6 @@
       "cities": [
         "singapore-sg"
       ],
-      "nationalOf": "SG",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -3175,13 +3718,15 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "SG",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.2783,
         0.9389,
         0.8828
-      ],
-      "bundled": false
+      ]
     },
     {
       "id": "skopje",
@@ -3379,6 +3924,7 @@
       "heightFraction": 0.72,
       "nationalOf": "EE",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0326,
         0.2317,
@@ -3402,6 +3948,7 @@
       "heightFraction": 0.72,
       "nationalOf": "UZ",
       "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0118,
         0.3167,
@@ -3476,6 +4023,29 @@
         0.2617,
         0.9389,
         0.865
+      ]
+    },
+    {
+      "id": "thimphu",
+      "title": "Tashichho Dzong",
+      "path": "thimphu",
+      "cities": [
+        "thimphu-bt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BT",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.3328,
+        0.9458,
+        0.8178
       ]
     },
     {
@@ -3757,7 +4327,6 @@
       "cities": [
         "washington-us"
       ],
-      "nationalOf": "US",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -3765,13 +4334,38 @@
         "dusk": "dusk.webp"
       },
       "heightFraction": 0.72,
+      "nationalOf": "US",
+      "bundled": false,
+      "rev": 2,
       "bounds": [
         0.0063,
         0.3683,
         0.9389,
         0.8828
+      ]
+    },
+    {
+      "id": "windhoek",
+      "title": "Christuskirche",
+      "path": "windhoek",
+      "cities": [
+        "windhoek-na"
       ],
-      "bundled": false
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "NA",
+      "bundled": false,
+      "bounds": [
+        0.0097,
+        0.3306,
+        0.9625,
+        0.8467
+      ]
     },
     {
       "id": "wuhan",

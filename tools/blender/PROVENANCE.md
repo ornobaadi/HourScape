@@ -203,6 +203,30 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | bishkek | Ala-Too Square: State Historical Museum (1984), Manas monument (2011) | Statue's and architects' copyright still runs | Review |
 | ashgabat | Independence Monument (2001) | Recent work, designers' copyright still runs | Review |
 | montevideo | Palacio Salvo (1928, Mario Palanti) | Copyright likely expired (life + 70) | OK |
+| luxembourg | Adolphe Bridge (1900–03, Paul Séjourné); Notre-Dame cathedral spires; State Savings Bank | Historic designs, public domain | OK |
+| monaco | Monte Carlo Casino (1863–79, Charles Garnier and others) | Historic design, but the casino's image is a registered brand of its owner (SBM) | Review |
+| podgorica | Millennium Bridge (2005, Mladen Ulićević) | Recent structure, designer's copyright runs | Review |
+| pristina | National Library of Kosovo (1982, Andrija Mutnjaković) | Architect's copyright still runs | Review |
+| nicosia | Selimiye Mosque (13th–14th c. cathedral, Ottoman minarets) | Historic design, public domain; a place of worship | OK |
+| manama | Bahrain World Trade Center (2008, Atkins) | Recent building, architect's copyright runs | Review |
+| bandar_seri_begawan | Omar Ali Saifuddien Mosque (1958, Rudolfo Nolli) | Architect died 1963; a place of worship, shown with care | OK |
+| thimphu | Tashichho Dzong (rebuilt 1960s on the traditional form) | Traditional design; a seat of government and monastery | OK |
+| panama_city | Biomuseo (2014, Frank Gehry) | Recent building, architect's copyright runs | Review |
+| san_jose | National Theatre of Costa Rica (1891–97) | Historic design, public domain | OK |
+| san_salvador | Monumento al Divino Salvador del Mundo (1942) | Sculptor's copyright status unclear | Review |
+| kingston | Devon House (1881, George Stiebel's mansion) | Historic design, public domain | OK |
+| asmara | Fiat Tagliero Building (1938, Giuseppe Pettazzi); no logo, the sign is plain red blocks | Architect's dates unclear; check | Review |
+| windhoek | Christuskirche (1907–10, Gottlieb Redecker) | Historic design, public domain; a place of worship | OK |
+| gaborone | Three Dikgosi Monument (2005, North Korean Mansudae studio) | Sculptors' copyright still runs; statues reduced to massing | Review |
+| lome | Independence Monument (1960, Paul Ahyi) | Sculptor died 2010, copyright runs | Review |
+| porto_novo | Great Mosque of Porto-Novo (1912–35, Afro-Brazilian style) | Historic design, public domain; a place of worship | OK |
+| nouakchott | Saudi Mosque (1970s) | Designer unknown; check | Review |
+| paramaribo | Cathedral Basilica of Saints Peter and Paul (1883–85) | Historic design, public domain; a place of worship | OK |
+| georgetown | St. George's Cathedral (1889–92, Arthur Blomfield) | Historic design, public domain; a place of worship | OK |
+| male | Islamic Centre, Malé (1984) | Recent building, designer's copyright likely runs | Review |
+| port_louis | Government House (1738 onward) and Queen Victoria statue (1904) | Historic designs, public domain | OK |
+| djibouti | Hamoudi Mosque (1891) | Historic design, public domain; a place of worship | OK |
+| port_of_spain | The Red House (1904–07, Daniel Hahn) | Historic design, public domain | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |
