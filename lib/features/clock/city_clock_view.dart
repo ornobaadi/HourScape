@@ -18,6 +18,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../../theme/sky_dot.dart';
 import '../common/weather_icon.dart';
+import 'page_pills.dart';
 import 'place_details_sheet.dart';
 
 /// One place, full screen: the living scene with one big time line at the
@@ -149,23 +150,69 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     super.dispose();
   }
 
-  Widget _parallax(Widget landmark) {
+  // ------------------------------------------------------------ swiping
+  // Between places only the place changes: the sky stays where it is and
+  // cross-fades into the next one, the landmark slides through like an
+  // island passing a window, and the clock and placard stay put while their
+  // words dissolve into the next place's. [d] is how far the pager is from
+  // this page, -1..1 (0 on screen).
+
+  double _d() {
     final pager = widget.pager;
-    if (pager == null) return landmark;
+    if (pager == null || _still || !pager.hasClients || !pager.position.hasContentDimensions) return 0;
+    return ((pager.page ?? widget.index.toDouble()) - widget.index).clamp(-1.0, 1.0);
+  }
+
+  Widget _swipe(Widget child, Widget Function(double d, double width, Widget child) build) {
+    final pager = widget.pager;
+    if (pager == null) return child;
     return AnimatedBuilder(
       animation: pager,
-      child: landmark,
-      builder: (context, child) {
-        var d = 0.0;
-        if (pager.hasClients && pager.position.hasContentDimensions && !_still) {
-          d = (pager.page ?? widget.index.toDouble()) - widget.index;
-        }
-        // The page slides a full width; the landmark only 65% of it, so it
-        // lags behind like a scene seen through a window.
-        return FractionalTranslation(translation: Offset(d.clamp(-1.0, 1.0) * 0.35, 0), child: child);
-      },
+      child: child,
+      builder: (context, child) => build(_d(), MediaQuery.sizeOf(context).width, child!),
     );
   }
+
+  /// The landmark moves at 65% of the page's speed, shrinking and dimming a
+  /// little as it leaves.
+  Widget _parallax(Widget landmark) => _swipe(landmark, (d, w, child) {
+    if (d == 0) return child;
+    final a = d.abs();
+    return FractionalTranslation(
+      translation: Offset(d * 0.35, a * 0.03),
+      child: Transform.scale(
+        scale: 1 - 0.1 * Curves.easeIn.transform(a),
+        child: Opacity(opacity: (1 - 0.6 * a).clamp(0.0, 1.0), child: child),
+      ),
+    );
+  });
+
+  /// The sky holds still on screen; the incoming page's sky fades in over
+  /// the outgoing one (pages later in the list paint on top).
+  Widget _pinnedSky(Widget sky) => _swipe(sky, (d, w, child) {
+    if (d == 0) return child;
+    if (d.abs() >= 1) return const SizedBox.shrink();
+    final opacity = d >= 0 ? 1.0 : Curves.easeInOut.transform(1 + d);
+    return Transform.translate(
+      offset: Offset(d * w, 0),
+      child: Opacity(opacity: opacity, child: child),
+    );
+  });
+
+  /// Words stay in place and dissolve: the outgoing set fades out early, the
+  /// incoming set in late, with a small drift in the swipe's direction.
+  Widget _pinnedUi(Widget ui) => _swipe(ui, (d, w, child) {
+    if (d == 0) return child;
+    final v = 1 - d.abs();
+    final opacity = Curves.easeOut.transform(((v - 0.4) / 0.6).clamp(0.0, 1.0));
+    return IgnorePointer(
+      ignoring: v < 0.5,
+      child: Transform.translate(
+        offset: Offset(d * w - d * 36, 0),
+        child: Opacity(opacity: opacity, child: child),
+      ),
+    );
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -222,13 +269,15 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             reserveTop: _timeBottom == 0 ? 0 : _timeBottom + AppSpace.s,
             loading: !imagesAsync.hasValue,
             wrapLandmark: _parallax,
+            wrapSky: widget.pager == null ? null : _pinnedSky,
             ambient: widget.active && (ref.watch(ambientMotionProvider).value ?? false),
           ),
-          if (top.scrim > 0) _Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim),
-          if (bottom.scrim > 0) _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),
+          if (top.scrim > 0) _pinnedSky(_Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim)),
+          if (bottom.scrim > 0)
+            _pinnedSky(_Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim)),
           // Text colours cross-fade when the sky flips between light and dark
           // (dawn and dusk, or while dragging through time).
-          _SkyTween(
+          _pinnedUi(_SkyTween(
             light: top.light,
             builder: (topColors) => _SkyTween(
               light: bottom.light,
@@ -240,11 +289,19 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                       children: [
                         // Places, Compare and Settings live in the dock; the top
                         // only says where you are among your places.
+                        // In the pager the dots live above the pages (they
+                        // slide between places); in two panes they're here.
                         SizedBox(
                           height: 48,
-                          child: Center(
-                            child: _PageDots(index: widget.index, count: widget.count, color: topColors.fg),
-                          ),
+                          child: widget.pager != null
+                              ? null
+                              : Center(
+                                  child: PagePills(
+                                    page: widget.index.toDouble(),
+                                    count: widget.count,
+                                    color: topColors.fg,
+                                  ),
+                                ),
                         ),
                         Expanded(
                           child: CustomScrollView(
@@ -384,7 +441,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                 ),
               ),
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -531,54 +588,6 @@ class _Scrim extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PageDots extends StatelessWidget {
-  const _PageDots({required this.index, required this.count, required this.color});
-
-  final int index;
-  final int count;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    if (count < 2) return const SizedBox.shrink();
-    // Past 7 places the dots stop telling you anything: count instead.
-    if (count > 7) {
-      return Semantics(
-        label: 'Place ${index + 1} of $count',
-        child: ExcludeSemantics(
-          child: Text(
-            '${index + 1} / $count',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color, fontFeatures: AppFonts.tabular),
-          ),
-        ),
-      );
-    }
-    final shown = count;
-    return Semantics(
-      label: 'Place ${index + 1} of $count',
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < shown; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOut,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: i == index.clamp(0, shown - 1) ? 18 : 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: i == index.clamp(0, shown - 1) ? color : color.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-          ],
         ),
       ),
     );

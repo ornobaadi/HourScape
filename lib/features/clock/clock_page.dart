@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/city.dart';
+import '../../engine/scene_look.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets_sync/widget_sync.dart';
@@ -11,6 +12,7 @@ import '../cities/places_list.dart';
 import '../lab/scene_lab_page.dart';
 import '../share/share_sky.dart';
 import 'city_clock_view.dart';
+import 'page_pills.dart';
 
 /// Home. Below 600 dp: one full-screen scene per place, swipe between them.
 /// From 600 dp (tablets, unfolded foldables, wide split-screen): the scene on
@@ -103,7 +105,8 @@ class _ClockPageState extends ConsumerState<ClockPage> {
               }
 
               final pages = _pages ??= PageController(initialPage: _index);
-              return PageView.builder(
+              final light = textOn(ref.watch(sceneFrameProvider(cities[_index])).look.skyAt(0.15)).light;
+              final pager = PageView.builder(
                 controller: pages,
                 // Keep the neighbours built so a swipe never waits on a layout.
                 allowImplicitScrolling: true,
@@ -124,6 +127,38 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                   pager: pages,
                   active: i == _index,
                 ),
+              );
+              // The dots sit above the pages, so the pill glides between places
+              // instead of being swapped with each page.
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  pager,
+                  Positioned(
+                    top: MediaQuery.paddingOf(context).top,
+                    left: 0,
+                    right: 0,
+                    height: 48,
+                    child: IgnorePointer(
+                      child: Center(
+                        child: AnimatedBuilder(
+                          animation: pages,
+                          builder: (context, _) => TweenAnimationBuilder<Color?>(
+                            tween: ColorTween(end: light ? AppColors.onDarkSky : AppColors.onLightSky),
+                            duration: const Duration(milliseconds: 420),
+                            builder: (context, color, _) => PagePills(
+                              page: pages.hasClients && pages.position.hasContentDimensions
+                                  ? (pages.page ?? _index.toDouble())
+                                  : _index.toDouble(),
+                              count: cities.length,
+                              color: color ?? AppColors.onDarkSky,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               );
             },
           );

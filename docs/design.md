@@ -159,7 +159,7 @@ Distilled from `.claude/skills/` (mobile-app-design-standards, ui-taste, fronten
 - Contrast measured against the real sky, not a token: 4.5:1 normal text, 3:1 for text ≥ 24 sp and icons.
 
 **Visual craft**
-- One accent (lamplight), one cool neutral family. No emoji, glow, glass, confetti or decorative gradients; the sky is content, not decoration.
+- One accent (lamplight), one cool neutral family. No emoji, glow, confetti or decorative gradients; the sky is content, not decoration. One exception, chosen by the owner (Dec 2026): the navigation dock is glass, so the sky shows through it; no other surface is.
 - At most one short dot-separated meta line per screen; no all-caps labels; no "→" on buttons.
 - The diorama is where the boldness goes; everything around it stays quiet.
 

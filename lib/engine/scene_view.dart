@@ -21,6 +21,7 @@ class SceneView extends StatefulWidget {
     this.loading = false,
     this.wrapLandmark,
     this.ambient = false,
+    this.wrapSky,
   });
 
   final SceneFrame frame;
@@ -39,6 +40,10 @@ class SceneView extends StatefulWidget {
 
   /// Wraps the landmark layer (the page parallax moves it).
   final Widget Function(Widget landmark)? wrapLandmark;
+
+  /// Wraps the sky layers (behind and in front of the landmark): the pager
+  /// holds them still and cross-fades them while the landmark slides.
+  final Widget Function(Widget sky)? wrapSky;
 
   /// Ambient life (twinkle, shooting stars, birds, planes) may move: the
   /// visible page only, and not in battery saver. Reduce motion stops it
@@ -113,6 +118,8 @@ class _SceneViewState extends State<SceneView>
     super.dispose();
   }
 
+  Widget _sky(Widget layer) => widget.wrapSky?.call(layer) ?? layer;
+
   Widget _landmark(Widget layer) {
     final faded = AnimatedOpacity(
       opacity: widget.loading ? 0 : 1,
@@ -139,9 +146,16 @@ class _SceneViewState extends State<SceneView>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            layer(_BackPainter(f, stars: !(_ambientOn && f.hasTwinkle))),
-            if (_ambientOn) layer(_AmbientPainter(f, _time, ambientSeed(widget.seedKey))),
-            if (SceneRenderer.hasClouds(f)) layer(_CloudPainter(f, _time)),
+            _sky(
+              Stack(
+                fit: StackFit.expand,
+                children: [
+                  layer(_BackPainter(f, stars: !(_ambientOn && f.hasTwinkle))),
+                  if (_ambientOn) layer(_AmbientPainter(f, _time, ambientSeed(widget.seedKey))),
+                  if (SceneRenderer.hasClouds(f)) layer(_CloudPainter(f, _time)),
+                ],
+              ),
+            ),
             _landmark(
               layer(
                 _FrontPainter(
@@ -153,7 +167,7 @@ class _SceneViewState extends State<SceneView>
                 ),
               ),
             ),
-            if (SceneRenderer.hasWeather(f)) layer(_WeatherPainter(f, _time)),
+            if (SceneRenderer.hasWeather(f)) _sky(layer(_WeatherPainter(f, _time))),
           ],
         ),
       ),
