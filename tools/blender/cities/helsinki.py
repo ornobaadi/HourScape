@@ -53,7 +53,7 @@ def build(kit):
     kit.box("cathedral_base", (cx, cy, 0), (22, 18, 5.0), kit.mat("base_granite", "#C9C4BA", 0.8), base=True)
     # the cross: two white arms
     kit.box("arm_ns", (cx, cy, 5.0), (9.0, 16.0, 7.0), white, base=True)
-    kit.box("arm_ew", (cx, cy, 5.0), (16.0, 9.0, 7.0), white, base=True)
+    kit.box("arm_ew", (cx, cy, 5.0), (16.0, 9.0, 6.85), white, base=True)
     portico(kit, cx, cy - 8.0, -1, white)
     for x in range(-3, 4, 3):
         kit.opening("cathedral_window", (cx + x, cy - 4.55, 6.5), 1.0, 3.0, 0.15, M.window_glow, pointed=False)
