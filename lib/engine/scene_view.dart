@@ -102,6 +102,7 @@ class _SceneViewState extends State<SceneView>
     } else if (!_animates && _ticker.isActive) {
       _ticker.stop();
       _time.value = 0;
+      _lastPaint = 0; // a restarted ticker counts from zero again
     }
   }
 

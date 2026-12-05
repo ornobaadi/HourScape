@@ -80,7 +80,7 @@ class SceneRenderer {
   // ones (clouds, weather); sky and landmark repaint once a minute.
 
   /// Static: sky, golden-hour shafts, stars, moon. [stars] is false when
-  /// [paintAmbient] draws them twinkling instead.
+  /// [paintAmbient] draws the stars twinkling, and the moon over them.
   static void paintBack(
     ui.Canvas canvas,
     ui.Size size,
@@ -90,15 +90,20 @@ class SceneRenderer {
   }) {
     _sky(canvas, size, f);
     _shafts(canvas, size, f);
-    if (stars) _stars(canvas, size, f, 0);
-    _moon(canvas, size, f, layout);
+    if (stars) {
+      _stars(canvas, size, f, 0);
+      _moon(canvas, size, f, layout);
+    }
   }
 
   /// Animated, behind the clouds: twinkling stars, shooting stars, birds and
   /// a plane's lights (see [SceneAmbient]). Live view only; [seed] varies
   /// the timing per place.
   static void paintAmbient(ui.Canvas canvas, ui.Size size, SceneFrame f, double t, {int seed = 0}) {
-    if (f.hasTwinkle) _stars(canvas, size, f, t);
+    if (f.hasTwinkle) {
+      _stars(canvas, size, f, t);
+      _moon(canvas, size, f, SceneLayout.portrait); // over the stars, as in paintBack
+    }
     if (f.hasShootingStars) _shootingStar(canvas, size, shootingStarAt(t, seed));
     if (f.hasAircraft) _aircraft(canvas, size, t, aircraftAt(t, seed));
     if (f.hasBirds) _birds(canvas, size, f, t, birdsAt(t, seed));

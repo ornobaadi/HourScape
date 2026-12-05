@@ -58,9 +58,9 @@ void main() {
       }
     });
 
-    test('birds cross once per 50 s, planes once per 2 min', () {
+    test('birds cross once per 50 s, planes once per 4 min', () {
       expect(_starts(birdsAt, 500).length, 10);
-      expect(_starts(aircraftAt, 1200).length, 10);
+      expect(_starts(aircraftAt, 2400).length, 10);
     });
 
     test('places get different timing; the same place the same', () {

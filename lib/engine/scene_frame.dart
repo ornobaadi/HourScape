@@ -139,12 +139,12 @@ SkyPass? birdsAt(double t, int seed) {
   return (p: p, x: 0, y: 0.12 + 0.2 * ambientHash(k, seed + 12), leftToRight: ambientHash(k, seed + 13) > 0.5);
 }
 
-/// A plane's lights: once per 2 min cycle, 60 s to cross, rarely low.
+/// A plane's lights: once per 4 min cycle, 60 s to cross.
 SkyPass? aircraftAt(double t, int seed) {
   if (t <= 0) return null;
-  const period = 120.0, length = 60.0;
+  const period = 240.0, length = 60.0;
   final k = (t / period).floor();
-  final start = k * period + ambientHash(k, seed + 21) * 55;
+  final start = k * period + ambientHash(k, seed + 21) * 175;
   final p = (t - start) / length;
   if (p < 0 || p > 1) return null;
   return (p: p, x: 0, y: 0.08 + 0.18 * ambientHash(k, seed + 22), leftToRight: ambientHash(k, seed + 23) > 0.5);
