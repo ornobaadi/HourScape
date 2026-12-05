@@ -79,12 +79,32 @@ class SceneRenderer {
   // them as separate layers so that animated frames only redraw the moving
   // ones (clouds, weather); sky and landmark repaint once a minute.
 
-  /// Static: sky, stars, moon.
-  static void paintBack(ui.Canvas canvas, ui.Size size, SceneFrame f, {SceneLayout layout = SceneLayout.portrait}) {
+  /// Static: sky, golden-hour shafts, stars, moon. [stars] is false when
+  /// [paintAmbient] draws them twinkling instead.
+  static void paintBack(
+    ui.Canvas canvas,
+    ui.Size size,
+    SceneFrame f, {
+    SceneLayout layout = SceneLayout.portrait,
+    bool stars = true,
+  }) {
     _sky(canvas, size, f);
-    _stars(canvas, size, f, 0);
+    _shafts(canvas, size, f);
+    if (stars) _stars(canvas, size, f, 0);
     _moon(canvas, size, f, layout);
   }
+
+  /// Animated, behind the clouds: twinkling stars, shooting stars, birds and
+  /// a plane's lights (see [SceneAmbient]). Live view only; [seed] varies
+  /// the timing per place.
+  static void paintAmbient(ui.Canvas canvas, ui.Size size, SceneFrame f, double t, {int seed = 0}) {
+    if (f.hasTwinkle) _stars(canvas, size, f, t);
+    if (f.hasShootingStars) _shootingStar(canvas, size, shootingStarAt(t, seed));
+    if (f.hasAircraft) _aircraft(canvas, size, t, aircraftAt(t, seed));
+    if (f.hasBirds) _birds(canvas, size, f, t, birdsAt(t, seed));
+  }
+
+  static bool hasAmbient(SceneFrame f) => f.hasAmbient;
 
   /// Animated (drifts with [t]): clouds and holiday fireworks, behind the
   /// landmark.
@@ -158,6 +178,86 @@ class SceneRenderer {
       final tw = 0.6 + 0.4 * math.sin(t * (0.8 + rnd.nextDouble() * 2) + i);
       paint.color = _c(_white, vis * tw * (1 - y / (s.height * 0.75)));
       canvas.drawCircle(ui.Offset(x, y), r, paint);
+    }
+  }
+
+  /// Soft diagonal bands of low sun from the sun's side (the one place the
+  /// design's "no glow" rule bends: sky only, never UI).
+  static void _shafts(ui.Canvas canvas, ui.Size s, SceneFrame f) {
+    final k = f.shafts;
+    if (k <= 0.01) return;
+    final fromLeft = f.sun.isMorning;
+    final origin = ui.Offset(fromLeft ? -s.width * 0.1 : s.width * 1.1, s.height * 0.42);
+    final paint = ui.Paint()..blendMode = ui.BlendMode.plus;
+    const bands = [(-0.32, 0.05), (-0.18, 0.035), (-0.05, 0.06), (0.1, 0.03)];
+    for (final (angle, width) in bands) {
+      final a = fromLeft ? angle : math.pi - angle;
+      final far = s.width * 1.6;
+      final dir = ui.Offset(math.cos(a), math.sin(a));
+      final side = ui.Offset(-dir.dy, dir.dx) * (far * width);
+      final end = origin + dir * far;
+      final path = ui.Path()
+        ..moveTo(origin.dx, origin.dy)
+        ..lineTo(end.dx + side.dx, end.dy + side.dy)
+        ..lineTo(end.dx - side.dx, end.dy - side.dy)
+        ..close();
+      paint.shader = ui.Gradient.linear(origin, end, [_c(_lit, 0.16 * k), _c(_lit, 0)]);
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  static void _shootingStar(ui.Canvas canvas, ui.Size s, SkyPass? pass) {
+    if (pass == null) return;
+    final dx = pass.leftToRight ? 1.0 : -1.0;
+    final travel = s.width * 0.28;
+    final head = ui.Offset(s.width * pass.x + dx * travel * pass.p, s.height * pass.y + travel * 0.42 * pass.p);
+    final tail = head - ui.Offset(dx * travel * 0.4, travel * 0.17);
+    final a = math.sin(math.pi * pass.p);
+    canvas.drawLine(
+      tail,
+      head,
+      ui.Paint()
+        ..strokeWidth = 1.6
+        ..strokeCap = ui.StrokeCap.round
+        ..shader = ui.Gradient.linear(tail, head, [_c(_white, 0), _c(_white, 0.9 * a)]),
+    );
+    canvas.drawCircle(head, 1.6, ui.Paint()..color = _c(_white, a));
+  }
+
+  static void _aircraft(ui.Canvas canvas, ui.Size s, double t, SkyPass? pass) {
+    if (pass == null) return;
+    final x = pass.leftToRight ? -0.05 + 1.1 * pass.p : 1.05 - 1.1 * pass.p;
+    final c = ui.Offset(s.width * x, s.height * pass.y);
+    canvas.drawCircle(c, 1.1, ui.Paint()..color = _c(_white, 0.7));
+    // Red beacon: a short blink every 1.2 s.
+    if (t % 1.2 < 0.14) canvas.drawCircle(c.translate(3, 0), 1.5, ui.Paint()..color = const ui.Color(0xFFFF5A4E));
+  }
+
+  static void _birds(ui.Canvas canvas, ui.Size s, SceneFrame f, double t, SkyPass? pass) {
+    if (pass == null) return;
+    final dir = pass.leftToRight ? 1.0 : -1.0;
+    final lead = ui.Offset(
+      s.width * (pass.leftToRight ? -0.12 + 1.24 * pass.p : 1.12 - 1.24 * pass.p),
+      s.height * pass.y + math.sin(pass.p * math.pi * 2) * s.height * 0.01,
+    );
+    final span = s.width * 0.016;
+    final ink = _c(f.look.skyTop.scale(0.35), 0.75);
+    final paint = ui.Paint()
+      ..color = ink
+      ..style = ui.PaintingStyle.stroke
+      ..strokeWidth = 1.3
+      ..strokeCap = ui.StrokeCap.round;
+    // A loose V of seven, each flapping on its own beat.
+    for (var i = 0; i < 7; i++) {
+      final row = (i + 1) ~/ 2;
+      final wing = i.isOdd ? -1.0 : 1.0;
+      final c = lead + ui.Offset(-dir * row * span * 2.2, wing * row * span * 1.3);
+      final flap = math.sin(t * 7 + i * 1.7) * span * 0.45;
+      final path = ui.Path()
+        ..moveTo(c.dx - span, c.dy - flap)
+        ..quadraticBezierTo(c.dx - span * 0.4, c.dy - span * 0.25, c.dx, c.dy)
+        ..quadraticBezierTo(c.dx + span * 0.4, c.dy - span * 0.25, c.dx + span, c.dy - flap);
+      canvas.drawPath(path, paint);
     }
   }
 

@@ -28,7 +28,12 @@ class _ClockPageState extends ConsumerState<ClockPage> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: WidgetSync.updateAll);
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        WidgetSync.updateAll();
+        ref.invalidate(ambientMotionProvider); // battery saver may have changed
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => WidgetSync.updateAll());
   }
 
@@ -101,7 +106,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                 allowImplicitScrolling: true,
                 itemCount: cities.length,
                 onPageChanged: (i) {
-                  _index = i;
+                  setState(() => _index = i);
                   ref.read(focusIndexProvider.notifier).set(i);
                   HapticFeedback.selectionClick(); // a soft detent as each place settles
                 },
@@ -114,6 +119,7 @@ class _ClockPageState extends ConsumerState<ClockPage> {
                   onNext: i < cities.length - 1 ? () => _goTo(i + 1) : null,
                   onPrevious: i > 0 ? () => _goTo(i - 1) : null,
                   pager: pages,
+                  active: i == _index,
                 ),
               );
             },

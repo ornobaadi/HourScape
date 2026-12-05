@@ -34,9 +34,13 @@ class CityClockView extends ConsumerStatefulWidget {
     this.onNext,
     this.onPrevious,
     this.pager,
+    this.active = true,
   });
 
   final City city;
+
+  /// The page on screen: only it runs the sky's ambient motion.
+  final bool active;
 
   /// The home PageView's controller: the landmark drifts at a slower pace
   /// than the page while swiping (parallax). Null in the two-pane layout.
@@ -218,6 +222,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
             reserveTop: _timeBottom == 0 ? 0 : _timeBottom + AppSpace.s,
             loading: !imagesAsync.hasValue,
             wrapLandmark: _parallax,
+            ambient: widget.active && (ref.watch(ambientMotionProvider).value ?? false),
           ),
           if (top.scrim > 0) _Scrim(alignment: Alignment.topCenter, light: top.light, opacity: top.scrim),
           if (bottom.scrim > 0) _Scrim(alignment: Alignment.bottomCenter, light: bottom.light, opacity: bottom.scrim),

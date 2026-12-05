@@ -224,6 +224,7 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
                   seedKey: city.id,
                   reserveBottom: 240 + padding.bottom,
                   loading: !images.hasValue,
+                  ambient: ref.watch(ambientMotionProvider).value ?? false,
                 );
               },
             ),

@@ -6,8 +6,10 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Shader
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -15,9 +17,13 @@ import android.os.SystemClock
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import java.io.File
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.sin
 import kotlin.random.Random
+
+private const val STAR_PERIOD = 30f
+private const val STAR_LENGTH = 0.9f
 
 /**
  * Live wallpaper (P3-02): one place's scene under its real sky, lit by its
@@ -25,6 +31,7 @@ import kotlin.random.Random
  * Dart by WidgetSync, with the same SceneRenderer as the app, into
  * `wallpaper_path` and refreshed every ~30 min and whenever the app opens.
  *
+ * Shooting stars on clear nights are live too (4th `wallpaper_fx` field).
  * Rain, snow and lightning are live: Dart leaves them out of the picture and
  * writes their strength to `wallpaper_fx` ("rain,snow,thunder"); this service
  * animates them on top, with the same motion as the app's
@@ -51,6 +58,11 @@ class SceneWallpaperService : WallpaperService() {
         private var rain = 0f
         private var snow = 0f
         private var thunder = false
+
+        // Clear dark night: a shooting star now and then. Frames are drawn
+        // only while one crosses, so the night costs almost nothing.
+        private var stars = false
+        private val starPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
 
         // Particles: x0, y0 (0..1), speed, size/phase. Seeded, as in Dart.
         private var drops = FloatArray(0)
@@ -115,6 +127,7 @@ class SceneWallpaperService : WallpaperService() {
             rain = p?.getOrNull(0)?.toFloatOrNull() ?: 0f
             snow = p?.getOrNull(1)?.toFloatOrNull() ?: 0f
             thunder = p?.getOrNull(2) == "1"
+            stars = p?.getOrNull(3) == "1"
             val rnd = Random(99)
             drops = FloatArray((200 * rain).toInt() * 3) { rnd.nextFloat() }
             flakes = FloatArray((160 * snow).toInt() * 4) { rnd.nextFloat() }
@@ -158,13 +171,57 @@ class SceneWallpaperService : WallpaperService() {
                     canvas.drawBitmap(bmp, m, paint)
                 }
                 if (animated()) weather(canvas, t)
+                if (stars && !power.isPowerSaveMode) shootingStar(canvas, t)
             } finally {
                 try {
                     holder.unlockCanvasAndPost(canvas)
                 } catch (e: Exception) {
                 }
             }
-            if (visible && animated()) handler.postDelayed(frame, 33)
+            if (!visible) return
+            when {
+                animated() -> handler.postDelayed(frame, 33)
+                stars && !power.isPowerSaveMode -> handler.postDelayed(frame, nextStarDelay(t))
+            }
+        }
+
+        /** Same schedule as shootingStarAt in scene_frame.dart (seed 0). */
+        private fun hash(k: Int, salt: Int): Float {
+            val v = sin(k * 12.9898 + salt * 78.233) * 43758.5453
+            return (v - floor(v)).toFloat()
+        }
+
+        private fun starStart(k: Int) = k * STAR_PERIOD + 4f + hash(k, 0) * 22f
+
+        /** ms until the next frame: 33 while a star crosses, else until the next one. */
+        private fun nextStarDelay(t: Float): Long {
+            val k = floor(t / STAR_PERIOD).toInt()
+            for (c in k..k + 1) {
+                val s = starStart(c)
+                if (t < s) return ((s - t) * 1000).toLong().coerceAtLeast(33)
+                if (t <= s + STAR_LENGTH) return 33
+            }
+            return 1000
+        }
+
+        private fun shootingStar(c: Canvas, t: Float) {
+            val k = floor(t / STAR_PERIOD).toInt()
+            val p = (t - starStart(k)) / STAR_LENGTH
+            if (p < 0f || p > 1f) return
+            val w = c.width.toFloat()
+            val h = c.height.toFloat()
+            val dx = if (hash(k, 3) > 0.5f) 1f else -1f
+            val travel = w * 0.28f
+            val hx = w * (0.15f + 0.6f * hash(k, 1)) + dx * travel * p
+            val hy = h * (0.05f + 0.22f * hash(k, 2)) + travel * 0.42f * p
+            val a = sin(Math.PI * p).toFloat()
+            starPaint.strokeWidth = 1.6f * density
+            starPaint.shader = LinearGradient(
+                hx - dx * travel * 0.4f, hy - travel * 0.17f, hx, hy,
+                Color.argb(0, 255, 255, 255), Color.argb((0.9f * a * 255).toInt(), 255, 255, 255),
+                Shader.TileMode.CLAMP,
+            )
+            c.drawLine(hx - dx * travel * 0.4f, hy - travel * 0.17f, hx, hy, starPaint)
         }
 
         /** Mirrors SceneRenderer._precipitation and the lightning flash. */

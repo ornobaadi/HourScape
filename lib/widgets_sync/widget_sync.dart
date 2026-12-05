@@ -231,7 +231,8 @@ class WidgetSync {
     final fx = scene.frame.fx;
     await HomeWidget.saveWidgetData<String>(
       'wallpaper_fx',
-      '${fx.rain.toStringAsFixed(2)},${fx.snow.toStringAsFixed(2)},${fx.thunder ? 1 : 0}',
+      '${fx.rain.toStringAsFixed(2)},${fx.snow.toStringAsFixed(2)},${fx.thunder ? 1 : 0},'
+      '${scene.frame.hasShootingStars ? 1 : 0}',
     );
     final file = File('${dir.path}/wallpaper.png');
     await file.writeAsBytes(png, flush: true);

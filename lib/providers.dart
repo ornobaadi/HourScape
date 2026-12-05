@@ -166,6 +166,18 @@ final deviceTimeZoneProvider = FutureProvider<String?>((ref) async {
   }
 });
 
+/// Ambient sky life (twinkling stars, shooting stars, birds, planes) may
+/// run: not in battery saver. Read at start and again on resume. Tests turn
+/// it off, since an always-moving sky never settles.
+final ambientMotionProvider = FutureProvider<bool>((ref) async {
+  try {
+    final saver = await const MethodChannel('hourscape/device').invokeMethod<bool>('powerSave');
+    return !(saver ?? false);
+  } catch (_) {
+    return true;
+  }
+});
+
 /// First guess at home for onboarding: the biggest place in the phone's time
 /// zone, else in its UTC offset. No location permission involved.
 final suggestedHomeProvider = FutureProvider<City?>((ref) async {

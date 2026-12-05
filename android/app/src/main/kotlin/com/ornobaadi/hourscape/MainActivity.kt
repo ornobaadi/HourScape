@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.ContentUris
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.PowerManager
 import android.provider.CalendarContract
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,7 +22,8 @@ import java.util.TimeZone
  * - `hourscape/wallpaper` (P3-02): opens the system preview for the live
  *   wallpaper and says whether it is the current one.
  * - `hourscape/device`: the phone's IANA time zone, so onboarding can
- *   suggest home without asking for location.
+ *   suggest home without asking for location; and battery saver, which
+ *   stops the sky's ambient motion.
  */
 class MainActivity : FlutterActivity() {
     private var pendingPermission: MethodChannel.Result? = null
@@ -62,6 +64,9 @@ class MainActivity : FlutterActivity() {
         MethodChannel(messenger, "hourscape/device").setMethodCallHandler { call, result ->
             when (call.method) {
                 "timeZone" -> result.success(TimeZone.getDefault().id)
+                "powerSave" -> result.success(
+                    (getSystemService(POWER_SERVICE) as PowerManager).isPowerSaveMode,
+                )
                 else -> result.notImplemented()
             }
         }

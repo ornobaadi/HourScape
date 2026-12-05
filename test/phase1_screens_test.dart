@@ -173,6 +173,7 @@ void main() {
       expect(find.text('Every place,\nunder its real sky.'), findsNothing);
       expect(find.byTooltip('Now'), findsOneWidget);
       expect(find.text('Add place'), findsNothing); // not the empty places list
+      expect(find.text('London'), findsOneWidget); // the time-zone home
     });
   });
 }

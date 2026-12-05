@@ -48,6 +48,9 @@ final testOverrides = [
   minuteProvider.overrideWith((ref) => Stream.value(fixedNow)),
   weatherTickProvider.overrideWith((ref) => Stream.value(0)),
   weatherRepositoryProvider.overrideWithValue(FakeWeatherRepository()),
+  // Platform channels never answer inside the fake test clock.
+  deviceTimeZoneProvider.overrideWith((ref) async => 'Europe/London'),
+  ambientMotionProvider.overrideWith((ref) async => false),
   sceneImagesProvider.overrideWith((ref, city) async => null),
   sceneAssetProvider.overrideWith((ref, city) async => null),
 ];

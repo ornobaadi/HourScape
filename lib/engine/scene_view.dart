@@ -20,6 +20,7 @@ class SceneView extends StatefulWidget {
     this.reserveTop = 0,
     this.loading = false,
     this.wrapLandmark,
+    this.ambient = false,
   });
 
   final SceneFrame frame;
@@ -39,6 +40,11 @@ class SceneView extends StatefulWidget {
   /// Wraps the landmark layer (the page parallax moves it).
   final Widget Function(Widget landmark)? wrapLandmark;
 
+  /// Ambient life (twinkle, shooting stars, birds, planes) may move: the
+  /// visible page only, and not in battery saver. Reduce motion stops it
+  /// regardless.
+  final bool ambient;
+
   @override
   State<SceneView> createState() => _SceneViewState();
 }
@@ -49,19 +55,30 @@ class _SceneViewState extends State<SceneView>
   late final Ticker _ticker;
   bool _reduceMotion = false;
 
-  bool get _animates {
-    if (_reduceMotion) return false;
+  bool _lastTick = false;
+  double _lastPaint = 0;
+
+  bool get _weatherMoves {
     final fx = widget.frame.fx;
     return fx.rain > 0 || fx.snow > 0 || fx.cloud > 0.05 || fx.thunder || widget.frame.fireworks;
   }
+
+  bool get _ambientOn => !_reduceMotion && widget.ambient && SceneRenderer.hasAmbient(widget.frame);
+
+  bool get _animates => !_reduceMotion && (_weatherMoves || _ambientOn);
 
   @override
   void initState() {
     super.initState();
     // Full display rate while weather moves: rain and drifting clouds at
     // 30 fps read as stutter. Still scenes cost no frames at all.
+    // Ambient life alone runs at about 30 fps: twinkles and birds don't need
+    // more, and the frames left out cost nothing.
     _ticker = createTicker((elapsed) {
-      _time.value = elapsed.inMicroseconds / 1e6;
+      final t = elapsed.inMicroseconds / 1e6;
+      if (!_lastTick && t - _lastPaint < 1 / 31) return;
+      _lastPaint = t;
+      _time.value = t;
     });
   }
 
@@ -79,6 +96,7 @@ class _SceneViewState extends State<SceneView>
   }
 
   void _syncTicker() {
+    _lastTick = _weatherMoves;
     if (_animates && !_ticker.isActive) {
       _ticker.start();
     } else if (!_animates && _ticker.isActive) {
@@ -120,7 +138,8 @@ class _SceneViewState extends State<SceneView>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            layer(_BackPainter(f)),
+            layer(_BackPainter(f, stars: !(_ambientOn && f.hasTwinkle))),
+            if (_ambientOn) layer(_AmbientPainter(f, _time, ambientSeed(widget.seedKey))),
             if (SceneRenderer.hasClouds(f)) layer(_CloudPainter(f, _time)),
             _landmark(
               layer(
@@ -142,15 +161,28 @@ class _SceneViewState extends State<SceneView>
 }
 
 class _BackPainter extends CustomPainter {
-  _BackPainter(this.frame);
+  _BackPainter(this.frame, {required this.stars});
   final SceneFrame frame;
+  final bool stars;
 
   @override
-  void paint(Canvas canvas, Size size) =>
-      SceneRenderer.paintBack(canvas, size, frame);
+  void paint(Canvas canvas, Size size) => SceneRenderer.paintBack(canvas, size, frame, stars: stars);
 
   @override
-  bool shouldRepaint(_BackPainter old) => old.frame != frame;
+  bool shouldRepaint(_BackPainter old) => old.frame != frame || old.stars != stars;
+}
+
+class _AmbientPainter extends CustomPainter {
+  _AmbientPainter(this.frame, this.time, this.seed) : super(repaint: time);
+  final SceneFrame frame;
+  final ValueNotifier<double> time;
+  final int seed;
+
+  @override
+  void paint(Canvas canvas, Size size) => SceneRenderer.paintAmbient(canvas, size, frame, time.value, seed: seed);
+
+  @override
+  bool shouldRepaint(_AmbientPainter old) => old.frame != frame || old.seed != seed;
 }
 
 class _FrontPainter extends CustomPainter {

@@ -3,6 +3,8 @@
 /// test and to reuse in the background widget renderer.
 library;
 
+import 'dart:math' as math;
+
 import '../core/calendar/festivals.dart';
 import '../core/solar/moon.dart';
 import '../core/solar/solar.dart';
@@ -84,4 +86,92 @@ Map<LightKey, double> lightWeights(double el, {required bool isMorning}) {
     return {LightKey.night: 1 - t, golden: t};
   }
   return {LightKey.night: 1};
+}
+
+// ------------------------------------------------------------- ambient life
+// Small things that make a still sky feel alive: twinkling stars, a
+// shooting star now and then, birds at dawn and dusk, a plane's lights at
+// night and light shafts at golden hour. What is on depends only on the
+// frame; when each passes depends only on the animation time and a per-place
+// seed, so the live view, tests and the wallpaper (SceneWallpaperService.kt
+// uses the same hash) agree. Static renders (t <= 0) show none of the moving
+// ones.
+
+/// A stable 0..1 number for cycle [k] and [salt] (the classic shader hash).
+/// SceneWallpaperService.kt has the same function.
+double ambientHash(int k, int salt) {
+  final v = math.sin(k * 12.9898 + salt * 78.233) * 43758.5453;
+  return v - v.floorToDouble();
+}
+
+/// A stable seed for a place id.
+int ambientSeed(String key) => key.codeUnits.fold(7, (a, c) => (a * 31 + c) & 0xFFFF);
+
+/// One pass of something across the sky: progress [p] 0..1, start point in
+/// canvas fractions, and direction.
+typedef SkyPass = ({double p, double x, double y, bool leftToRight});
+
+/// A shooting star: one per 30 s cycle, at a random moment in it (so 8 to
+/// 52 s apart), lasting 0.9 s.
+SkyPass? shootingStarAt(double t, int seed) {
+  if (t <= 0) return null;
+  const period = 30.0, length = 0.9;
+  final k = (t / period).floor();
+  final start = k * period + 4 + ambientHash(k, seed) * 22;
+  final p = (t - start) / length;
+  if (p < 0 || p > 1) return null;
+  return (
+    p: p,
+    x: 0.15 + 0.6 * ambientHash(k, seed + 1),
+    y: 0.05 + 0.22 * ambientHash(k, seed + 2),
+    leftToRight: ambientHash(k, seed + 3) > 0.5,
+  );
+}
+
+/// A small flock crossing the sky: once per 50 s cycle, 18 s to cross.
+SkyPass? birdsAt(double t, int seed) {
+  if (t <= 0) return null;
+  const period = 50.0, length = 18.0;
+  final k = (t / period).floor();
+  final start = k * period + 2 + ambientHash(k, seed + 11) * 28;
+  final p = (t - start) / length;
+  if (p < 0 || p > 1) return null;
+  return (p: p, x: 0, y: 0.12 + 0.2 * ambientHash(k, seed + 12), leftToRight: ambientHash(k, seed + 13) > 0.5);
+}
+
+/// A plane's lights: once per 2 min cycle, 60 s to cross, rarely low.
+SkyPass? aircraftAt(double t, int seed) {
+  if (t <= 0) return null;
+  const period = 120.0, length = 60.0;
+  final k = (t / period).floor();
+  final start = k * period + ambientHash(k, seed + 21) * 55;
+  final p = (t - start) / length;
+  if (p < 0 || p > 1) return null;
+  return (p: p, x: 0, y: 0.08 + 0.18 * ambientHash(k, seed + 22), leftToRight: ambientHash(k, seed + 23) > 0.5);
+}
+
+extension SceneAmbient on SceneFrame {
+  bool get _dry => fx.rain <= 0.01 && fx.snow <= 0.01 && !fx.thunder;
+
+  /// Stars are out and twinkle.
+  bool get hasTwinkle => look.night > 0.5 && fx.cloud < 0.6;
+
+  /// Clear, dark nights only.
+  bool get hasShootingStars => look.night > 0.7 && fx.cloud < 0.3 && _dry;
+
+  /// Dawn and dusk (sun between -4° and 10°), no rain or snow.
+  bool get hasBirds => sun.elevation >= -4 && sun.elevation <= 10 && _dry && fx.cloud < 0.7;
+
+  bool get hasAircraft => look.night > 0.6 && fx.cloud < 0.5;
+
+  /// Anything that moves without weather.
+  bool get hasAmbient => hasTwinkle || hasShootingStars || hasBirds || hasAircraft;
+
+  /// Golden-hour light shafts, 0..1: the sun between 0° and 8°, strongest
+  /// at 4°, gone under cloud or rain.
+  double get shafts {
+    final el = sun.elevation;
+    if (el <= 0 || el >= 8 || !_dry) return 0;
+    return math.sin(math.pi * el / 8) * (1 - fx.cloud).clamp(0.0, 1.0);
+  }
 }
