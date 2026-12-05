@@ -16,7 +16,7 @@ void main() {
 
   const expected = {
     'surat-in': 'arch_tropical_city',
-    'chennai-in': 'arch_tropical_city',
+    'madurai-in': 'arch_tropical_city',
     'kinshasa-cd': 'arch_tropical_city',
     'houston-us': 'arch_tropical_city',
     'perth-au': 'arch_tropical_city',
