@@ -52,7 +52,9 @@ void main() {
     test('${e.key} → ${e.value}', () {
       final city = places[e.key];
       expect(city, isNotNull, reason: '${e.key} not in the catalogue');
-      expect(catalog.resolve(city!)!.id, e.value);
+      // The rules alone: places in a country with a national landmark show
+      // that instead (national_fallback_test.dart).
+      expect(catalog.resolveArchetype(city!)!.id, e.value);
     });
   }
 

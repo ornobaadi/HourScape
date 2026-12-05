@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "mexico_city",
+    "national_of": "MX",
     "title": "Angel of Independence",
     "places": ["mexico-city-mx"],
     "lat": 19.4270,

@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "marrakesh",
+    "national_of": "MA",
     "title": "Koutoubia Mosque",
     "places": ["marrakesh-ma"],
     "lat": 31.6237,

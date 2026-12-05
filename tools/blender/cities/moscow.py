@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "moscow",
+    "national_of": "RU",
     "title": "St Basil's Cathedral",
     "places": ["moscow-ru"],
     "lat": 55.7525,

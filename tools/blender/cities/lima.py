@@ -12,6 +12,7 @@ from cities._common import lamps, wash
 
 CITY = {
     "id": "lima",
+    "national_of": "PE",
     "title": "Cathedral of Lima",
     "places": ["lima-pe"],
     "lat": -12.0464, "lon": -77.0300, "tz_hours": -5,

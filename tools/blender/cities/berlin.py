@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "berlin",
+    "national_of": "DE",
     "title": "Brandenburg Gate",
     "places": ["berlin-de"],
     "lat": 52.5163,

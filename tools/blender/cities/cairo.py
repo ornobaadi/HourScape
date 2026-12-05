@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "cairo",
+    "national_of": "EG",
     "title": "Pyramids of Giza",
     "places": ["cairo-eg", "giza-eg"],
     "lat": 29.9792,

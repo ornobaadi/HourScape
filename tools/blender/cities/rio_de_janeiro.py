@@ -13,6 +13,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "rio_de_janeiro",
+    "national_of": "BR",
     "title": "Christ the Redeemer",
     "places": ["rio-de-janeiro-br"],
     "lat": -22.9519,

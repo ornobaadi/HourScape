@@ -11,6 +11,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "cape_town",
+    "national_of": "ZA",
     "title": "Table Mountain",
     "places": ["cape-town-za"],
     "lat": -33.9628,

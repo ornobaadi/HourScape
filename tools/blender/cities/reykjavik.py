@@ -8,6 +8,7 @@ import math
 
 CITY = {
     "id": "reykjavik",
+    "national_of": "IS",
     "title": "Hallgrímskirkja",
     "places": ["reykjavik-is"],
     "lat": 64.1417,

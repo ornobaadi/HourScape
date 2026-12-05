@@ -12,6 +12,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "jakarta",
+    "national_of": "ID",
     "title": "Monas",
     "places": ["jakarta-id"],
     "lat": -6.1754,

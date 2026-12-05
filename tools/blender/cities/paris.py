@@ -7,6 +7,7 @@ import math
 
 CITY = {
     "id": "paris",
+    "national_of": "FR",
     "title": "Eiffel Tower",
     "places": ["paris-fr"],
     "lat": 48.8584,

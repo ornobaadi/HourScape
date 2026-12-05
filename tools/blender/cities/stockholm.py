@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "stockholm",
+    "national_of": "SE",
     "title": "Stockholm City Hall",
     "places": ["stockholm-se"],
     "lat": 59.3275,

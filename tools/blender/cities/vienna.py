@@ -12,6 +12,7 @@ from cities._common import lamps, traffic
 
 CITY = {
     "id": "vienna",
+    "national_of": "AT",
     "title": "St. Stephen's Cathedral",
     "places": ["vienna-at"],
     "lat": 48.2085,

@@ -12,6 +12,7 @@ from cities._common import wash
 
 CITY = {
     "id": "seoul",
+    "national_of": "KR",
     "title": "N Seoul Tower",
     "places": ["seoul-kr"],
     "lat": 37.5512,

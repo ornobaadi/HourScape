@@ -14,6 +14,7 @@ from cities._common import lamps, three_wheeler
 
 CITY = {
     "id": "colombo",
+    "national_of": "LK",
     "title": "Lotus Tower",
     "places": ["colombo-lk"],
     "lat": 6.9271,

@@ -14,6 +14,7 @@ from cities._common import lamps, wash
 
 CITY = {
     "id": "manila",
+    "national_of": "PH",
     "title": "Rizal Monument",
     "places": ["manila-ph"],
     "lat": 14.5819,

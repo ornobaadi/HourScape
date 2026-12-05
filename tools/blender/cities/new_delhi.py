@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "new_delhi",
+    "national_of": "IN",
     "title": "India Gate",
     "places": ["new-delhi-in", "delhi-in"],
     "lat": 28.6129,

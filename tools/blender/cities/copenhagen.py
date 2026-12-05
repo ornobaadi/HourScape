@@ -13,6 +13,7 @@ from cities._common import lamps, traffic
 
 CITY = {
     "id": "copenhagen",
+    "national_of": "DK",
     "title": "Nyhavn",
     "places": ["copenhagen-dk"],
     "lat": 55.6799, "lon": 12.5910, "tz_hours": 1,

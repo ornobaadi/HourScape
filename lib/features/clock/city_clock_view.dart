@@ -244,7 +244,8 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     // is on screen (not the stand-in town shown while it downloads). The line
     // is reserved as soon as the catalogue says there is one, so the scene
     // doesn't shift when the art arrives.
-    final bespoke = ref.watch(sceneAssetProvider(city)).value?.cityIds.isNotEmpty ?? false;
+    // Only a place's own monument is named; a borrowed national one isn't.
+    final bespoke = ref.watch(sceneAssetProvider(city)).value?.cityIds.contains(city.id) ?? false;
     final unit = ref.watch(settingsProvider).tempUnit;
     final use24h = MediaQuery.alwaysUse24HourFormatOf(context);
     final padding = MediaQuery.paddingOf(context);

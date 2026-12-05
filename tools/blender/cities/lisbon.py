@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "lisbon",
+    "national_of": "PT",
     "title": "Belém Tower",
     "places": ["lisbon-pt"],
     "lat": 38.6916,

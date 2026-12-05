@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "beijing",
+    "national_of": "CN",
     "title": "Temple of Heaven",
     "places": ["beijing-cn"],
     "lat": 39.8822,

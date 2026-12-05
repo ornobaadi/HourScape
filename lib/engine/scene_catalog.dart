@@ -19,6 +19,11 @@ class SceneAsset {
   final String localPath;
   final Map<LightKey, String> files; // LightKey -> file name
   final List<String> cityIds; // bespoke scenes list their cities
+
+  /// ISO country code this landmark stands in for: every place in that
+  /// country without a scene of its own shows it (usually the capital's
+  /// monument). Null for most landmarks.
+  final String? nationalOf;
   final Map<String, dynamic> match; // archetypes: matching rules
   final double heightFraction; // how much of the screen height the art covers
 
@@ -39,6 +44,7 @@ class SceneAsset {
     this.mirrors = const [],
     String? localPath,
     this.cityIds = const [],
+    this.nationalOf,
     this.match = const {},
     this.heightFraction = 0.72,
     this.bounds = const [0, 0, 1, 1],
@@ -68,6 +74,7 @@ class SceneAsset {
       localPath: '$root/$path',
       files: files,
       cityIds: ((j['cities'] as List?) ?? const []).cast<String>(),
+      nationalOf: (j['nationalOf'] as String?)?.toUpperCase(),
       match: ((j['match'] as Map?) ?? const {}).cast<String, dynamic>(),
       heightFraction: (j['heightFraction'] as num?)?.toDouble() ?? 0.72,
       bounds: _bounds(j['bounds']),
@@ -104,12 +111,27 @@ class SceneCatalog {
     );
   }
 
-  /// Bespoke landmark → matching archetype → null (draw procedural skyline).
-  SceneAsset? resolve(City city) {
+  /// The place's own landmark → its country's landmark (the capital's
+  /// monument, see [SceneAsset.nationalOf]) → matching archetype → null
+  /// (draw procedural skyline).
+  SceneAsset? resolve(City city) => ownLandmark(city) ?? nationalLandmark(city) ?? resolveArchetype(city);
+
+  /// The landmark made for [city] itself, if any. Only these get the
+  /// monument's name on the placard and rank first in search.
+  SceneAsset? ownLandmark(City city) {
     for (final s in landmarks) {
       if (s.cityIds.contains(city.id)) return s;
     }
-    return resolveArchetype(city);
+    return null;
+  }
+
+  /// The landmark standing in for [city]'s whole country, if any.
+  SceneAsset? nationalLandmark(City city) {
+    final cc = city.countryCode.toUpperCase();
+    for (final s in landmarks) {
+      if (s.nationalOf == cc) return s;
+    }
+    return null;
   }
 
   /// The best generic scene for [city], ignoring landmarks. Archetypes are

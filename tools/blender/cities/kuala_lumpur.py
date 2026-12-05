@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "kuala_lumpur",
+    "national_of": "MY",
     "title": "Petronas Twin Towers",
     "places": ["kuala-lumpur-my"],
     "lat": 3.1579,

@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "budapest",
+    "national_of": "HU",
     "title": "Hungarian Parliament",
     "places": ["budapest-hu"],
     "lat": 47.5071,

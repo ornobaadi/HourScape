@@ -11,6 +11,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "athens",
+    "national_of": "GR",
     "title": "Parthenon",
     "places": ["athens-gr"],
     "lat": 37.9715,

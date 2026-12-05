@@ -43,6 +43,10 @@ def register(cid, src, remote=None):
         "files": {k: f"{k}.webp" for k in ["night", "dawn", "day", "dusk"]},
         "heightFraction": cfg.get("height_fraction", 0.72),
     }
+    # The country this landmark stands in for (places there without a scene
+    # of their own show it), usually set on the capital's scene.
+    if cfg.get("national_of"):
+        entry["nationalOf"] = cfg["national_of"]
     # Archetypes (P1-07) are matched by rules instead of listing places.
     section = "archetypes" if cfg.get("archetype") else "landmarks"
     # P1-08: landmarks download on demand unless bundled; archetypes always ship.

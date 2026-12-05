@@ -14,6 +14,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "islamabad",
+    "national_of": "PK",
     "title": "Faisal Mosque",
     "places": ["islamabad-pk", "rawalpindi-pk"],
     "lat": 33.7295, "lon": 73.0372, "tz_hours": 5,

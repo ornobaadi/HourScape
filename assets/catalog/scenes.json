@@ -13,6 +13,7 @@
       "cities": [
         "abu-dhabi-ae"
       ],
+      "nationalOf": "AE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -79,6 +80,7 @@
       "cities": [
         "amsterdam-nl"
       ],
+      "nationalOf": "NL",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -101,6 +103,7 @@
       "cities": [
         "athens-gr"
       ],
+      "nationalOf": "GR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -123,6 +126,7 @@
       "cities": [
         "auckland-nz"
       ],
+      "nationalOf": "NZ",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -145,6 +149,7 @@
       "cities": [
         "bangkok-th"
       ],
+      "nationalOf": "TH",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -211,6 +216,7 @@
       "cities": [
         "beijing-cn"
       ],
+      "nationalOf": "CN",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -255,6 +261,7 @@
       "cities": [
         "berlin-de"
       ],
+      "nationalOf": "DE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -277,6 +284,7 @@
       "cities": [
         "brussels-be"
       ],
+      "nationalOf": "BE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -299,6 +307,7 @@
       "cities": [
         "budapest-hu"
       ],
+      "nationalOf": "HU",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -321,6 +330,7 @@
       "cities": [
         "buenos-aires-ar"
       ],
+      "nationalOf": "AR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -344,6 +354,7 @@
         "cairo-eg",
         "giza-eg"
       ],
+      "nationalOf": "EG",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -366,6 +377,7 @@
       "cities": [
         "cape-town-za"
       ],
+      "nationalOf": "ZA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -475,6 +487,7 @@
       "cities": [
         "colombo-lk"
       ],
+      "nationalOf": "LK",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -497,6 +510,7 @@
       "cities": [
         "copenhagen-dk"
       ],
+      "nationalOf": "DK",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -563,6 +577,7 @@
       "cities": [
         "dhaka-bd"
       ],
+      "nationalOf": "BD",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -606,6 +621,7 @@
       "cities": [
         "doha-qa"
       ],
+      "nationalOf": "QA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -715,6 +731,7 @@
       "cities": [
         "hanoi-vn"
       ],
+      "nationalOf": "VN",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -759,6 +776,7 @@
       "cities": [
         "hong-kong-hk"
       ],
+      "nationalOf": "HK",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -826,6 +844,7 @@
         "islamabad-pk",
         "rawalpindi-pk"
       ],
+      "nationalOf": "PK",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -848,6 +867,7 @@
       "cities": [
         "istanbul-tr"
       ],
+      "nationalOf": "TR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -870,6 +890,7 @@
       "cities": [
         "jakarta-id"
       ],
+      "nationalOf": "ID",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -936,6 +957,7 @@
       "cities": [
         "kathmandu-np"
       ],
+      "nationalOf": "NP",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1002,6 +1024,7 @@
       "cities": [
         "kuala-lumpur-my"
       ],
+      "nationalOf": "MY",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1024,6 +1047,7 @@
       "cities": [
         "kuwait-city-kw"
       ],
+      "nationalOf": "KW",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1068,6 +1092,7 @@
       "cities": [
         "lagos-ng"
       ],
+      "nationalOf": "NG",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1112,6 +1137,7 @@
       "cities": [
         "lima-pe"
       ],
+      "nationalOf": "PE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1134,6 +1160,7 @@
       "cities": [
         "lisbon-pt"
       ],
+      "nationalOf": "PT",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1156,6 +1183,7 @@
       "cities": [
         "london-gb"
       ],
+      "nationalOf": "GB",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1199,6 +1227,7 @@
       "cities": [
         "madrid-es"
       ],
+      "nationalOf": "ES",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1221,6 +1250,7 @@
       "cities": [
         "manila-ph"
       ],
+      "nationalOf": "PH",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1243,6 +1273,7 @@
       "cities": [
         "marrakesh-ma"
       ],
+      "nationalOf": "MA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1287,6 +1318,7 @@
       "cities": [
         "mexico-city-mx"
       ],
+      "nationalOf": "MX",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1353,6 +1385,7 @@
       "cities": [
         "moscow-ru"
       ],
+      "nationalOf": "RU",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1441,6 +1474,7 @@
       "cities": [
         "nairobi-ke"
       ],
+      "nationalOf": "KE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1486,6 +1520,7 @@
         "new-delhi-in",
         "delhi-in"
       ],
+      "nationalOf": "IN",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1552,6 +1587,7 @@
       "cities": [
         "paris-fr"
       ],
+      "nationalOf": "FR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1595,6 +1631,7 @@
       "cities": [
         "prague-cz"
       ],
+      "nationalOf": "CZ",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1662,6 +1699,7 @@
       "cities": [
         "reykjavik-is"
       ],
+      "nationalOf": "IS",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1684,6 +1722,7 @@
       "cities": [
         "rio-de-janeiro-br"
       ],
+      "nationalOf": "BR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1706,6 +1745,7 @@
       "cities": [
         "riyadh-sa"
       ],
+      "nationalOf": "SA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1728,6 +1768,7 @@
       "cities": [
         "rome-it"
       ],
+      "nationalOf": "IT",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1816,6 +1857,7 @@
       "cities": [
         "seoul-kr"
       ],
+      "nationalOf": "KR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1860,6 +1902,7 @@
       "cities": [
         "singapore-sg"
       ],
+      "nationalOf": "SG",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1926,6 +1969,7 @@
       "cities": [
         "stockholm-se"
       ],
+      "nationalOf": "SE",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1948,6 +1992,7 @@
       "cities": [
         "sydney-au"
       ],
+      "nationalOf": "AU",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -1991,6 +2036,7 @@
       "cities": [
         "taipei-tw"
       ],
+      "nationalOf": "TW",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2013,6 +2059,7 @@
       "cities": [
         "tehran-ir"
       ],
+      "nationalOf": "IR",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2035,6 +2082,7 @@
       "cities": [
         "tokyo-jp"
       ],
+      "nationalOf": "JP",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2056,6 +2104,7 @@
       "cities": [
         "toronto-ca"
       ],
+      "nationalOf": "CA",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2121,6 +2170,7 @@
       "cities": [
         "vienna-at"
       ],
+      "nationalOf": "AT",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",
@@ -2143,6 +2193,7 @@
       "cities": [
         "washington-us"
       ],
+      "nationalOf": "US",
       "files": {
         "night": "night.webp",
         "dawn": "dawn.webp",

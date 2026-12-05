@@ -12,6 +12,7 @@ from cities._common import lamps, loft, wash
 
 CITY = {
     "id": "tehran",
+    "national_of": "IR",
     "title": "Azadi Tower",
     "places": ["tehran-ir"],
     "lat": 35.6997, "lon": 51.3380, "tz_hours": 3.5,

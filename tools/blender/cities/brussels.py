@@ -13,6 +13,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "brussels",
+    "national_of": "BE",
     "title": "Atomium",
     "places": ["brussels-be"],
     "lat": 50.8949, "lon": 4.3415, "tz_hours": 1,

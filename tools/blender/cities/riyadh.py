@@ -15,6 +15,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "riyadh",
+    "national_of": "SA",
     "title": "Kingdom Centre",
     "places": ["riyadh-sa"],
     "lat": 24.7114,

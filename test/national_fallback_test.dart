@@ -1,0 +1,48 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hourscape/data/cities/catalog_format.dart';
+import 'package:hourscape/engine/scene_catalog.dart';
+
+/// A place without its own landmark shows its country's (usually the
+/// capital's monument), and only then a generic archetype.
+void main() {
+  final catalog = SceneCatalog.fromJson(
+    jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>,
+  );
+  final places = {for (final c in parseCatalog(File('assets/catalog/cities.json').readAsStringSync())) c.id: c};
+
+  test('Bangladesh: cities with their own monument keep it; the rest show Dhaka', () {
+    expect(catalog.resolve(places['sylhet-bd']!)!.id, 'sylhet');
+    expect(catalog.resolve(places['narayanganj-bd']!)!.id, 'narayanganj');
+    expect(catalog.resolve(places['chattogram-bd']!)!.id, 'chattogram');
+    final gazipur = places['gazipur-bd']!;
+    expect(catalog.resolve(gazipur)!.id, 'dhaka');
+    expect(catalog.ownLandmark(gazipur), isNull);
+  });
+
+  test('other countries fall back to their national scene', () {
+    expect(catalog.resolve(places['lyon-fr']!)!.id, 'paris');
+    expect(catalog.resolve(places['madurai-in']!)!.id, 'new_delhi');
+    expect(catalog.resolve(places['houston-us']!)!.id, 'washington');
+  });
+
+  test('a country without a national scene still gets an archetype', () {
+    final oslo = places['oslo-no']!;
+    if (catalog.nationalLandmark(oslo) == null) {
+      expect(catalog.resolve(oslo)!.id, catalog.resolveArchetype(oslo)!.id);
+    }
+  });
+
+  test('at most one national scene per country, and it is in that country', () {
+    final seen = <String, String>{};
+    for (final l in catalog.landmarks.where((l) => l.nationalOf != null)) {
+      final cc = l.nationalOf!;
+      expect(seen[cc], isNull, reason: '$cc has ${seen[cc]} and ${l.id}');
+      seen[cc] = l.id;
+      final own = l.cityIds.map((id) => places[id]?.countryCode.toUpperCase()).toSet();
+      expect(own, contains(cc), reason: '${l.id} stands in for $cc but lists no place there');
+    }
+  });
+}

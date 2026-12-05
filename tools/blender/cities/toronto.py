@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "toronto",
+    "national_of": "CA",
     "title": "CN Tower",
     "places": ["toronto-ca"],
     "lat": 43.6426,

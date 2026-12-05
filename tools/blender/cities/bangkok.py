@@ -10,6 +10,7 @@ from cities._common import wash
 
 CITY = {
     "id": "bangkok",
+    "national_of": "TH",
     "title": "Wat Arun",
     "places": ["bangkok-th"],
     "lat": 13.7437,

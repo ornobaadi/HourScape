@@ -11,6 +11,7 @@ import math
 
 CITY = {
     "id": "singapore",
+    "national_of": "SG",
     "title": "Marina Bay Sands",
     "places": ["singapore-sg"],
     "lat": 1.2834,

@@ -13,10 +13,10 @@ void main() {
   );
   final places = {for (final c in parseCatalog(File('assets/catalog/cities.json').readAsStringSync())) c.id: c};
 
-  test('100 landmarks, every one with a name', () {
+  test('at least 100 landmarks, every one with a name', () {
     final raw = jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>;
     final landmarks = (raw['landmarks'] as List).cast<Map<String, dynamic>>();
-    expect(landmarks.length, 100);
+    expect(landmarks.length, greaterThanOrEqualTo(100));
     for (final l in landmarks) {
       expect((l['title'] as String).trim(), isNotEmpty, reason: l['id'] as String);
     }
@@ -44,9 +44,10 @@ void main() {
     });
   });
 
-  test('a town without a monument gets an archetype with no cities listed', () {
-    final asset = catalog.resolve(places['madurai-in']!);
-    expect(asset, isNotNull);
-    expect(asset!.cityIds, isEmpty);
+  test('a town without a monument has no landmark of its own to name', () {
+    final madurai = places['madurai-in']!;
+    expect(catalog.ownLandmark(madurai), isNull);
+    // It borrows India's national scene, which doesn't list it.
+    expect(catalog.resolve(madurai)!.cityIds, isNot(contains('madurai-in')));
   });
 }

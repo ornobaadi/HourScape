@@ -17,6 +17,7 @@ from cities._common import wash
 
 CITY = {
     "id": "amsterdam",
+    "national_of": "NL",
     "title": "Rijksmuseum",
     "places": ["amsterdam-nl"],
     "lat": 52.3600,

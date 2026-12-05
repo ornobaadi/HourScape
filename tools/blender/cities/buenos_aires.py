@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "buenos_aires",
+    "national_of": "AR",
     "title": "Obelisco",
     "places": ["buenos-aires-ar"],
     "lat": -34.6037,

@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "auckland",
+    "national_of": "NZ",
     "title": "Sky Tower",
     "places": ["auckland-nz"],
     "lat": -36.8485,

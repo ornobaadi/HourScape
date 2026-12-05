@@ -9,6 +9,7 @@ import math
 
 CITY = {
     "id": "hong_kong",
+    "national_of": "HK",
     "title": "Clock Tower and Victoria Harbour",
     "places": ["hong-kong-hk"],
     "lat": 22.2935,

@@ -220,7 +220,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 ],
               ),
               body: AnimatedSwitcher(
-                duration: reduce ? const Duration(milliseconds: 150) : const Duration(milliseconds: 420),
+                duration: reduce ? const Duration(milliseconds: 150) : const Duration(milliseconds: 300),
                 switchInCurve: AppMotion.emphasized,
                 switchOutCurve: Curves.easeIn,
                 transitionBuilder: (child, animation) => FadeTransition(
@@ -315,7 +315,7 @@ class _Reveal extends StatefulWidget {
     required this.child,
     this.delay = Duration.zero,
     this.wipe = false,
-    this.duration = const Duration(milliseconds: 800),
+    this.duration = const Duration(milliseconds: 520),
   });
 
   final Widget child;
@@ -473,7 +473,7 @@ class _WelcomeStep extends ConsumerStatefulWidget {
 }
 
 class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerProviderStateMixin {
-  late final AnimationController _day = AnimationController(vsync: this, duration: const Duration(seconds: 11));
+  late final AnimationController _day = AnimationController(vsync: this, duration: const Duration(milliseconds: 5200));
   static const _sweep = Duration(hours: 24);
 
   @override
@@ -575,7 +575,7 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Reveal(
-                delay: const Duration(milliseconds: 200),
+                delay: const Duration(milliseconds: 0),
                 child: Text(
                   'HourScape',
                   style: theme.textTheme.titleMedium?.copyWith(color: AppColors.accent, letterSpacing: 0.4),
@@ -584,8 +584,8 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
               const SizedBox(height: AppSpace.s),
               _Reveal(
                 wipe: true,
-                delay: const Duration(milliseconds: 450),
-                duration: const Duration(milliseconds: 1100),
+                delay: const Duration(milliseconds: 80),
+                duration: const Duration(milliseconds: 700),
                 child: Text(
                   'Every place,\nunder its real sky.',
                   style: theme.textTheme.displaySmall?.copyWith(
@@ -597,7 +597,7 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
               ),
               const SizedBox(height: AppSpace.s),
               _Reveal(
-                delay: const Duration(milliseconds: 900),
+                delay: const Duration(milliseconds: 260),
                 child: Text(
                   'See the time, the light and the weather where your people are.',
                   style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.onDarkSky2),
@@ -605,7 +605,7 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
               ),
               const SizedBox(height: AppSpace.l),
               _Reveal(
-                delay: const Duration(milliseconds: 1150),
+                delay: const Duration(milliseconds: 0),
                 child: _PrimaryButton(label: 'Start', onPressed: widget.onStart),
               ),
             ],
@@ -632,10 +632,10 @@ class _HomeStep extends ConsumerStatefulWidget {
 
 class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMixin {
   /// Rings that ping out from where the time zone found you (three times).
-  late final _ping = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+  late final _ping = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
 
   /// The scene rising into place; replays when home changes.
-  late final _land = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200));
+  late final _land = AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
 
   @override
   void didChangeDependencies() {
@@ -643,7 +643,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
     if (MediaQuery.disableAnimationsOf(context)) {
       _land.value = 1;
     } else if (!_ping.isAnimating && _ping.value == 0) {
-      _ping.repeat(count: 3);
+      _ping.repeat(count: 2);
       if (widget.city != null) _land.forward();
     }
   }
@@ -726,7 +726,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
             child: Center(
               child: _Reveal(
                 key: ValueKey('time${city.id}'),
-                delay: const Duration(milliseconds: 200),
+                delay: const Duration(milliseconds: 0),
                 child: Text(
                   '${_timeText(context, city, now)} · ${city.timezone}',
                   style: const TextStyle(
@@ -748,7 +748,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Reveal(
-                delay: const Duration(milliseconds: 600),
+                delay: const Duration(milliseconds: 0),
                 child: Text(
                   city == null ? 'Finding your sky' : 'Looks like home is',
                   style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.onDarkSky2),
@@ -759,8 +759,8 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
                 _Reveal(
                   key: ValueKey('name${city.id}'),
                   wipe: true,
-                  delay: const Duration(milliseconds: 800),
-                  duration: const Duration(milliseconds: 1000),
+                  delay: const Duration(milliseconds: 80),
+                  duration: const Duration(milliseconds: 600),
                   child: Text(
                     city.name,
                     maxLines: 2,
@@ -778,7 +778,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
                 _Reveal(
                   key: ValueKey('mark${city.id}$landmark'),
                   wipe: true,
-                  delay: const Duration(milliseconds: 1200),
+                  delay: const Duration(milliseconds: 280),
                   child: Row(
                     children: [
                       Container(width: 28, height: 1.5, color: AppColors.onDarkSky2),
@@ -803,7 +803,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
               ],
               const SizedBox(height: AppSpace.m),
               _Reveal(
-                delay: const Duration(milliseconds: 1400),
+                delay: const Duration(milliseconds: 320),
                 child: Text(
                   'Guessed from your phone\'s time zone. No location permission needed.',
                   style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.onDarkSky2),
@@ -811,7 +811,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
               ),
               const SizedBox(height: AppSpace.m),
               _Reveal(
-                delay: const Duration(milliseconds: 1550),
+                delay: const Duration(milliseconds: 0),
                 child: _PrimaryButton(
                   label: city == null ? 'Finding home…' : 'Yes, ${city.name} is home',
                   onPressed: widget.onConfirm,
@@ -819,7 +819,7 @@ class _HomeStepState extends ConsumerState<_HomeStep> with TickerProviderStateMi
               ),
               const SizedBox(height: AppSpace.s),
               _Reveal(
-                delay: const Duration(milliseconds: 1650),
+                delay: const Duration(milliseconds: 0),
                 child: _SecondaryButton(label: 'Pick another place', onPressed: widget.onPickAnother),
               ),
             ],
@@ -969,7 +969,7 @@ class _PeopleStep extends ConsumerWidget {
               ),
               itemCount: places.length + 1,
               itemBuilder: (context, i) => EntranceMotion(
-                delay: Duration(milliseconds: 120 + 40 * math.min(i, 12)),
+                delay: Duration(milliseconds: 25 * math.min(i, 9)),
                 child: i == places.length
                     ? _PlaceTile.search(onTap: onSearch)
                     : _PlaceTile(
@@ -1006,7 +1006,7 @@ class _RibbonChip extends StatelessWidget {
     padding: const EdgeInsets.only(right: 6),
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0, end: 1),
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 420),
       curve: AppMotion.emphasized,
       builder: (context, v, child) => Opacity(
         opacity: v.clamp(0.0, 1.0),
@@ -1160,7 +1160,7 @@ class _HomeScreenStep extends ConsumerStatefulWidget {
 
 class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> with SingleTickerProviderStateMixin {
   /// Icons fade in, then the widget drops onto the screen and settles.
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1000));
   bool _landed = false;
 
   @override
@@ -1323,7 +1323,7 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> with SingleTic
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _Reveal(
-                  delay: const Duration(milliseconds: 900),
+                  delay: const Duration(milliseconds: 120),
                   child: Text(
                     'Keep their skies on your home screen',
                     style: theme.textTheme.headlineSmall?.copyWith(
@@ -1334,7 +1334,7 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> with SingleTic
                 ),
                 const SizedBox(height: AppSpace.s),
                 _Reveal(
-                  delay: const Duration(milliseconds: 1000),
+                  delay: const Duration(milliseconds: 200),
                   child: Text(
                     'The widget changes with the light where they are. Or make it your live wallpaper.',
                     style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.muted),
@@ -1342,12 +1342,12 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> with SingleTic
                 ),
                 const SizedBox(height: AppSpace.m),
                 _Reveal(
-                  delay: const Duration(milliseconds: 1100),
+                  delay: const Duration(milliseconds: 0),
                   child: _PrimaryButton(label: 'Add the widget', onPressed: widget.onWidget),
                 ),
                 const SizedBox(height: AppSpace.s),
                 _Reveal(
-                  delay: const Duration(milliseconds: 1200),
+                  delay: const Duration(milliseconds: 0),
                   child: Row(
                     children: [
                       Expanded(child: _SecondaryButton(label: 'Set wallpaper', onPressed: widget.onWallpaper)),
@@ -1478,14 +1478,14 @@ class _ReadyStep extends ConsumerStatefulWidget {
 }
 
 class _ReadyStepState extends ConsumerState<_ReadyStep> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 4200));
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2300));
   bool _folded = false;
 
   @override
   void initState() {
     super.initState();
     _c.addListener(() {
-      if (!_folded && _c.value > 0.86) {
+      if (!_folded && _c.value > 0.74) {
         _folded = true;
         HapticFeedback.heavyImpact();
       }
@@ -1527,7 +1527,13 @@ class _ReadyStepState extends ConsumerState<_ReadyStep> with SingleTickerProvide
     final use24h = MediaQuery.alwaysUse24HourFormatOf(context);
     return SafeArea(
       top: false,
-      child: LayoutBuilder(
+      // A tap anywhere skips to the end.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (_c.isAnimating) _c.value = 1;
+        },
+        child: LayoutBuilder(
         builder: (context, box) {
           final cx = box.maxWidth / 2;
           final cy = box.maxHeight * 0.36;
@@ -1536,11 +1542,11 @@ class _ReadyStepState extends ConsumerState<_ReadyStep> with SingleTickerProvide
             builder: (context, _) {
               final v = _c.value;
               double seg(double a, double b) => ((v - a) / (b - a)).clamp(0.0, 1.0);
-              final fan = AppMotion.emphasized.transform(seg(0.0, 0.35));
-              final fold = Curves.easeInCubic.transform(seg(0.68, 0.9));
-              final clock = AppMotion.emphasized.transform(seg(0.8, 1.0));
-              final dot = Curves.easeOutBack.transform(seg(0.86, 1.0));
-              final words = AppMotion.emphasized.transform(seg(0.9, 1.0));
+              final fan = AppMotion.emphasized.transform(seg(0.0, 0.3));
+              final fold = Curves.easeInCubic.transform(seg(0.5, 0.78));
+              final clock = AppMotion.emphasized.transform(seg(0.62, 0.92));
+              final dot = Curves.easeOutBack.transform(seg(0.72, 0.95));
+              final words = AppMotion.emphasized.transform(seg(0.55, 0.85));
               // Fan order: home in the middle, on top.
               const spread = [0.0, -1.0, 1.0];
               return Stack(
@@ -1625,6 +1631,7 @@ class _ReadyStepState extends ConsumerState<_ReadyStep> with SingleTickerProvide
             },
           );
         },
+        ),
       ),
     );
   }

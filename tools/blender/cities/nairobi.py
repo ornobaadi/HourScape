@@ -17,6 +17,7 @@ from cities._common import lamps, wash
 
 CITY = {
     "id": "nairobi",
+    "national_of": "KE",
     "title": "Kenyatta International Convention Centre",
     "places": ["nairobi-ke"],
     "lat": -1.2886,

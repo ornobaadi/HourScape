@@ -15,6 +15,7 @@ from cities._common import lamps, wash
 
 CITY = {
     "id": "doha",
+    "national_of": "QA",
     "title": "Museum of Islamic Art",
     "places": ["doha-qa"],
     "lat": 25.2948,

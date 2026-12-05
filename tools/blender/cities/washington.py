@@ -11,6 +11,7 @@ from cities._common import lamps, traffic
 
 CITY = {
     "id": "washington",
+    "national_of": "US",
     "title": "United States Capitol",
     "places": ["washington-us"],
     "lat": 38.8899,

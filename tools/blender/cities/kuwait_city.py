@@ -12,6 +12,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "kuwait_city",
+    "national_of": "KW",
     "title": "Kuwait Towers",
     "places": ["kuwait-city-kw"],
     "lat": 29.3897, "lon": 48.0033, "tz_hours": 3,

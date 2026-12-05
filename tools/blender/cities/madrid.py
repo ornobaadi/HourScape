@@ -11,6 +11,7 @@ import math
 
 CITY = {
     "id": "madrid",
+    "national_of": "ES",
     "title": "Puerta de Alcalá",
     "places": ["madrid-es"],
     "lat": 40.4200,

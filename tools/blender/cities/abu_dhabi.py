@@ -14,6 +14,7 @@ from cities._common import lamps, traffic, wash
 
 CITY = {
     "id": "abu_dhabi",
+    "national_of": "AE",
     "title": "Sheikh Zayed Grand Mosque",
     "places": ["abu-dhabi-ae"],
     "lat": 24.4128, "lon": 54.4750, "tz_hours": 4,

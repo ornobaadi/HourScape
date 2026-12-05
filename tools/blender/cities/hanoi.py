@@ -11,6 +11,7 @@ from cities._common import eave_roof, lamps, wash
 
 CITY = {
     "id": "hanoi",
+    "national_of": "VN",
     "title": "One Pillar Pagoda",
     "places": ["hanoi-vn"],
     "lat": 21.0359, "lon": 105.8336, "tz_hours": 7,

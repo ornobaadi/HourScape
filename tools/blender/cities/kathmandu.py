@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "kathmandu",
+    "national_of": "NP",
     "title": "Boudhanath Stupa",
     "places": ["kathmandu-np"],
     "lat": 27.7215,

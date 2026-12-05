@@ -14,6 +14,7 @@ from cities._common import lamps, three_wheeler, wash
 
 CITY = {
     "id": "lagos",
+    "national_of": "NG",
     "title": "National Arts Theatre",
     "places": ["lagos-ng"],
     "lat": 6.4752,

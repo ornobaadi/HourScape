@@ -10,6 +10,7 @@ import math
 
 CITY = {
     "id": "istanbul",
+    "national_of": "TR",
     "title": "Hagia Sophia",
     "places": ["istanbul-tr"],
     "lat": 41.0086,

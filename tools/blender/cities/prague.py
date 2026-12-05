@@ -12,6 +12,7 @@ from cities._common import lamps
 
 CITY = {
     "id": "prague",
+    "national_of": "CZ",
     "title": "Týn Church and Old Town Square",
     "places": ["prague-cz"],
     "lat": 50.0875,

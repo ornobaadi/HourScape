@@ -8,6 +8,7 @@ import math
 
 CITY = {
     "id": "london",
+    "national_of": "GB",
     "title": "Elizabeth Tower",
     "places": ["london-gb"],
     "lat": 51.5007,

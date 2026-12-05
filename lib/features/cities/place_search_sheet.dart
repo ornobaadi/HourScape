@@ -192,14 +192,35 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
   String _query = '';
   late Future<List<City>> _results = _search('');
 
+  /// Ids of the popular places in the last empty-query result; the rest of
+  /// that result is "More landmarks".
+  Set<String> _popularIds = const {};
+
   /// Matches for [q], places with their own landmark scene first (the order
-  /// within each group is the search's own).
+  /// within each group is the search's own). With no query: the popular
+  /// places, then every other place that has a landmark of its own, so the
+  /// list never runs dry however many places are saved.
   Future<List<City>> _search(String q) async {
-    final found = await ref.read(cityRepositoryProvider).search(q);
+    final repo = ref.read(cityRepositoryProvider);
+    final found = await repo.search(q);
     try {
       final catalog = await SceneCatalogLoader.load();
-      bool landmark(City c) => catalog.resolve(c)?.cityIds.contains(c.id) ?? false;
-      return [...found.where(landmark), ...found.where((c) => !landmark(c))];
+      if (q.isEmpty) {
+        _popularIds = {for (final c in found) c.id};
+        final all = {for (final c in await repo.all()) c.id: c};
+        final extras = <City>[
+          for (final l in catalog.landmarks)
+            for (final id in l.cityIds)
+              if (all[id] case final c? when !_popularIds.contains(id)) c,
+        ];
+        final seen = <String>{};
+        extras
+          ..retainWhere((c) => seen.add(c.id))
+          ..sort((a, b) => b.population.compareTo(a.population));
+        return [...found, ...extras];
+      }
+      bool own(City c) => catalog.ownLandmark(c) != null;
+      return [...found.where(own), ...found.where((c) => !own(c))];
     } catch (_) {
       return found;
     }
@@ -275,27 +296,34 @@ class _PlaceSearchState extends ConsumerState<PlaceSearch> {
                   padding: const EdgeInsets.all(AppSpace.l),
                   child: Text(
                     _query.isEmpty
-                        ? 'All the popular places are already yours. Search for any other.'
+                        ? 'Every landmark place is already yours. Search for any of the others.'
                         : 'No new places match "$_query". Try the city name in English, or the country.',
                     style: theme.textTheme.bodyMedium,
                   ),
                 );
               }
+              // Section headers (strings) between the places.
+              final popular = _query.isEmpty ? list.where((c) => _popularIds.contains(c.id)).toList() : list;
+              final more = _query.isEmpty ? list.where((c) => !_popularIds.contains(c.id)).toList() : const <City>[];
+              final items = <Object>[
+                if (_query.isNotEmpty) '${list.length} places' else if (popular.isNotEmpty) 'Popular places',
+                ...popular,
+                if (more.isNotEmpty) 'More landmarks · ${more.length}',
+                ...more,
+              ];
               return ListView.builder(
                 padding: const EdgeInsets.only(bottom: AppSpace.l),
                 keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                itemCount: list.length + 1,
+                itemCount: items.length,
                 itemBuilder: (context, i) {
-                  if (i == 0) {
+                  final item = items[i];
+                  if (item is String) {
                     return Padding(
-                      padding: const EdgeInsets.fromLTRB(20, AppSpace.m, 20, AppSpace.s),
-                      child: Text(
-                        _query.isEmpty ? 'Popular places' : '${list.length} places',
-                        style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-                      ),
+                      padding: EdgeInsets.fromLTRB(20, i == 0 ? AppSpace.m : AppSpace.l, 20, AppSpace.s),
+                      child: Text(item, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
                     );
                   }
-                  final c = list[i - 1];
+                  final c = item as City;
                   final t = cityTime(c, now);
                   final added = saved.contains(c.id);
                   final time = clockLabel(t.hour, t.minute, use24h: use24h);

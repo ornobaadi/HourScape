@@ -12,6 +12,7 @@ from cities._common import lamps, traffic
 
 CITY = {
     "id": "taipei",
+    "national_of": "TW",
     "title": "Taipei 101",
     "places": ["taipei-tw"],
     "lat": 25.0340, "lon": 121.5645, "tz_hours": 8,
