@@ -122,48 +122,57 @@ void main() {
   });
 
   group('onboarding', () {
-    testWidgets('pick home, add a place, skip the widget, land on the clock', (tester) async {
+    testWidgets('confirm the guessed home, add a place, skip the widget, land on the clock', (tester) async {
       await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
-      expect(find.text('Every place,\nunder its real sky.'), findsOneWidget);
+      expect(find.text('Every place,
+under its real sky.'), findsOneWidget);
       await tester.tap(find.text('Start'));
       await tester.pumpAndSettle();
-      expect(find.text('Where\'s home?'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField), 'lond');
-      await tester.pump(const Duration(milliseconds: 200));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ListTile, 'London').first); // England ranks first
+      // Home is guessed from the time zone (London in tests).
+      expect(find.text('Looks like home is'), findsOneWidget);
+      await tester.tap(find.text('Yes, London is home'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Who else do you keep time with?'), findsOneWidget);
+      expect(find.text('Where are your people?'), findsOneWidget);
       expect(find.text('London'), findsNothing); // home isn't offered again
+      expect(find.text('Just home for now'), findsOneWidget);
       await tester.tap(find.text('Dubai'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue with 2 places'));
+      await tester.tap(find.text('Continue with 1 place'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Keep it on your home screen'), findsOneWidget);
-      await tester.tap(find.text('Not now'));
+      expect(find.text('Keep their skies on your home screen'), findsOneWidget);
+      await tester.tap(find.text('Later'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('You're set.'), findsOneWidget);
+      await tester.tap(find.text('Open HourScape'));
       await tester.pumpAndSettle();
 
       expect(find.text('London'), findsOneWidget);
       expect(find.text('14:30'), findsOneWidget);
     });
 
-    testWidgets('back goes to the previous step', (tester) async {
+    testWidgets('pick another home, then back goes to the previous step', (tester) async {
       await pumpHourScape(tester, settings: const AppSettings(clockFormat: ClockFormat.h24), savedIds: null);
       await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pick another place'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'dhaka');
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ListTile, 'Dhaka'));
       await tester.pumpAndSettle();
+      expect(find.text('Yes, Dhaka is home'), findsOneWidget);
+      await tester.tap(find.text('Yes, Dhaka is home'));
+      await tester.pumpAndSettle();
       expect(find.text('Step 2 of 3'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
-      expect(find.text('Where\'s home?'), findsOneWidget);
+      expect(find.text('Looks like home is'), findsOneWidget);
     });
 
     testWidgets('skip on the welcome saves a home: the clock is never empty', (tester) async {
