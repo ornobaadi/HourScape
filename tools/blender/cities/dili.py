@@ -58,9 +58,9 @@ def build(kit):
     # the globe and the statue
     gz = top + 0.6
     kit.cyl("globe_plinth", (hx, hy, gz + 0.6), 1.4, 1.2, kit.M.stone, 16)
-    kit.ico("globe", (hx, hy, gz + 3.2), 2.2, globe)
-    sz = gz + 5.2
-    e = kit.empty("cristo", (hx, hy, sz), rot=(0, 0, math.radians(-30)))
+    kit.ico("globe", (hx, hy, gz + 3.9), 2.9, globe)
+    sz = gz + 6.5
+    e = kit.empty("cristo", (hx, hy, sz), rot=(0, 0, math.radians(-30)), scale=1.6)
     kit.lathe("robe", [(1.0, 0.0), (0.95, 2.0), (0.8, 5.0), (0.75, 7.2), (0.6, 8.2), (0, 8.4)], copper, 12, parent=e)
     kit.ico("head", (0, 0, 9.0), 0.6, copper, parent=e)
     for sx in (-1, 1):
@@ -78,6 +78,6 @@ def build(kit):
     lamps(kit, ((-6, -16.5), (6, -16.5), (1.5, -11)))
     for ang in (-140, -70):
         a = math.radians(ang)
-        kit.floodlight((hx + math.cos(a) * 20, hy + math.sin(a) * 20, 6.0), (hx, hy, sz + 4.0), energy=5000,
+        kit.floodlight((hx + math.cos(a) * 20, hy + math.sin(a) * 20, 6.0), (hx, hy, sz + 6.0), energy=5000,
                        cone_deg=30)
     traffic(kit, [(-16, 0, "#F2F0EA"), (-2, 1, "#2B2D33"), (10, 0, "#E8C547", "van")])

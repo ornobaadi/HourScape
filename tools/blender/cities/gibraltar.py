@@ -44,12 +44,15 @@ def rock(kit, lime, scrub):
     for k in range(9):
         x = -18.0 + k * 4.6
         h = 24.0 - k * 1.8
-        kit.ico("maquis", (x, y0 + 2.4 + (k % 2) * 0.8, h * 0.22), 2.2, scrub, squash=0.45)
+        kit.ico("maquis", (x, y0 + 2.4 + (k % 2) * 0.8, h * 0.22), 2.6, scrub, squash=0.45)
+        kit.ico("maquis", (x + 2.0, y0 + 5.5, h * 0.56), 2.2, scrub, squash=0.4)
+        if k % 2 == 0:
+            kit.ico("maquis", (x - 1.0, y0 + 8.5, h * 0.86), 1.8, scrub, squash=0.35)
 
 
 def build(kit):
     M, rnd = kit.M, kit.rnd
-    lime = kit.mat("gibraltar_limestone", "#B9B3A5", 0.9)
+    lime = kit.mat("gibraltar_limestone", "#9C968A", 0.9)
     scrub = kit.mat("gibraltar_scrub", "#5E7F4A", 0.95)
     castle = kit.mat("moorish_castle", "#C9B48E", 0.9)
     kit.diorama(52)

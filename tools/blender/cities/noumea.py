@@ -35,10 +35,10 @@ def case(kit, cx, cy, s, wood, slat):
         pts = [(cx + r * s * math.cos(a), cy + r * s * math.sin(a), z * s * hscale) for r, z in prof]
         pts_by_rib.append(pts)
         for p0, p1 in zip(pts, pts[1:]):
-            kit.beam("case_rib", p0, p1, 0.35 * s, wood)
-    for lvl in (1, 2, 3):   # horizontal slats between neighbouring ribs
+            kit.beam("case_rib", p0, p1, 0.5 * s, wood)
+    for lvl in (1, 2, 3, 4):   # horizontal slats between neighbouring ribs
         for a, b in zip(pts_by_rib, pts_by_rib[1:]):
-            kit.beam("case_slat", a[lvl], b[lvl], 0.18 * s, slat)
+            kit.beam("case_slat", a[lvl], b[lvl], 0.25 * s, slat)
     kit.cyl("case_floor", (cx, cy, 0.3), 3.4 * s, 0.6, kit.M.stone, 16)
 
 
