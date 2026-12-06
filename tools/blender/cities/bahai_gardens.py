@@ -91,10 +91,10 @@ def build(kit):
 
     # the town on the ridge beside the gardens
     plain = [kit.mat(f"haifa_wall_{c}", c, 0.85) for c in ("#EFE9DE", "#E5DCC8", "#F2EEE4", "#D9CDB6")]
-    for k in range(14):
-        sx = rnd.choice([-1, 1])
-        x = sx * rnd.uniform(18.0, 24.0)
-        kk = rnd.randrange(0, n)
+    spots = [(-1, 1, 20.0), (-1, 3, 22.5), (-1, 5, 19.5), (-1, 7, 22.0), (-1, 9, 20.0), (-1, 11, 22.5),
+             (1, 2, 21.0), (1, 4, 19.5), (1, 6, 22.5), (1, 8, 20.0), (1, 10, 22.0), (1, 11, 18.5)]
+    for sx, kk, ax in spots:
+        x = sx * ax
         y = -13.0 + kk * step_d + step_d / 2
         z = kk * step_h + step_h
         e = kit.empty("ridge_house", (x, y, z))
