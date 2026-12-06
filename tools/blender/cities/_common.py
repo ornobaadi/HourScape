@@ -115,3 +115,38 @@ def loft(kit, name, levels, material, parent=None, loc=(0, 0, 0)):
         a, b = li * n, (li + 1) * n
         faces += [[a + i, a + (i + 1) % n, b + (i + 1) % n, b + i] for i in range(n)]
     return kit.mesh(name, verts, faces, material, parent, loc)
+
+
+def hill(kit, name, cx, cy, rx, ry, h, material, n=14, levels=6, rough=0.12, top=0.12, cap=None, cap_from=0.62,
+         power=1.25):
+    """A natural hill or peak: a loft of jagged ellipses shrinking to a small
+    top. rough jitters each outline point; top is the summit radius as a
+    fraction of the base; cap (a material) adds a snow/rock cap from
+    cap_from (fraction of h) upward, following the same slopes."""
+    rnd = kit.rnd
+    jit = [1.0 + rnd.uniform(-rough, rough) for _ in range(n)]
+
+    def ring(t, grow=1.0):
+        f = (top + (1 - top) * (1 - t) ** power) * grow
+        out = []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            out.append((cx + math.cos(a) * rx * f * jit[i], cy + math.sin(a) * ry * f * jit[i]))
+        return out
+
+    ts = [i / (levels - 1) for i in range(levels)]
+    loft(kit, name, [(h * t, ring(t)) for t in ts], material)
+    if cap is not None:
+        cts = [cap_from + (1 - cap_from) * i / 3 for i in range(4)]
+        loft(kit, name + "_cap", [(h * t - 0.05, ring(t, 1.025)) for t in cts[:-1]] + [(h + 0.12, ring(1.0, 1.03))],
+             cap)
+
+
+def hill_z(cx, cy, rx, ry, h, x, y, top=0.12, power=1.25):
+    """Ground height of a hill() (ignoring its jitter) at (x, y); 0 outside."""
+    rho = math.hypot((x - cx) / rx, (y - cy) / ry)
+    if rho >= 1.0:
+        return 0.0
+    if rho <= top:
+        return h
+    return h * (1 - ((rho - top) / (1 - top)) ** (1 / power))
