@@ -177,8 +177,8 @@ class _DevOptionsPageState extends ConsumerState<DevOptionsPage> {
             secondary: const Icon(Icons.auto_awesome_outlined),
             title: const Text('Sky showcase'),
             subtitle: const Text(
-              'Twinkling stars, shooting stars, birds and planes every few seconds, day or night. '
-              'Needs Reduce motion and battery saver off.',
+              'Shooting stars, birds and planes every few seconds. Stars show only at night: move the clock in '
+              'the Scene lab. Needs Reduce motion and battery saver off.',
             ),
             value: lab.showcase,
             onChanged: ref.read(sceneLabProvider.notifier).setShowcase,

@@ -10,7 +10,7 @@ flowchart LR
   end
   subgraph App["Flutter app"]
     CAT[SceneCatalog<br/>scenes.json] --> RES{resolve city}
-    RES -->|bespoke / archetype| IMG[SceneAssets<br/>decode + cache]
+    RES -->|own / national landmark| IMG[SceneAssets<br/>decode + cache]
     RES -->|none| PROC[Procedural skyline]
     SOL[solar.dart + moon.dart] --> FR[computeFrame]
     WX[WeatherRepository<br/>Open-Meteo] --> FR
@@ -142,7 +142,7 @@ Two layouts: `portrait` (art fitted to width, bottom-aligned, capped by `heightF
 }
 ```
 4. **Deliver:** bundle 3–5 popular scenes in the app; put everything else on the CDN. On launch, fetch the remote `scenes.json` (ETag/If-None-Match). If its `version` is newer than the bundled one, use it. Layers download the first time a city is viewed and are cached in app support storage (`SceneAssets._remoteBytes`).
-5. **Resolution order:** bespoke landmark → highest-scoring archetype (climate +2, country +4, population +1) → procedural skyline.
+5. **Resolution order:** the place's own landmark → its country's national scene (`nationalOf`, usually the capital's monument) → procedural skyline. Every country has a national scene, so archetypes are never resolved: the highest-scoring one (climate +2, country +4, population +1) only stands in while a remote landmark downloads or the phone is offline.
 
 **Versioning:** a changed scene gets a new path (`dhaka@2`), so caches never serve stale art.
 

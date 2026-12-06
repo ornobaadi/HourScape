@@ -6,7 +6,7 @@ import 'package:hourscape/data/cities/catalog_format.dart';
 import 'package:hourscape/engine/scene_catalog.dart';
 
 /// A place without its own landmark shows its country's (usually the
-/// capital's monument), and only then a generic archetype.
+/// capital's monument); generic archetypes are never resolved.
 void main() {
   final catalog = SceneCatalog.fromJson(
     jsonDecode(File('assets/catalog/scenes.json').readAsStringSync()) as Map<String, dynamic>,

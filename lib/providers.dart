@@ -377,7 +377,7 @@ final sceneAllImagesProvider = FutureProvider.family<SceneImages?, City>((ref, c
   }
 });
 
-/// The artwork that [city] resolves to (landmark or archetype), or null when
+/// The landmark that [city] resolves to (its own or its country's), or null when
 /// the procedural skyline is drawn. Used for the small row thumbnails.
 final sceneAssetProvider = FutureProvider.family<SceneAsset?, City>((ref, city) async {
   final catalog = await SceneCatalogLoader.load();
