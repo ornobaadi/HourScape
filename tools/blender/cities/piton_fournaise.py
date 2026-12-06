@@ -48,7 +48,7 @@ def build(kit):
         a = math.radians(205 + k * 22)
         p0 = (cx + 8.6 * math.cos(a), cy + 6.4 * math.sin(a), 15.6)
         p1 = (cx + 20.0 * math.cos(a), cy + 15.0 * math.sin(a), 1.0)
-        kit.beam("ash_streak", p0, p1, rnd.uniform(1.4, 2.4), rnd.choice([lava2, ash]), d=0.3)
+        kit.beam("ash_streak", p0, p1, rnd.uniform(0.9, 1.4), rnd.choice([lava2, ash]), d=0.15)
     kit.cyl("crater_rim", (cx, cy, 16.0), 8.2, 0.3, lava2, 24)
     kit.cyl("crater_pit", (cx, cy, 16.1), 6.6, 0.3, kit.mat("crater_floor", "#2A2624", 0.95), 24)
     kit.cyl("crater_glow", (cx, cy, 16.2), 2.2, 0.2, glow, 16)
@@ -66,18 +66,18 @@ def build(kit):
             continue
         kit.ico("lava_boulder", (x, y, 0.3), rnd.uniform(0.5, 1.1), lava, squash=0.6)
     # the caldera cliff and the Pas de Bellecombe lookout in front
-    kit.box("cliff", (0, -15.0, 0), (52, 22.0, 6.0), kit.mat("cliff_rock", "#5A524C", 0.95), base=True)
-    kit.box("cliff_top", (0, -16.0, 6.0), (52, 20.0, 0.2), scrub, base=True)
+    kit.box("cliff", (0, -19.0, 0), (52, 14.0, 3.0), kit.mat("cliff_rock", "#5A524C", 0.95), base=True)
+    kit.box("cliff_top", (0, -19.0, 3.0), (52, 14.0, 0.2), scrub, base=True)
     for k in range(18):
         x = -25 + k * 2.9 + rnd.uniform(-0.6, 0.6)
-        kit.ico("cliff_scrub", (x, -5.0, 5.8), rnd.uniform(0.9, 1.4), rnd.choice([scrub, M.leaves[2]]), squash=0.7)
-    kit.box("lookout", (-6.0, -6.6, 6.2), (10.0, 3.0, 0.3), kit.mat("lookout_deck", "#9B8C7A", 0.8), base=True)
+        kit.ico("cliff_scrub", (x, -12.4, 2.9), rnd.uniform(0.9, 1.4), rnd.choice([scrub, M.leaves[2]]), squash=0.7)
+    kit.box("lookout", (-6.0, -13.6, 3.2), (10.0, 3.0, 0.3), kit.mat("lookout_deck", "#9B8C7A", 0.8), base=True)
     for k in range(11):
-        kit.cyl("rail_post", (-11.0 + k * 1.0, -5.2, 6.5 + 0.6), 0.06, 1.2, M.pole, 6)
-    kit.box("rail", (-6.0, -5.2, 7.6), (10.2, 0.08, 0.1), M.pole, base=True)
-    for (x, y) in ((-20, -12), (-14, -16), (8, -12), (16, -15), (22, -10)):
+        kit.cyl("rail_post", (-11.0 + k * 1.0, -12.2, 3.5 + 0.6), 0.06, 1.2, M.pole, 6)
+    kit.box("rail", (-6.0, -12.2, 4.6), (10.2, 0.08, 0.1), M.pole, base=True)
+    for (x, y) in ((-20, -16), (-14, -20), (8, -16), (16, -22), (22, -15)):
         kit.conifer(x, y, rnd.uniform(0.7, 0.9))
-    kit.box("car_park", (12.0, -18.0, 6.2), (16.0, 6.0, 0.06), M.road, base=True)
-    kit.vehicle(9.0, -18.0, 0.0, "#F2F0EA", z=6.2)
-    kit.vehicle(15.0, -18.0, 0.0, "#C9302C", z=6.2)
-    kit.lamp(-6.0, -9.0, height=10.0)
+    kit.box("car_park", (12.0, -19.0, 3.2), (16.0, 6.0, 0.06), M.road, base=True)
+    kit.vehicle(9.0, -19.0, 0.0, "#F2F0EA", z=3.2)
+    kit.vehicle(15.0, -19.0, 0.0, "#C9302C", z=3.2)
+    kit.lamp(-6.0, -15.6, height=7.0)

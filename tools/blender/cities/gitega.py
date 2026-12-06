@@ -33,7 +33,7 @@ def hut(kit, x, y, r, h, thatch, wall):
 
 
 def drummer(kit, x, y, yaw, cloth):
-    e = kit.empty("drummer", (x, y, 0.06), (0, 0, yaw))
+    e = kit.empty("drummer", (x, y, 0.06), (0, 0, yaw), scale=1.7)
     skin = kit.mat("skin", "#5A3B2A", 0.7)
     drum = kit.mat("ingoma", "#8A5A36", 0.8)
     kit.cyl("ingoma", (0, -0.8, 0.6), 0.45, 1.2, drum, 12, parent=e, r2=0.32)

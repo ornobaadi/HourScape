@@ -68,7 +68,7 @@ def build(kit):
     # Garapan's shore: palms, hotels, Mount Tapochau
     hill(kit, "tapochau", -20.0, -12.5, 6.0, 4.0, 9.0, kit.mat("tapochau", "#4C8A4A", 0.95), rough=0.15, top=0.2)
     kit.set_walls(["#F4EFE6", "#E9D9B5", "#CFE6E0"])
-    for (x, w, h) in ((-6.0, 7.0, 7.0), (4.0, 6.0, 5.5), (14.0, 8.0, 9.0), (23.0, 5.0, 6.0)):
+    for (x, w, h) in ((-6.0, 7.0, 3.6), (4.0, 6.0, 3.0), (14.0, 8.0, 4.2), (23.0, 5.0, 3.4)):
         kit.building(x, -13.0, w, 3.2, h, rooftop_tank=0.0, stair_room=0.3)
     for x in (-12, -1, 9, 19):
         kit.palm(x, -17.0, rnd.uniform(1.0, 1.2))

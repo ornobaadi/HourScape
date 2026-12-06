@@ -44,9 +44,6 @@ def build(kit):
     hill(kit, "gros_piton", 15.0, 20.0, 10.0, 6.0, 44.0, forest2, rough=0.1, top=0.14, power=1.3,
          cap=forest, cap_from=0.7)
     hill(kit, "gros_piton_skirt", 15.0, 20.0, 12.0, 6.5, 8.0, forest, rough=0.18, top=0.6)
-    for (x, y, h) in ((-13.5, 7.0, 14.0), (16.0, 14.2, 18.0)):   # bare rock faces
-        kit.prism("rock_face", [(x - 1.5, y - 0.2), (x + 1.5, y), (x + 1.0, y + 1.2), (x - 1.2, y + 1.0)], h, rock,
-                  z=h * 0.6, top_scale=0.3)
 
     # the town on the beach: painted houses and a church tower
     kit.set_walls(["#F2C14E", "#7FC8C2", "#EE8F7B", "#B5D99C", "#F4EFE6", "#C6A6E0"])

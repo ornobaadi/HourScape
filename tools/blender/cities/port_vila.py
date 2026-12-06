@@ -42,17 +42,17 @@ def build(kit):
 
     # the tower: four corner trunks round a living tree, crossbars, platforms on the front
     tx, ty = 0.0, 5.0
-    H = 25.0
+    H = 30.0
     kit.cyl("living_tree", (tx, ty + 1.0, G + H / 2 + 2.0), 0.6, H + 4.0, M.trunk, 10)
     kit.ico("tree_crown", (tx, ty + 1.0, G + H + 4.0), 3.0, M.leaves[2], squash=0.8)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            kit.beam("corner_trunk", (tx + sx * 3.0, ty + sy * 2.5, G), (tx + sx * 1.0, ty + sy * 1.2, G + H), 0.4,
+            kit.beam("corner_trunk", (tx + sx * 4.2, ty + sy * 3.4, G), (tx + sx * 1.0, ty + sy * 1.2, G + H), 0.6,
                      wood)
     for k in range(13):
-        z = G + 1.5 + k * 1.9
+        z = G + 1.5 + k * 2.3
         f = 1.0 - (k / 13) * 0.65
-        w, d = 6.0 * f + 0.6, 5.0 * f + 0.4
+        w, d = 8.4 * f + 0.6, 6.8 * f + 0.4
         kit.box("crossbar", (tx, ty - d / 2, z), (w, 0.2, 0.2), wood_pale, base=True)
         kit.box("crossbar", (tx, ty + d / 2, z), (w, 0.2, 0.2), wood_pale, base=True)
         kit.box("crossbar", (tx - w / 2, ty, z), (0.2, d, 0.2), wood_pale, base=True)
