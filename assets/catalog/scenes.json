@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v10/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v10/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v11/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v11/assets/scenes"
   ],
   "landmarks": [
     {
@@ -258,6 +258,29 @@
         0.3294,
         0.9264,
         0.8272
+      ]
+    },
+    {
+      "id": "apia",
+      "title": "Immaculate Conception Cathedral",
+      "path": "apia",
+      "cities": [
+        "apia-ws"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "WS",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3539,
+        0.9896,
+        0.8567
       ]
     },
     {
@@ -540,6 +563,29 @@
       "bundled": false
     },
     {
+      "id": "bangui",
+      "title": "Notre-Dame of Bangui",
+      "path": "bangui",
+      "cities": [
+        "bangui-cf"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CF",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.375,
+        0.9924,
+        0.8389
+      ]
+    },
+    {
       "id": "banjul",
       "title": "Arch 22",
       "path": "banjul",
@@ -767,6 +813,29 @@
         0.3228,
         0.9556,
         0.8178
+      ]
+    },
+    {
+      "id": "bissau",
+      "title": "Bissau Cathedral",
+      "path": "bissau",
+      "cities": [
+        "bissau-gw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GW",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3894,
+        0.9479,
+        0.8478
       ]
     },
     {
@@ -1048,6 +1117,29 @@
       ]
     },
     {
+      "id": "charlotte_amalie",
+      "title": "Fort Christian",
+      "path": "charlotte_amalie",
+      "cities": [
+        "charlotte-amalie-vi"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "VI",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.3283,
+        0.9389,
+        0.8406
+      ]
+    },
+    {
       "id": "chattogram",
       "title": "Chattogram Court Building",
       "path": "chattogram",
@@ -1157,6 +1249,29 @@
         0.2278,
         0.9097,
         0.9189
+      ]
+    },
+    {
+      "id": "conakry",
+      "title": "Grand Mosque of Conakry",
+      "path": "conakry",
+      "cities": [
+        "conakry-gn"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GN",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2133,
+        0.9389,
+        0.8489
       ]
     },
     {
@@ -1502,6 +1617,29 @@
       "bundled": false
     },
     {
+      "id": "elizabeth_castle",
+      "title": "Elizabeth Castle",
+      "path": "elizabeth_castle",
+      "cities": [
+        "saint-helier-je"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "JE",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.38,
+        0.9479,
+        0.83
+      ]
+    },
+    {
       "id": "florence",
       "title": "Florence Cathedral",
       "path": "florence",
@@ -1544,6 +1682,29 @@
         0.3233,
         0.9653,
         0.8411
+      ]
+    },
+    {
+      "id": "freetown",
+      "title": "St John's Maroon Church",
+      "path": "freetown",
+      "cities": [
+        "freetown-sl"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SL",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2683,
+        0.9889,
+        0.8478
       ]
     },
     {
@@ -1616,6 +1777,52 @@
       ]
     },
     {
+      "id": "gitega",
+      "title": "Royal drums of Gishora",
+      "path": "gitega",
+      "cities": [
+        "gitega-bi"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BI",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3044,
+        1.0,
+        0.83
+      ]
+    },
+    {
+      "id": "grand_turk",
+      "title": "Grand Turk Lighthouse",
+      "path": "grand_turk",
+      "cities": [
+        "providenciales-tc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TC",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.39,
+        0.9653,
+        0.85
+      ]
+    },
+    {
       "id": "guangzhou",
       "title": "Canton Tower",
       "path": "guangzhou",
@@ -1658,6 +1865,29 @@
         0.34,
         0.9264,
         0.8106
+      ]
+    },
+    {
+      "id": "hagatna",
+      "title": "Dulce Nombre de Maria",
+      "path": "hagatna",
+      "cities": [
+        "dededo-village-gu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GU",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3789,
+        0.9479,
+        0.8478
       ]
     },
     {
@@ -1799,6 +2029,29 @@
       "bundled": false
     },
     {
+      "id": "honiara",
+      "title": "National Parliament",
+      "path": "honiara",
+      "cities": [
+        "honiara-sb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SB",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3528,
+        0.9653,
+        0.8317
+      ]
+    },
+    {
       "id": "honolulu",
       "title": "Diamond Head and Waikiki",
       "path": "honolulu",
@@ -1934,6 +2187,29 @@
         0.9106
       ],
       "bundled": false
+    },
+    {
+      "id": "juba",
+      "title": "Cattle camp on the Nile",
+      "path": "juba",
+      "cities": [
+        "juba-ss"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SS",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3422,
+        0.9938,
+        0.8228
+      ]
     },
     {
       "id": "kabul",
@@ -2123,6 +2399,29 @@
       ]
     },
     {
+      "id": "kingstown",
+      "title": "St Mary's Cathedral",
+      "path": "kingstown",
+      "cities": [
+        "kingstown-vc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "VC",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3189,
+        0.9771,
+        0.8478
+      ]
+    },
+    {
       "id": "kinshasa",
       "title": "Limete Tower",
       "path": "kinshasa",
@@ -2164,6 +2463,29 @@
         0.4367,
         0.9389,
         0.8828
+      ]
+    },
+    {
+      "id": "kourou",
+      "title": "Guiana Space Centre",
+      "path": "kourou",
+      "cities": [
+        "cayenne-gf"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GF",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.1872,
+        0.9458,
+        0.8617
       ]
     },
     {
@@ -2329,6 +2651,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "lilongwe",
+      "title": "Kamuzu Mausoleum",
+      "path": "lilongwe",
+      "cities": [
+        "lilongwe-mw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MW",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3644,
+        0.9757,
+        0.8394
+      ]
     },
     {
       "id": "lima",
@@ -2583,6 +2928,52 @@
       "bundled": false
     },
     {
+      "id": "majuro",
+      "title": "Nitijela, Majuro",
+      "path": "majuro",
+      "cities": [
+        "majuro-mh"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MH",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3578,
+        0.9722,
+        0.8178
+      ]
+    },
+    {
+      "id": "malabo",
+      "title": "Cathedral of Santa Isabel",
+      "path": "malabo",
+      "cities": [
+        "malabo-gq"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GQ",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2922,
+        0.959,
+        0.8628
+      ]
+    },
+    {
       "id": "male",
       "title": "Islamic Centre",
       "path": "male",
@@ -2603,6 +2994,52 @@
         0.2628,
         0.9389,
         0.8489
+      ]
+    },
+    {
+      "id": "mamoudzou",
+      "title": "Mamoudzou lagoon",
+      "path": "mamoudzou",
+      "cities": [
+        "mamoudzou-yt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "YT",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2378,
+        0.9479,
+        0.8389
+      ]
+    },
+    {
+      "id": "managaha",
+      "title": "Managaha Island",
+      "path": "managaha",
+      "cities": [
+        "saipan-mp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MP",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3661,
+        0.9556,
+        0.8161
       ]
     },
     {
@@ -2766,6 +3203,29 @@
       "bundled": false
     },
     {
+      "id": "memorial_acte",
+      "title": "Memorial ACTe",
+      "path": "memorial_acte",
+      "cities": [
+        "les-abymes-gp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GP",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3189,
+        0.9479,
+        0.8389
+      ]
+    },
+    {
       "id": "mexico_city",
       "title": "Angel of Independence",
       "path": "mexico_city",
@@ -2881,6 +3341,29 @@
       ]
     },
     {
+      "id": "monrovia",
+      "title": "Capitol Building",
+      "path": "monrovia",
+      "cities": [
+        "monrovia-lr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LR",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.375,
+        0.9556,
+        0.825
+      ]
+    },
+    {
       "id": "montevideo",
       "title": "Palacio Salvo",
       "path": "montevideo",
@@ -2923,6 +3406,29 @@
         0.315,
         0.9576,
         0.8628
+      ]
+    },
+    {
+      "id": "moroni",
+      "title": "Old Friday Mosque",
+      "path": "moroni",
+      "cities": [
+        "moroni-km"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KM",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3167,
+        0.9924,
+        0.8478
       ]
     },
     {
@@ -3409,6 +3915,29 @@
       ]
     },
     {
+      "id": "papeete",
+      "title": "Lagoon of Polynesia",
+      "path": "papeete",
+      "cities": [
+        "papeete-pf"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PF",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.1983,
+        0.9389,
+        0.8489
+      ]
+    },
+    {
       "id": "paramaribo",
       "title": "Saints Peter and Paul Cathedral",
       "path": "paramaribo",
@@ -3454,6 +3983,29 @@
       ]
     },
     {
+      "id": "pedro_st_james",
+      "title": "Pedro St. James",
+      "path": "pedro_st_james",
+      "cities": [
+        "george-town-ky"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KY",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3639,
+        0.9826,
+        0.8339
+      ]
+    },
+    {
       "id": "phnom_penh",
       "title": "Independence Monument",
       "path": "phnom_penh",
@@ -3477,6 +4029,29 @@
       ]
     },
     {
+      "id": "pico_cao_grande",
+      "title": "Pico Cao Grande",
+      "path": "pico_cao_grande",
+      "cities": [
+        "sao-tome-st"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "ST",
+      "bundled": false,
+      "bounds": [
+        0.0097,
+        0.2056,
+        0.9229,
+        0.8806
+      ]
+    },
+    {
       "id": "pisa",
       "title": "Leaning Tower of Pisa",
       "path": "pisa",
@@ -3497,6 +4072,52 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "piton_fournaise",
+      "title": "Piton de la Fournaise",
+      "path": "piton_fournaise",
+      "cities": [
+        "saint-denis-re"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "RE",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3594,
+        0.9319,
+        0.845
+      ]
+    },
+    {
+      "id": "pitons",
+      "title": "The Pitons",
+      "path": "pitons",
+      "cities": [
+        "castries-lc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LC",
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.1928,
+        0.9299,
+        0.8589
+      ]
     },
     {
       "id": "podgorica",
@@ -3614,6 +4235,29 @@
       ]
     },
     {
+      "id": "port_vila",
+      "title": "Land diving tower",
+      "path": "port_vila",
+      "cities": [
+        "port-vila-vu"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "VU",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2689,
+        0.9479,
+        0.8656
+      ]
+    },
+    {
       "id": "porto_novo",
       "title": "Great Mosque of Porto-Novo",
       "path": "porto_novo",
@@ -3658,6 +4302,29 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "praia",
+      "title": "Plateau of Praia",
+      "path": "praia",
+      "cities": [
+        "praia-cv"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CV",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3844,
+        0.9479,
+        0.8567
+      ]
     },
     {
       "id": "pristina",
@@ -3889,6 +4556,52 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "roseau",
+      "title": "Roseau Cathedral",
+      "path": "roseau",
+      "cities": [
+        "roseau-dm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "DM",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2639,
+        0.9639,
+        0.8489
+      ]
+    },
+    {
+      "id": "saint_johns",
+      "title": "St John's Cathedral",
+      "path": "saint_johns",
+      "cities": [
+        "saint-johns-ag"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AG",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3556,
+        0.9479,
+        0.8478
+      ]
     },
     {
       "id": "saint_peter_port",
@@ -4188,6 +4901,29 @@
       "bundled": false
     },
     {
+      "id": "sibebe",
+      "title": "Sibebe Rock",
+      "path": "sibebe",
+      "cities": [
+        "mbabane-sz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SZ",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.3483,
+        0.9722,
+        0.8406
+      ]
+    },
+    {
       "id": "singapore",
       "title": "Marina Bay Sands",
       "path": "singapore",
@@ -4348,6 +5084,29 @@
       ]
     },
     {
+      "id": "suva",
+      "title": "Government Buildings",
+      "path": "suva",
+      "cities": [
+        "suva-fj"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "FJ",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3411,
+        0.9479,
+        0.8389
+      ]
+    },
+    {
       "id": "sydney",
       "title": "Sydney Opera House",
       "path": "sydney",
@@ -4436,6 +5195,29 @@
         0.2317,
         0.9458,
         0.8367
+      ]
+    },
+    {
+      "id": "tarawa",
+      "title": "Maneaba of Tarawa",
+      "path": "tarawa",
+      "cities": [
+        "tarawa-ki"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KI",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3417,
+        0.9757,
+        0.83
       ]
     },
     {
@@ -4688,6 +5470,29 @@
         0.2961,
         0.9458,
         0.8028
+      ]
+    },
+    {
+      "id": "valletta",
+      "title": "Valletta from the harbour",
+      "path": "valletta",
+      "cities": [
+        "birkirkara-mt"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MT",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2767,
+        0.9319,
+        0.8539
       ]
     },
     {
@@ -4961,6 +5766,29 @@
         0.3244,
         0.9299,
         0.8494
+      ]
+    },
+    {
+      "id": "xunantunich",
+      "title": "Xunantunich",
+      "path": "xunantunich",
+      "cities": [
+        "belize-city-bz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BZ",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.3517,
+        0.9806,
+        0.8489
       ]
     },
     {

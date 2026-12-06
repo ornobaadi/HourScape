@@ -251,6 +251,42 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | noumea | Tjibaou Cultural Centre (1998, Renzo Piano) | Recent building, architect's copyright runs | Review |
 | victoria_sc | Victoria Clock Tower (1903) | Historic design, public domain | OK |
 | brazzaville | Basilica of Sainte-Anne du Congo (1949, Roger Erell) | Architect's dates unclear; check | Review |
+| saint_johns | St John's Cathedral, Antigua (1845-48) | Historic building | OK |
+| roseau | Roseau Cathedral and Creole houses (1840s) | Historic building | OK |
+| pitons | The Pitons, Saint Lucia (natural landmark) | Natural landmark | OK |
+| kingstown | St Mary's Cathedral, Kingstown (1823, 1930s rebuild) | Historic building | OK |
+| charlotte_amalie | Fort Christian (1671-80) | Historic building | OK |
+| pedro_st_james | Pedro St. James great house (1780) | Historic building | OK |
+| grand_turk | Grand Turk Lighthouse (1852) | Historic structure | OK |
+| memorial_acte | Memorial ACTe (2015; Berthelot, Mocka-Celestine, Marton) | Recent architecture; simplified massing only; check | Review |
+| kourou | Generic heavy launcher at the Guiana Space Centre | Generic rocket shape, no Ariane/ESA marks beyond a blue band; check | Review |
+| xunantunich | El Castillo, Xunantunich (Maya, c. 800 AD) | Ancient monument | OK |
+| gitega | Royal drum sanctuary of Gishora (traditional huts, drummers) | Traditional architecture and practice | OK |
+| bangui | Notre-Dame Cathedral of Bangui (1937) | Historic building; tower shape from memory | Review |
+| praia | Plateau of Praia, Nossa Senhora da Graca church | Historic town | OK |
+| conakry | Grand Mosque of Conakry (1982) | Recent architecture; simplified; check | Review |
+| malabo | Cathedral of Santa Isabel (1897-1916) | Historic building | OK |
+| bissau | Bissau Cathedral (1950) and Bissau Velho | Mid-century building; simplified; check | Review |
+| moroni | Old Friday Mosque of Moroni (1427, rebuilt) | Historic building | OK |
+| monrovia | Capitol Building, Monrovia (1950s) | Mid-century building; massing from memory; check | Review |
+| lilongwe | Kamuzu Mausoleum (2006) | Recent architecture; simplified; check | Review |
+| freetown | St John's Maroon Church (1820s) and Krio board houses | Historic building | OK |
+| juba | Cattle camp on the White Nile (generic, traditional) | Traditional scene, no single building | OK |
+| pico_cao_grande | Pico Cao Grande (natural landmark) | Natural landmark | OK |
+| sibebe | Sibebe Rock and a Swazi homestead | Natural landmark, traditional huts | OK |
+| piton_fournaise | Piton de la Fournaise (natural landmark) | Natural landmark | OK |
+| mamoudzou | Mamoudzou lagoon, barge ferry, baobabs (generic mosque) | Generic waterfront scene | OK |
+| suva | Government Buildings, Suva (1939) | Historic building | OK |
+| tarawa | Maneaba meeting house (traditional, generic) | Traditional architecture | OK |
+| majuro | Nitijela (Capitol Building), Majuro | Modern building; roof form from memory; check | Review |
+| managaha | Managaha Island, Saipan (natural, WWII relics) | Natural landmark | OK |
+| hagatna | Dulce Nombre de Maria Cathedral-Basilica (1959), latte stones | Mid-century building; simplified | Review |
+| honiara | National Parliament of Solomon Islands (1993) | Recent architecture; simplified; check | Review |
+| papeete | Overwater bungalows and a volcanic peak (generic) | Generic resort scene, no single hotel | OK |
+| port_vila | Land-diving tower of Pentecost (traditional) | Traditional structure and practice | OK |
+| apia | Immaculate Conception Cathedral, Apia (rebuilt 2014) | Recent rebuild; simplified; check | Review |
+| elizabeth_castle | Elizabeth Castle, Jersey (1590s on) | Historic building | OK |
+| valletta | Valletta: Carmelite dome and St Paul's spire, bastions | Historic townscape | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |
