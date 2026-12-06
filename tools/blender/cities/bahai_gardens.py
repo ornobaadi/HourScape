@@ -58,15 +58,15 @@ def build(kit):
             for c in (0.2, 0.95):
                 cx = sx * (w / 2 * c + 1.4)
                 kit.cyl("cypress", (cx, y0 + step_d - 0.6, z + step_h + 1.6), 0.4, 3.2, cypress, 8, r2=0.08)
-        kit.box("stair", (0, y0 + step_d / 2, z), (2.4, step_d, step_h + 0.12), stone, base=True)
+        kit.box("stair", (0, y0 + step_d / 2 - 0.12, z), (2.4, step_d + 0.02, step_h + 0.2), stone, base=True)
         kit.box("stair_rail", (-1.3, y0 + step_d / 2, z + step_h), (0.15, step_d, 0.5), stone, base=True)
         kit.box("stair_rail", (1.3, y0 + step_d / 2, z + step_h), (0.15, step_d, 0.5), stone, base=True)
 
     # the Shrine of the Bab on the middle terrace
     k0 = 6
-    sz = k0 * step_h + step_h + 0.12
+    sz = k0 * step_h + step_h + 0.35
     sy = -13.0 + k0 * step_d + step_d / 2 + 1.0
-    kit.box("shrine_terrace", (0, sy, 0), (14.0, 9.0, sz), carmel, base=True)
+    kit.box("shrine_terrace", (0, sy - 0.15, 0), (14.0, 9.0, sz), stone, base=True)
     kit.box("shrine_base", (0, sy, sz), (7.0, 7.0, 3.6), stone, base=True)
     for side in range(4):
         a = side * math.pi / 2
