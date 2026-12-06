@@ -90,7 +90,7 @@ def build(kit):
     kit.cyl("dome_lantern", (0, sy, sz + 13.6 + 0.5), 0.3, 1.0, gold, 8)
 
     # the town on the ridge beside the gardens
-    kit.set_walls(["#EFE9DE", "#E5DCC8", "#F2EEE4", "#D9CDB6"])
+    plain = [kit.mat(f"haifa_wall_{c}", c, 0.85) for c in ("#EFE9DE", "#E5DCC8", "#F2EEE4", "#D9CDB6")]
     for k in range(14):
         sx = rnd.choice([-1, 1])
         x = sx * rnd.uniform(18.0, 24.0)
@@ -98,7 +98,10 @@ def build(kit):
         y = -13.0 + kk * step_d + step_d / 2
         z = kk * step_h + step_h
         e = kit.empty("ridge_house", (x, y, z))
-        kit.box("house", (0, 0, 0), (3.8, 2.6, rnd.uniform(3.0, 5.0)), rnd.choice(M.buildings), e, base=True)
+        hh = rnd.uniform(3.0, 5.0)
+        kit.box("house", (0, 0, 0), (3.8, 2.6, hh), rnd.choice(plain), e, base=True)
+        for wx in (-0.9, 0.9):
+            kit.box("house_window", (wx, -1.33, hh * 0.45), (0.7, 0.08, 1.0), M.window_glow, e, base=True)
     wash(kit, (0, sy, sz), 14.0, 6.0, energy=0.22)
     lamps(kit, ((-6, -16.5), (6, -16.5)))
     for k in range(0, n, 2):
