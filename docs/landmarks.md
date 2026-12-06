@@ -1,6 +1,6 @@
 # HourScape landmark scenes
 
-196 landmark scenes in 147 countries, plus 6 generic archetypes for countries without one.
+220 landmark scenes in 171 countries, plus 6 generic archetypes for countries without one.
 
 ★ = the national scene: every place in that country without its own landmark shows it.
 
@@ -9,13 +9,16 @@
 | Afghanistan | Kabul ★ | Darul Aman Palace |
 | Albania | Tirana ★ | Skanderbeg Square |
 | Algeria | Algiers ★ | Maqam Echahid |
+| Andorra | Andorra la Vella ★ | Casa de la Vall |
 | Angola | Luanda ★ | Agostinho Neto Memorial |
 | Argentina | Buenos Aires ★ | Obelisco |
 | Armenia | Yerevan ★ | The Cascade |
+| Aruba | Oranjestad ★ | Willem III Tower |
 | Australia | Sydney ★ | Sydney Opera House |
 |  | Melbourne | Flinders Street Station |
 | Austria | Vienna ★ | St. Stephen's Cathedral |
 | Azerbaijan | Baku ★ | Maiden Tower |
+| Bahamas | Nassau ★ | Government House |
 | Bahrain | Manama ★ | Bahrain World Trade Center |
 | Bangladesh | Dhaka ★ | Central Shaheed Minar |
 |  | Barishal | Barishal Launch Terminal |
@@ -30,10 +33,12 @@
 |  | Rangpur | Tajhat Palace |
 |  | Srimangal | Tea gardens |
 |  | Sylhet | Ali Amjad's Clock |
+| Barbados | Bridgetown ★ | Parliament Buildings |
 | Belarus | Minsk ★ | National Library of Belarus |
 | Belgium | Brussels ★ | Atomium |
 | Benin | Porto-Novo ★ | Great Mosque of Porto-Novo |
 | Bhutan | Thimphu ★ | Tashichho Dzong |
+| Bolivia | La Paz ★ | La Paz and Illimani |
 | Bosnia and Herzegovina | Sarajevo ★ | Sebilj |
 | Botswana | Gaborone ★ | Three Dikgosi Monument |
 | Brazil | Rio de Janeiro ★ | Christ the Redeemer |
@@ -57,6 +62,7 @@
 | Costa Rica | San José ★ | National Theatre of Costa Rica |
 | Croatia | Zagreb ★ | St Mark's Church |
 | Cuba | Havana ★ | El Morro |
+| Curacao | Willemstad ★ | Handelskade |
 | Cyprus | Nicosia ★ | Selimiye Mosque |
 | Czechia | Prague ★ | Týn Church and Old Town Square |
 | Democratic Republic of the Congo | Kinshasa ★ | Limete Tower |
@@ -72,12 +78,15 @@
 | Ethiopia | Addis Ababa ★ | Lion of Judah |
 | Finland | Helsinki ★ | Helsinki Cathedral |
 | France | Paris ★ | Eiffel Tower |
+| Gambia | Banjul ★ | Arch 22 |
 | Georgia | Tbilisi ★ | Holy Trinity Cathedral |
 | Germany | Berlin ★ | Brandenburg Gate |
 |  | Munich | Frauenkirche |
 | Ghana | Accra ★ | Black Star Gate |
+| Gibraltar | Gibraltar ★ | Rock of Gibraltar |
 | Greece | Athens ★ | Parthenon |
 | Guatemala | Guatemala City ★ | National Palace |
+| Guernsey | Saint Peter Port ★ | Castle Cornet |
 | Guyana | Georgetown ★ | St. George's Cathedral |
 | Haiti | Port-au-Prince ★ | Le Marron Inconnu |
 | Honduras | Tegucigalpa ★ | Tegucigalpa Cathedral |
@@ -95,6 +104,7 @@
 | Iran | Tehran ★ | Azadi Tower |
 | Iraq | Baghdad ★ | Al-Shaheed Monument |
 | Ireland | Dublin ★ | Ha'penny Bridge |
+| Isle of Man | Douglas ★ | Tower of Refuge |
 | Italy | Rome ★ | Colosseum |
 |  | Florence | Florence Cathedral |
 |  | Milan | Milan Cathedral |
@@ -114,13 +124,16 @@
 | Laos | Vientiane ★ | Patuxai |
 | Latvia | Riga ★ | House of the Blackheads |
 | Lebanon | Beirut ★ | Pigeon Rocks |
+| Lesotho | Maseru ★ | Basotho Hat |
 | Libya | Tripoli ★ | Red Castle |
 | Lithuania | Vilnius ★ | Vilnius Cathedral |
 | Luxembourg | Luxembourg ★ | Adolphe Bridge |
+| Macao | Macau ★ | Ruins of St. Paul's |
 | Madagascar | Antananarivo ★ | Rova of Antananarivo |
 | Malaysia | Kuala Lumpur ★ | Petronas Twin Towers |
 | Maldives | Male ★ | Islamic Centre |
 | Mali | Bamako ★ | BCEAO Tower |
+| Martinique | Fort-de-France ★ | Schoelcher Library |
 | Mauritania | Nouakchott ★ | Saudi Mosque |
 | Mauritius | Port Louis ★ | Government House |
 | Mexico | Mexico City ★ | Angel of Independence |
@@ -131,25 +144,32 @@
 | Morocco | Marrakesh ★ | Koutoubia Mosque |
 |  | Casablanca | Hassan II Mosque |
 | Mozambique | Maputo ★ | CFM Railway Station |
+| Myanmar | Nyaung-U ★ | Temples of Bagan |
 | Namibia | Windhoek ★ | Christuskirche |
 | Nepal | Kathmandu ★ | Boudhanath Stupa |
+| New Caledonia | Nouméa ★ | Tjibaou Cultural Centre |
 | New Zealand | Auckland ★ | Sky Tower |
 | Nicaragua | Managua ★ | Old Cathedral of Managua |
 | Niger | Niamey ★ | Grand Mosque |
 | Nigeria | Lagos ★ | National Arts Theatre |
+| North Korea | Pyongyang ★ | Ryugyong Hotel |
 | North Macedonia | Skopje ★ | Warrior on a Horse |
 | Norway | Oslo ★ | Oslo Opera House |
 | Oman | Muscat ★ | Sultan Qaboos Grand Mosque |
 | Pakistan | Islamabad, Rawalpindi ★ | Faisal Mosque |
 |  | Karachi | Mazar-e-Quaid |
 |  | Lahore | Badshahi Mosque |
+| Palestinian Territory | Ramallah ★ | Al-Aqsa Mosque |
 | Panama | Panama City ★ | Biomuseo |
+| Papua New Guinea | Port Moresby ★ | Parliament House |
 | Paraguay | Asunción ★ | National Pantheon of the Heroes |
 | Peru | Lima ★ | Cathedral of Lima |
 | Philippines | Manila ★ | Rizal Monument |
 | Poland | Warsaw ★ | Palace of Culture and Science |
 | Portugal | Lisbon ★ | Belém Tower |
+| Puerto Rico | San Juan ★ | Castillo San Felipe del Morro |
 | Qatar | Doha ★ | Museum of Islamic Art |
+| Republic of the Congo | Brazzaville ★ | Basilica of Sainte-Anne |
 | Romania | Bucharest ★ | Palace of the Parliament |
 | Russia | Moscow ★ | St Basil's Cathedral |
 |  | Saint Petersburg | Church of the Savior on Spilled Blood |
@@ -157,6 +177,7 @@
 | Saudi Arabia | Riyadh ★ | Kingdom Centre |
 | Senegal | Dakar ★ | African Renaissance Monument |
 | Serbia | Belgrade ★ | Church of Saint Sava |
+| Seychelles | Victoria ★ | Victoria Clock Tower |
 | Singapore | Singapore ★ | Marina Bay Sands |
 | Slovakia | Bratislava ★ | Bratislava Castle |
 | Slovenia | Ljubljana ★ | Triple Bridge |
@@ -174,9 +195,12 @@
 | Syria | Damascus ★ | Umayyad Mosque |
 | Taiwan | Taipei ★ | Taipei 101 |
 | Tajikistan | Dushanbe ★ | Ismoil Somoni Monument |
+| Tanzania | Zanzibar ★ | Stone Town, Zanzibar |
 | Thailand | Bangkok ★ | Wat Arun |
 | The Netherlands | Amsterdam ★ | Rijksmuseum |
+| Timor Leste | Dili ★ | Cristo Rei of Dili |
 | Togo | Lomé ★ | Independence Monument |
+| Tonga | Nuku‘alofa ★ | Royal Palace |
 | Trinidad and Tobago | Port of Spain ★ | The Red House |
 | Tunisia | Tunis ★ | Al-Zaytuna Mosque |
 | Turkey | Istanbul ★ | Hagia Sophia |

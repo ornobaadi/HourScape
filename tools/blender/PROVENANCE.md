@@ -227,6 +227,30 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | port_louis | Government House (1738 onward) and Queen Victoria statue (1904) | Historic designs, public domain | OK |
 | djibouti | Hamoudi Mosque (1891) | Historic design, public domain; a place of worship | OK |
 | port_of_spain | The Red House (1904–07, Daniel Hahn) | Historic design, public domain | OK |
+| pyongyang | Ryugyong Hotel (1987-2011, Baikdoosan Architects) | Recent building, architects' copyright runs; politically sensitive country | Review |
+| al_aqsa | Al-Aqsa compound: the Qibli prayer hall and the Dome of the Rock (7th-8th c., rebuilt since) | Historic designs, public domain; a holy site in a contested city, shown with care | Review |
+| bagan | Temples and stupas of Bagan (11th-13th c.); generic types, no single monument copied | Historic designs, public domain | OK |
+| la_paz | La Paz hillside and Illimani; Mi Teleferico cabins (2014) as generic shapes | City and mountain view, no copyrightable design copied | OK |
+| stone_town | Stone Town, Zanzibar: House of Wonders (1883) and the Old Fort (1699) | Historic designs, public domain | OK |
+| gibraltar | Rock of Gibraltar; Moorish Castle Tower of Homage (14th c.) | Natural landmark and historic design, public domain | OK |
+| macau | Ruins of St. Paul's (1602-40 facade) | Historic design, public domain | OK |
+| san_juan | Castillo San Felipe del Morro (16th-18th c.) | Historic design, public domain | OK |
+| willemstad | Handelskade merchant houses (18th c.); Queen Emma Bridge (1888) | Historic designs, public domain | OK |
+| oranjestad | Fort Zoutman (1798) and Willem III Tower (1868) | Historic designs, public domain | OK |
+| bridgetown | Parliament Buildings of Barbados (1870s) | Historic design, public domain | OK |
+| nassau | Government House, Nassau (1801); Columbus statue (1830) | Historic designs, public domain | OK |
+| saint_peter_port | Castle Cornet (13th c. onward) | Historic design, public domain | OK |
+| andorra_la_vella | Casa de la Vall (1580) | Historic design, public domain | OK |
+| douglas | Tower of Refuge (1832, John Welch) | Historic design, public domain | OK |
+| fort_de_france | Schoelcher Library (1887, Pierre-Henri Picq) | Historic design, public domain | OK |
+| port_moresby | National Parliament House (1984) | Recent building, architects' copyright runs; the mosaic is an artwork, shown only as colour bands | Review |
+| maseru | Basotho Hat craft centre (1980s), after the mokorotlo | Recent building; the hat form is a national symbol | Review |
+| banjul | Arch 22 (1996, Pierre Goudiaby Atepa) | Recent structure, architect's copyright runs | Review |
+| dili | Cristo Rei of Dili (1996, Mochamad Syailillah) | Recent statue, sculptor's copyright runs | Review |
+| nukualofa | Royal Palace, Nuku'alofa (1867) | Historic design, public domain; a royal residence | OK |
+| noumea | Tjibaou Cultural Centre (1998, Renzo Piano) | Recent building, architect's copyright runs | Review |
+| victoria_sc | Victoria Clock Tower (1903) | Historic design, public domain | OK |
+| brazzaville | Basilica of Sainte-Anne du Congo (1949, Roger Erell) | Architect's dates unclear; check | Review |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |

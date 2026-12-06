@@ -419,6 +419,54 @@ flutter:
     - assets/scenes/washington/thumb_night.webp
     - assets/scenes/windhoek/thumb_day.webp
     - assets/scenes/windhoek/thumb_night.webp
+    - assets/scenes/al_aqsa/thumb_day.webp
+    - assets/scenes/al_aqsa/thumb_night.webp
+    - assets/scenes/andorra_la_vella/thumb_day.webp
+    - assets/scenes/andorra_la_vella/thumb_night.webp
+    - assets/scenes/bagan/thumb_day.webp
+    - assets/scenes/bagan/thumb_night.webp
+    - assets/scenes/banjul/thumb_day.webp
+    - assets/scenes/banjul/thumb_night.webp
+    - assets/scenes/brazzaville/thumb_day.webp
+    - assets/scenes/brazzaville/thumb_night.webp
+    - assets/scenes/bridgetown/thumb_day.webp
+    - assets/scenes/bridgetown/thumb_night.webp
+    - assets/scenes/dili/thumb_day.webp
+    - assets/scenes/dili/thumb_night.webp
+    - assets/scenes/douglas/thumb_day.webp
+    - assets/scenes/douglas/thumb_night.webp
+    - assets/scenes/fort_de_france/thumb_day.webp
+    - assets/scenes/fort_de_france/thumb_night.webp
+    - assets/scenes/gibraltar/thumb_day.webp
+    - assets/scenes/gibraltar/thumb_night.webp
+    - assets/scenes/la_paz/thumb_day.webp
+    - assets/scenes/la_paz/thumb_night.webp
+    - assets/scenes/macau/thumb_day.webp
+    - assets/scenes/macau/thumb_night.webp
+    - assets/scenes/maseru/thumb_day.webp
+    - assets/scenes/maseru/thumb_night.webp
+    - assets/scenes/nassau/thumb_day.webp
+    - assets/scenes/nassau/thumb_night.webp
+    - assets/scenes/noumea/thumb_day.webp
+    - assets/scenes/noumea/thumb_night.webp
+    - assets/scenes/nukualofa/thumb_day.webp
+    - assets/scenes/nukualofa/thumb_night.webp
+    - assets/scenes/oranjestad/thumb_day.webp
+    - assets/scenes/oranjestad/thumb_night.webp
+    - assets/scenes/port_moresby/thumb_day.webp
+    - assets/scenes/port_moresby/thumb_night.webp
+    - assets/scenes/pyongyang/thumb_day.webp
+    - assets/scenes/pyongyang/thumb_night.webp
+    - assets/scenes/saint_peter_port/thumb_day.webp
+    - assets/scenes/saint_peter_port/thumb_night.webp
+    - assets/scenes/san_juan/thumb_day.webp
+    - assets/scenes/san_juan/thumb_night.webp
+    - assets/scenes/stone_town/thumb_day.webp
+    - assets/scenes/stone_town/thumb_night.webp
+    - assets/scenes/victoria_sc/thumb_day.webp
+    - assets/scenes/victoria_sc/thumb_night.webp
+    - assets/scenes/willemstad/thumb_day.webp
+    - assets/scenes/willemstad/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts with fontTools (Gabarito at wght 400-700).

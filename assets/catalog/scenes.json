@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v9/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v9/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v10/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v10/assets/scenes"
   ],
   "landmarks": [
     {
@@ -100,6 +100,29 @@
       "bundled": false
     },
     {
+      "id": "al_aqsa",
+      "title": "Al-Aqsa Mosque",
+      "path": "al_aqsa",
+      "cities": [
+        "ramallah-ps"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PS",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2694,
+        0.9722,
+        0.8178
+      ]
+    },
+    {
       "id": "alexandria",
       "title": "Citadel of Qaitbay",
       "path": "alexandria",
@@ -189,6 +212,29 @@
         0.3372,
         0.9389,
         0.865
+      ]
+    },
+    {
+      "id": "andorra_la_vella",
+      "title": "Casa de la Vall",
+      "path": "andorra_la_vella",
+      "cities": [
+        "andorra-la-vella-ad"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AD",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.2583,
+        0.9389,
+        0.8406
       ]
     },
     {
@@ -355,6 +401,29 @@
       "bundled": false
     },
     {
+      "id": "bagan",
+      "title": "Temples of Bagan",
+      "path": "bagan",
+      "cities": [
+        "nyaung-u-mm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MM",
+      "bundled": false,
+      "bounds": [
+        0.0132,
+        0.2206,
+        0.9458,
+        0.8267
+      ]
+    },
+    {
       "id": "baghdad",
       "title": "Al-Shaheed Monument",
       "path": "baghdad",
@@ -469,6 +538,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "banjul",
+      "title": "Arch 22",
+      "path": "banjul",
+      "cities": [
+        "banjul-gm"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GM",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3106,
+        0.9556,
+        0.8517
+      ]
     },
     {
       "id": "barcelona",
@@ -722,6 +814,52 @@
         0.2844,
         0.9236,
         0.8311
+      ]
+    },
+    {
+      "id": "brazzaville",
+      "title": "Basilica of Sainte-Anne",
+      "path": "brazzaville",
+      "cities": [
+        "brazzaville-cg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CG",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2828,
+        0.9479,
+        0.8389
+      ]
+    },
+    {
+      "id": "bridgetown",
+      "title": "Parliament Buildings",
+      "path": "bridgetown",
+      "cities": [
+        "bridgetown-bb"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BB",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3567,
+        0.9556,
+        0.8339
       ]
     },
     {
@@ -1159,6 +1297,29 @@
       ]
     },
     {
+      "id": "dili",
+      "title": "Cristo Rei of Dili",
+      "path": "dili",
+      "cities": [
+        "dili-tl"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TL",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.2939,
+        0.9167,
+        0.8517
+      ]
+    },
+    {
       "id": "dinajpur",
       "title": "Kantajew Temple",
       "path": "dinajpur",
@@ -1226,6 +1387,29 @@
         0.8739
       ],
       "bundled": false
+    },
+    {
+      "id": "douglas",
+      "title": "Tower of Refuge",
+      "path": "douglas",
+      "cities": [
+        "douglas-im"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "IM",
+      "bundled": false,
+      "bounds": [
+        0.0271,
+        0.3172,
+        0.9597,
+        0.8083
+      ]
     },
     {
       "id": "dubai",
@@ -1340,6 +1524,29 @@
       "bundled": false
     },
     {
+      "id": "fort_de_france",
+      "title": "Schoelcher Library",
+      "path": "fort_de_france",
+      "cities": [
+        "fort-de-france-mq"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MQ",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3233,
+        0.9653,
+        0.8411
+      ]
+    },
+    {
       "id": "gaborone",
       "title": "Three Dikgosi Monument",
       "path": "gaborone",
@@ -1383,6 +1590,29 @@
         0.3183,
         0.9215,
         0.8517
+      ]
+    },
+    {
+      "id": "gibraltar",
+      "title": "Rock of Gibraltar",
+      "path": "gibraltar",
+      "cities": [
+        "gibraltar-gi"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GI",
+      "bundled": false,
+      "bounds": [
+        0.016,
+        0.255,
+        0.9299,
+        0.8417
       ]
     },
     {
@@ -2032,6 +2262,29 @@
       ]
     },
     {
+      "id": "la_paz",
+      "title": "La Paz and Illimani",
+      "path": "la_paz",
+      "cities": [
+        "la-paz-bo"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BO",
+      "bundled": false,
+      "bounds": [
+        0.0257,
+        0.2339,
+        0.9215,
+        0.8433
+      ]
+    },
+    {
       "id": "lagos",
       "title": "National Arts Theatre",
       "path": "lagos",
@@ -2284,6 +2537,29 @@
       ]
     },
     {
+      "id": "macau",
+      "title": "Ruins of St. Paul's",
+      "path": "macau",
+      "cities": [
+        "macau-mo"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "MO",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3072,
+        0.9556,
+        0.8517
+      ]
+    },
+    {
       "id": "madrid",
       "title": "Puerta de Alcalá",
       "path": "madrid",
@@ -2443,6 +2719,29 @@
         0.8911
       ],
       "bundled": false
+    },
+    {
+      "id": "maseru",
+      "title": "Basotho Hat",
+      "path": "maseru",
+      "cities": [
+        "maseru-ls"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "LS",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.2656,
+        0.9556,
+        0.825
+      ]
     },
     {
       "id": "melbourne",
@@ -2787,6 +3086,29 @@
       ]
     },
     {
+      "id": "nassau",
+      "title": "Government House",
+      "path": "nassau",
+      "cities": [
+        "nassau-bs"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "BS",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3294,
+        0.9556,
+        0.825
+      ]
+    },
+    {
       "id": "ndjamena",
       "title": "Grand Mosque",
       "path": "ndjamena",
@@ -2924,6 +3246,75 @@
         0.3367,
         0.9458,
         0.8439
+      ]
+    },
+    {
+      "id": "noumea",
+      "title": "Tjibaou Cultural Centre",
+      "path": "noumea",
+      "cities": [
+        "noumea-nc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "NC",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3894,
+        0.9556,
+        0.8428
+      ]
+    },
+    {
+      "id": "nukualofa",
+      "title": "Royal Palace",
+      "path": "nukualofa",
+      "cities": [
+        "nukualofa-to"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TO",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3756,
+        0.9556,
+        0.825
+      ]
+    },
+    {
+      "id": "oranjestad",
+      "title": "Willem III Tower",
+      "path": "oranjestad",
+      "cities": [
+        "oranjestad-aw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "AW",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.3528,
+        0.9556,
+        0.8339
       ]
     },
     {
@@ -3177,6 +3568,29 @@
       ]
     },
     {
+      "id": "port_moresby",
+      "title": "Parliament House",
+      "path": "port_moresby",
+      "cities": [
+        "port-moresby-pg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PG",
+      "bundled": false,
+      "bounds": [
+        0.0063,
+        0.3661,
+        0.9389,
+        0.8489
+      ]
+    },
+    {
       "id": "port_of_spain",
       "title": "The Red House",
       "path": "port_of_spain",
@@ -3266,6 +3680,29 @@
         0.3617,
         0.9625,
         0.8111
+      ]
+    },
+    {
+      "id": "pyongyang",
+      "title": "Ryugyong Hotel",
+      "path": "pyongyang",
+      "cities": [
+        "pyongyang-kp"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "KP",
+      "bundled": false,
+      "bounds": [
+        0.0569,
+        0.1917,
+        0.9181,
+        0.9011
       ]
     },
     {
@@ -3454,6 +3891,29 @@
       "bundled": false
     },
     {
+      "id": "saint_peter_port",
+      "title": "Castle Cornet",
+      "path": "saint_peter_port",
+      "cities": [
+        "saint-peter-port-gg"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GG",
+      "bundled": false,
+      "bounds": [
+        0.0271,
+        0.2594,
+        0.9597,
+        0.8083
+      ]
+    },
+    {
       "id": "san_francisco",
       "title": "Golden Gate Bridge",
       "path": "san_francisco",
@@ -3496,6 +3956,29 @@
         0.3056,
         0.9722,
         0.8267
+      ]
+    },
+    {
+      "id": "san_juan",
+      "title": "Castillo San Felipe del Morro",
+      "path": "san_juan",
+      "cities": [
+        "san-juan-pr"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "PR",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3633,
+        0.9028,
+        0.8094
       ]
     },
     {
@@ -3840,6 +4323,29 @@
         0.8917
       ],
       "bundled": false
+    },
+    {
+      "id": "stone_town",
+      "title": "Stone Town, Zanzibar",
+      "path": "stone_town",
+      "cities": [
+        "zanzibar-tz"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "TZ",
+      "bundled": false,
+      "bounds": [
+        0.0201,
+        0.2933,
+        0.9528,
+        0.8133
+      ]
     },
     {
       "id": "sydney",
@@ -4229,6 +4735,29 @@
       "bundled": false
     },
     {
+      "id": "victoria_sc",
+      "title": "Victoria Clock Tower",
+      "path": "victoria_sc",
+      "cities": [
+        "victoria-sc"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "SC",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.285,
+        0.9722,
+        0.8361
+      ]
+    },
+    {
       "id": "vienna",
       "title": "St. Stephen's Cathedral",
       "path": "vienna",
@@ -4342,6 +4871,29 @@
         0.3683,
         0.9389,
         0.8828
+      ]
+    },
+    {
+      "id": "willemstad",
+      "title": "Handelskade",
+      "path": "willemstad",
+      "cities": [
+        "willemstad-cw"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "CW",
+      "bundled": false,
+      "bounds": [
+        0.0097,
+        0.2578,
+        0.9625,
+        0.8111
       ]
     },
     {
