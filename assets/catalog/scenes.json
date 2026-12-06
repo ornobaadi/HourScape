@@ -2,8 +2,8 @@
   "version": 2,
   "root": "assets/scenes",
   "remoteRoots": [
-    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v11/assets/scenes",
-    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v11/assets/scenes"
+    "https://raw.githubusercontent.com/ornobaadi/HourScape/scenes-v12/assets/scenes",
+    "https://cdn.jsdelivr.net/gh/ornobaadi/HourScape@scenes-v12/assets/scenes"
   ],
   "landmarks": [
     {
@@ -468,6 +468,29 @@
         0.3661,
         0.9444,
         0.8061
+      ]
+    },
+    {
+      "id": "bahai_gardens",
+      "title": "Baha'i Gardens, Haifa",
+      "path": "bahai_gardens",
+      "cities": [
+        "haifa-il"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "IL",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.24,
+        0.9319,
+        0.8539
       ]
     },
     {
@@ -2607,6 +2630,29 @@
       ]
     },
     {
+      "id": "laayoune",
+      "title": "Saharan dunes, Laayoune",
+      "path": "laayoune",
+      "cities": [
+        "laayoune-eh"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "EH",
+      "bundled": false,
+      "bounds": [
+        0.0028,
+        0.375,
+        0.9556,
+        0.825
+      ]
+    },
+    {
       "id": "lagos",
       "title": "National Arts Theatre",
       "path": "lagos",
@@ -2651,6 +2697,29 @@
         0.8828
       ],
       "bundled": false
+    },
+    {
+      "id": "libreville",
+      "title": "St Michael's of Nkembo",
+      "path": "libreville",
+      "cities": [
+        "libreville-ga"
+      ],
+      "files": {
+        "night": "night.webp",
+        "dawn": "dawn.webp",
+        "day": "day.webp",
+        "dusk": "dusk.webp"
+      },
+      "heightFraction": 0.72,
+      "nationalOf": "GA",
+      "bundled": false,
+      "bounds": [
+        0.0,
+        0.3722,
+        0.9653,
+        0.8317
+      ]
     },
     {
       "id": "lilongwe",

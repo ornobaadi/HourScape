@@ -539,6 +539,12 @@ flutter:
     - assets/scenes/valletta/thumb_night.webp
     - assets/scenes/xunantunich/thumb_day.webp
     - assets/scenes/xunantunich/thumb_night.webp
+    - assets/scenes/bahai_gardens/thumb_day.webp
+    - assets/scenes/bahai_gardens/thumb_night.webp
+    - assets/scenes/laayoune/thumb_day.webp
+    - assets/scenes/laayoune/thumb_night.webp
+    - assets/scenes/libreville/thumb_day.webp
+    - assets/scenes/libreville/thumb_night.webp
 
   # Google Fonts, SIL OFL 1.1 (licences in assets/fonts/OFL-*.txt). Static
   # instances cut from the variable fonts with fontTools (Gabarito at wght 400-700).

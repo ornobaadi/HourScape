@@ -1,6 +1,6 @@
 # HourScape landmark scenes
 
-256 landmark scenes in 207 countries, plus 6 generic archetypes for countries without one.
+259 landmark scenes in 210 countries, plus 6 generic archetypes for countries without one.
 
 ★ = the national scene: every place in that country without its own landmark shows it.
 
@@ -91,6 +91,7 @@
 | France | Paris ★ | Eiffel Tower |
 | French Guiana | Cayenne ★ | Guiana Space Centre |
 | French Polynesia | Papeete ★ | Lagoon of Polynesia |
+| Gabon | Libreville ★ | St Michael's of Nkembo |
 | Gambia | Banjul ★ | Arch 22 |
 | Georgia | Tbilisi ★ | Holy Trinity Cathedral |
 | Germany | Berlin ★ | Brandenburg Gate |
@@ -122,6 +123,7 @@
 | Iraq | Baghdad ★ | Al-Shaheed Monument |
 | Ireland | Dublin ★ | Ha'penny Bridge |
 | Isle of Man | Douglas ★ | Tower of Refuge |
+| Israel | Haifa ★ | Baha'i Gardens, Haifa |
 | Italy | Rome ★ | Colosseum |
 |  | Florence | Florence Cathedral |
 |  | Milan | Milan Cathedral |
@@ -259,6 +261,7 @@
 | Venezuela | Caracas ★ | El Ávila and Hotel Humboldt |
 | Vietnam | Hanoi ★ | One Pillar Pagoda |
 |  | Ho Chi Minh City | Notre-Dame Cathedral Basilica |
+| Western Sahara | Laayoune ★ | Saharan dunes, Laayoune |
 | Yemen | Sanaa ★ | Old City of Sana'a |
 | Zambia | Lusaka ★ | National Assembly |
 | Zimbabwe | Harare ★ | National Heroes' Acre |

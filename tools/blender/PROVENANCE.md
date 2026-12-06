@@ -287,6 +287,9 @@ scene bundled. If a check fails, ship that city with an archetype scene instead.
 | apia | Immaculate Conception Cathedral, Apia (rebuilt 2014) | Recent rebuild; simplified; check | Review |
 | elizabeth_castle | Elizabeth Castle, Jersey (1590s on) | Historic building | OK |
 | valletta | Valletta: Carmelite dome and St Paul's spire, bastions | Historic townscape | OK |
+| libreville | St Michael's Church of Nkembo, Libreville (1930s; carvings by Zephyrin Lendogno) | Carved columns and mosaic simplified, not copied; check | Review |
+| bahai_gardens | Baha'i Gardens and Shrine of the Bab, Haifa (1953, 2001; Fariborz Sahba terraces) | Recent garden design; simplified; check | Review |
+| laayoune | Saharan dunes and a Sahrawi camp near Laayoune (generic) | Natural and traditional scene, generic town | OK |
 | arch_desert_town | Generic desert market quarter (archetype, invented) | Original design, imitates no real place | OK |
 | arch_mountain_town | Generic mountain village (archetype, invented) | Original design, imitates no real place | OK |
 | arch_nordic_town | Generic Nordic harbour town (archetype, invented) | Original design, imitates no real place | OK |

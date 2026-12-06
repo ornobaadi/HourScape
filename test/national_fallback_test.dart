@@ -169,6 +169,9 @@ void main() {
       ('calliaqua-vc', 'kingstown'),
       ('saint-croix-vi', 'charlotte_amalie'),
       ('koungou-yt', 'mamoudzou'),
+      ('port-gentil-ga', 'libreville'),
+      ('tel-aviv-il', 'bahai_gardens'),
+      ('dakhla-eh', 'laayoune'),
     ]) {
       final p = places[place];
       if (p == null || catalog.ownLandmark(p) != null) continue;

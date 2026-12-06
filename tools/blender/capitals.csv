@@ -53,13 +53,14 @@ DZ,Algeria,Algiers,algiers-dz,algiers,done,Maqam Echahid,
 EC,Ecuador,Quito,quito-ec,quito,done,Basílica del Voto Nacional,
 EE,Estonia,Tallinn,tallinn-ee,tallinn,done,Tallinn Town Hall,
 EG,Egypt,Cairo,cairo-eg,cairo,done,,
-EH,Western Sahara,Laayoune,laayoune-eh,,skipped,,skipped at the user's request (6 Dec 2026)
+EH,Western Sahara,Laayoune,laayoune-eh,laayoune,done,"Saharan dunes, Laayoune",dunes and a Sahrawi camp (the user asked for it on 6 Dec 2026)
 ER,Eritrea,Asmara,asmara-er,asmara,done,Fiat Tagliero Building,
 ES,Spain,Madrid,madrid-es,madrid,done,,
 ET,Ethiopia,Addis Ababa,addis-ababa-et,addis_ababa,done,Lion of Judah,
 FI,Finland,Helsinki,helsinki-fi,helsinki,done,Helsinki Cathedral,
 FJ,Fiji,Suva,suva-fj,suva,done,Government Buildings,
 FR,France,Paris,paris-fr,paris,done,,
+GA,Gabon,Libreville,libreville-ga,libreville,done,St Michael's of Nkembo,added late (missing from the first list)
 GB,United Kingdom,London,london-gb,london,done,,
 GE,Georgia,Tbilisi,tbilisi-ge,tbilisi,done,Holy Trinity Cathedral,
 GF,French Guiana,Cayenne,cayenne-gf,kourou,done,Guiana Space Centre,scene at Cayenne
@@ -82,7 +83,7 @@ HT,Haiti,Port-au-Prince,port-au-prince-ht,port_au_prince,done,Le Marron Inconnu,
 HU,Hungary,Budapest,budapest-hu,budapest,done,,
 ID,Indonesia,Jakarta,jakarta-id,jakarta,done,,
 IE,Ireland,Dublin,dublin-ie,dublin,done,Ha'penny Bridge,
-IL,Israel,Jerusalem,jerusalem-il,,skipped,,skipped at the user's request (6 Dec 2026)
+IL,Israel,Jerusalem,jerusalem-il,bahai_gardens,done,"Baha'i Gardens, Haifa",scene at Haifa (the user asked for Israel on 6 Dec 2026)
 IM,Isle of Man,Douglas,douglas-im,douglas,done,Tower of Refuge,
 IN,India,New Delhi,new-delhi-in,new_delhi,done,,
 IQ,Iraq,Baghdad,baghdad-iq,baghdad,done,Al-Shaheed Monument,
