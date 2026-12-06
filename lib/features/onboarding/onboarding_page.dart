@@ -58,6 +58,9 @@ class OnboardingPage extends ConsumerStatefulWidget {
   /// The welcome scene is always Paris: its layers ship inside the app, so
   /// the first thing anyone sees needs no download, and no wait for the
   /// place catalogue or the time-zone guess.
+  /// The landmark [welcomeCity] shows; main() starts decoding it at launch.
+  static const welcomeLandmark = 'paris';
+
   static const welcomeCity = City(
     id: 'paris-fr',
     name: 'Paris',
@@ -461,8 +464,8 @@ Color _rgb(Rgb x) => Color.from(alpha: 1, red: x.r, green: x.g, blue: x.b);
 // ---------------------------------------------------------------------------
 // 0. Welcome
 
-/// A whole day plays over Paris, from this time yesterday to right now, and
-/// the clock at the top runs with it.
+/// A whole day plays over Paris, from this time yesterday to right now: the
+/// time-lapse alone, no clock or caption over it.
 class _WelcomeStep extends ConsumerStatefulWidget {
   const _WelcomeStep({super.key, required this.onStart});
 
@@ -517,7 +520,7 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
               frame: computeFrame(utc: at, lat: city.lat, lon: city.lon),
               images: images.value,
               seedKey: city.id,
-              reserveTop: padding.top + 150,
+              reserveTop: padding.top + 72,
               reserveBottom: 300 + padding.bottom,
               loading: !images.hasValue,
               ambient: ref.watch(ambientMotionProvider).value ?? false,
@@ -525,48 +528,6 @@ class _WelcomeStepState extends ConsumerState<_WelcomeStep> with SingleTickerPro
           },
         ),
         const _Foot(),
-        // The clock runs with the sweep and lands on Paris right now.
-        Positioned(
-          top: padding.top + 64,
-          left: AppSpace.l,
-          right: AppSpace.l,
-          child: AnimatedBuilder(
-            animation: _day,
-            builder: (context, _) {
-              final t = Curves.easeInOutSine.transform(_day.value);
-              final at = now.subtract(_sweep * (1 - t));
-              final done = _day.value >= 1;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _timeText(context, city, at),
-                    style: const TextStyle(
-                      fontFamily: AppFonts.display,
-                      fontSize: 52,
-                      height: 1,
-                      fontWeight: FontWeight.w400,
-                      fontFeatures: AppFonts.tabular,
-                      color: AppColors.onDarkSky,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpace.s),
-                  AnimatedSwitcher(
-                    duration: AppMotion.medium,
-                    child: Text(
-                      done ? 'Paris, right now' : 'Paris, a whole day',
-                      key: ValueKey(done),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppColors.onDarkSky2,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
         Positioned(
           left: AppSpace.l,
           right: AppSpace.l,

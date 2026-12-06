@@ -71,8 +71,14 @@ void main() {
     expect(stand.isRemote, isFalse);
   });
 
-  test('every catalogue place gets a scene (no procedural skyline needed)', () {
+  test('every catalogue place gets a landmark scene (own or national)', () {
     final bare = places.values.where((c) => catalog.resolve(c) == null).map((c) => c.id).take(5).toList();
     expect(bare, isEmpty);
+  });
+
+  test('archetypes are never the resolved scene, only a stand-in', () {
+    final ids = catalog.archetypes.map((a) => a.id).toSet();
+    final hits = places.values.where((c) => ids.contains(catalog.resolve(c)?.id)).map((c) => c.id).take(5);
+    expect(hits, isEmpty);
   });
 }

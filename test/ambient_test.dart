@@ -64,10 +64,14 @@ void main() {
     });
 
     test('places get different timing; the same place the same', () {
-      expect(_starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')),
-          _starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')));
-      expect(_starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')),
-          isNot(_starts(shootingStarAt, 300, seed: ambientSeed('london-gb'))));
+      expect(
+        _starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')),
+        _starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')),
+      );
+      expect(
+        _starts(shootingStarAt, 300, seed: ambientSeed('dhaka-bd')),
+        isNot(_starts(shootingStarAt, 300, seed: ambientSeed('london-gb'))),
+      );
     });
 
     test('progress runs 0 to 1 inside the sky', () {
@@ -78,6 +82,25 @@ void main() {
         expect(s.x, inInclusiveRange(0.15, 0.75));
         expect(s.y, inInclusiveRange(0.05, 0.27));
       }
+    });
+  });
+
+  group('sky showcase (developer option)', () {
+    tearDown(() => ambientShowcase = false);
+
+    test('turns every effect on, even at midday', () {
+      final f = at(6, 0);
+      expect(f.hasAmbient, isFalse);
+      ambientShowcase = true;
+      expect(f.hasTwinkle && f.hasShootingStars && f.hasBirds && f.hasAircraft, isTrue);
+    });
+
+    test('passes come far more often', () {
+      final normal = _starts(shootingStarAt, 120).length;
+      ambientShowcase = true;
+      expect(_starts(shootingStarAt, 120).length, greaterThanOrEqualTo(normal * 4));
+      expect(_starts(birdsAt, 120).length, greaterThanOrEqualTo(5));
+      expect(_starts(aircraftAt, 300).length, greaterThanOrEqualTo(4));
     });
   });
 }

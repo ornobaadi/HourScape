@@ -112,9 +112,11 @@ class SceneCatalog {
   }
 
   /// The place's own landmark → its country's landmark (the capital's
-  /// monument, see [SceneAsset.nationalOf]) → matching archetype → null
-  /// (draw procedural skyline).
-  SceneAsset? resolve(City city) => ownLandmark(city) ?? nationalLandmark(city) ?? resolveArchetype(city);
+  /// monument, see [SceneAsset.nationalOf]) → null (draw the procedural
+  /// skyline). Every country in the catalogue has a national scene, so the
+  /// generic archetypes are not part of this order: they only stand in while
+  /// a downloadable landmark isn't on the phone yet ([resolveArchetype]).
+  SceneAsset? resolve(City city) => ownLandmark(city) ?? nationalLandmark(city);
 
   /// The landmark made for [city] itself, if any. Only these get the
   /// monument's name on the placard and rank first in search.
@@ -135,8 +137,8 @@ class SceneCatalog {
   }
 
   /// The best generic scene for [city], ignoring landmarks. Archetypes are
-  /// always bundled, so this is the offline stand-in while a downloadable
-  /// landmark isn't on the phone yet.
+  /// always bundled; they are used only as the stand-in while a
+  /// downloadable landmark is downloading or the phone is offline.
   SceneAsset? resolveArchetype(City city) {
     SceneAsset? best;
     var bestScore = 0;

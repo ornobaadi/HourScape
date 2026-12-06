@@ -13,11 +13,14 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../common/landmark_thumb.dart';
+import 'landmark_gallery.dart';
 
 /// "Add a place" sheet (design.md §6).
 ///
-/// Tap a place to add it and close. Hold a place (or tap "Select") to pick
-/// several, then add them all at once.
+/// Two views: Search (tap a place to add it and close; hold one, or tap
+/// "Select", to pick several) and Landmarks (every monument as a picture by
+/// region; taps pick, "Pick all" picks a whole region). Picks from both add
+/// together from the bar at the bottom.
 class PlaceSearchSheet extends ConsumerStatefulWidget {
   const PlaceSearchSheet({super.key});
 
@@ -28,6 +31,23 @@ class PlaceSearchSheet extends ConsumerStatefulWidget {
 class _PlaceSearchSheetState extends ConsumerState<PlaceSearchSheet> {
   /// Picked places in the order they were picked; null when not selecting.
   Map<String, City>? _picked;
+
+  /// Showing the landmark gallery instead of the search.
+  bool _gallery = false;
+
+  void _pickAll(List<City> cities, bool pick) {
+    HapticFeedback.mediumImpact();
+    setState(() {
+      final picked = _picked ??= <String, City>{};
+      for (final c in cities) {
+        if (pick) {
+          picked[c.id] = c;
+        } else {
+          picked.remove(c.id);
+        }
+      }
+    });
+  }
 
   void _toggle(City c) {
     HapticFeedback.selectionClick();
@@ -102,28 +122,49 @@ class _PlaceSearchSheetState extends ConsumerState<PlaceSearchSheet> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpace.s),
+                child: SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(value: false, icon: Icon(Icons.search), label: Text('Search')),
+                    ButtonSegment(value: true, icon: Icon(Icons.account_balance_outlined), label: Text('Landmarks')),
+                  ],
+                  selected: {_gallery},
+                  onSelectionChanged: (s) {
+                    FocusScope.of(context).unfocus();
+                    setState(() => _gallery = s.first);
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpace.s),
                 child: AnimatedSwitcher(
                   duration: AppMotion.fast,
                   child: Text(
-                    selecting ? 'Tap places to pick or unpick them.' : 'Tip: hold a place to pick several.',
-                    key: ValueKey(selecting),
+                    _gallery
+                        ? 'Tap landmarks to pick them, then add them together.'
+                        : selecting
+                        ? 'Tap places to pick or unpick them.'
+                        : 'Tip: hold a place to pick several.',
+                    key: ValueKey('$_gallery$selecting'),
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
               ),
               Expanded(
-                child: PlaceSearch(
-                  selected: picked?.keys.toSet(),
-                  onHold: _startSelecting,
-                  onPick: (c, alreadySaved) {
-                    if (selecting) {
-                      if (!alreadySaved) _toggle(c);
-                      return;
-                    }
-                    if (!alreadySaved) ref.read(savedCitiesProvider.notifier).add(c);
-                    Navigator.of(context).pop();
-                  },
-                ),
+                child: _gallery
+                    ? LandmarkGallery(picked: picked?.keys.toSet() ?? const {}, onToggle: _toggle, onPickAll: _pickAll)
+                    : PlaceSearch(
+                        selected: picked?.keys.toSet(),
+                        onHold: _startSelecting,
+                        onPick: (c, alreadySaved) {
+                          if (selecting) {
+                            if (!alreadySaved) _toggle(c);
+                            return;
+                          }
+                          if (!alreadySaved) ref.read(savedCitiesProvider.notifier).add(c);
+                          Navigator.of(context).pop();
+                        },
+                      ),
               ),
               // The add bar slides up once something is picked.
               AnimatedSize(

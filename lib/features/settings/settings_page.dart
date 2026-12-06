@@ -1,11 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/settings.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
-import '../lab/scene_lab_page.dart';
+import '../dev/dev_options_page.dart';
 import '../reminders/reminders_page.dart';
 import 'wallpaper_page.dart';
 import 'widget_help_page.dart';
@@ -20,9 +19,9 @@ class SettingsPage extends ConsumerWidget {
     final theme = Theme.of(context);
 
     Widget section(String title) => Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.m, AppSpace.l, AppSpace.m, AppSpace.s),
-          child: Text(title, style: theme.textTheme.titleMedium),
-        );
+      padding: const EdgeInsets.fromLTRB(AppSpace.m, AppSpace.l, AppSpace.m, AppSpace.s),
+      child: Text(title, style: theme.textTheme.titleMedium),
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -59,7 +58,9 @@ class SettingsPage extends ConsumerWidget {
           section('Motion'),
           SwitchListTile(
             title: const Text('Reduce motion'),
-            subtitle: const Text('No rain, snow or cloud movement. Also on when your phone\'s "Remove animations" is on.'),
+            subtitle: const Text(
+              'No rain, snow or cloud movement. Also on when your phone\'s "Remove animations" is on.',
+            ),
             value: s.reduceMotion,
             onChanged: (v) => notifier.update((x) => x.copyWith(reduceMotion: v)),
           ),
@@ -117,14 +118,14 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showLicensePage(context: context, applicationName: 'HourScape'),
           ),
-          if (kDebugMode) ...[
+          if (kDevTools) ...[
             section('Developer'),
             ListTile(
-              leading: const Icon(Icons.tune_rounded),
-              title: const Text('Scene lab'),
-              subtitle: const Text('Scrub time and force weather. In release builds: long-press a place name.'),
+              leading: const Icon(Icons.developer_mode_outlined),
+              title: const Text('Developer options'),
+              subtitle: const Text('Every landmark, holidays, weather, rare sky effects, first run'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SceneLabPage())),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DevOptionsPage())),
             ),
           ],
         ],

@@ -114,6 +114,15 @@ ship it). Then commit, tag and push, and point `remoteRoots` at the new tag:
   and the `14_widgets.png` sheet from `screens.yml`). Rows show landmark thumbnails
   (`thumb_day/night.webp`, from `tools/blender/make_thumbs.py`).
 
+- **Developer options ship in release APKs for now** (6 Dec 2026): Settings ›
+  Developer options (`lib/features/dev/dev_options_page.dart`): add every
+  landmark place, Scene lab, sky showcase (`ambientShowcase` in
+  `scene_frame.dart`), download/delete scenes, replay onboarding. **Before the
+  Play release:** set `kDevTools = false` (or delete the folder, the Settings
+  row and `ambientShowcase`).
+- **Generic archetypes are stand-ins only** (6 Dec 2026): every country has a
+  national scene, so `SceneCatalog.resolve` never returns an archetype; they
+  show only while a remote landmark downloads or the phone is offline.
 - **Each APK has a new signature** until a real upload key exists. (P1-02)
 - **Widget background render is unproven on real phones** (WorkManager isolate,
   OEM battery savers). Needs the user's device report. (P0-2)

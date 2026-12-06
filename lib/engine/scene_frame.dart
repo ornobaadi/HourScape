@@ -97,6 +97,11 @@ Map<LightKey, double> lightWeights(double el, {required bool isMorning}) {
 // uses the same hash) agree. Static renders (t <= 0) show none of the moving
 // ones.
 
+/// Developer option (Settings › Developer): every ambient effect on, whatever
+/// the sky, and passing far more often, so they can be checked in minutes.
+/// Off in normal use; remove with the developer options before release.
+bool ambientShowcase = false;
+
 /// A stable 0..1 number for cycle [k] and [salt] (the classic shader hash).
 /// SceneWallpaperService.kt has the same function.
 double ambientHash(int k, int salt) {
@@ -115,9 +120,10 @@ typedef SkyPass = ({double p, double x, double y, bool leftToRight});
 /// 52 s apart), lasting 0.9 s.
 SkyPass? shootingStarAt(double t, int seed) {
   if (t <= 0) return null;
-  const period = 30.0, length = 0.9;
+  final period = ambientShowcase ? 6.0 : 30.0;
+  const length = 0.9;
   final k = (t / period).floor();
-  final start = k * period + 4 + ambientHash(k, seed) * 22;
+  final start = k * period + (ambientShowcase ? 1 + ambientHash(k, seed) * 3 : 4 + ambientHash(k, seed) * 22);
   final p = (t - start) / length;
   if (p < 0 || p > 1) return null;
   return (
@@ -131,9 +137,10 @@ SkyPass? shootingStarAt(double t, int seed) {
 /// A small flock crossing the sky: once per 50 s cycle, 18 s to cross.
 SkyPass? birdsAt(double t, int seed) {
   if (t <= 0) return null;
-  const period = 50.0, length = 18.0;
+  final period = ambientShowcase ? 20.0 : 50.0;
+  const length = 18.0;
   final k = (t / period).floor();
-  final start = k * period + 2 + ambientHash(k, seed + 11) * 28;
+  final start = k * period + (ambientShowcase ? 1 : 2 + ambientHash(k, seed + 11) * 28);
   final p = (t - start) / length;
   if (p < 0 || p > 1) return null;
   return (p: p, x: 0, y: 0.12 + 0.2 * ambientHash(k, seed + 12), leftToRight: ambientHash(k, seed + 13) > 0.5);
@@ -142,9 +149,10 @@ SkyPass? birdsAt(double t, int seed) {
 /// A plane's lights: once per 4 min cycle, 60 s to cross.
 SkyPass? aircraftAt(double t, int seed) {
   if (t <= 0) return null;
-  const period = 240.0, length = 60.0;
+  final period = ambientShowcase ? 62.0 : 240.0;
+  const length = 60.0;
   final k = (t / period).floor();
-  final start = k * period + ambientHash(k, seed + 21) * 175;
+  final start = k * period + (ambientShowcase ? 1 : ambientHash(k, seed + 21) * 175);
   final p = (t - start) / length;
   if (p < 0 || p > 1) return null;
   return (p: p, x: 0, y: 0.08 + 0.18 * ambientHash(k, seed + 22), leftToRight: ambientHash(k, seed + 23) > 0.5);
@@ -154,15 +162,15 @@ extension SceneAmbient on SceneFrame {
   bool get _dry => fx.rain <= 0.01 && fx.snow <= 0.01 && !fx.thunder;
 
   /// Stars are out and twinkle.
-  bool get hasTwinkle => look.night > 0.5 && fx.cloud < 0.6;
+  bool get hasTwinkle => ambientShowcase || look.night > 0.5 && fx.cloud < 0.6;
 
   /// Clear, dark nights only.
-  bool get hasShootingStars => look.night > 0.7 && fx.cloud < 0.3 && _dry;
+  bool get hasShootingStars => ambientShowcase || look.night > 0.7 && fx.cloud < 0.3 && _dry;
 
   /// Dawn and dusk (sun between -4° and 10°), no rain or snow.
-  bool get hasBirds => sun.elevation >= -4 && sun.elevation <= 10 && _dry && fx.cloud < 0.7;
+  bool get hasBirds => ambientShowcase || sun.elevation >= -4 && sun.elevation <= 10 && _dry && fx.cloud < 0.7;
 
-  bool get hasAircraft => look.night > 0.6 && fx.cloud < 0.5;
+  bool get hasAircraft => ambientShowcase || look.night > 0.6 && fx.cloud < 0.5;
 
   /// Anything that moves without weather.
   bool get hasAmbient => hasTwinkle || hasShootingStars || hasBirds || hasAircraft;

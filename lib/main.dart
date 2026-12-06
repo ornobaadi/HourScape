@@ -8,6 +8,8 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import 'app.dart';
 import 'data/settings/settings_repository.dart';
+import 'engine/scene_assets.dart';
+import 'features/onboarding/onboarding_page.dart';
 import 'providers.dart';
 import 'widgets_sync/widget_sync.dart';
 
@@ -18,6 +20,9 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   tzdata.initializeTimeZones();
   final settings = await SettingsRepository().load();
+  // The welcome screen opens on Paris: decode its layers while the rest of
+  // start-up runs, so the time-lapse is there on the first frame.
+  if (!settings.onboarded) SceneAssets.preload(OnboardingPage.welcomeLandmark);
   await WidgetSync.init();
   // P2-04: opened by the launcher to choose a widget's place.
   int? configure;

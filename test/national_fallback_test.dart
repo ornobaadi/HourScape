@@ -179,11 +179,11 @@ void main() {
     }
   });
 
-  test('a country without a national scene still gets an archetype', () {
-    final oslo = places['oslo-no']!;
-    if (catalog.nationalLandmark(oslo) == null) {
-      expect(catalog.resolve(oslo)!.id, catalog.resolveArchetype(oslo)!.id);
-    }
+  test('every country in the catalogue has a national scene', () {
+    final missing = {for (final p in places.values) p.countryCode.toUpperCase()}
+        .where((cc) => !catalog.landmarks.any((l) => l.nationalOf == cc))
+        .toList();
+    expect(missing, isEmpty);
   });
 
   test('at most one national scene per country, and it is in that country', () {

@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/calendar/festivals.dart';
 import '../../core/solar/moon.dart';
 import '../../core/solar/solar.dart';
 import '../../core/time/city_time.dart';
@@ -261,7 +262,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
     final sun = ref.watch(sunEventsProvider((city: city, midnightUtc: midnight)));
     final offset = local.timeZoneOffset;
     final myOffset = DateTime.now().timeZoneOffset;
-    final isLab = lab.offset != Duration.zero || lab.weather != null;
+    final isLab = lab.offset != Duration.zero || lab.weather != null || lab.festival != null;
 
     final sentence = placeSentence(
       name: city.name,
@@ -442,6 +443,7 @@ class _CityClockViewState extends ConsumerState<CityClockView> with SingleTicker
                                                   weather: moment,
                                                   unit: unit,
                                                   forcedWeather: lab.weather,
+                                                  forcedFestival: lab.festival,
                                                   moon: frame.look.night > 0.3 ? frame.moon.name : null,
                                                   sun: sun,
                                                   midnightUtc: midnight,
@@ -835,6 +837,7 @@ class _Placard extends StatelessWidget {
     required this.weather,
     required this.unit,
     required this.forcedWeather,
+    required this.forcedFestival,
     required this.moon,
     required this.sun,
     required this.midnightUtc,
@@ -861,6 +864,9 @@ class _Placard extends StatelessWidget {
   final _ScrubCallbacks scrubber;
   final TempUnit unit;
   final WeatherCondition? forcedWeather;
+
+  /// Scene lab: the holiday previewed on every place (null: the calendar).
+  final Festival? forcedFestival;
   final String? moon;
   final SunEvents sun;
   final DateTime midnightUtc;
@@ -926,7 +932,7 @@ class _Placard extends StatelessWidget {
               const SizedBox(height: AppSpace.xs),
               Text('${city.country} · $offsetText', style: muted),
               // P3-03: the place's holiday, matching the decorations in the scene.
-              if (festivalFor(city, nowUtc) case final fest?) ...[
+              if (forcedFestival ?? festivalFor(city, nowUtc) case final fest?) ...[
                 const SizedBox(height: AppSpace.xs),
                 Row(
                   mainAxisSize: MainAxisSize.min,

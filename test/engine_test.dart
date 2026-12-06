@@ -98,8 +98,8 @@ void main() {
     test('overcast greys the sky', () {
       final clear = lookFor(40);
       final grey = lookFor(40, overcast: 1);
-      double sat(Rgb c) => [c.r, c.g, c.b].reduce((a, b) => a > b ? a : b) -
-          [c.r, c.g, c.b].reduce((a, b) => a < b ? a : b);
+      double sat(Rgb c) =>
+          [c.r, c.g, c.b].reduce((a, b) => a > b ? a : b) - [c.r, c.g, c.b].reduce((a, b) => a < b ? a : b);
       expect(sat(grey.skyTop), lessThan(sat(clear.skyTop)));
     });
 
@@ -114,20 +114,56 @@ void main() {
       final cat = SceneCatalog.fromJson({
         'root': 'assets/scenes',
         'landmarks': [
-          {'id': 'dhaka', 'path': 'dhaka', 'cities': ['dhaka-bd'], 'files': files},
+          {
+            'id': 'dhaka',
+            'path': 'dhaka',
+            'cities': ['dhaka-bd'],
+            'files': files,
+          },
         ],
         'archetypes': [
-          {'id': 'tropical', 'path': '_arch/tropical', 'match': {'climate': ['tropical']}, 'files': files},
-          {'id': 'temperate', 'path': '_arch/temperate', 'match': {'climate': ['temperate']}, 'files': files},
+          {
+            'id': 'tropical',
+            'path': '_arch/tropical',
+            'match': {
+              'climate': ['tropical'],
+            },
+            'files': files,
+          },
+          {
+            'id': 'temperate',
+            'path': '_arch/temperate',
+            'match': {
+              'climate': ['temperate'],
+            },
+            'files': files,
+          },
         ],
       });
       expect(cat.resolve(dhaka)!.id, 'dhaka');
       expect(cat.resolve(dhaka)!.pathFor(LightKey.night), 'assets/scenes/dhaka/night.webp');
-      const singapore = City(id: 'singapore-sg', name: 'Singapore', country: 'Singapore',
-          countryCode: 'SG', lat: 1.29, lon: 103.85, timezone: 'Asia/Singapore');
-      expect(cat.resolve(singapore)!.id, 'tropical');
-      const reykjavik = City(id: 'reykjavik-is', name: 'Reykjavík', country: 'Iceland',
-          countryCode: 'IS', lat: 64.15, lon: -21.94, timezone: 'Atlantic/Reykjavik');
+      const singapore = City(
+        id: 'singapore-sg',
+        name: 'Singapore',
+        country: 'Singapore',
+        countryCode: 'SG',
+        lat: 1.29,
+        lon: 103.85,
+        timezone: 'Asia/Singapore',
+      );
+      // No landmark here: resolve() draws the procedural skyline; the
+      // archetype is only the stand-in while a landmark downloads.
+      expect(cat.resolve(singapore), isNull);
+      expect(cat.resolveArchetype(singapore)!.id, 'tropical');
+      const reykjavik = City(
+        id: 'reykjavik-is',
+        name: 'Reykjavík',
+        country: 'Iceland',
+        countryCode: 'IS',
+        lat: 64.15,
+        lon: -21.94,
+        timezone: 'Atlantic/Reykjavik',
+      );
       expect(cat.resolve(reykjavik), isNull); // -> procedural skyline
     });
 

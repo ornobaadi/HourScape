@@ -45,17 +45,28 @@ class SceneAssets {
 
   /// Loads [keys] of [asset] (default: every key the asset has).
   Future<SceneImages> load(SceneAsset asset, {Iterable<LightKey>? keys}) async {
-    final wanted = (keys ?? asset.files.keys).where(asset.files.containsKey);
-    final layers = <LightKey, ui.Image>{};
-    for (final key in wanted) {
-      layers[key] = await _layer(asset, key);
-    }
+    final wanted = (keys ?? asset.files.keys).where(asset.files.containsKey).toList();
+    // All layers decode at once (the engine decodes off the UI thread), so
+    // four layers cost about as long as one rather than four in a row.
+    final images = await Future.wait([for (final key in wanted) _layer(asset, key)]);
+    final layers = <LightKey, ui.Image>{for (var i = 0; i < wanted.length; i++) wanted[i]: images[i]};
     return SceneImages(
       layers,
       heightFraction: asset.heightFraction,
       bounds: asset.bounds,
       landmark: asset.cityIds.isNotEmpty && asset.title.isNotEmpty ? asset.title : null,
     );
+  }
+
+  /// Starts decoding every layer of the landmark [id] without waiting, so a
+  /// screen that shows it later finds the layers ready (onboarding's Paris
+  /// starts at app launch). Failures are ignored; the screen retries.
+  static void preload(String id) {
+    () async {
+      final catalog = await SceneCatalogLoader.load();
+      final asset = catalog.landmarks.where((l) => l.id == id).firstOrNull;
+      if (asset != null) await instance.load(asset);
+    }().catchError((Object _) {});
   }
 
   void evict(String id) => _cache.removeWhere((k, _) => k.startsWith('$id/'));
@@ -66,9 +77,12 @@ class SceneAssets {
     final future = hit ?? _decode(asset, key);
     _cache[id] = future;
     if (hit == null) {
-      future.then<void>((_) {}, onError: (Object _) {
-        if (identical(_cache[id], future)) _cache.remove(id);
-      });
+      future.then<void>(
+        (_) {},
+        onError: (Object _) {
+          if (identical(_cache[id], future)) _cache.remove(id);
+        },
+      );
     }
     while (_cache.length > maxLayers) {
       _cache.remove(_cache.keys.first);
@@ -117,6 +131,30 @@ class SceneAssets {
       }
     }
     return ok;
+  }
+
+  /// The folder downloaded landmark layers are kept in.
+  static Future<Directory> downloadsDir() async =>
+      Directory('${(await getApplicationSupportDirectory()).path}/scenes');
+
+  /// Size of every downloaded layer, in bytes (developer options).
+  Future<int> downloadedBytes() async {
+    final dir = await downloadsDir();
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    await for (final f in dir.list(recursive: true)) {
+      if (f is File) total += await f.length();
+    }
+    return total;
+  }
+
+  /// Deletes every downloaded layer and empties the decode cache, so remote
+  /// scenes fall back to their stand-ins until they download again
+  /// (developer options: test offline and first-download behaviour).
+  Future<void> clearDownloads() async {
+    _cache.clear();
+    final dir = await downloadsDir();
+    if (await dir.exists()) await dir.delete(recursive: true);
   }
 
   Future<File> _cacheFile(SceneAsset asset, LightKey key) async {

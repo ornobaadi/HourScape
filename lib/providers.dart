@@ -139,17 +139,40 @@ class SceneLab {
 
   /// Preview a holiday's decorations on every place (null: the real calendar).
   final Festival? festival;
-  const SceneLab({this.offset = Duration.zero, this.weather, this.festival});
+
+  /// Every ambient effect on and passing often ([ambientShowcase]).
+  final bool showcase;
+  const SceneLab({this.offset = Duration.zero, this.weather, this.festival, this.showcase = false});
+
+  SceneLab _with({
+    Duration? offset,
+    WeatherCondition? Function()? weather,
+    Festival? Function()? festival,
+    bool? showcase,
+  }) => SceneLab(
+    offset: offset ?? this.offset,
+    weather: weather != null ? weather() : this.weather,
+    festival: festival != null ? festival() : this.festival,
+    showcase: showcase ?? this.showcase,
+  );
 }
 
 class SceneLabNotifier extends Notifier<SceneLab> {
   @override
-  SceneLab build() => const SceneLab();
+  SceneLab build() => SceneLab(showcase: ambientShowcase);
 
-  void setOffset(Duration d) => state = SceneLab(offset: d, weather: state.weather, festival: state.festival);
-  void setWeather(WeatherCondition? w) => state = SceneLab(offset: state.offset, weather: w, festival: state.festival);
-  void setFestival(Festival? f) => state = SceneLab(offset: state.offset, weather: state.weather, festival: f);
-  void reset() => state = const SceneLab();
+  void setOffset(Duration d) => state = state._with(offset: d);
+  void setWeather(WeatherCondition? w) => state = state._with(weather: () => w);
+  void setFestival(Festival? f) => state = state._with(festival: () => f);
+  void setShowcase(bool on) {
+    ambientShowcase = on;
+    state = state._with(showcase: on);
+  }
+
+  void reset() {
+    ambientShowcase = false;
+    state = const SceneLab();
+  }
 }
 
 final sceneLabProvider = NotifierProvider<SceneLabNotifier, SceneLab>(SceneLabNotifier.new);
